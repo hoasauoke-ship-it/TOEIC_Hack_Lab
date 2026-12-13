@@ -1,0 +1,5 @@
+@import "tailwindcss";
+
+html, body, #root { min-height: 100%; }
+body { font-family: Inter, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+.xray { background: #fde68a; border-radius: 0.25rem; padding: 0 0.15rem; }

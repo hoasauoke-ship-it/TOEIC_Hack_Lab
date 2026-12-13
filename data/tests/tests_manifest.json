@@ -1,0 +1,7 @@
+{
+  "note": "Danh sách file đề trong thư mục này. Nút 'Đồng bộ đề từ GitHub' đọc file này để biết có đề mới. Thêm đề = thả file JSON vào đây + thêm 1 dòng.",
+  "updated_at": "2026-12-12",
+  "tests": [
+    { "test_id": "PRACTICE_SAMPLE", "file": "practice_sample.json", "type": "rule_drill", "title": "Bộ mẫu – 1 câu mỗi Part", "total_questions": 7 }
+  ]
+}

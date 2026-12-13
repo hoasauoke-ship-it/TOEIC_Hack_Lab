@@ -1,0 +1,146 @@
+{
+  "test_id": "PRACTICE_SAMPLE",
+  "title": "Bộ mẫu – 1 câu mỗi Part",
+  "type": "rule_drill",
+  "source": "Tự soạn theo phong cách ETS / Hacker",
+  "version": "0.1.0",
+  "groups": [
+    {
+      "group_id": "PRACTICE_SAMPLE_G03",
+      "part": 3,
+      "title": "Question refers to the following conversation.",
+      "passage": "W: Hi, I'd like to pick up the brochures I ordered last week.\nM: Sure. Unfortunately, the printer broke this morning, so they won't be ready until Friday.\nW: That's fine. Could you send me a text message when they're done?\nM: Of course. Let me write down your number.",
+      "scene_desc": "Một người phụ nữ ở quầy tiệm in nói chuyện với nhân viên nam.",
+      "speakers": ["woman", "man"],
+      "audio_url": null,
+      "image_url": null,
+      "question_ids": ["PRACTICE_SAMPLE_Q003"]
+    },
+    {
+      "group_id": "PRACTICE_SAMPLE_G04",
+      "part": 4,
+      "title": "Question refers to the following announcement.",
+      "passage": "Attention, all passengers. Flight 208 to Singapore was scheduled to depart at 3 P.M. However, due to heavy rain, the departure has been moved to 5 P.M. Please remain near Gate 12 and listen for further updates.",
+      "scene_desc": "Thông báo tại sân bay.",
+      "speakers": ["narrator"],
+      "audio_url": null,
+      "image_url": null,
+      "question_ids": ["PRACTICE_SAMPLE_Q004"]
+    },
+    {
+      "group_id": "PRACTICE_SAMPLE_G06",
+      "part": 6,
+      "title": "Question refers to the following e-mail.",
+      "passage": "Dear Ms. Tran,\nThank you for joining our fitness center. Your membership card will arrive by mail within five days. -------, you can use the temporary pass attached to this e-mail.\nBest regards,\nGreenLife Fitness",
+      "scene_desc": null,
+      "audio_url": null,
+      "image_url": null,
+      "question_ids": ["PRACTICE_SAMPLE_Q006"]
+    },
+    {
+      "group_id": "PRACTICE_SAMPLE_G07",
+      "part": 7,
+      "title": "Question refers to the following notice.",
+      "passage": "NOTICE TO ALL STAFF\nThe third-floor kitchen will be closed on Monday, May 4, for cleaning. Staff may use the kitchen on the second floor. Free coffee will also be available in the main lobby that day.",
+      "scene_desc": null,
+      "audio_url": null,
+      "image_url": null,
+      "question_ids": ["PRACTICE_SAMPLE_Q007"]
+    }
+  ],
+  "questions": [
+    {
+      "id": "PRACTICE_SAMPLE_Q001", "test_id": "PRACTICE_SAMPLE", "question_number": null,
+      "part": 1, "rule_code": "P1-01", "group_id": null, "level": "easy", "source": "Tự soạn",
+      "question_text": "",
+      "options": { "A": "She's opening a window.", "B": "She's typing on a keyboard.", "C": "She's drinking some coffee.", "D": "She's hanging up a picture." },
+      "correct_answer": "B",
+      "visual_rule": "Tranh có người ➔ nhìn tay: tay đặt trên bàn phím ➔ chọn câu có 'typing'.",
+      "trap_warning": "C nhắc 'coffee' vì trên bàn có ly cà phê, nhưng cô ấy không cầm uống ➔ bẫy.",
+      "xray_keywords": ["typing", "keyboard"],
+      "scene_desc": "Một người phụ nữ ngồi ở bàn làm việc, hai tay đặt trên bàn phím máy tính, cạnh đó có ly cà phê.",
+      "transcript": "(A) She's opening a window. (B) She's typing on a keyboard. (C) She's drinking some coffee. (D) She's hanging up a picture.",
+      "speaker_gender": "man",
+      "audio_url": null, "image_url": null
+    },
+    {
+      "id": "PRACTICE_SAMPLE_Q002", "test_id": "PRACTICE_SAMPLE", "question_number": null,
+      "part": 2, "rule_code": "P2-03", "group_id": null, "level": "medium", "source": "Tự soạn",
+      "question_text": "When will the new manager start?",
+      "options": { "A": "Yes, he's very experienced.", "B": "It hasn't been decided yet.", "C": "At the main office." },
+      "correct_answer": "B",
+      "visual_rule": "Câu né 'It hasn't been decided' ➔ hầu như luôn đúng. Mở đầu bằng When ➔ loại A (Yes).",
+      "trap_warning": "C trả lời 'ở đâu' (At the main office) cho câu hỏi 'khi nào' ➔ lệch.",
+      "xray_keywords": ["When", "hasn't been decided"],
+      "scene_desc": null,
+      "transcript": "When will the new manager start? (A) Yes, he's very experienced. (B) It hasn't been decided yet. (C) At the main office.",
+      "speaker_gender": "woman",
+      "audio_url": null, "image_url": null
+    },
+    {
+      "id": "PRACTICE_SAMPLE_Q003", "test_id": "PRACTICE_SAMPLE", "question_number": null,
+      "part": 3, "rule_code": "P3-03", "group_id": "PRACTICE_SAMPLE_G03", "level": "medium", "source": "Tự soạn",
+      "question_text": "What will the man probably do next?",
+      "options": { "A": "Repair a printer", "B": "Call a supplier", "C": "Write down a phone number", "D": "Print some brochures" },
+      "correct_answer": "C",
+      "visual_rule": "Câu hỏi có 'next' ➔ nghe câu cuối của man: 'Let me write down your number' ➔ C.",
+      "trap_warning": "A và D lặp lại 'printer', 'brochures' nghe được ở giữa bài ➔ bẫy lặp từ.",
+      "xray_keywords": ["next", "Let me", "write down your number"],
+      "scene_desc": null,
+      "speaker_gender": "man",
+      "audio_url": null, "image_url": null
+    },
+    {
+      "id": "PRACTICE_SAMPLE_Q004", "test_id": "PRACTICE_SAMPLE", "question_number": null,
+      "part": 4, "rule_code": "P4-03", "group_id": "PRACTICE_SAMPLE_G04", "level": "easy", "source": "Tự soạn",
+      "question_text": "What time will the flight depart?",
+      "options": { "A": "At 2 P.M.", "B": "At 3 P.M.", "C": "At 5 P.M.", "D": "At 12 P.M." },
+      "correct_answer": "C",
+      "visual_rule": "Nghe 'However' ➔ thông tin đúng nằm ngay sau: 'moved to 5 P.M.' ➔ C.",
+      "trap_warning": "3 P.M. là giờ cũ nghe đầu tiên ➔ bẫy. 12 là số cổng (Gate 12), không phải giờ.",
+      "xray_keywords": ["However", "moved to 5 P.M."],
+      "scene_desc": null,
+      "speaker_gender": "narrator",
+      "audio_url": null, "image_url": null
+    },
+    {
+      "id": "PRACTICE_SAMPLE_Q005", "test_id": "PRACTICE_SAMPLE", "question_number": null,
+      "part": 5, "rule_code": "P5-01", "group_id": null, "level": "easy", "source": "Tự soạn",
+      "question_text": "Please submit the ------- of your expenses to the accounting team by Friday.",
+      "options": { "A": "document", "B": "documentation", "C": "documented", "D": "documentary" },
+      "correct_answer": "B",
+      "visual_rule": "the + ___ + of ➔ chọn đuôi -tion ➔ documentation.",
+      "trap_warning": "A 'document' cũng đứng được sau 'the' nhưng TOEIC hay đặt bẫy này; nghĩa 'giấy tờ chứng minh chi phí' ➔ documentation hợp hơn. Gặp 2 đáp án cùng đứng được ➔ ưu tiên đuôi dài -tion.",
+      "xray_keywords": ["the", "of"],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null, "image_url": null
+    },
+    {
+      "id": "PRACTICE_SAMPLE_Q006", "test_id": "PRACTICE_SAMPLE", "question_number": null,
+      "part": 6, "rule_code": "P6-02", "group_id": "PRACTICE_SAMPLE_G06", "level": "medium", "source": "Tự soạn",
+      "question_text": "-------, you can use the temporary pass attached to this e-mail.",
+      "options": { "A": "As a result", "B": "In the meantime", "C": "For example", "D": "In contrast" },
+      "correct_answer": "B",
+      "visual_rule": "Câu trước: thẻ tới trong 5 ngày ➔ câu sau: dùng thẻ tạm ➔ 'trong lúc chờ' = In the meantime.",
+      "trap_warning": "As a result ➔ kết quả, không khớp. For example ➔ ví dụ, không khớp.",
+      "xray_keywords": ["within five days", "temporary"],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null, "image_url": null
+    },
+    {
+      "id": "PRACTICE_SAMPLE_Q007", "test_id": "PRACTICE_SAMPLE", "question_number": null,
+      "part": 7, "rule_code": "P7-01", "group_id": "PRACTICE_SAMPLE_G07", "level": "medium", "source": "Tự soạn",
+      "question_text": "What is NOT mentioned in the notice?",
+      "options": { "A": "The date of the closure", "B": "Another place to use", "C": "Free coffee in the lobby", "D": "The cost of the cleaning" },
+      "correct_answer": "D",
+      "visual_rule": "Có NOT ➔ dò: Monday May 4 (A có), second floor (B có), free coffee (C có) ➔ còn D.",
+      "trap_warning": "Đừng chọn theo cảm giác; dò đủ 3 đáp án có trong bài rồi mới chốt.",
+      "xray_keywords": ["NOT", "Monday, May 4", "second floor", "Free coffee"],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null, "image_url": null
+    }
+  ]
+}

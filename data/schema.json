@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/hoasauoke-ship-it/TOEIC_Hack_Lab/main/data/schema.json",
+  "title": "TOEIC Hack Lab – Test File",
+  "description": "Khuôn mẫu cho mọi file đề trong data/tests/. Một file = 1 bộ đề (full 200 câu) hoặc 1 bộ luyện mẹo. Đoạn văn/hội thoại dùng chung (Part 3, 4, 6, 7) khai báo 1 lần trong 'groups', câu hỏi trỏ tới bằng group_id.",
+  "type": "object",
+  "required": ["test_id", "title", "type", "questions"],
+  "additionalProperties": false,
+  "properties": {
+    "test_id":   { "type": "string", "pattern": "^[A-Z0-9_]+$", "description": "Mã bộ đề, viết HOA, ví dụ ETS2024_T01, PRACTICE_SAMPLE" },
+    "title":     { "type": "string" },
+    "type":      { "type": "string", "enum": ["full_test", "rule_drill"] },
+    "source":    { "type": "string", "description": "Nguồn: ETS, Hacker, tự soạn..." },
+    "version":   { "type": "string" },
+    "groups":    { "type": "array", "items": { "$ref": "#/$defs/group" }, "default": [] },
+    "questions": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/question" } }
+  },
+
+  "$defs": {
+    "nullable_url": {
+      "type": ["string", "null"],
+      "description": "Đường dẫn tuyệt đối (https://...) hoặc tương đối từ gốc repo (data/media/...). Để null nếu chưa có.",
+      "default": null
+    },
+
+    "options": {
+      "type": "object",
+      "description": "Part 2 chỉ có A, B, C. Các Part khác có đủ A, B, C, D. Part 1 & 2 có thể để chuỗi rỗng nếu đề gốc không in đáp án.",
+      "required": ["A", "B", "C"],
+      "additionalProperties": false,
+      "properties": {
+        "A": { "type": "string" },
+        "B": { "type": "string" },
+        "C": { "type": "string" },
+        "D": { "type": "string" }
+      }
+    },
+
+    "group": {
+      "type": "object",
+      "description": "Đoạn văn / hội thoại / bài nói dùng chung cho nhiều câu (Part 3, 4, 6, 7).",
+      "required": ["group_id", "part", "question_ids"],
+      "additionalProperties": false,
+      "properties": {
+        "group_id":     { "type": "string", "description": "Ví dụ: ETS2024_T01_G032 (câu đầu tiên của nhóm)" },
+        "part":         { "type": "integer", "enum": [3, 4, 6, 7] },
+        "title":        { "type": "string", "description": "Ví dụ: 'Questions 32-34 refer to the following conversation.'" },
+        "passage":      { "type": ["string", "null"], "description": "Toàn văn đoạn đọc / lời thoại. Lời thoại ghi dạng 'M: ... \\nW: ...'" },
+        "passages":     { "type": "array", "items": { "type": "string" }, "description": "Part 7 đa văn bản (2–3 bài). Dùng thay cho passage." },
+        "scene_desc":   { "type": ["string", "null"], "description": "Mô tả bối cảnh / hình ảnh bằng tiếng Việt" },
+        "speakers":     { "type": "array", "items": { "type": "string", "enum": ["man", "woman", "narrator"] } },
+        "audio_url":    { "$ref": "#/$defs/nullable_url" },
+        "image_url":    { "$ref": "#/$defs/nullable_url" },
+        "question_ids": { "type": "array", "minItems": 1, "items": { "type": "string" } }
+      }
+    },
+
+    "question": {
+      "type": "object",
+      "required": [
+        "id", "test_id", "part", "rule_code",
+        "question_text", "options", "correct_answer",
+        "visual_rule", "trap_warning", "scene_desc",
+        "audio_url", "image_url"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id":              { "type": "string", "description": "Mã câu duy nhất toàn hệ thống: <test_id>_Q<số 3 chữ số>, ví dụ ETS2024_T01_Q101" },
+        "test_id":         { "type": "string", "description": "Trùng test_id của file chứa câu" },
+        "question_number": { "type": ["integer", "null"], "minimum": 1, "maximum": 200, "description": "Số câu 1 ➔ 200 trong đề full. null với câu luyện mẹo lẻ." },
+        "part":            { "type": "integer", "minimum": 1, "maximum": 7 },
+        "rule_code":       { "type": "string", "pattern": "^P[1-7]-[0-9]{2}$", "description": "Phải có trong data/rules_index.json, ví dụ P5-01" },
+        "group_id":        { "type": ["string", "null"], "description": "Bắt buộc với Part 3, 4, 6, 7 – trỏ tới groups[].group_id", "default": null },
+        "level":           { "type": "string", "enum": ["easy", "medium", "hard"], "default": "medium" },
+        "source":          { "type": "string" },
+
+        "question_text":   { "type": "string", "description": "Nội dung câu hỏi. Part 1: để chuỗi rỗng. Part 2: câu hỏi người nói. Part 5/6: câu có chỗ trống ghi '-------'." },
+        "options":         { "$ref": "#/$defs/options" },
+        "correct_answer":  { "type": "string", "enum": ["A", "B", "C", "D"] },
+
+        "visual_rule":     { "type": "string", "minLength": 1, "description": "MẸO KHOANH NHANH – chỉ dùng mặt chữ, đuôi từ, mũi tên ➔. Cấm thuật ngữ ngữ pháp (xem config.zero_grammar.blacklist)." },
+        "trap_warning":    { "type": "string", "description": "Bẫy hay gặp ở câu này. Cùng luật Zero-Grammar. Để chuỗi rỗng nếu không có." },
+        "xray_keywords":   { "type": "array", "items": { "type": "string" }, "default": [], "description": "Các mặt chữ cần làm sáng (X-ray) trong câu/đoạn văn" },
+        "explanation":     { "type": "string", "description": "Giải thích thêm (tuỳ chọn), cùng luật Zero-Grammar" },
+
+        "scene_desc":      { "type": ["string", "null"], "description": "Mô tả tranh (Part 1) hoặc bối cảnh. null nếu không cần." },
+        "transcript":      { "type": ["string", "null"], "description": "Lời đọc Part 1–2 (câu hỏi + đáp án) để đọc giọng máy khi chưa có audio", "default": null },
+        "speaker_gender":  { "type": ["string", "null"], "enum": ["man", "woman", "narrator", null], "default": null },
+        "audio_url":       { "$ref": "#/$defs/nullable_url" },
+        "image_url":       { "$ref": "#/$defs/nullable_url" }
+      },
+      "allOf": [
+        {
+          "if":   { "properties": { "part": { "enum": [3, 4, 6, 7] } } },
+          "then": { "required": ["group_id"], "properties": { "group_id": { "type": "string" } } }
+        },
+        {
+          "if":   { "properties": { "part": { "const": 2 } } },
+          "then": { "properties": { "correct_answer": { "enum": ["A", "B", "C"] }, "options": { "not": { "required": ["D"] } } } },
+          "else": { "properties": { "options": { "required": ["A", "B", "C", "D"] } } }
+        }
+      ]
+    }
+  }
+}

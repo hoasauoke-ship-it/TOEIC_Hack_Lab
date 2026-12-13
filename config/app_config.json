@@ -1,0 +1,118 @@
+{
+  "app": {
+    "name": "TOEIC Hack Lab",
+    "slogan": "TOEIC MƯU MẸO CẤP TỐC",
+    "version": "0.1.0",
+    "language": "vi",
+    "theme": {
+      "primary_color": "#2563eb",
+      "accent_color": "#f59e0b",
+      "danger_color": "#dc2626",
+      "dark_mode_default": false,
+      "font_family": "Inter, system-ui, sans-serif"
+    }
+  },
+
+  "data_source": {
+    "github_raw_base": "https://raw.githubusercontent.com/hoasauoke-ship-it/TOEIC_Hack_Lab/main",
+    "paths": {
+      "config": "config/app_config.json",
+      "schema": "data/schema.json",
+      "rules_index": "data/rules_index.json",
+      "tests_manifest": "data/tests/tests_manifest.json",
+      "tests_folder": "data/tests/"
+    },
+    "auto_sync_on_start": true,
+    "cache_hours": 12,
+    "fallback_to_local": true
+  },
+
+  "parts": [
+    { "part": 1, "name": "Mô tả tranh",        "section": "listening", "question_range": [1, 6],     "count": 6,  "options": ["A", "B", "C", "D"], "grouped": false, "has_audio": true,  "has_image": true  },
+    { "part": 2, "name": "Hỏi – Đáp",          "section": "listening", "question_range": [7, 31],    "count": 25, "options": ["A", "B", "C"],      "grouped": false, "has_audio": true,  "has_image": false },
+    { "part": 3, "name": "Hội thoại ngắn",     "section": "listening", "question_range": [32, 70],   "count": 39, "options": ["A", "B", "C", "D"], "grouped": true,  "group_size": 3, "has_audio": true,  "has_image": "optional" },
+    { "part": 4, "name": "Bài nói ngắn",       "section": "listening", "question_range": [71, 100],  "count": 30, "options": ["A", "B", "C", "D"], "grouped": true,  "group_size": 3, "has_audio": true,  "has_image": "optional" },
+    { "part": 5, "name": "Điền vào câu",       "section": "reading",   "question_range": [101, 130], "count": 30, "options": ["A", "B", "C", "D"], "grouped": false, "has_audio": false, "has_image": false },
+    { "part": 6, "name": "Điền vào đoạn văn",  "section": "reading",   "question_range": [131, 146], "count": 16, "options": ["A", "B", "C", "D"], "grouped": true,  "group_size": 4, "has_audio": false, "has_image": false },
+    { "part": 7, "name": "Đọc hiểu",           "section": "reading",   "question_range": [147, 200], "count": 54, "options": ["A", "B", "C", "D"], "grouped": true,  "group_size": "2-5", "has_audio": false, "has_image": "optional" }
+  ],
+
+  "modes": {
+    "rule_drill": {
+      "enabled": true,
+      "label": "Cày Cụm Mẹo",
+      "description": "Chọn 1 mã mẹo (rule_code) ➔ luyện liên tục các câu cùng mẹo cho tới khi phản xạ.",
+      "group_by": "rule_code",
+      "show_answer": "immediately",
+      "show_visual_rule": true,
+      "show_trap_warning": true,
+      "xray_highlight": true,
+      "shuffle": true,
+      "repeat_wrong_questions": true
+    },
+    "full_test": {
+      "enabled": true,
+      "label": "Thi Full Đề 200 Câu",
+      "description": "Làm đề từ Câu 1 ➔ Câu 200 như thi thật, chấm điểm cuối bài.",
+      "total_questions": 200,
+      "order": "question_number",
+      "group_shared_passage_parts": [3, 4, 6, 7],
+      "show_answer": "after_submit",
+      "time_limit_minutes": { "listening": 45, "reading": 75, "total": 120 },
+      "allow_pause": true
+    }
+  },
+
+  "audio": {
+    "use_audio_url_first": true,
+    "tts_fallback": true,
+    "tts_parts": [1, 2, 3, 4],
+    "speed_options": [0.75, 0.95],
+    "default_speed": 0.95,
+    "voices": { "man": "en-US-male", "woman": "en-US-female", "narrator": "en-US-male" }
+  },
+
+  "plugins": {
+    "xray_engine":       { "enabled": true,  "file": "src/plugins/xray_engine.js",       "note": "Làm sáng xray_keywords trong câu hỏi/đoạn văn" },
+    "spaced_repetition": { "enabled": true,  "file": "src/plugins/spaced_repetition.js", "note": "Đưa câu làm sai quay lại sau 1 ➔ 3 ➔ 7 ngày", "intervals_days": [1, 3, 7] },
+    "speech_reader":     { "enabled": true,  "file": "src/plugins/speech_reader.js",     "note": "Đọc Part 1–4 bằng giọng máy khi chưa có audio_url" },
+    "zero_grammar_guard":{ "enabled": true,  "file": "src/plugins/zero_grammar_guard.js","note": "Chặn hiển thị lời giải có từ trong blacklist" }
+  },
+
+  "zero_grammar": {
+    "enforce": true,
+    "apply_to_fields": ["visual_rule", "trap_warning", "explanation", "rule_name", "rule_formula"],
+    "allowed_tools": ["mặt chữ cụ thể", "đuôi từ (-tion, -ly, -ive, -ed, -ing...)", "mũi tên ➔", "vị trí đứng trước/sau một từ cụ thể"],
+    "blacklist": [
+      "danh từ", "động từ", "tính từ", "trạng từ", "giới từ", "liên từ", "đại từ",
+      "mạo từ", "từ hạn định", "mệnh đề", "chủ ngữ", "vị ngữ", "tân ngữ", "bổ ngữ",
+      "bị động", "chủ động", "thể bị động", "thì hiện tại", "thì quá khứ", "thì tương lai",
+      "thì hoàn thành", "hiện tại hoàn thành", "quá khứ hoàn thành", "tiếp diễn",
+      "danh động từ", "phân từ", "nguyên mẫu", "to-infinitive", "câu điều kiện",
+      "mệnh đề quan hệ", "đại từ quan hệ", "so sánh hơn", "so sánh nhất", "ngữ pháp",
+      "noun", "verb", "adjective", "adverb", "preposition", "conjunction", "pronoun",
+      "clause", "passive", "gerund", "participle", "infinitive", "tense", "subject", "object"
+    ],
+    "on_violation": "block_and_log"
+  },
+
+  "test_sets": [
+    {
+      "test_id": "PRACTICE_SAMPLE",
+      "title": "Bộ mẫu – 1 câu mỗi Part",
+      "type": "rule_drill",
+      "file": "data/tests/practice_sample.json",
+      "total_questions": 7,
+      "source": "Hacker style",
+      "status": "ready"
+    }
+  ],
+
+  "ui": {
+    "mobile_first": true,
+    "breakpoints": { "mobile": 0, "tablet": 768, "desktop": 1024 },
+    "font_size_options": ["sm", "md", "lg"],
+    "default_font_size": "md",
+    "sync_button_label": "Đồng bộ đề từ GitHub"
+  }
+}
