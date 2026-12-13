@@ -81,9 +81,27 @@ export function assembleFullTest(config, pool, cfg = {}) {
 
 const roundTo = (v, step) => Math.round(v / step) * step
 
-/** Quy đổi điểm thô ➔ thang 990 (ước tính tuyến tính trên số câu có trong đề). */
+/**
+ * Tra bảng quy đổi: số câu đúng ➔ điểm 5–495 của 1 phần.
+ * Bảng nằm trong config (engine.full_test_assembler.score_table), là bảng GẦN ĐÚNG, không phải bảng chính thức của ETS.
+ * Đề có ít hơn raw_max câu ➔ quy số câu đúng về thang raw_max trước khi tra.
+ * Không có bảng ➔ dùng lại công thức tuyến tính cũ.
+ */
+export function convertSection(right, total, table, scale = [5, 495], step = 5) {
+  if (!total) return null
+  const [lo, hi] = scale
+  if (Array.isArray(table) && table.length > 1) {
+    const rawMax = table.length - 1
+    const raw = Math.max(0, Math.min(rawMax, Math.round((right / total) * rawMax)))
+    return table[raw]
+  }
+  return Math.min(hi, Math.max(lo, roundTo(lo + (right / total) * (hi - lo), step)))
+}
+
+/** Quy đổi điểm thô ➔ thang 990 theo bảng tra trong config. */
 export function scoreTest(config, assembled, answers = {}, cfg = {}) {
   const scale = cfg.score_scale ?? { listening: [5, 495], reading: [5, 495], round_to: 5 }
+  const table = cfg.score_table ?? {}
   const sectionOf = (part) => partInfo(config, part)?.section ?? (part <= 4 ? 'listening' : 'reading')
   const sec = { listening: { right: 0, total: 0 }, reading: { right: 0, total: 0 } }
   const lostByRule = new Map()
@@ -96,12 +114,7 @@ export function scoreTest(config, assembled, answers = {}, cfg = {}) {
     else lostByRule.set(q.rule_code, (lostByRule.get(q.rule_code) ?? 0) + 1)
     return { ...q, picked, ok }
   })
-  const conv = (name) => {
-    const { right, total } = sec[name]
-    const [lo, hi] = scale[name]
-    if (!total) return null
-    return Math.min(hi, Math.max(lo, roundTo(lo + (right / total) * (hi - lo), scale.round_to ?? 5)))
-  }
+  const conv = (name) => convertSection(sec[name].right, sec[name].total, table[name], scale[name], scale.round_to ?? 5)
   const listening = conv('listening')
   const reading = conv('reading')
   const topLost = [...lostByRule.entries()]

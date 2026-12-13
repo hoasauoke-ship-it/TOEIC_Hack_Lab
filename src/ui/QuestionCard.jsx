@@ -9,13 +9,20 @@ export function Marked({ segments, fallback }) {
 }
 
 export function Passage({ group, xrayOn, keywords, engine }) {
-  if (!group?.passage) return null
+  // Part 7 đa văn bản dùng passages[] (2–3 bài); các Part khác dùng passage.
+  const texts = group?.passages?.length ? group.passages : group?.passage ? [group.passage] : []
+  if (!texts.length) return null
   const x = engine.xray_highlighter
-  const segs = xrayOn && x ? x.highlight(group.passage, keywords, x.optionsFromConfig(x.settings)) : null
+  const mark = (t) => (xrayOn && x ? x.highlight(t, keywords, x.optionsFromConfig(x.settings)) : null)
   return (
     <div className="rounded-xl bg-slate-50 dark:bg-slate-800 p-3 sm:p-4 text-sm sm:text-base whitespace-pre-line leading-relaxed">
       {group.title && <p className="mb-2 text-xs font-semibold text-slate-500">{group.title}</p>}
-      <Marked segments={segs} fallback={group.passage} />
+      {texts.map((t, i) => (
+        <div key={i} className={i ? 'mt-3 border-t border-slate-200 dark:border-slate-700 pt-3 overflow-x-auto' : 'overflow-x-auto'}>
+          {texts.length > 1 && <p className="mb-1 text-xs font-semibold text-indigo-600">{`Bài ${i + 1}/${texts.length}`}</p>}
+          <Marked segments={mark(t)} fallback={t} />
+        </div>
+      ))}
     </div>
   )
 }
