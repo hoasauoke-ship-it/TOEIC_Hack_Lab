@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Office scene">
+  <!-- Văn phòng: người phụ nữ ngồi, 2 tay trên bàn phím; ly cà phê để trên bàn (không cầm); cửa sổ đóng; tranh đã treo sẵn. -->
+  <rect width="640" height="360" fill="#e9eef4"/>
+  <rect y="300" width="640" height="60" fill="#c9b494"/>
+  <rect y="296" width="640" height="6" fill="#a8916e"/>
+  <!-- Cửa sổ đóng -->
+  <rect x="30" y="50" width="130" height="150" rx="4" fill="#8a9bb0"/>
+  <rect x="38" y="58" width="114" height="134" fill="#bfe0f5"/>
+  <ellipse cx="80" cy="95" rx="24" ry="9" fill="#fff" opacity=".9"/>
+  <ellipse cx="100" cy="90" rx="16" ry="8" fill="#fff" opacity=".9"/>
+  <rect x="92" y="58" width="6" height="134" fill="#8a9bb0"/>
+  <rect x="38" y="122" width="114" height="6" fill="#8a9bb0"/>
+  <rect x="24" y="198" width="142" height="8" rx="2" fill="#7a8aa0"/>
+  <!-- Tranh treo tường -->
+  <rect x="250" y="38" width="104" height="70" rx="3" fill="#6b4f35"/>
+  <rect x="258" y="46" width="88" height="54" fill="#dff1e3"/>
+  <path d="M258 100 L285 66 L305 88 L320 72 L346 100 Z" fill="#5d9c6b"/>
+  <circle cx="330" cy="60" r="7" fill="#f4c64e"/>
+  <!-- Bàn -->
+  <rect x="170" y="218" width="270" height="12" rx="2" fill="#8b5e3c"/>
+  <rect x="180" y="230" width="10" height="70" fill="#6f4a2f"/>
+  <rect x="420" y="230" width="10" height="70" fill="#6f4a2f"/>
+  <!-- Màn hình -->
+  <rect x="246" y="136" width="92" height="64" rx="4" fill="#2f3a48"/>
+  <rect x="252" y="142" width="80" height="52" fill="#7fb6e8"/>
+  <rect x="258" y="150" width="44" height="5" fill="#fff" opacity=".8"/>
+  <rect x="258" y="160" width="60" height="4" fill="#fff" opacity=".6"/>
+  <rect x="258" y="168" width="52" height="4" fill="#fff" opacity=".6"/>
+  <rect x="287" y="200" width="10" height="14" fill="#2f3a48"/>
+  <rect x="272" y="213" width="40" height="5" rx="2" fill="#2f3a48"/>
+  <!-- Ly cà phê (trên bàn, không ai cầm) -->
+  <path d="M198 194 h24 l-3 24 h-18 z" fill="#ffffff" stroke="#8a8f99" stroke-width="2"/>
+  <path d="M222 199 q10 2 0 12" fill="none" stroke="#8a8f99" stroke-width="3"/>
+  <path d="M205 186 q-4 -6 0 -12 M213 186 q-4 -6 0 -12" fill="none" stroke="#9aa3ad" stroke-width="2" stroke-linecap="round"/>
+  <!-- Bàn phím -->
+  <rect x="346" y="210" width="72" height="9" rx="2" fill="#4a5361"/>
+  <path d="M352 214 h60" stroke="#cfd5dd" stroke-width="2" stroke-dasharray="4 2"/>
+  <!-- Ghế -->
+  <rect x="500" y="176" width="12" height="82" rx="5" fill="#3d4652"/>
+  <rect x="446" y="252" width="66" height="10" rx="4" fill="#3d4652"/>
+  <rect x="474" y="262" width="8" height="28" fill="#3d4652"/>
+  <path d="M452 296 L478 288 L504 296" fill="none" stroke="#3d4652" stroke-width="6" stroke-linecap="round"/>
+  <!-- Người phụ nữ (nhìn nghiêng, mặt quay trái) -->
+  <path d="M462 252 L420 252" stroke="#34495e" stroke-width="20" stroke-linecap="round"/>
+  <path d="M420 252 L418 294" stroke="#34495e" stroke-width="14" stroke-linecap="round"/>
+  <path d="M408 298 h20" stroke="#1f2a36" stroke-width="7" stroke-linecap="round"/>
+  <rect x="448" y="168" width="44" height="90" rx="16" fill="#d9534f"/>
+  <path d="M462 182 L438 222" stroke="#d9534f" stroke-width="12" stroke-linecap="round"/>
+  <path d="M438 222 L404 212" stroke="#f0c39b" stroke-width="9" stroke-linecap="round"/>
+  <ellipse cx="398" cy="211" rx="8" ry="5" fill="#f0c39b"/>
+  <path d="M472 184 L450 226" stroke="#c4413d" stroke-width="12" stroke-linecap="round"/>
+  <path d="M450 226 L382 213" stroke="#e8b68c" stroke-width="9" stroke-linecap="round"/>
+  <ellipse cx="376" cy="212" rx="8" ry="5" fill="#e8b68c"/>
+  <rect x="462" y="156" width="12" height="14" fill="#f0c39b"/>
+  <circle cx="466" cy="140" r="21" fill="#f0c39b"/>
+  <path d="M446 142 l-6 6 l7 2" fill="#f0c39b"/>
+  <circle cx="455" cy="137" r="2.2" fill="#2b2b2b"/>
+  <path d="M452 158 q4 2 8 0" stroke="#b5654a" stroke-width="2" fill="none"/>
+  <path d="M447 132 q4 -22 26 -18 q16 4 14 24 q0 14 -8 22 l-6 -2 q6 -14 0 -22 q-12 -4 -26 -4 z" fill="#3b2a20"/>
+  <circle cx="490" cy="128" r="9" fill="#3b2a20"/>
+</svg>

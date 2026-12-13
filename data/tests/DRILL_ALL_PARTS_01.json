@@ -62,10 +62,10 @@
       "visual_rule": "Tranh 1 người ➔ nhìn tay đang chạm vào gì: tay cầm micro ➔ nghe 'adjusting a microphone' ➔ B.",
       "trap_warning": "A nhắc 'glass' vì có ly nước trên bàn nhưng tay không rót ➔ bẫy đồ vật xung quanh. C 'sitting' sai tư thế: người đang đứng.",
       "xray_keywords": ["adjusting", "microphone"],
-      "scene_desc": "Một người đàn ông đứng trên bục, một tay chỉnh micro. Bên cạnh có bàn nhỏ đặt ly nước.",
+      "scene_desc": "Một người đàn ông đứng trên sân khấu cạnh bục phát biểu, một tay chỉnh micro. Bên cạnh có bàn nhỏ đặt ly nước.",
       "transcript": "(A) He's pouring water into a glass. (B) He's adjusting a microphone. (C) He's sitting at a desk. (D) He's reading a newspaper.",
       "speaker_gender": "woman",
-      "audio_url": null, "image_url": null
+      "audio_url": null, "image_url": "images/part1/DRILL_ALL_PARTS_01_Q001.svg"
     },
     {
       "id": "DRILL_ALL_PARTS_01_Q002", "test_id": "DRILL_ALL_PARTS_01", "question_number": null,
@@ -79,7 +79,7 @@
       "scene_desc": "Một hàng xe đạp đậu sát hàng rào bên đường, không có người nào trong tranh.",
       "transcript": "(A) A worker is repairing a bicycle. (B) Some bicycles are being loaded onto a truck. (C) Some bicycles are parked in a row. (D) People are riding along a path.",
       "speaker_gender": "man",
-      "audio_url": null, "image_url": null
+      "audio_url": null, "image_url": "images/part1/DRILL_ALL_PARTS_01_Q002.svg"
     },
     {
       "id": "DRILL_ALL_PARTS_01_Q003", "test_id": "DRILL_ALL_PARTS_01", "question_number": null,

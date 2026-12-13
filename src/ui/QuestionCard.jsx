@@ -1,5 +1,6 @@
 // Thẻ 1 câu hỏi: đoạn văn chung (nếu có) + câu hỏi + đáp án + lời giải. Không tự chấm điểm.
 import { useState } from 'react'
+import { mediaUrl } from '../core/media.js'
 
 const KIND_CLASS = { hit: 'xray', near: 'xray-near', blank: 'xray-blank', ending: 'xray-ending' }
 
@@ -27,22 +28,55 @@ export function Passage({ group, xrayOn, keywords, engine }) {
   )
 }
 
+/** Tranh Part 1 (hoặc tranh lẻ): khung 16:9, co theo bề ngang, không cao quá 40% màn hình để còn chỗ cho nút đáp án. */
+export function Picture({ src, alt }) {
+  if (!src) return null
+  return (
+    <figure className="mx-auto w-full max-w-[min(42rem,71dvh)]">
+      <div className="aspect-video w-full overflow-hidden rounded-xl border border-slate-200 bg-slate-100 dark:border-slate-700 dark:bg-slate-800">
+        <img src={mediaUrl(src)} alt={alt ?? ''} decoding="async" className="h-full w-full" style={{ objectFit: 'contain' }} />
+      </div>
+    </figure>
+  )
+}
+
+const inList = (list, part) => (list ?? []).includes(Number(part))
+
+/** Part nằm trong config.audio.hide_option_text_parts ➔ giấu chữ đáp án tới khi chấm (chỉ khi nghe được). */
+export function hideOptionText(question, config, plugins) {
+  if (!inList(config.audio.hide_option_text_parts, question.part)) return false
+  return !!question.audio_url || !!plugins.speech_reader?.available?.()
+}
+
 export function Listen({ question, group, config, plugins, labels }) {
   const [rate, setRate] = useState(config.audio.default_speed)
   const sr = plugins.speech_reader
-  if (!(config.audio.tts_parts ?? []).includes(Number(question.part))) return null
-  if (question.audio_url) return <audio controls src={question.audio_url} className="w-full" />
+  if (!inList(config.audio.tts_parts, question.part)) return null
+  if (question.audio_url) return <audio controls src={mediaUrl(question.audio_url)} className="w-full" />
   if (!sr) return null
   const text = question.transcript || group?.passage?.replace(/^[MW]:\s*/gm, '') || question.question_text
+  const voice = { rate, gender: question.speaker_gender ?? 'narrator' }
+  const perOption = inList(config.audio.per_option_play_parts, question.part) && question.options
   return (
-    <div className="flex flex-wrap items-center gap-2 text-sm">
-      <button type="button" onClick={() => sr.speak(text, { rate, gender: question.speaker_gender ?? 'narrator' })}
-        className="rounded-lg bg-indigo-600 px-3 py-1.5 text-white active:scale-95">{labels.listen}</button>
-      <span className="text-slate-500">{labels.speed}:</span>
-      {config.audio.speed_options.map((s) => (
-        <button key={s} type="button" onClick={() => setRate(s)}
-          className={`rounded-lg border px-2 py-1 ${rate === s ? 'border-indigo-600 font-semibold text-indigo-600' : 'border-slate-300'}`}>{s}x</button>
-      ))}
+    <div className="space-y-2 text-sm">
+      <div className="flex flex-wrap items-center gap-2">
+        <button type="button" onClick={() => sr.speak(text, voice)}
+          className="min-h-10 rounded-lg bg-indigo-600 px-3 py-1.5 text-white active:scale-95">{labels.listen}</button>
+        <span className="text-slate-500">{labels.speed}:</span>
+        {config.audio.speed_options.map((s) => (
+          <button key={s} type="button" onClick={() => setRate(s)}
+            className={`min-h-10 rounded-lg border px-2 py-1 ${rate === s ? 'border-indigo-600 font-semibold text-indigo-600' : 'border-slate-300'}`}>{s}x</button>
+        ))}
+      </div>
+      {perOption && (
+        <div className="flex items-center gap-2">
+          <span className="shrink-0 text-slate-500">{labels.play_options ?? '🔊'}</span>
+          {Object.entries(question.options).map(([k, v]) => (
+            <button key={k} type="button" onClick={() => sr.speak(`${k}. ${v}`, voice)}
+              className="min-h-10 flex-1 rounded-lg border border-indigo-300 font-semibold text-indigo-700 active:scale-95 dark:border-indigo-500 dark:text-indigo-300">🔊 {k}</button>
+          ))}
+        </div>
+      )}
     </div>
   )
 }
@@ -50,7 +84,7 @@ export function Listen({ question, group, config, plugins, labels }) {
 /**
  * optionState: { A: 'correct'|'picked-wrong'|'dim'|'normal'|'picked' } (null = chưa chấm)
  */
-export function QuestionCard({ question, number, xrayOn, engine, picked, optionState, dimOpacity = 0.3, onPick, disabled }) {
+export function QuestionCard({ question, number, xrayOn, engine, picked, optionState, dimOpacity = 0.3, onPick, disabled, hideText, hiddenLabel }) {
   const x = engine.xray_highlighter
   const xo = x ? x.optionsFromConfig(x.settings) : null
   const kw = question.xray_keywords ?? []
@@ -92,7 +126,7 @@ export function QuestionCard({ question, number, xrayOn, engine, picked, optionS
             style={optionState?.[k] === 'dim' ? { opacity: dimOpacity } : undefined}
             className={`flex min-h-14 w-full touch-manipulation select-none items-center gap-3 rounded-2xl border-2 px-3 py-3 text-left text-base leading-snug shadow-sm transition ${style(k)} ${disabled ? 'cursor-default' : 'active:scale-[0.98]'}`}>
             <span className={`flex size-9 shrink-0 items-center justify-center rounded-full text-base font-bold ${badge(k)}`}>{k}</span>
-            <span className="min-w-0 flex-1 break-words">{v ? <Marked segments={oSegs?.[k]} fallback={v} /> : <span className="text-slate-400">(nghe đáp án {k})</span>}</span>
+            <span className="min-w-0 flex-1 break-words">{v && !hideText ? <Marked segments={oSegs?.[k]} fallback={v} /> : <span className="text-slate-400">{hiddenLabel ?? `(nghe đáp án ${k})`}</span>}</span>
           </button>
         ))}
       </div>

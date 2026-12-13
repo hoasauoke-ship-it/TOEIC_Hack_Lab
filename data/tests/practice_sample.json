@@ -61,7 +61,7 @@
       "scene_desc": "Một người phụ nữ ngồi ở bàn làm việc, hai tay đặt trên bàn phím máy tính, cạnh đó có ly cà phê.",
       "transcript": "(A) She's opening a window. (B) She's typing on a keyboard. (C) She's drinking some coffee. (D) She's hanging up a picture.",
       "speaker_gender": "man",
-      "audio_url": null, "image_url": null
+      "audio_url": null, "image_url": "images/part1/PRACTICE_SAMPLE_Q001.svg"
     },
     {
       "id": "PRACTICE_SAMPLE_Q002", "test_id": "PRACTICE_SAMPLE", "question_number": null,

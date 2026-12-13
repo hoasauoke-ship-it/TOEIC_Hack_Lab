@@ -1,6 +1,6 @@
 // Chế độ "Thi Full Đề 200 Câu": ghép đề theo ma trận ➔ làm Câu 1 ➔ 200 ➔ nộp ➔ điểm thang 990 + Top mã mẹo mất điểm.
 import { useEffect, useMemo, useState } from 'react'
-import { QuestionCard, Passage, Explain, Listen } from './QuestionCard.jsx'
+import { QuestionCard, Passage, Explain, Listen, Picture, hideOptionText } from './QuestionCard.jsx'
 import { ScreenFrame, SplitView } from './Layout.jsx'
 
 const fmt = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`
@@ -79,18 +79,27 @@ export default function FullTestMode({ config, engine, plugins, rules, pool, lab
     const top = hasText ? (
       <>
         <p className="text-xs font-semibold text-slate-500">Part {block.part} · Câu {block.questions[0].number}{block.questions.length > 1 ? `–${block.questions.at(-1).number}` : ''}</p>
+        <Picture src={block.group?.image_url} />
         {listen}
-        {block.group?.image_url && <img src={block.group.image_url} alt="" className="max-h-72 rounded-xl" />}
         <Passage group={block.group} xrayOn={xray} keywords={block.questions.flatMap((q) => q.xray_keywords ?? [])} engine={engine} />
       </>
     ) : null
     const bottom = (
       <>
-        {!hasText && <><p className="text-xs font-semibold text-slate-500">Part {block.part}</p>{listen}</>}
+        {!hasText && (
+          <>
+            <p className="text-xs font-semibold text-slate-500">Part {block.part}</p>
+            {/* Câu lẻ (Part 1): tranh nằm trên nút nghe. */}
+            {block.questions.map((q) => <Picture key={q.id} src={q.image_url} alt={labels.picture_alt} />)}
+            {listen}
+          </>
+        )}
         {block.questions.map((q) => (
           <div key={q.id} className="space-y-2">
-            {q.image_url && <img src={q.image_url} alt="" className="max-h-72 rounded-xl" />}
+            {hasText && <Picture src={q.image_url} />}
+            {/* Trong giờ thi: Part 1 giấu chữ đáp án, chỉ mở ở phần Xem lại sau khi nộp / hết giờ. */}
             <QuestionCard question={q} number={q.number} xrayOn={xray} engine={engine} picked={answers[q.id]}
+              hideText={hideOptionText(q, config, plugins)} hiddenLabel={labels.hidden_option}
               onPick={(k) => setAnswers((a) => ({ ...a, [q.id]: k }))} />
           </div>
         ))}
@@ -173,6 +182,7 @@ export default function FullTestMode({ config, engine, plugins, rules, pool, lab
               [k, k === q.correct_answer ? 'correct' : k === q.picked ? 'picked-wrong' : 'dim']))
             return (
               <div key={q.id} className="space-y-2 border-t border-slate-200 pt-3 dark:border-slate-700">
+                {Number(q.part) === 1 && <Picture src={q.image_url} alt={labels.picture_alt} />}
                 <QuestionCard question={q} number={q.number} xrayOn engine={engine} picked={q.picked} optionState={st} disabled />
                 <Explain question={q} showRule={config.modes.rule_drill.show_visual_rule} showTrap={!q.ok} labels={labels} />
               </div>

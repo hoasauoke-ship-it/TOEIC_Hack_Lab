@@ -37,7 +37,11 @@ tự kiểm tra, rồi đẩy thẳng lên web mà **không hỏi lại**. Mọi
    ```
 4. Tách biệt dữ liệu và giao diện: nội dung đề/mẹo chỉ nằm trong `data/`, con số và nhãn trong `config/`, không viết cứng vào `src/`.
 5. Đường dẫn web có tiền tố `/TOEIC_Hack_Lab/` trên GitHub Pages. Trong code dùng `import.meta.env.BASE_URL`; trong `public/manifest.webmanifest` dùng đường dẫn tương đối (`./`, `icons/...`).
-6. Giao diện ưu tiên điện thoại dọc (khung 390×844): nút bấm cao ≥ 48px, không cuộn ngang. Kiểm tra ở khung này trước khi đẩy thay đổi giao diện.
+6. **Part 1 bắt buộc có tranh** (`image_url` khác `null`). `npm run check:data` sẽ báo lỗi và chặn deploy nếu thiếu, hoặc nếu file tranh không có trong `public/`.
+   - Tranh tự vẽ: file SVG 16:9 (`viewBox="0 0 640 360"`) đặt ở `public/images/part1/<id câu>.svg`, trong dữ liệu ghi `"image_url": "images/part1/<id câu>.svg"` (không có dấu `/` đầu; app tự gắn tiền tố `/TOEIC_Hack_Lab/`). Link `https://...` cũng được.
+   - Vẽ khớp `scene_desc`: đáp án đúng phải đúng với tranh, đáp án bẫy phải sai thấy rõ (đồ vật có mặt nhưng không ai dùng, tư thế khác, không có người…). Không viết chữ lộ đáp án vào tranh.
+   - Giao diện tự giấu chữ đáp án Part 1 tới khi chọn xong / hết giờ (Cày Cụm) hoặc tới khi nộp bài (Thi Full); người học nghe từng đáp án bằng nút 🔊 A/B/C/D. Bật/tắt bằng `config.audio.hide_option_text_parts` và `per_option_play_parts`.
+7. Giao diện ưu tiên điện thoại dọc (khung 390×844): nút bấm cao ≥ 48px, không cuộn ngang. Kiểm tra ở khung này trước khi đẩy thay đổi giao diện.
 
 ## 3. Quy trình khi chủ dự án dán dữ liệu mới (làm luôn, không hỏi lại)
 
@@ -46,7 +50,7 @@ tự kiểm tra, rồi đẩy thẳng lên web mà **không hỏi lại**. Mọi
    - Mẹo mới / sửa mẹo ➔ `data/rules_index.json` (giữ dạng `parts[] ➔ rules[]`).
    - Đổi nhãn, thời gian, bảng điểm, bật/tắt tính năng ➔ `config/app_config.json`.
 2. **Chuẩn hoá theo `data/schema.json`**
-   - Mỗi câu: `id` = `<TEST_ID>_Q<3 chữ số>`, `test_id`, `part`, `rule_code` (phải có trong `rules_index.json`), `question_text`, `options`, `correct_answer`, `visual_rule`, `trap_warning`, `scene_desc`, `audio_url`, `image_url` (chưa có ➔ `null`). Thêm `question_number` (1–200) cho đề full.
+   - Mỗi câu: `id` = `<TEST_ID>_Q<3 chữ số>`, `test_id`, `part`, `rule_code` (phải có trong `rules_index.json`), `question_text`, `options`, `correct_answer`, `visual_rule`, `trap_warning`, `scene_desc`, `audio_url`, `image_url` (chưa có ➔ `null`; riêng Part 1 phải vẽ tranh, xem mục 2.6). Thêm `question_number` (1–200) cho đề full.
    - Part 2 chỉ có A, B, C. Các Part khác đủ A, B, C, D.
    - Part 3, 4, 6, 7: đoạn văn/hội thoại khai báo 1 lần trong `groups[]` (`group_id`, `part`, `passage` hoặc `passages[]` cho Part 7 nhiều bài, `question_ids`), mỗi câu trỏ về bằng `group_id`. Chỗ trống viết `-------`.
    - Thiếu `rule_code` ➔ chọn mã gần nhất trong `rules_index.json` và ghi rõ đã chọn mã nào.

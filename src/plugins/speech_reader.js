@@ -14,3 +14,6 @@ export function speak(text, { rate = 0.95, gender = 'narrator' } = {}) {
 }
 
 export const stop = () => window.speechSynthesis?.cancel()
+
+// Trình duyệt có đọc được không (không đọc được ➔ không ẩn chữ đáp án, tránh câu hỏi "câm").
+export const available = () => typeof window !== 'undefined' && 'speechSynthesis' in window

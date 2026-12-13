@@ -1,6 +1,6 @@
 // Chế độ "Cày Cụm Mẹo": Weakness Radar ➔ chọn mã mẹo ➔ luyện từng câu có đồng hồ Speed-Gate.
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { QuestionCard, Passage, Explain, Listen } from './QuestionCard.jsx'
+import { QuestionCard, Passage, Explain, Listen, Picture, hideOptionText } from './QuestionCard.jsx'
 import { ScreenFrame, SplitView } from './Layout.jsx'
 
 function MasteryBar({ value }) {
@@ -147,11 +147,17 @@ function DrillQuestion({ q, config, engine, plugins, pool, labels, onDone, onNex
   const verdictText = result && { right: labels.right, wrong: labels.wrong, timeout: labels.timeout }[result.verdict]
 
   const hasText = !!(group?.passage || group?.passages?.length || group?.image_url)
+  // Tranh đứng trên cùng ➔ nút nghe ➔ đáp án. Câu Part 1 chưa có tranh mới dùng chữ mô tả thay tranh.
+  // Chữ đáp án Part 1 giấu tới khi chấm (chọn xong hoặc hết giờ), giống phòng thi thật.
+  const hideText = !result && hideOptionText(q, config, plugins)
   const media = (
     <>
+      <Picture src={q.image_url} alt={labels.picture_alt} />
+      <Picture src={group?.image_url} />
       <Listen question={q} group={group} config={config} plugins={plugins} labels={labels} />
-      {q.scene_desc && Number(q.part) === 1 && <p className="rounded-lg bg-slate-100 p-2 text-sm italic dark:bg-slate-800">🖼 {q.scene_desc}</p>}
-      {group?.image_url && <img src={group.image_url} alt="" className="max-h-72 rounded-xl" />}
+      {q.scene_desc && Number(q.part) === 1 && (!q.image_url || result) && (
+        <p className="rounded-lg bg-slate-100 p-2 text-sm italic dark:bg-slate-800">🖼 {q.scene_desc}</p>
+      )}
     </>
   )
   const top = hasText ? (
@@ -164,9 +170,9 @@ function DrillQuestion({ q, config, engine, plugins, pool, labels, onDone, onNex
   const bottom = (
     <>
       {!hasText && media}
-      {q.image_url && <img src={q.image_url} alt="" className="max-h-72 rounded-xl" />}
       <QuestionCard question={q} xrayOn={xrayOn} engine={engine} picked={picked}
         optionState={result?.options} dimOpacity={result?.dimOpacity}
+        hideText={hideText} hiddenLabel={labels.hidden_option}
         disabled={!!result} onPick={(k) => finish(k, 'answered')} />
       {result && (
         <>
