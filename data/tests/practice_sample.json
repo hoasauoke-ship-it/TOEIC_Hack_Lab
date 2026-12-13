@@ -65,7 +65,7 @@
     },
     {
       "id": "PRACTICE_SAMPLE_Q002", "test_id": "PRACTICE_SAMPLE", "question_number": null,
-      "part": 2, "rule_code": "P2-03", "group_id": null, "level": "medium", "source": "Tự soạn",
+      "part": 2, "rule_code": "P2-08", "group_id": null, "level": "medium", "source": "Tự soạn",
       "question_text": "When will the new manager start?",
       "options": { "A": "Yes, he's very experienced.", "B": "It hasn't been decided yet.", "C": "At the main office." },
       "correct_answer": "B",
@@ -79,7 +79,7 @@
     },
     {
       "id": "PRACTICE_SAMPLE_Q003", "test_id": "PRACTICE_SAMPLE", "question_number": null,
-      "part": 3, "rule_code": "P3-03", "group_id": "PRACTICE_SAMPLE_G03", "level": "medium", "source": "Tự soạn",
+      "part": 3, "rule_code": "P3-04", "group_id": "PRACTICE_SAMPLE_G03", "level": "medium", "source": "Tự soạn",
       "question_text": "What will the man probably do next?",
       "options": { "A": "Repair a printer", "B": "Call a supplier", "C": "Write down a phone number", "D": "Print some brochures" },
       "correct_answer": "C",
@@ -105,7 +105,7 @@
     },
     {
       "id": "PRACTICE_SAMPLE_Q005", "test_id": "PRACTICE_SAMPLE", "question_number": null,
-      "part": 5, "rule_code": "P5-01", "group_id": null, "level": "easy", "source": "Tự soạn",
+      "part": 5, "rule_code": "P5-02", "group_id": null, "level": "easy", "source": "Tự soạn",
       "question_text": "Please submit the ------- of your expenses to the accounting team by Friday.",
       "options": { "A": "document", "B": "documentation", "C": "documented", "D": "documentary" },
       "correct_answer": "B",
@@ -131,7 +131,7 @@
     },
     {
       "id": "PRACTICE_SAMPLE_Q007", "test_id": "PRACTICE_SAMPLE", "question_number": null,
-      "part": 7, "rule_code": "P7-01", "group_id": "PRACTICE_SAMPLE_G07", "level": "medium", "source": "Tự soạn",
+      "part": 7, "rule_code": "P7-03", "group_id": "PRACTICE_SAMPLE_G07", "level": "medium", "source": "Tự soạn",
       "question_text": "What is NOT mentioned in the notice?",
       "options": { "A": "The date of the closure", "B": "Another place to use", "C": "Free coffee in the lobby", "D": "The cost of the cleaning" },
       "correct_answer": "D",

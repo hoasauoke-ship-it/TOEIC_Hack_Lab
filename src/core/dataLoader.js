@@ -55,8 +55,21 @@ function fillMissing(base, over) {
 export const getConfig = async (opts) =>
   fillMissing(localConfig, await load(localConfig.data_source.paths.config, 'config', localConfig, opts))
 
-export const getRules = (opts) =>
-  load(localConfig.data_source.paths.rules_index, 'rules', localRules, opts)
+// rules_index.json có 2 dạng: bản mới parts = [{ part, title, rules }], bản cũ parts = { "1": { name, rules } }
+// (cache cũ trên máy người dùng). Gom về 1 dạng: { ...gốc, parts: [...], list: [mọi mẹo, có sẵn part] }.
+export function normalizeRules(raw) {
+  const parts = (Array.isArray(raw?.parts) ? raw.parts
+    : Object.entries(raw?.parts ?? {}).map(([part, p]) => ({ ...p, part: Number(part), title: p.title ?? p.name })))
+    .map((p) => ({
+      ...p,
+      part: Number(p.part),
+      rules: (p.rules ?? []).map((r) => ({ ...r, part: Number(p.part), visual_rule: r.visual_rule ?? r.formula ?? '', trap_warning: r.trap_warning ?? '' })),
+    }))
+  return { ...raw, parts, list: parts.flatMap((p) => p.rules) }
+}
+
+export const getRules = async (opts) =>
+  normalizeRules(await load(localConfig.data_source.paths.rules_index, 'rules', localRules, opts))
 
 export const getManifest = (opts) =>
   load(localConfig.data_source.paths.tests_manifest, 'manifest', localManifest, opts)

@@ -16,7 +16,7 @@ export default function FullTestMode({ config, engine, plugins, rules, pool, lab
 
   const ruleName = useMemo(() => {
     const m = new Map()
-    for (const p of Object.values(rules.parts)) for (const r of p.rules) m.set(r.rule_code, r.name)
+    for (const r of rules.list) m.set(r.rule_code, r.name)
     return m
   }, [rules])
 

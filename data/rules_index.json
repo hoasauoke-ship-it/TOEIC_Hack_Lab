@@ -1,79 +1,90 @@
 {
-  "version": "0.1.0",
-  "note": "Danh mục mã mẹo. Mã có dạng P<part>-<2 chữ số>. Thêm mẹo mới = thêm 1 dòng, không phải sửa code. Toàn bộ 'formula' tuân thủ Zero-Grammar: chỉ mặt chữ, đuôi từ, mũi tên ➔.",
-  "parts": {
-    "1": {
-      "name": "Mô tả tranh",
+  "version": "2.0.0",
+  "zero_grammar_enforced": true,
+  "parts": [
+    {
+      "part": 1,
+      "title": "Part 1: Soi Tranh Chớp Nhoáng (6 câu)",
       "rules": [
-        { "rule_code": "P1-01", "name": "Có người đang làm gì",        "formula": "Tranh có người ➔ nhìn tay/chân họ đang làm gì ➔ chọn câu có đuôi -ing khớp đúng hành động đó" },
-        { "rule_code": "P1-02", "name": "Tranh chỉ có đồ vật",         "formula": "Không có người mà nghe 'is being + -ed' ➔ loại. Nghe 'has been / have been / is + -ed' (placed, stacked, arranged) ➔ ưu tiên" },
-        { "rule_code": "P1-03", "name": "Âm na ná",                     "formula": "Nghe từ phát âm giống vật trong tranh (copy ➔ coffee, walk ➔ work) ➔ thường là bẫy" },
-        { "rule_code": "P1-04", "name": "Nhắc vật không có trong tranh", "formula": "Đáp án nhắc 1 vật không nhìn thấy ➔ loại ngay" }
+        { "rule_code": "P1-01", "name": "Tranh 1 người: Bắt động tác tay & ánh mắt", "visual_rule": "Nghe âm cuối -ing gắn đúng với vật đang chạm tay hoặc hướng mắt nhìn ➔ Khoanh ngay.", "trap_warning": "Bẫy tả đồ vật xung quanh không chạm tới hoặc tả sai tư thế đứng/ngồi." },
+        { "rule_code": "P1-02", "name": "Tranh nhiều người: Lọc hành động chung vs riêng", "visual_rule": "Cả nhóm cùng làm 1 việc ➔ Bắt từ chỉ nhóm (together, around, each other). Chỉ 1 người làm ➔ Bắt từ chỉ vị trí (one of the..., next to...).", "trap_warning": "Bẫy gán hành động của 1 người cho cả nhóm." },
+        { "rule_code": "P1-03", "name": "Tranh vật/phong cảnh: Loại sạch tiếng người", "visual_rule": "Ảnh 0 có người ➔ Nghe thấy 'being' hoặc người (man, woman, people, worker) ➔ Gạch bỏ ngay lập tức.", "trap_warning": "Bẫy 'is being + -ed/-en' (đang có người làm) trong tranh không bóng người." },
+        { "rule_code": "P1-04", "name": "Bẫy đồng âm & gần âm trong tranh", "visual_rule": "Nghe rõ âm đầu và âm đuôi: walk/work, copy/coffee, plant/plan, wear/where.", "trap_warning": "Đáp án mượn từ phát âm gần giống vật trong tranh để đánh lừa." },
+        { "rule_code": "P1-05", "name": "Trạng thái mặc/đeo trên người vs hành động", "visual_rule": "Đang đeo sẵn kính/mũ/áo khoác ➔ Bắt 'wearing'. Đang cầm tay xỏ vào ➔ Bắt 'putting on / trying on'.", "trap_warning": "Nhầm lẫn giữa đồ đã mặc sẵn trên người và động tác đang mặc." },
+        { "rule_code": "P1-06", "name": "Vị trí sắp đặt đồ vật (On, Next to, Stacked)", "visual_rule": "Soi vị trí tương đối: xếp chồng (stacked/piled), treo tường (hanging), đặt trên bàn (placed/resting on).", "trap_warning": "Bẫy đảo ngược vị trí trên/dưới hoặc trong/ngoài." }
       ]
     },
-    "2": {
-      "name": "Hỏi – Đáp",
+    {
+      "part": 2,
+      "title": "Part 2: Hỏi - Đáp Phản Xạ 5 Giây (25 câu)",
       "rules": [
-        { "rule_code": "P2-01", "name": "Câu mở đầu bằng từ để hỏi",   "formula": "Nghe What / Where / When / Who / Why / How ở đầu ➔ loại đáp án bắt đầu bằng Yes / No" },
-        { "rule_code": "P2-02", "name": "Lặp âm = bẫy",                 "formula": "Đáp án lặp lại y chang 1 từ trong câu hỏi hoặc từ na ná âm ➔ nghi ngờ, thường sai" },
-        { "rule_code": "P2-03", "name": "Câu né trả lời",               "formula": "I'm not sure / Let me check / It hasn't been decided / Ask ... ➔ hầu như luôn đúng" },
-        { "rule_code": "P2-04", "name": "Lời mời – gợi ý",              "formula": "Why don't you / Would you like / Could you / How about ➔ chọn Sure / Thanks / I'd love to / Sorry, I..." },
-        { "rule_code": "P2-05", "name": "Câu có 'or'",                  "formula": "Nghe A or B ➔ chọn 1 trong 2, hoặc Either / Neither / Whichever / I don't mind" },
-        { "rule_code": "P2-06", "name": "Đuôi hỏi lại",                 "formula": "Câu kết bằng ..., isn't it? / ..., don't you? / ..., right? ➔ trả lời thẳng vào nội dung, bỏ qua phần đuôi" }
+        { "rule_code": "P2-01", "name": "Chốt 2 âm đầu câu hỏi (Wh- vs Trợ từ)", "visual_rule": "Nghe 2 chữ đầu tiên: Who/Where/When/Why/How ➔ Gạch ngay đáp án mở đầu bằng Yes/No/Sure/Of course.", "trap_warning": "Mất tập trung 2 giây đầu dẫn đến không phân biệt được câu hỏi lấy thông tin hay câu hỏi Yes/No." },
+        { "rule_code": "P2-02", "name": "Bẫy lặp từ & từ đồng âm (Kẻ thù số 1)", "visual_rule": "Đáp án lặp lại y nguyên 1-2 từ trong câu hỏi hoặc phát âm na ná ➔ 90% là bẫy, ưu tiên gạch bỏ.", "trap_warning": "Nghe thấy từ quen tai giống câu hỏi liền khoanh vội." },
+        { "rule_code": "P2-03", "name": "Câu hỏi Who ➔ Bắt tên người, chức vụ, phòng ban", "visual_rule": "Nghe 'Who' ➔ Đáp án chuẩn chứa: Tên riêng, chức danh (manager, director, assistant), tên phòng ban (HR, Accounting) hoặc 'I will / Let me'.", "trap_warning": "Bẫy trả lời bằng địa điểm hoặc thời gian." },
+        { "rule_code": "P2-04", "name": "Câu hỏi Where ➔ Bắt cụm In/On/At chỉ nơi chốn & hướng", "visual_rule": "Nghe 'Where' ➔ Chộp ngay cụm bắt đầu bằng: In, On, At, Next to, Across from, Down the hall, On the second floor.", "trap_warning": "Bẫy lặp tên địa điểm không liên quan." },
+        { "rule_code": "P2-05", "name": "Câu hỏi When ➔ Bắt mốc thời gian & từ nối thời điểm", "visual_rule": "Nghe 'When' ➔ Chộp ngay: Next..., Last..., Tomorrow, At [giờ], By [ngày], Until, As soon as, Right after.", "trap_warning": "Bẫy trả lời bằng khoảng thời gian (For 2 hours) cho câu hỏi When." },
+        { "rule_code": "P2-06", "name": "Câu hỏi Why / How about ➔ Bắt lý do & đồng ý/từ chối", "visual_rule": "Nghe 'Why' ➔ Bắt 'Because / To + hành động / Since'. Nghe 'Why don't we / How about' ➔ Bắt 'That sounds great / Good idea / Sorry, I have to...'.", "trap_warning": "Nhầm 'Why don't you...' (gợi ý) thành câu hỏi tìm nguyên nhân." },
+        { "rule_code": "P2-07", "name": "Câu hỏi lựa chọn (A or B) ➔ Không Yes/No", "visual_rule": "Nghe thấy 'or' ở giữa câu ➔ Gạch Yes/No. Đáp án chuẩn chọn 1 trong 2 vế, hoặc chọn cả hai (Both / Either is fine), hoặc phương án thứ 3 (Neither).", "trap_warning": "Bẫy trả lời Yes/No cho câu hỏi có 'or'." },
+        { "rule_code": "P2-08", "name": "Tuyệt chiêu 'Tôi không biết' (Auto-Win 99%)", "visual_rule": "Bất kể câu hỏi gì, nếu nghe: 'I haven't decided yet / Let me check / Ask [tên người] / I'm not sure / I wasn't at the meeting' ➔ Khoanh ngay, tỷ lệ đúng gần như tuyệt đối.", "trap_warning": "Ngại chọn đáp án né tránh vì nghĩ câu trả lời phải trực tiếp." }
       ]
     },
-    "3": {
-      "name": "Hội thoại ngắn",
+    {
+      "part": 3,
+      "title": "Part 3: Đọc Trước Câu Hỏi & Bắt Từ Khóa Hội Thoại (39 câu)",
       "rules": [
-        { "rule_code": "P3-01", "name": "Khoanh man / woman",           "formula": "Đọc trước 3 câu hỏi ➔ khoanh 'man' / 'woman' ➔ nghe đúng giọng đó" },
-        { "rule_code": "P3-02", "name": "Câu hỏi đầu = câu nói đầu",    "formula": "Where / Who / purpose ➔ đáp án nằm ở 1–2 câu đầu đoạn hội thoại" },
-        { "rule_code": "P3-03", "name": "Next / do next",               "formula": "Câu hỏi có 'next' / 'will probably do' ➔ nghe câu cuối: I'll / Let me / I'm going to ..." },
-        { "rule_code": "P3-04", "name": "Đổi mặt chữ",                  "formula": "Đáp án đúng thường đổi cách nói (car ➔ vehicle, meeting ➔ gathering). Đáp án lặp y chang từ vừa nghe ➔ cẩn thận" },
-        { "rule_code": "P3-05", "name": "Câu hỏi có bảng / hình",       "formula": "Có Look at the graphic ➔ đáp án là cột A, nhưng nghe thông tin ở cột B cùng hàng" },
-        { "rule_code": "P3-06", "name": "Hỏi ý câu trích",              "formula": "'What does the man mean when he says \"...\"' ➔ nghe 1 câu ngay trước và 1 câu ngay sau câu trích" }
+        { "rule_code": "P3-01", "name": "Kỹ thuật 3 ngón tay & đọc trước 3 câu hỏi", "visual_rule": "Tận dụng 15 giây đọc hướng dẫn để gạch chân từ khóa câu hỏi: Ai (Man/Woman), Hỏi gì (Topic/Problem/Next).", "trap_warning": "Đọc luôn cả 4 đáp án A,B,C,D trước khi nghe gây loạn chữ và không kịp giờ." },
+        { "rule_code": "P3-02", "name": "Câu hỏi Chủ đề / Nghề nghiệp / Địa điểm ➔ Chốt 2 lượt thoại đầu", "visual_rule": "Đáp án câu đầu tiên của nhóm luôn nằm gọn trong 2 câu chào hỏi qua lại đầu tiên của Man và Woman.", "trap_warning": "Lơ là 5 giây đầu đoạn thoại dẫn đến mất dấu toàn bộ 3 câu." },
+        { "rule_code": "P3-03", "name": "Nghe đúng giọng nhân vật (Man vs Woman)", "visual_rule": "Câu hỏi ghi 'What does the MAN...' ➔ Chỉ lọc thông tin từ giọng nam nói (hoặc câu nữ nói trực tiếp về nam), bỏ qua thông tin nhiễu của nữ.", "trap_warning": "Bẫy lấy hành động của người nữ đưa vào đáp án câu hỏi về người nam." },
+        { "rule_code": "P3-04", "name": "Câu hỏi Hành động tiếp theo (Next) ➔ Chốt 2 câu cuối thoại", "visual_rule": "Câu hỏi cuối cùng của nhóm luôn nằm ở 2 câu chốt hạ cuối bài, đi kèm từ khóa: 'I'll...', 'Let me...', 'Why don't you...'.", "trap_warning": "Nghe xong ý giữa đã vội cúi xuống tô phiếu, bỏ lỡ câu chốt cuối cùng." },
+        { "rule_code": "P3-05", "name": "Câu hỏi Nhìn Bảng Biểu / Hóa Đơn (Graphic)", "visual_rule": "Liếc nhanh 2 cột của bảng trước khi nghe. Nghe thấy chữ ở cột 1 ➔ Dóng ngang sang cột 2 để chộp đáp án đúng.", "trap_warning": "Đáp án đúng trên bảng thường KHÔNG được đọc thành tiếng mà phải dóng hàng sang." },
+        { "rule_code": "P3-06", "name": "Câu hỏi Hàm ý (What does X mean when saying...)", "visual_rule": "Lắng nghe câu nói trong ngoặc kép + 1 câu ngay trước/sau đó để bắt ý đồng ý, từ chối khéo hay nhờ vả.", "trap_warning": "Bẫy dịch đen từng chữ trong câu trích dẫn." }
       ]
     },
-    "4": {
-      "name": "Bài nói ngắn",
+    {
+      "part": 4,
+      "title": "Part 4: Độc Thoại Theo Bố Cục Cố Định (30 câu)",
       "rules": [
-        { "rule_code": "P4-01", "name": "Ai nói / nói ở đâu",           "formula": "Who is the speaker / Where ➔ nghe 2 câu đầu: Welcome to ... / Thank you for calling ..." },
-        { "rule_code": "P4-02", "name": "Người nghe được yêu cầu",      "formula": "'asked to do' / 'listeners should' ➔ nghe Please ... / Make sure ... / Don't forget ... / Remember to ..." },
-        { "rule_code": "P4-03", "name": "Tín hiệu đổi ý",               "formula": "Nghe But / However / Unfortunately / Actually ➔ đáp án nằm ngay sau từ đó" },
-        { "rule_code": "P4-04", "name": "Con số – thời gian",           "formula": "Câu hỏi có When / How many / How much ➔ chuẩn bị bắt số, ngày, giờ; số nghe đầu tiên hay bị đổi lại" }
+        { "rule_code": "P4-01", "name": "Bố cục 3 tầng: Mở bài - Thân bài - Kết bài", "visual_rule": "3 câu hỏi luôn đi đúng thứ tự từ trên xuống dưới của bài nói: Câu 1 ở đầu bài, Câu 2 ở giữa bài, Câu 3 ở cuối bài.", "trap_warning": "Đảo lộn thứ tự tìm thông tin." },
+        { "rule_code": "P4-02", "name": "Tin nhắn thoại & Thông báo ➔ Bắt mục đích cuộc gọi", "visual_rule": "Nghe 'I'm calling to / I'm calling about / Attention shoppers' ➔ Chốt ngay đáp án câu 1.", "trap_warning": "Bẫy số điện thoại hoặc tên công ty đọc lướt qua." },
+        { "rule_code": "P4-03", "name": "Từ khóa chuyển hướng 'However / Unfortunately / Actually'", "visual_rule": "Hễ người nói bật ra 'However / Unfortunately / Due to' ➔ Dựng tai lên ngay vì đáp án câu 2 (vấn đề/thay đổi) nằm ngay sau đó.", "trap_warning": "Chọn kế hoạch ban đầu trước chữ 'However' thay vì thay đổi mới." },
+        { "rule_code": "P4-04", "name": "Lời khuyên & Hành động người nghe ➔ Bắt mệnh lệnh cuối bài", "visual_rule": "Cuối bài nghe 'Please visit / Be sure to / Don't forget to / Feel free to' ➔ Khoanh ngay đáp án câu 3.", "trap_warning": "Nhầm lẫn giữa việc người nói sẽ làm và việc yêu cầu người nghe làm." },
+        { "rule_code": "P4-05", "name": "Bài nói kèm Bản đồ / Lịch trình / Phiếu giảm giá", "visual_rule": "Xác định điểm khuyết hoặc mốc thời gian/giá tiền khác biệt trên hình trước khi nghe ➔ Bắt đúng từ khóa xung quanh điểm đó.", "trap_warning": "Bị cuốn theo các thông tin đã in rõ trên hình mà không nghe phần sửa đổi." }
       ]
     },
-    "5": {
-      "name": "Điền vào câu",
+    {
+      "part": 5,
+      "title": "Part 5: Nhìn Đuôi Từ & Mặt Chữ Khoanh Trong 3 Giây (30 câu)",
       "rules": [
-        { "rule_code": "P5-01", "name": "Sau the / a / my... ➔ đuôi tên gọi", "formula": "the / a / an / my / your / their / this + ___ + of / . / , ➔ chọn đuôi -tion / -ment / -ness / -ity / -ance / -er / -or" },
-        { "rule_code": "P5-02", "name": "Sau is / be / become ➔ đuôi mô tả",  "formula": "is / are / was / be / become / remain / seem + ___ (đứng cuối hoặc trước dấu chấm) ➔ chọn đuôi -ful / -ive / -able / -ous / -al / -ent" },
-        { "rule_code": "P5-03", "name": "Lọt khe ➔ đuôi -ly",              "formula": "has ___ -ed / is ___ -ing / will ___ + từ gốc / ___ đứng cuối câu sau cụm đã đủ nghĩa ➔ chọn đuôi -ly" },
-        { "rule_code": "P5-04", "name": "has / have + ___",                  "formula": "has / have / had + ___ ➔ chọn đuôi -ed hoặc dạng đặc biệt (done, written, taken...)" },
-        { "rule_code": "P5-05", "name": "by + mốc tương lai",                "formula": "by next month / by the end of + năm sau ➔ chọn will have + -ed" },
-        { "rule_code": "P5-06", "name": "Cặp đôi bắt buộc",                  "formula": "both ➔ and | either ➔ or | neither ➔ nor | not only ➔ but also | between ➔ and" },
-        { "rule_code": "P5-07", "name": "since / for + thời gian",           "formula": "since + mốc (since 2020) hoặc for + khoảng (for 3 years) ➔ chọn has / have + -ed" },
-        { "rule_code": "P5-08", "name": "Có 'by + người/công ty' phía sau",  "formula": "___ + by + Mr. Kim / the manager / the company ➔ chọn is / was / been + -ed" },
-        { "rule_code": "P5-09", "name": "Sau will / can / must / should",    "formula": "will / can / must / should / may + ___ ➔ chọn từ gốc trơn, không đuôi -s / -ed / -ing" }
+        { "rule_code": "P5-01", "name": "Đuôi -ly thần thánh (Gần chữ chỉ hành động / Đứng đầu / Giữa trợ từ)", "visual_rule": "4 đáp án cùng gốc từ: Thấy chỗ trống đứng cạnh hành động (đứng trước hoặc sau), đứng đầu câu trước dấu phẩy, hoặc kẹp giữa 'is/has/will ___ -ed/-ing' ➔ Khoanh ngay đuôi -ly.", "trap_warning": "Các từ có đuôi -ly nhưng không phải nhóm này: friendly, costly, timely, likely, daily, monthly." },
+        { "rule_code": "P5-02", "name": "Sau 'a / an / the / this / my / your / their / 's' ➔ Chộp đuôi Danh", "visual_rule": "Nhìn ngay trước chỗ trống thấy: a, an, the, my, your, his, her, our, their, this, that, these, those, 's ➔ Khoanh ngay đuôi: -tion, -sion, -ment, -ness, -ity, -ance, -ence, -er, -or.", "trap_warning": "Nếu sau chỗ trống đã có sẵn một từ đuôi Danh rồi ➔ Lùi lại chọn đuôi Tính (-ive, -ous, -ful, -able, -al, -ic)." },
+        { "rule_code": "P5-03", "name": "Kẹp giữa 'be / become / remain / seem / look / find + vật' ➔ Chộp đuôi Tính", "visual_rule": "Nhìn trước chỗ trống thấy 'is/are/was/were/be/become/remain' (không có từ chỉ người/vật theo sau) ➔ Khoanh đuôi: -ive, -ous, -ful, -less, -able, -ible, -al, -ic.", "trap_warning": "Phân biệt đuôi -ing (tả tính chất vật/việc) và đuôi -ed (tả cảm xúc người)." },
+        { "rule_code": "P5-04", "name": "Cặp bài trùng chữ nối song song (Nhìn 1 chữ chốt 1 chữ)", "visual_rule": "Thấy 'both' ➔ khoanh 'and' | Thấy 'either' ➔ khoanh 'or' | Thấy 'neither' ➔ khoanh 'nor' | Thấy 'not only' ➔ khoanh 'but also' | Thấy 'between' ➔ khoanh 'and'.", "trap_warning": "Nhầm 'between... and' với 'from... to'." },
+        { "rule_code": "P5-05", "name": "Phân biệt 'During / While' và 'Because / Because of' bằng dấu chấm câu", "visual_rule": "Nhìn sau chỗ trống: Nếu chỉ là cụm từ ngắn (không có hành động chia thì) ➔ Khoanh 'During / Because of / Due to / Despite'. Nếu có đầy đủ 'Người/Vật + Hành động' ➔ Khoanh 'While / Because / Although'.", "trap_warning": "Thấy 'During' đi với thời gian liền chọn dù phía sau có cả một câu dài." },
+        { "rule_code": "P5-06", "name": "Dấu hiệu mốc thời gian ➔ Chốt đuôi Hành Động trong 2 giây", "visual_rule": "Thấy 'yesterday, ago, last..., in [năm cũ]' ➔ Khoanh đuôi -ed (hoặc cột 2) | Thấy 'since, for + khoảng thời gian, recently, so far' ➔ Khoanh 'have/has + -ed/cột 3' | Thấy 'next..., tomorrow, soon, by [năm tới]' ➔ Khoanh 'will + từ gốc trơn'.", "trap_warning": "Câu có 'By the time / Before + quá khứ' ➔ Khoanh 'had + -ed/cột 3'." },
+        { "rule_code": "P5-07", "name": "Chữ sở hữu (my/mine) & Phản thân (-self) (Nhìn cuối câu vs Đứng trước từ)", "visual_rule": "Đứng ngay trước 1 từ chỉ người/vật/việc ➔ Khoanh 'my, your, his, her, our, their'. Đứng trơ trọi cuối câu hoặc sau 'of' ➔ Khoanh 'mine, yours, hers, ours, theirs'. Người làm tự tác động chính mình hoặc sau 'by' ➔ Khoanh đuôi '-self / -selves'.", "trap_warning": "Bẫy chọn 'their' khi phía sau chỗ trống là dấu chấm hết câu." },
+        { "rule_code": "P5-08", "name": "Chữ for/in/with/to đi kèm cố định (Collocation mặt chữ)", "visual_rule": "Nhìn mặt chữ cạnh chỗ trống: 'responsible ___' ➔ for | 'interested ___' ➔ in | 'comply ___' ➔ with | 'access ___' ➔ to | 'participate ___' ➔ in | 'eligible ___' ➔ for.", "trap_warning": "Dịch nghĩa tiếng Việt từng từ rồi ghép for/in/with/to theo thói quen." }
       ]
     },
-    "6": {
-      "name": "Điền vào đoạn văn",
+    {
+      "part": 6,
+      "title": "Part 6: Điền Khuyết Đoạn Văn & Ghép Câu (16 câu)",
       "rules": [
-        { "rule_code": "P6-01", "name": "Câu chèn vào chỗ trống",      "formula": "Đọc câu trước + câu sau chỗ trống ➔ chọn câu có this / these / such / also / it nối được 2 bên" },
-        { "rule_code": "P6-02", "name": "Từ nối đầu câu",              "formula": "However ➔ ý ngược | Therefore / As a result ➔ kết quả | In addition / Also ➔ thêm ý | For example ➔ ví dụ" },
-        { "rule_code": "P6-03", "name": "Nhìn ngày tháng trong thư",   "formula": "Ngày trong thư chưa tới ➔ chọn will / be going to | ngày đã qua ➔ chọn đuôi -ed / was / were" }
+        { "rule_code": "P6-01", "name": "Câu điền từ loại ➔ Chỉ đọc đúng 1 dòng chứa chỗ trống", "visual_rule": "4 đáp án cùng gốc từ ➔ Áp dụng y hệt mẹo Part 5 (P5-01 đến P5-03), KHÔNG cần đọc cả đoạn văn.", "trap_warning": "Đọc cả bức thư từ đầu đến cuối để điền 1 câu đuôi -ly, tốn mất 1 phút vô ích." },
+        { "rule_code": "P6-02", "name": "Câu nối ý đầu câu (However, Therefore, In addition, For example)", "visual_rule": "Đọc 1 câu ngay trước chỗ trống + 1 câu ngay sau chỗ trống: Ý trái ngược ➔ 'However / On the other hand'. Ý kết quả ➔ 'Therefore / As a result'. Ý bổ sung ➔ 'In addition / Furthermore'.", "trap_warning": "Chỉ đọc câu chứa chỗ trống mà bỏ qua câu đứng ngay phía trước." },
+        { "rule_code": "P6-03", "name": "Câu điền cả 1 câu dài ➔ Bắt từ khóa lặp lại ở câu liền kề", "visual_rule": "Soi câu ngay trước và ngay sau chỗ trống xem nhắc tới từ khóa gì (ví dụ: 'refund', 'receipt', 'discount') ➔ Khoanh câu đáp án chứa đúng từ khóa đó hoặc từ chỉ thay thế (this, these, such).", "trap_warning": "Chọn câu nghe có vẻ hợp lý chung chung nhưng không ăn khớp mạch nối với câu kế bên." },
+        { "rule_code": "P6-04", "name": "Đồng bộ thời gian toàn văn bản (Quá khứ vs Tương lai)", "visual_rule": "Liếc nhanh 2 câu đầu của đoạn văn xem bài đang kể chuyện đã xảy ra (-ed) hay thông báo sắp tới (will) ➔ Chốt hành động cùng tông thời gian.", "trap_warning": "Tách rời câu hỏi khỏi bối cảnh thời gian chung của bức thư/thông báo." }
       ]
     },
-    "7": {
-      "name": "Đọc hiểu",
+    {
+      "part": 7,
+      "title": "Part 7: Đọc Quét Từ Khóa & Ánh Xạ Đa Văn Bản (54 câu)",
       "rules": [
-        { "rule_code": "P7-01", "name": "Câu hỏi NOT",                  "formula": "Câu hỏi có NOT ➔ dò từng đáp án trong bài, tìm được 3 cái ➔ cái còn lại là đáp án" },
-        { "rule_code": "P7-02", "name": "suggested / implied / most likely", "formula": "Không có mặt chữ trực tiếp ➔ gom 2–3 chi tiết nhỏ ➔ chọn đáp án suy ra được, loại đáp án quá xa" },
-        { "rule_code": "P7-03", "name": "Chèn câu [1] [2] [3] [4]",     "formula": "Khoanh this / they / also / however / such trong câu cần chèn ➔ tìm chỗ có câu phía trước nhắc tới đúng thứ đó" },
-        { "rule_code": "P7-04", "name": "Đa văn bản",                    "formula": "Câu hỏi nhắc tên/ngày/số ở bài 1 ➔ dò sang bài 2 tìm cùng tên/ngày/số đó để ghép thông tin" },
-        { "rule_code": "P7-05", "name": "Gần nghĩa nhất",                "formula": "'closest in meaning' ➔ thay từng đáp án vào câu gốc, đọc thử, câu nào xuôi nghĩa ➔ chọn" },
-        { "rule_code": "P7-06", "name": "Mục đích bài viết",             "formula": "purpose / why was ... written ➔ đọc 2 câu đầu: I am writing to ... / We are pleased to ..." }
+        { "rule_code": "P7-01", "name": "Quy tắc vàng: Đọc câu hỏi trước ➔ Quét chữ hoa/số sau", "visual_rule": "Tuyệt đối KHÔNG đọc dịch cả bài. Đọc câu hỏi, nhặt Tên riêng, Ngày tháng, Con số, Chữ viết hoa ➔ Quét mắt hình chữ Z trên bài đọc để khoanh vùng đúng 2 dòng chứa từ khóa.", "trap_warning": "Cắm đầu đọc từ dòng 1 của bài đọc dài dằng dặc." },
+        { "rule_code": "P7-02", "name": "Câu hỏi Mục đích (Purpose) ➔ Chốt 3 dòng đầu tiên", "visual_rule": "Câu hỏi có 'purpose / why was this email written / mainly about' ➔ Đáp án 95% nằm trong dòng tiêu đề email và 2-3 câu đầu tiên của đoạn 1.", "trap_warning": "Tìm mục đích chính ở đoạn cuối cùng." },
+        { "rule_code": "P7-03", "name": "Câu hỏi NOT / TRUE ➔ Soi chi tiết gạch đầu dòng & lưu ý (*)", "visual_rule": "Câu hỏi có chữ 'NOT' in hoa ➔ Đọc 4 đáp án trước, đối chiếu từng ý lên bài đọc (thường nằm ở phần liệt kê gạch đầu dòng hoặc dòng chú thích nhỏ cuối bài), thấy 3 ý đúng thì gạch đi, chọn ý sai/không nhắc tới.", "trap_warning": "Quên chữ NOT nên khoanh ngay ý đầu tiên thấy đúng trong bài." },
+        { "rule_code": "P7-04", "name": "Bản đồ từ đồng nghĩa ETS (Paraphrase thần tốc)", "visual_rule": "Nhìn từ trong câu hỏi ➔ Quét từ tương đương trong bài: 'purchase' = buy | 'complimentary' = free | 'postpone' = delay/reschedule | 'annual' = yearly | 'venue' = location/place | 'renovate' = remodel/repair.", "trap_warning": "Thấy đáp án lặp lại y nguyên từ trong bài đọc nhưng bị đổi nghĩa phủ định." },
+        { "rule_code": "P7-05", "name": "Đa văn bản (2-3 đoạn): Đòn bẩy ánh xạ chéo", "visual_rule": "Câu hỏi cuối cùng của bài 2-3 đoạn luôn bắt nối thông tin giữa 2 bảng: Lấy tên/mã số ở Đoạn 1 ➔ Tra sang bảng giá/lịch trình ở Đoạn 2 để chốt đáp án.", "trap_warning": "Chỉ tìm thông tin trên 1 văn bản duy nhất cho câu hỏi tổng hợp." }
       ]
     }
-  }
+  ]
 }

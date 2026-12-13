@@ -14,7 +14,7 @@ Kiến trúc **Plugin-based + Config-driven**: dữ liệu JSON tách rời hoà
    - **Mũi tên ➔:** dấu hiệu ➔ hành động ➔ đáp án.
 3. Ví dụ đúng luật: `the / a / my + ___ + of ➔ chọn đuôi -tion / -ment / -ness`
    Ví dụ SAI luật: ~~"Sau mạo từ cần một danh từ"~~
-4. Các trường bị kiểm tra: `visual_rule`, `trap_warning`, `explanation`, `name`, `formula`.
+4. Các trường bị kiểm tra: `visual_rule`, `trap_warning`, `explanation`, và trong `rules_index.json`: `title`, `name`, `visual_rule`, `trap_warning`.
    Chạy `npm run check:grammar` trước khi đẩy dữ liệu; GitHub Actions cũng tự chạy và **chặn deploy** nếu vi phạm.
 
 ---

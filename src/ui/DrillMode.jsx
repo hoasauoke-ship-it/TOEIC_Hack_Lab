@@ -17,8 +17,9 @@ export default function DrillMode({ config, engine, plugins, rules, pool, labels
   const [history, setHistory] = useState(() => sched?.loadHistory(sched.settings) ?? {})
   const [session, setSession] = useState(null) // { ruleCode, queue, idx }
 
-  const ruleList = useMemo(() => Object.entries(rules.parts).flatMap(([part, p]) =>
-    p.rules.map((r) => ({ ...r, part: Number(part), count: pool.questions.filter((q) => q.rule_code === r.rule_code).length }))), [rules, pool])
+  const ruleList = useMemo(() => rules.list.map((r) => ({
+    ...r, count: pool.questions.filter((q) => q.rule_code === r.rule_code).length,
+  })), [rules, pool])
 
   const radar = useMemo(() => {
     const byCode = new Map(ruleList.map((r) => [r.rule_code, r]))
@@ -58,6 +59,7 @@ export default function DrillMode({ config, engine, plugins, rules, pool, labels
                   <span className="shrink-0 text-sm font-bold">{r.mastery}%</span>
                 </div>
                 <MasteryBar value={r.mastery} />
+                {r.visual_rule && <p className="line-clamp-2 text-xs text-slate-600 dark:text-slate-300">💡 {r.visual_rule}</p>}
                 <p className="text-xs text-slate-500">
                   {r.count} câu · đã làm {r.attempts} lần{r.avgSeconds != null ? ` · TB ${r.avgSeconds.toFixed(1)}s/câu` : ''}
                 </p>

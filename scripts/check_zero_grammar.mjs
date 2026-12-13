@@ -12,8 +12,14 @@ const hit = (t = '') => zg.blacklist.filter((w) => new RegExp(`(^|[^\\p{L}])${w}
 let bad = 0
 const report = (where, text) => { const h = hit(text); if (h.length) { bad++; console.log(`✗ ${where}: ${h.join(', ')}`) } }
 
-for (const [part, p] of Object.entries(read('data/rules_index.json').parts))
-  for (const r of p.rules) { report(`rules ${r.rule_code}.name`, r.name); report(`rules ${r.rule_code}.formula`, r.formula) }
+// rules_index.json: bản mới parts là mảng [{ part, title, rules }], bản cũ là object { "1": { name, rules } }.
+const rulesIndex = read('data/rules_index.json')
+const ruleParts = Array.isArray(rulesIndex.parts) ? rulesIndex.parts : Object.values(rulesIndex.parts ?? {})
+for (const p of ruleParts) {
+  report(`rules Part ${p.part ?? ''}.title`, p.title ?? p.name)
+  for (const r of p.rules ?? [])
+    for (const field of ['name', 'visual_rule', 'trap_warning', 'formula']) report(`rules ${r.rule_code}.${field}`, r[field])
+}
 
 for (const f of readdirSync(join(root, 'data/tests')).filter((f) => f.endsWith('.json') && f !== 'tests_manifest.json'))
   for (const q of read(`data/tests/${f}`).questions ?? [])
