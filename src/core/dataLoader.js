@@ -43,7 +43,17 @@ async function load(path, key, fallback, { force = false, config = localConfig }
   }
 }
 
-export const getConfig = (opts) => load(localConfig.data_source.paths.config, 'config', localConfig, opts)
+// Config trên GitHub (hoặc cache cũ) có thể thiếu mục mới (vd "engine", "labels") ➔ lấy bản đóng gói lấp chỗ trống.
+const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v)
+function fillMissing(base, over) {
+  if (!isObj(base) || !isObj(over)) return over ?? base
+  const out = { ...base }
+  for (const [k, v] of Object.entries(over)) out[k] = fillMissing(base[k], v)
+  return out
+}
+
+export const getConfig = async (opts) =>
+  fillMissing(localConfig, await load(localConfig.data_source.paths.config, 'config', localConfig, opts))
 
 export const getRules = (opts) =>
   load(localConfig.data_source.paths.rules_index, 'rules', localRules, opts)

@@ -71,3 +71,14 @@ npm run build
 - **Vercel:** Import repo ➔ Framework: Vite ➔ Deploy (không cần chỉnh gì).
 - **GitHub Pages:** Settings ➔ Pages ➔ Source: *GitHub Actions*. Mỗi lần đẩy lên `main` sẽ tự build và đăng.
 - Đổi repo / tài khoản GitHub ➔ sửa `data_source.github_raw_base` trong `config/app_config.json`.
+
+## Bộ 4 thuật toán lõi (`src/engine/`)
+
+Bật/tắt và chỉnh mọi thông số trong `config/app_config.json` ➔ mục `engine`.
+
+| File | Việc làm |
+|---|---|
+| `xrayHighlighter.js` | Soi X-Ray: tô sáng `xray_keywords`, chữ sát chỗ trống `-------`, đuôi chữ khác nhau giữa các đáp án |
+| `reflexTimer.js` | Speed-Gate: đếm ngược theo Part (`seconds_per_part`) ➔ hết giờ / chọn sai ➔ Soi Bẫy (mờ đáp án sai, hiện `visual_rule` + `trap_warning`) |
+| `adaptiveScheduler.js` | Weakness Radar: lưu lịch sử theo `rule_code` (localStorage), điểm thành thạo 0–100% = đúng + nhanh ➔ đẩy mẹo yếu lên trước |
+| `fullTestAssembler.js` | Ghép đề 200 câu theo ma trận P1:6 P2:25 P3:39 P4:30 P5:30 P6:16 P7:54, báo Part thiếu, điểm quy đổi thang 990, Top 5 mã mẹo mất điểm |

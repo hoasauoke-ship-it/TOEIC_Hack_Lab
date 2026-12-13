@@ -96,6 +96,89 @@
     "on_violation": "block_and_log"
   },
 
+  "engine": {
+    "xray_highlighter": {
+      "enabled": true,
+      "file": "src/engine/xrayHighlighter.js",
+      "default_on": false,
+      "auto_after_answer": true,
+      "blank_marker": "-------",
+      "context_words": 2,
+      "highlight_option_endings": true,
+      "min_shared_start": 3
+    },
+    "reflex_timer": {
+      "enabled": true,
+      "file": "src/engine/reflexTimer.js",
+      "apply_in_modes": ["rule_drill"],
+      "seconds_per_part": { "1": 5, "2": 5, "3": 35, "4": 35, "5": 12, "6": 20, "7": 35 },
+      "warn_at_seconds": 3,
+      "tick_ms": 100,
+      "trap_eliminator": {
+        "enabled": true,
+        "trigger_on": ["timeout", "wrong"],
+        "dim_opacity": 0.3,
+        "show_visual_rule": true,
+        "show_trap_warning": true
+      }
+    },
+    "adaptive_scheduler": {
+      "enabled": true,
+      "file": "src/engine/adaptiveScheduler.js",
+      "storage_key": "thl_mastery",
+      "accuracy_weight": 0.7,
+      "speed_weight": 0.3,
+      "fast_ratio": 0.5,
+      "recent_window": 10,
+      "new_rule_mastery": 0,
+      "weak_threshold": 60,
+      "mix_due_wrong_questions": true
+    },
+    "full_test_assembler": {
+      "enabled": true,
+      "file": "src/engine/fullTestAssembler.js",
+      "matrix": { "1": 6, "2": 25, "3": 39, "4": 30, "5": 30, "6": 16, "7": 54 },
+      "prefer_full_test_files": true,
+      "score_scale": { "listening": [5, 495], "reading": [5, 495], "round_to": 5 },
+      "top_weak_rules": 5
+    }
+  },
+
+  "labels": {
+    "loading": "Đang tải...",
+    "home": "Trang chính",
+    "back": "Quay lại",
+    "start": "Bắt đầu",
+    "next": "Câu tiếp ➔",
+    "prev": "⬅ Câu trước",
+    "submit": "Nộp bài",
+    "xray_on": "Soi X-Ray: BẬT",
+    "xray_off": "Soi X-Ray: TẮT",
+    "timeout": "Hết giờ! ➔ Soi Bẫy",
+    "wrong": "Sai rồi ➔ Soi Bẫy",
+    "right": "Chuẩn! ✓",
+    "visual_rule": "Mẹo nhìn mặt chữ",
+    "trap_warning": "Bẫy cần né",
+    "auto_pick": "Tự động ưu tiên mẹo yếu",
+    "mastery": "Mức thành thạo",
+    "no_question": "Chưa có câu nào cho mã mẹo này.",
+    "drill_done": "Hết lượt! Bấm để cày tiếp vòng mới.",
+    "listen": "🔊 Nghe",
+    "speed": "Tốc độ",
+    "shortfall_title": "Kho đề chưa đủ 200 câu",
+    "shortfall_note": "Đề được ghép từ các câu đang có. Part nào thiếu sẽ ghi rõ số câu còn thiếu.",
+    "result_title": "Kết quả bài thi",
+    "score_listening": "Nghe",
+    "score_reading": "Đọc",
+    "score_total": "Tổng (thang 990)",
+    "score_note": "Điểm quy đổi ước tính, chỉ tính trên số câu có trong đề.",
+    "top_weak": "Top mã mẹo làm mất điểm nhiều nhất",
+    "review": "Xem lại từng câu",
+    "time_left": "Còn lại",
+    "answered": "Đã khoanh",
+    "reset_progress": "Xoá lịch sử luyện"
+  },
+
   "test_sets": [
     {
       "test_id": "PRACTICE_SAMPLE",
