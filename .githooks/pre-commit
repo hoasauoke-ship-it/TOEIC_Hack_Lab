@@ -1,0 +1,7 @@
+#!/bin/sh
+# Chặn commit nếu dữ liệu hỏng: tự đăng ký đề mới ➔ kiểm JSON + khuôn ➔ check-grammar.
+# Bỏ qua 1 lần (không khuyến khích): git commit --no-verify
+node scripts/register_tests.mjs || exit 1
+git add data/tests/tests_manifest.json config/app_config.json
+node scripts/validate_data.mjs || exit 1
+node scripts/check_zero_grammar.mjs || exit 1

@@ -15,7 +15,7 @@ export function Passage({ group, xrayOn, keywords, engine }) {
   const x = engine.xray_highlighter
   const mark = (t) => (xrayOn && x ? x.highlight(t, keywords, x.optionsFromConfig(x.settings)) : null)
   return (
-    <div className="rounded-xl bg-slate-50 dark:bg-slate-800 p-3 sm:p-4 text-sm sm:text-base whitespace-pre-line leading-relaxed">
+    <div className="rounded-xl bg-slate-50 dark:bg-slate-800 p-3 sm:p-4 text-[15px] sm:text-base whitespace-pre-line leading-relaxed">
       {group.title && <p className="mb-2 text-xs font-semibold text-slate-500">{group.title}</p>}
       {texts.map((t, i) => (
         <div key={i} className={i ? 'mt-3 border-t border-slate-200 dark:border-slate-700 pt-3 overflow-x-auto' : 'overflow-x-auto'}>
@@ -67,6 +67,14 @@ export function QuestionCard({ question, number, xrayOn, engine, picked, optionS
       normal: 'border-slate-300 dark:border-slate-600 hover:border-blue-400',
     }[st]
   }
+  const badge = (k) => {
+    const st = optionState?.[k] ?? (picked === k ? 'picked' : 'normal')
+    return {
+      correct: 'bg-emerald-600 text-white',
+      'picked-wrong': 'bg-rose-600 text-white',
+      picked: 'bg-blue-600 text-white',
+    }[st] ?? 'bg-slate-100 text-slate-700 dark:bg-slate-700 dark:text-slate-100'
+  }
 
   return (
     <div className="space-y-3">
@@ -77,13 +85,14 @@ export function QuestionCard({ question, number, xrayOn, engine, picked, optionS
       {question.question_text && (
         <p className="text-base sm:text-lg leading-relaxed"><Marked segments={qSegs} fallback={question.question_text} /></p>
       )}
-      <div className="grid gap-2">
+      {/* Thẻ đáp án lớn: cao ≥ 56px, bấm trúng dễ bằng 1 ngón cái. */}
+      <div className="grid gap-2.5">
         {Object.entries(question.options).map(([k, v]) => (
           <button key={k} type="button" disabled={disabled} onClick={() => onPick?.(k)}
             style={optionState?.[k] === 'dim' ? { opacity: dimOpacity } : undefined}
-            className={`flex min-h-12 items-start gap-3 rounded-xl border-2 px-3 py-2 text-left transition ${style(k)} ${disabled ? 'cursor-default' : 'active:scale-[0.99]'}`}>
-            <span className="font-bold">{k}.</span>
-            <span><Marked segments={oSegs?.[k]} fallback={v} /></span>
+            className={`flex min-h-14 w-full touch-manipulation select-none items-center gap-3 rounded-2xl border-2 px-3 py-3 text-left text-base leading-snug shadow-sm transition ${style(k)} ${disabled ? 'cursor-default' : 'active:scale-[0.98]'}`}>
+            <span className={`flex size-9 shrink-0 items-center justify-center rounded-full text-base font-bold ${badge(k)}`}>{k}</span>
+            <span className="min-w-0 flex-1 break-words">{v ? <Marked segments={oSegs?.[k]} fallback={v} /> : <span className="text-slate-400">(nghe đáp án {k})</span>}</span>
           </button>
         ))}
       </div>

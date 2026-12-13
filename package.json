@@ -1,14 +1,18 @@
 {
   "name": "toeic-hack-lab",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
+    "register": "node scripts/register_tests.mjs",
     "check:grammar": "node scripts/check_zero_grammar.mjs",
-    "check:data": "node scripts/check_zero_grammar.mjs"
+    "check:data": "node scripts/validate_data.mjs",
+    "verify": "node scripts/register_tests.mjs && node scripts/validate_data.mjs && node scripts/check_zero_grammar.mjs",
+    "icons": "node scripts/make_icons.mjs",
+    "prepare": "node scripts/install_hooks.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",
@@ -17,6 +21,7 @@
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "@vitejs/plugin-react": "^6.3.1",
+    "ajv": "^8.17.1",
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.2"
   }

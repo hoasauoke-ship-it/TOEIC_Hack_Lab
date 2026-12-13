@@ -1,6 +1,7 @@
 // Chế độ "Cày Cụm Mẹo": Weakness Radar ➔ chọn mã mẹo ➔ luyện từng câu có đồng hồ Speed-Gate.
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { QuestionCard, Passage, Explain, Listen } from './QuestionCard.jsx'
+import { ScreenFrame, SplitView } from './Layout.jsx'
 
 function MasteryBar({ value }) {
   const color = value >= 80 ? 'bg-emerald-500' : value >= 50 ? 'bg-amber-500' : 'bg-rose-500'
@@ -39,7 +40,7 @@ export default function DrillMode({ config, engine, plugins, rules, pool, labels
 
   if (!session) {
     return (
-      <section className="space-y-4">
+      <section className="space-y-4 py-4">
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-xl font-bold">{mode.label}</h2>
           <button type="button" onClick={onExit} className="text-sm text-blue-600">⬅ {labels.home}</button>
@@ -76,22 +77,22 @@ export default function DrillMode({ config, engine, plugins, rules, pool, labels
   }
 
   const q = session.queue[session.idx]
+  const backBtn = <button type="button" onClick={() => setSession(null)} className="min-h-10 shrink-0 pr-1 text-blue-600">⬅</button>
+  const counter = <span className="shrink-0 text-xs text-slate-500">{session.ruleCode ?? '⚡'} · {Math.min(session.idx + 1, session.queue.length)}/{session.queue.length}</span>
   return (
-    <section className="space-y-4">
-      <div className="flex items-center justify-between gap-2 text-sm">
-        <button type="button" onClick={() => setSession(null)} className="text-blue-600">⬅ {labels.back}</button>
-        <span className="text-slate-500">{session.ruleCode ?? labels.auto_pick} · {Math.min(session.idx + 1, session.queue.length)}/{session.queue.length}</span>
-      </div>
+    <>
       {!q ? (
-        <div className="space-y-3 text-center">
-          <p>{session.queue.length ? labels.drill_done : labels.no_question}</p>
-          {!!session.queue.length && (
-            <button type="button" onClick={() => start(session.ruleCode)} className="rounded-xl bg-blue-600 px-4 py-2 text-white">{labels.start}</button>
-          )}
-        </div>
+        <ScreenFrame bar={<>{backBtn}<span className="flex-1" />{counter}</>}>
+          <div className="space-y-3 py-6 text-center">
+            <p>{session.queue.length ? labels.drill_done : labels.no_question}</p>
+            {!!session.queue.length && (
+              <button type="button" onClick={() => start(session.ruleCode)} className="rounded-xl bg-blue-600 px-4 py-3 font-semibold text-white">{labels.start}</button>
+            )}
+          </div>
+        </ScreenFrame>
       ) : (
         <DrillQuestion key={`${q.id}-${session.idx}`} q={q} config={config} engine={engine} plugins={plugins}
-          pool={pool} labels={labels}
+          pool={pool} labels={labels} backBtn={backBtn} counter={counter}
           onDone={(result) => {
             if (sched) setHistory(sched.recordAttempt(sched.settings, q.rule_code, result))
             if (mode.repeat_wrong_questions) plugins.spaced_repetition?.record(q.id, result.correct, plugins.spaced_repetition.settings?.intervals_days)
@@ -103,11 +104,11 @@ export default function DrillMode({ config, engine, plugins, rules, pool, labels
             return { ...s, queue: [...s.queue.slice(0, s.idx + 1), ...fresh], idx: s.idx + 1 }
           })} />
       )}
-    </section>
+    </>
   )
 }
 
-function DrillQuestion({ q, config, engine, plugins, pool, labels, onDone, onNext }) {
+function DrillQuestion({ q, config, engine, plugins, pool, labels, onDone, onNext, backBtn, counter }) {
   const rt = engine.reflex_timer
   const xh = engine.xray_highlighter
   const timed = rt?.isActive(rt.settings, 'rule_drill')
@@ -145,31 +146,25 @@ function DrillQuestion({ q, config, engine, plugins, pool, labels, onDone, onNex
   const xrayOn = xray || (!!result && xh?.settings.auto_after_answer)
   const verdictText = result && { right: labels.right, wrong: labels.wrong, timeout: labels.timeout }[result.verdict]
 
-  return (
-    <div className="space-y-4">
-      <div className="flex items-center gap-3">
-        {timed && (
-          <div className="flex-1">
-            <div className="h-3 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
-              <div className={`h-full ${tick.warn ? 'bg-rose-500' : 'bg-blue-600'}`}
-                style={{ width: `${(result ? 0 : tick.ratio) * 100}%`, transition: 'width 100ms linear' }} />
-            </div>
-            <p className={`mt-1 text-xs ${tick.warn ? 'font-bold text-rose-600' : 'text-slate-500'}`}>
-              ⏱ {(tick.leftMs / 1000).toFixed(1)}s / {seconds}s
-            </p>
-          </div>
-        )}
-        {xh && (
-          <button type="button" onClick={() => setXray((v) => !v)}
-            className={`shrink-0 rounded-lg border px-3 py-1.5 text-sm font-semibold ${xray ? 'border-amber-500 bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200' : 'border-slate-300'}`}>
-            {xray ? labels.xray_on : labels.xray_off}
-          </button>
-        )}
-      </div>
+  const hasText = !!(group?.passage || group?.passages?.length || group?.image_url)
+  const media = (
+    <>
       <Listen question={q} group={group} config={config} plugins={plugins} labels={labels} />
       {q.scene_desc && Number(q.part) === 1 && <p className="rounded-lg bg-slate-100 p-2 text-sm italic dark:bg-slate-800">🖼 {q.scene_desc}</p>}
-      {q.image_url && <img src={q.image_url} alt="" className="max-h-72 rounded-xl" />}
+      {group?.image_url && <img src={group.image_url} alt="" className="max-h-72 rounded-xl" />}
+    </>
+  )
+  const top = hasText ? (
+    <>
+      <p className="text-xs font-semibold text-slate-500">Part {q.part}</p>
+      {media}
       <Passage group={group} xrayOn={xrayOn} keywords={q.xray_keywords ?? []} engine={engine} />
+    </>
+  ) : null
+  const bottom = (
+    <>
+      {!hasText && media}
+      {q.image_url && <img src={q.image_url} alt="" className="max-h-72 rounded-xl" />}
       <QuestionCard question={q} xrayOn={xrayOn} engine={engine} picked={picked}
         optionState={result?.options} dimOpacity={result?.dimOpacity}
         disabled={!!result} onPick={(k) => finish(k, 'answered')} />
@@ -177,11 +172,40 @@ function DrillQuestion({ q, config, engine, plugins, pool, labels, onDone, onNex
         <>
           <p className={`text-lg font-bold ${result.verdict === 'right' ? 'text-emerald-600' : 'text-rose-600'}`}>{verdictText}</p>
           <Explain question={q} showRule={result.showRule} showTrap={result.showTrap} labels={labels} />
-          <button type="button" onClick={onNext} className="w-full rounded-xl bg-slate-900 px-4 py-3 font-semibold text-white active:scale-95 dark:bg-white dark:text-slate-900">
+          <button type="button" onClick={onNext} className="min-h-12 w-full rounded-xl bg-slate-900 px-4 py-3 font-semibold text-white active:scale-95 dark:bg-white dark:text-slate-900">
             {labels.next}
           </button>
         </>
       )}
-    </div>
+    </>
+  )
+
+  return (
+    <ScreenFrame bar={
+      <>
+        {backBtn}
+        <div className="min-w-0 flex-1">
+          {timed ? (
+            <>
+              <div className="h-2.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
+                <div className={`h-full ${tick.warn ? 'bg-rose-500' : 'bg-blue-600'}`}
+                  style={{ width: `${(result ? 0 : tick.ratio) * 100}%`, transition: 'width 100ms linear' }} />
+              </div>
+              <p className={`mt-0.5 flex justify-between text-xs ${tick.warn ? 'font-bold text-rose-600' : 'text-slate-500'}`}>
+                <span>⏱ {(tick.leftMs / 1000).toFixed(1)}s / {seconds}s</span>{counter}
+              </p>
+            </>
+          ) : counter}
+        </div>
+        {xh && (
+          <button type="button" onClick={() => setXray((v) => !v)}
+            className={`min-h-10 shrink-0 rounded-lg border px-2.5 text-xs font-semibold ${xray ? 'border-amber-500 bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200' : 'border-slate-300 dark:border-slate-600'}`}>
+            {xray ? labels.xray_on : labels.xray_off}
+          </button>
+        )}
+      </>
+    }>
+      <SplitView top={top} bottom={bottom} resetKey={q.id} />
+    </ScreenFrame>
   )
 }

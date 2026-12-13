@@ -193,7 +193,7 @@
       "type": "rule_drill",
       "file": "data/tests/practice_sample.json",
       "total_questions": 7,
-      "source": "Hacker style",
+      "source": "Tự soạn theo phong cách ETS / Hacker",
       "status": "ready"
     },
     {
@@ -202,7 +202,7 @@
       "type": "rule_drill",
       "file": "data/tests/DRILL_ALL_PARTS_01.json",
       "total_questions": 28,
-      "source": "Tự soạn theo phong cách ETS / Hacker",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc, không chép sách)",
       "status": "ready"
     }
   ],

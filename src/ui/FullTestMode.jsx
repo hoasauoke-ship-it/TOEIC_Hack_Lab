@@ -1,6 +1,7 @@
 // Chế độ "Thi Full Đề 200 Câu": ghép đề theo ma trận ➔ làm Câu 1 ➔ 200 ➔ nộp ➔ điểm thang 990 + Top mã mẹo mất điểm.
 import { useEffect, useMemo, useState } from 'react'
 import { QuestionCard, Passage, Explain, Listen } from './QuestionCard.jsx'
+import { ScreenFrame, SplitView } from './Layout.jsx'
 
 const fmt = (sec) => `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}`
 
@@ -42,7 +43,7 @@ export default function FullTestMode({ config, engine, plugins, rules, pool, lab
 
   if (phase === 'report') {
     return (
-      <section className="space-y-4">
+      <section className="space-y-4 py-4">
         {header}
         <p className="text-sm text-slate-600 dark:text-slate-400">{mode.description}</p>
         {!assembled.complete && (
@@ -73,49 +74,65 @@ export default function FullTestMode({ config, engine, plugins, rules, pool, lab
   if (phase === 'exam') {
     const block = assembled.blocks[page]
     const done = Object.keys(answers).length
-    return (
-      <section className="space-y-4">
-        <div className="sticky top-0 z-10 -mx-4 flex items-center justify-between gap-2 bg-white/95 px-4 py-2 text-sm backdrop-blur dark:bg-slate-900/95">
-          <span>⏱ {labels.time_left} <b>{fmt(left)}</b></span>
-          <span>{labels.answered} {done}/{assembled.have}</span>
-          <button type="button" onClick={() => setXray((v) => !v)}
-            className={`rounded-lg border px-2 py-1 text-xs font-semibold ${xray ? 'border-amber-500 bg-amber-100 text-amber-800' : 'border-slate-300'}`}>
-            {xray ? labels.xray_on : labels.xray_off}
-          </button>
-        </div>
-        <p className="text-xs text-slate-500">Part {block.part}</p>
-        <Listen question={block.questions[0]} group={block.group} config={config} plugins={plugins} labels={labels} />
+    const hasText = !!(block.group?.passage || block.group?.passages?.length || block.group?.image_url)
+    const listen = <Listen question={block.questions[0]} group={block.group} config={config} plugins={plugins} labels={labels} />
+    const top = hasText ? (
+      <>
+        <p className="text-xs font-semibold text-slate-500">Part {block.part} · Câu {block.questions[0].number}{block.questions.length > 1 ? `–${block.questions.at(-1).number}` : ''}</p>
+        {listen}
         {block.group?.image_url && <img src={block.group.image_url} alt="" className="max-h-72 rounded-xl" />}
         <Passage group={block.group} xrayOn={xray} keywords={block.questions.flatMap((q) => q.xray_keywords ?? [])} engine={engine} />
+      </>
+    ) : null
+    const bottom = (
+      <>
+        {!hasText && <><p className="text-xs font-semibold text-slate-500">Part {block.part}</p>{listen}</>}
         {block.questions.map((q) => (
-          <div key={q.id} className="rounded-xl border border-slate-200 p-3 dark:border-slate-700">
-            {q.image_url && <img src={q.image_url} alt="" className="mb-2 max-h-72 rounded-xl" />}
+          <div key={q.id} className="space-y-2">
+            {q.image_url && <img src={q.image_url} alt="" className="max-h-72 rounded-xl" />}
             <QuestionCard question={q} number={q.number} xrayOn={xray} engine={engine} picked={answers[q.id]}
               onPick={(k) => setAnswers((a) => ({ ...a, [q.id]: k }))} />
           </div>
         ))}
         <div className="flex gap-2">
           <button type="button" disabled={page === 0} onClick={() => setPage(page - 1)}
-            className="flex-1 rounded-xl border border-slate-300 px-3 py-3 disabled:opacity-40">{labels.prev}</button>
+            className="min-h-12 flex-1 rounded-xl border border-slate-300 px-3 py-3 disabled:opacity-40 dark:border-slate-600">{labels.prev}</button>
           {page < assembled.blocks.length - 1
-            ? <button type="button" onClick={() => setPage(page + 1)} className="flex-1 rounded-xl bg-slate-900 px-3 py-3 text-white dark:bg-white dark:text-slate-900">{labels.next}</button>
-            : <button type="button" onClick={() => setPhase('result')} className="flex-1 rounded-xl bg-rose-600 px-3 py-3 font-semibold text-white">{labels.submit}</button>}
+            ? <button type="button" onClick={() => setPage(page + 1)} className="min-h-12 flex-1 rounded-xl bg-slate-900 px-3 py-3 font-semibold text-white dark:bg-white dark:text-slate-900">{labels.next}</button>
+            : <button type="button" onClick={() => setPhase('result')} className="min-h-12 flex-1 rounded-xl bg-rose-600 px-3 py-3 font-semibold text-white">{labels.submit}</button>}
         </div>
-        <div className="flex flex-wrap gap-1">
-          {assembled.blocks.map((b, i) => b.questions.map((q) => (
-            <button key={q.id} type="button" onClick={() => setPage(i)}
-              className={`h-8 min-w-8 rounded px-1 text-xs ${i === page ? 'ring-2 ring-blue-600' : ''} ${answers[q.id] ? 'bg-blue-600 text-white' : 'bg-slate-200 dark:bg-slate-700'}`}>
-              {q.number}
-            </button>
-          )))}
-        </div>
-        <button type="button" onClick={() => setPhase('result')} className="w-full rounded-xl border-2 border-rose-600 px-3 py-2 font-semibold text-rose-600">{labels.submit}</button>
-      </section>
+        <details className="rounded-xl border border-slate-200 p-2 dark:border-slate-700">
+          <summary className="cursor-pointer text-sm font-semibold">🗂 Bảng câu ({done}/{assembled.have})</summary>
+          <div className="mt-2 grid grid-cols-8 gap-1 sm:grid-cols-12">
+            {assembled.blocks.map((b, i) => b.questions.map((q) => (
+              <button key={q.id} type="button" onClick={() => setPage(i)}
+                className={`h-9 rounded text-xs ${i === page ? 'ring-2 ring-blue-600' : ''} ${answers[q.id] ? 'bg-blue-600 text-white' : 'bg-slate-200 dark:bg-slate-700'}`}>
+                {q.number}
+              </button>
+            )))}
+          </div>
+          <button type="button" onClick={() => setPhase('result')} className="mt-3 w-full rounded-xl border-2 border-rose-600 px-3 py-2 font-semibold text-rose-600">{labels.submit}</button>
+        </details>
+      </>
+    )
+    return (
+      <ScreenFrame bar={
+        <>
+          <span className={`font-mono text-base font-bold ${left < 300 ? 'text-rose-600' : ''}`}>⏱ {fmt(left)}</span>
+          <span className="flex-1 text-xs text-slate-500">{labels.answered} {done}/{assembled.have}</span>
+          <button type="button" onClick={() => setXray((v) => !v)}
+            className={`min-h-10 rounded-lg border px-3 text-xs font-semibold ${xray ? 'border-amber-500 bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-200' : 'border-slate-300 dark:border-slate-600'}`}>
+            {xray ? labels.xray_on : labels.xray_off}
+          </button>
+        </>
+      }>
+        <SplitView top={top} bottom={bottom} resetKey={page} />
+      </ScreenFrame>
     )
   }
 
   return (
-    <section className="space-y-4">
+    <section className="space-y-4 py-4">
       {header}
       <h3 className="text-lg font-bold">{labels.result_title}</h3>
       <div className="grid grid-cols-3 gap-2 text-center">
