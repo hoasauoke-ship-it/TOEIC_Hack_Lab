@@ -1,6 +1,6 @@
 {
   "test_id": "MEGA_DRILL_100_RULES",
-  "title": "MEGA DRILL – 100 mã mẹo (210 câu gốc, nhân bản vô hạn)",
+  "title": "MEGA DRILL – 100 mã mẹo (236 câu gốc, nhân bản vô hạn)",
   "type": "rule_drill",
   "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc, không chép sách)",
   "version": "1.0.0",
@@ -574,6 +574,142 @@
         "MEGA_DRILL_100_RULES_Q208",
         "MEGA_DRILL_100_RULES_Q209",
         "MEGA_DRILL_100_RULES_Q210"
+      ]
+    },
+    {
+      "group_id": "MEGA_DRILL_100_RULES_G211",
+      "part": 3,
+      "title": "Questions 211-213 refer to the following conversation.",
+      "passage": "W: Hi, I'm calling from Lakeside Bakery. Our oven stopped heating this morning, and we have a big order for a wedding tomorrow.\nM: I'm sorry to hear that. Our technicians are fully booked today. Unfortunately, the earliest opening is Thursday.\nW: Thursday? That's too late for us.\nM: In that case, I can send our manager, Tom, this afternoon. He usually doesn't do repairs, but he's very experienced.\nW: That would be great. I'll be at the bakery until six.",
+      "scene_desc": "Tiệm bánh gọi thợ sửa lò nướng.",
+      "speakers": [
+        "woman",
+        "man"
+      ],
+      "audio_url": null,
+      "image_url": null,
+      "question_ids": [
+        "MEGA_DRILL_100_RULES_Q211",
+        "MEGA_DRILL_100_RULES_Q212",
+        "MEGA_DRILL_100_RULES_Q213"
+      ]
+    },
+    {
+      "group_id": "MEGA_DRILL_100_RULES_G214",
+      "part": 3,
+      "title": "Questions 214-216 refer to the following conversation and price list.",
+      "passage": "M: Hello, I'd like to rent a car for the weekend. Something small, just for me.\nW: Sure. A compact car is forty-five dollars a day. But actually, this weekend we have a special on our midsize cars, so they're the same price as compact cars.\nM: Oh, then I'll take a midsize car. Do I need to return it with a full tank?\nW: Yes, please. And you can pick it up at our airport office.",
+      "scene_desc": "Khách thuê xe ở quầy cho thuê xe, có bảng giá theo loại xe.",
+      "speakers": [
+        "man",
+        "woman"
+      ],
+      "audio_url": null,
+      "image_url": "images/graphics/MEGA_DRILL_100_RULES_G214.svg",
+      "question_ids": [
+        "MEGA_DRILL_100_RULES_Q214",
+        "MEGA_DRILL_100_RULES_Q215",
+        "MEGA_DRILL_100_RULES_Q216"
+      ]
+    },
+    {
+      "group_id": "MEGA_DRILL_100_RULES_G217",
+      "part": 3,
+      "title": "Questions 217-219 refer to the following conversation with three speakers.",
+      "passage": "W1: Kevin, Maria, thanks for coming. We need to choose a date for the staff picnic.\nM: How about Saturday, June 10? The park is free that day.\nW2: Actually, many people will be at the trade show that weekend. What about June 17?\nW1: Good point. June 17 it is. Kevin, could you book the park?\nM: Sure. I'll call them right after this meeting.",
+      "scene_desc": "3 đồng nghiệp chọn ngày dã ngoại công ty.",
+      "speakers": [
+        "woman",
+        "man",
+        "woman"
+      ],
+      "audio_url": null,
+      "image_url": null,
+      "question_ids": [
+        "MEGA_DRILL_100_RULES_Q217",
+        "MEGA_DRILL_100_RULES_Q218",
+        "MEGA_DRILL_100_RULES_Q219"
+      ]
+    },
+    {
+      "group_id": "MEGA_DRILL_100_RULES_G220",
+      "part": 7,
+      "title": "Questions 220-222 refer to the following e-mail.",
+      "passage": "From: Rachel Green, Customer Service\nTo: Daniel Fox\nDate: May 3\nSubject: Your order #5521\n\nDear Mr. Fox,\n\nThank you for your recent order. Unfortunately, the blue office chair you ordered is temporarily out of stock. We expect new stock to arrive on May 20. We can ship the chair as soon as it arrives, or you may choose the same chair in black, which is available now. If you choose the black chair, we will refund the $15 shipping fee.\n\nPlease reply by May 8 to let us know your choice.\n\nSincerely,\nRachel Green",
+      "scene_desc": null,
+      "audio_url": null,
+      "image_url": null,
+      "question_ids": [
+        "MEGA_DRILL_100_RULES_Q220",
+        "MEGA_DRILL_100_RULES_Q221",
+        "MEGA_DRILL_100_RULES_Q222"
+      ]
+    },
+    {
+      "group_id": "MEGA_DRILL_100_RULES_G223",
+      "part": 7,
+      "title": "Questions 223-225 refer to the following notice.",
+      "passage": "RIVERSIDE PUBLIC LIBRARY – NOTICE\n\nStarting July 1, the library will open at 8 A.M. instead of 10 A.M. on weekdays. Weekend hours will not change. In addition, all members can now borrow up to 10 books at a time, an increase from 6. Laptops may be used inside the library only and must be returned to the front desk 30 minutes before closing.\n\nQuestions? Call 555-0147.",
+      "scene_desc": null,
+      "audio_url": null,
+      "image_url": null,
+      "question_ids": [
+        "MEGA_DRILL_100_RULES_Q223",
+        "MEGA_DRILL_100_RULES_Q224",
+        "MEGA_DRILL_100_RULES_Q225"
+      ]
+    },
+    {
+      "group_id": "MEGA_DRILL_100_RULES_G226",
+      "part": 7,
+      "title": "Questions 226-228 refer to the following text-message chain.",
+      "passage": "Lena Ortiz [10:02 A.M.]: The client from Hanwa Foods just arrived early. Is the meeting room ready?\nPaul Kim [10:03 A.M.]: Not yet. The projector still isn't working.\nLena Ortiz [10:04 A.M.]: Should I ask them to wait in the lobby?\nPaul Kim [10:05 A.M.]: No need. Room 4 is open, and it has a TV screen.\nLena Ortiz [10:06 A.M.]: Perfect. I'll bring them there now.",
+      "scene_desc": null,
+      "audio_url": null,
+      "image_url": null,
+      "question_ids": [
+        "MEGA_DRILL_100_RULES_Q226",
+        "MEGA_DRILL_100_RULES_Q227",
+        "MEGA_DRILL_100_RULES_Q228"
+      ]
+    },
+    {
+      "group_id": "MEGA_DRILL_100_RULES_G229",
+      "part": 7,
+      "title": "Questions 229-232 refer to the following advertisement and e-mail.",
+      "passages": [
+        "FRESHWAY CLEANING SERVICES\n\nOffice cleaning made easy!\n• Basic plan: $120 per week – floors and trash\n• Standard plan: $180 per week – Basic plan + windows\n• Premium plan: $250 per week – Standard plan + kitchen and carpets\n\nNew customers receive their first week free. Call 555-0190 for an estimate.",
+        "From: Omar Haddad\nTo: info@freshwaycleaning.com\nDate: March 2\n\nHello,\n\nOur company is moving to a larger office next month. We need someone to clean our floors and windows every week, but our new office has no carpets. Could someone visit us to give an estimate? I am available any weekday morning.\n\nThank you,\nOmar Haddad"
+      ],
+      "passage": null,
+      "scene_desc": null,
+      "audio_url": null,
+      "image_url": null,
+      "question_ids": [
+        "MEGA_DRILL_100_RULES_Q229",
+        "MEGA_DRILL_100_RULES_Q230",
+        "MEGA_DRILL_100_RULES_Q231",
+        "MEGA_DRILL_100_RULES_Q232"
+      ]
+    },
+    {
+      "group_id": "MEGA_DRILL_100_RULES_G233",
+      "part": 7,
+      "title": "Questions 233-236 refer to the following schedule, e-mail, and form.",
+      "passages": [
+        "GREENFIELD CONFERENCE CENTER – APRIL WORKSHOPS\n\nDate     | Workshop                 | Room\nApril 4  | Writing Better E-mails   | Hall A\nApril 11 | Managing Your Time       | Hall B\nApril 18 | Speaking with Confidence | Hall A\nApril 25 | Leading a Small Team     | Hall C",
+        "From: Mia Torres\nTo: registration@greenfieldcc.com\nDate: April 1\n\nHello,\n\nI registered for the workshop in Hall B, but I will be on a business trip that day. Could I move to the last workshop of the month instead?\n\nThank you,\nMia Torres",
+        "REGISTRATION CHANGE FORM\n\nName: Mia Torres\nOld workshop: April 11\nNew workshop: April 25\nFee difference: $0\nApproved by: Sam Lee, Registration Office"
+      ],
+      "passage": null,
+      "scene_desc": null,
+      "audio_url": null,
+      "image_url": null,
+      "question_ids": [
+        "MEGA_DRILL_100_RULES_Q233",
+        "MEGA_DRILL_100_RULES_Q234",
+        "MEGA_DRILL_100_RULES_Q235",
+        "MEGA_DRILL_100_RULES_Q236"
       ]
     }
   ],
@@ -6851,6 +6987,784 @@
       "audio_url": null,
       "image_url": null,
       "translation_vi": "Hỏi: Ms. Moss có lẽ là ai? ➔ Đáp: Quản lý văn phòng ở trung tâm cộng đồng."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q211",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 3,
+      "rule_code": "P3-10",
+      "group_id": "MEGA_DRILL_100_RULES_G211",
+      "level": "easy",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "Why is the woman calling?",
+      "options": {
+        "A": "To report a broken appliance",
+        "B": "To ask about a job",
+        "C": "To order a wedding cake",
+        "D": "To cancel a delivery"
+      },
+      "correct_answer": "A",
+      "signal_hint": "Đầu băng: 'Our oven stopped heating'.",
+      "visual_rule": "Nghe I'm calling + oven stopped ➔ Khoanh 'broken appliance' (đồ dùng hỏng).",
+      "trap_warning": "C lặp 'wedding' nhưng cô ấy không đặt bánh.",
+      "xray_keywords": [
+        "oven stopped heating",
+        "calling from"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Vì sao người phụ nữ gọi điện? ➔ Đáp: Để báo một thiết bị bị hỏng."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q212",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 3,
+      "rule_code": "P3-07",
+      "group_id": "MEGA_DRILL_100_RULES_G211",
+      "level": "medium",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "What problem does the man mention?",
+      "options": {
+        "A": "A part is out of stock.",
+        "B": "No technicians are available today.",
+        "C": "The bakery is closed.",
+        "D": "The price has gone up."
+      },
+      "correct_answer": "B",
+      "signal_hint": "'Our technicians are fully booked today. Unfortunately...'.",
+      "visual_rule": "Nghe Unfortunately ➔ vấn đề ngay quanh đó ➔ thợ kín lịch hôm nay.",
+      "trap_warning": "A, C, D không có trong băng.",
+      "xray_keywords": [
+        "fully booked",
+        "Unfortunately"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Người đàn ông nhắc tới vấn đề gì? ➔ Đáp: Hôm nay không còn thợ rảnh."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q213",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 3,
+      "rule_code": "P3-11",
+      "group_id": "MEGA_DRILL_100_RULES_G211",
+      "level": "medium",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "What does the man offer to do?",
+      "options": {
+        "A": "Lower the repair fee",
+        "B": "Lend the woman an oven",
+        "C": "Send a manager this afternoon",
+        "D": "Call another company"
+      },
+      "correct_answer": "C",
+      "signal_hint": "'I can send our manager, Tom, this afternoon'.",
+      "visual_rule": "Câu hỏi offer ➔ bắt I can ➔ Khoanh C.",
+      "trap_warning": "D 'another company' không ai nói.",
+      "xray_keywords": [
+        "I can send",
+        "this afternoon"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Người đàn ông đề nghị làm gì? ➔ Đáp: Cử quản lý tới chiều nay."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q214",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 3,
+      "rule_code": "P3-02",
+      "group_id": "MEGA_DRILL_100_RULES_G214",
+      "level": "easy",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "Where does the woman most likely work?",
+      "options": {
+        "A": "At a gas station",
+        "B": "At a parking garage",
+        "C": "At a travel agency",
+        "D": "At a car rental company"
+      },
+      "correct_answer": "D",
+      "signal_hint": "2 lượt đầu: 'rent a car' + 'compact car is forty-five dollars a day'.",
+      "visual_rule": "Nghe rent a car ➔ Khoanh 'car rental company'.",
+      "trap_warning": "A 'gas station' do nghe 'full tank' ở cuối ➔ bẫy.",
+      "xray_keywords": [
+        "rent a car",
+        "compact car"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Người phụ nữ có lẽ làm ở đâu? ➔ Đáp: Ở công ty cho thuê xe."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q215",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 3,
+      "rule_code": "P3-05",
+      "group_id": "MEGA_DRILL_100_RULES_G214",
+      "level": "hard",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "Look at the graphic. How much will the man pay per day?",
+      "options": {
+        "A": "$45",
+        "B": "$60",
+        "C": "$75",
+        "D": "$90"
+      },
+      "correct_answer": "A",
+      "signal_hint": "Chọn midsize nhưng 'same price as compact cars'.",
+      "visual_rule": "Dò bảng: Compact = $45 ➔ midsize tuần này cùng giá ➔ $45.",
+      "trap_warning": "B $60 là giá midsize thường trên bảng ➔ bẫy không nghe chữ 'actually'.",
+      "xray_keywords": [
+        "actually",
+        "same price",
+        "Compact"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Nhìn bảng. Người đàn ông trả bao nhiêu mỗi ngày? ➔ Đáp: 45 đô."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q216",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 3,
+      "rule_code": "P3-04",
+      "group_id": "MEGA_DRILL_100_RULES_G214",
+      "level": "easy",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "What does the woman ask the man to do?",
+      "options": {
+        "A": "Return the car with a full tank",
+        "B": "Show his driver's license",
+        "C": "Arrive early",
+        "D": "Pay a deposit"
+      },
+      "correct_answer": "A",
+      "signal_hint": "'Do I need to return it with a full tank?' – 'Yes, please'.",
+      "visual_rule": "Cuối băng có Yes, please ➔ Khoanh 'full tank'.",
+      "trap_warning": "B, D, C là thủ tục quen thuộc nhưng không ai nói.",
+      "xray_keywords": [
+        "full tank",
+        "Yes, please"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Người phụ nữ yêu cầu người đàn ông làm gì? ➔ Đáp: Trả xe khi đổ đầy bình xăng."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q217",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 3,
+      "rule_code": "P3-02",
+      "group_id": "MEGA_DRILL_100_RULES_G217",
+      "level": "easy",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "What are the speakers discussing?",
+      "options": {
+        "A": "A trade show booth",
+        "B": "A company event",
+        "C": "A sales report",
+        "D": "A new park"
+      },
+      "correct_answer": "B",
+      "signal_hint": "Câu đầu: 'choose a date for the staff picnic'.",
+      "visual_rule": "Nghe staff picnic ➔ đổi cách nói ➔ 'company event'.",
+      "trap_warning": "A lặp 'trade show' ở giữa băng ➔ bẫy lặp chữ.",
+      "xray_keywords": [
+        "staff picnic"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Ba người đang bàn về gì? ➔ Đáp: Một sự kiện của công ty."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q218",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 3,
+      "rule_code": "P3-12",
+      "group_id": "MEGA_DRILL_100_RULES_G217",
+      "level": "medium",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "When will the event most likely take place?",
+      "options": {
+        "A": "June 24",
+        "B": "June 10",
+        "C": "June 17",
+        "D": "June 3"
+      },
+      "correct_answer": "C",
+      "signal_hint": "2 ngày: June 10 rồi 'Actually ... What about June 17?' + 'June 17 it is'.",
+      "visual_rule": "Ngày đứng sau Actually + được chốt lại ➔ June 17.",
+      "trap_warning": "B June 10 là ngày nghe đầu tiên ➔ bẫy ngày cũ.",
+      "xray_keywords": [
+        "Actually",
+        "June 17 it is"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Sự kiện có lẽ diễn ra khi nào? ➔ Đáp: Ngày 17 tháng 6."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q219",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 3,
+      "rule_code": "P3-04",
+      "group_id": "MEGA_DRILL_100_RULES_G217",
+      "level": "easy",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "What will the man do after the meeting?",
+      "options": {
+        "A": "Buy food",
+        "B": "Visit the trade show",
+        "C": "Send invitations",
+        "D": "Call the park"
+      },
+      "correct_answer": "D",
+      "signal_hint": "Câu cuối: 'I'll call them right after this meeting'.",
+      "visual_rule": "Câu cuối I'll ➔ Khoanh 'Call the park'.",
+      "trap_warning": "B 'trade show' là nơi người khác đi.",
+      "xray_keywords": [
+        "I'll call",
+        "after this meeting"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Sau cuộc họp người đàn ông sẽ làm gì? ➔ Đáp: Gọi cho công viên."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q220",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 7,
+      "rule_code": "P7-02",
+      "group_id": "MEGA_DRILL_100_RULES_G220",
+      "level": "easy",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "What is the purpose of the e-mail?",
+      "options": {
+        "A": "To report a problem with an order",
+        "B": "To advertise a new chair",
+        "C": "To request a payment",
+        "D": "To confirm a delivery date"
+      },
+      "correct_answer": "A",
+      "signal_hint": "2 dòng đầu: 'Unfortunately, the blue office chair ... is temporarily out of stock'.",
+      "visual_rule": "Câu mục đích ➔ đọc 2 dòng đầu ➔ hết hàng = problem with an order.",
+      "trap_warning": "D: chưa có ngày giao chắc chắn ➔ gạch.",
+      "xray_keywords": [
+        "Unfortunately",
+        "out of stock"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Mục đích của email là gì? ➔ Đáp: Báo trục trặc với một đơn hàng."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q221",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 7,
+      "rule_code": "P7-14",
+      "group_id": "MEGA_DRILL_100_RULES_G220",
+      "level": "medium",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "What is indicated about the black chair?",
+      "options": {
+        "A": "It is more expensive.",
+        "B": "It can be sent right away.",
+        "C": "It is sold out.",
+        "D": "It arrives on May 20."
+      },
+      "correct_answer": "B",
+      "signal_hint": "Bài: 'the same chair in black, which is available now'.",
+      "visual_rule": "available now = sent right away ➔ Khoanh B.",
+      "trap_warning": "D May 20 là ngày hàng XANH về ➔ bẫy nhầm món.",
+      "xray_keywords": [
+        "available now"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Bài nói gì về chiếc ghế màu đen? ➔ Đáp: Có thể gửi đi ngay."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q222",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 7,
+      "rule_code": "P7-06",
+      "group_id": "MEGA_DRILL_100_RULES_G220",
+      "level": "easy",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "What is Mr. Fox asked to do?",
+      "options": {
+        "A": "Return a chair",
+        "B": "Pay a $15 fee",
+        "C": "Reply by May 8",
+        "D": "Visit the store"
+      },
+      "correct_answer": "C",
+      "signal_hint": "Dòng cuối: 'Please reply by May 8'.",
+      "visual_rule": "Câu yêu cầu ➔ 2 dòng cuối, chữ Please ➔ Khoanh C.",
+      "trap_warning": "B ngược ý: $15 được HOÀN lại.",
+      "xray_keywords": [
+        "Please reply",
+        "May 8"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Mr. Fox được yêu cầu làm gì? ➔ Đáp: Trả lời trước ngày 8 tháng 5."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q223",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 7,
+      "rule_code": "P7-01",
+      "group_id": "MEGA_DRILL_100_RULES_G223",
+      "level": "easy",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "What will change on July 1?",
+      "options": {
+        "A": "The library location",
+        "B": "Weekend hours",
+        "C": "The phone number",
+        "D": "Weekday opening time"
+      },
+      "correct_answer": "D",
+      "signal_hint": "Bài: 'Starting July 1, the library will open at 8 D.M. instead of 10 D.M. on weekdays'.",
+      "visual_rule": "Quét July 1 ➔ đọc câu đó ➔ giờ mở cửa ngày thường.",
+      "trap_warning": "B ngược: 'Weekend hours will not change'.",
+      "xray_keywords": [
+        "Starting July 1",
+        "weekdays"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Ngày 1 tháng 7 điều gì thay đổi? ➔ Đáp: Giờ mở cửa ngày thường."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q224",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 7,
+      "rule_code": "P7-03",
+      "group_id": "MEGA_DRILL_100_RULES_G223",
+      "level": "medium",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "What is NOT mentioned in the notice?",
+      "options": {
+        "A": "A fee for late books",
+        "B": "A rule about laptops",
+        "C": "A higher borrowing limit",
+        "D": "A new opening time"
+      },
+      "correct_answer": "A",
+      "signal_hint": "Có: giờ mở 8 A.M., mượn 10 cuốn, laptop dùng tại chỗ.",
+      "visual_rule": "Câu NOT ➔ gạch 3 cái có trong bài ➔ còn lại 'late fee'.",
+      "trap_warning": "D, C, B đều có trong bài ➔ không được chọn.",
+      "xray_keywords": [
+        "8 A.M.",
+        "up to 10 books",
+        "Laptops"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Điều nào KHÔNG được nhắc trong thông báo? ➔ Đáp: Phí trả sách muộn."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q225",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 7,
+      "rule_code": "P7-13",
+      "group_id": "MEGA_DRILL_100_RULES_G223",
+      "level": "medium",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "When must laptops be returned?",
+      "options": {
+        "A": "On July 1",
+        "B": "30 minutes before closing",
+        "C": "Within 10 days",
+        "D": "At 8 A.M."
+      },
+      "correct_answer": "B",
+      "signal_hint": "Bài: 'returned to the front desk 30 minutes before closing'.",
+      "visual_rule": "Quét chữ returned ➔ Khoanh '30 minutes before closing'.",
+      "trap_warning": "D 8 B.M. là giờ mở cửa ➔ bẫy giờ.",
+      "xray_keywords": [
+        "returned",
+        "30 minutes before closing"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Phải trả laptop lúc nào? ➔ Đáp: 30 phút trước giờ đóng cửa."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q226",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 7,
+      "rule_code": "P7-02",
+      "group_id": "MEGA_DRILL_100_RULES_G226",
+      "level": "easy",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "What is the main topic of the discussion?",
+      "options": {
+        "A": "Hiring new staff",
+        "B": "Buying a new TV",
+        "C": "Preparing for a client meeting",
+        "D": "Planning a lunch"
+      },
+      "correct_answer": "C",
+      "signal_hint": "Tin đầu: 'The client ... arrived early. Is the meeting room ready?'.",
+      "visual_rule": "Tin đầu tiên = chủ đề ➔ Khoanh C.",
+      "trap_warning": "B lặp 'TV' ở tin sau ➔ bẫy.",
+      "xray_keywords": [
+        "client",
+        "meeting room"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Chủ đề chính của cuộc trao đổi là gì? ➔ Đáp: Chuẩn bị cho buổi gặp khách hàng."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q227",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 7,
+      "rule_code": "P7-09",
+      "group_id": "MEGA_DRILL_100_RULES_G226",
+      "level": "medium",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "At 10:05 A.M., what does Mr. Kim mean when he writes, \"No need\"?",
+      "options": {
+        "A": "Ms. Ortiz does not need to come.",
+        "B": "The meeting is canceled.",
+        "C": "The projector does not need repairs.",
+        "D": "The client does not have to wait in the lobby."
+      },
+      "correct_answer": "D",
+      "signal_hint": "Tin ngay trước: 'Should I ask them to wait in the lobby?'.",
+      "visual_rule": "Câu trích ➔ đọc tin ngay trước ➔ 'không cần chờ ở sảnh'.",
+      "trap_warning": "C: máy chiếu vẫn hỏng ➔ ngược bài.",
+      "xray_keywords": [
+        "Should I ask them to wait",
+        "No need"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Lúc 10:05, Mr. Kim viết \"Không cần đâu\" ý là gì? ➔ Đáp: Khách không phải chờ ở sảnh."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q228",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 7,
+      "rule_code": "P7-06",
+      "group_id": "MEGA_DRILL_100_RULES_G226",
+      "level": "easy",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "What will Ms. Ortiz most likely do next?",
+      "options": {
+        "A": "Take the client to Room 4",
+        "B": "Order a new screen",
+        "C": "Call Hanwa Foods",
+        "D": "Fix the projector"
+      },
+      "correct_answer": "A",
+      "signal_hint": "Tin cuối: 'I'll bring them there now' (there = Room 4).",
+      "visual_rule": "Tin cuối I'll ➔ Khoanh A.",
+      "trap_warning": "D là việc chưa xong nhưng không ai nhận làm.",
+      "xray_keywords": [
+        "I'll bring them",
+        "Room 4"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Tiếp theo Ms. Ortiz có lẽ làm gì? ➔ Đáp: Đưa khách tới phòng 4."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q229",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 7,
+      "rule_code": "P7-02",
+      "group_id": "MEGA_DRILL_100_RULES_G229",
+      "level": "easy",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "What is the purpose of the advertisement?",
+      "options": {
+        "A": "To sell carpets",
+        "B": "To promote a cleaning business",
+        "C": "To announce an office move",
+        "D": "To hire office cleaners"
+      },
+      "correct_answer": "B",
+      "signal_hint": "Dòng đầu bài 1: 'FRESHWAY CLEANING SERVICES – Office cleaning made easy!'.",
+      "visual_rule": "Quảng cáo ➔ 2 dòng đầu ➔ dịch vụ dọn dẹp.",
+      "trap_warning": "C 'office move' là chuyện ở bài 2.",
+      "xray_keywords": [
+        "CLEANING SERVICES"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Mục đích của quảng cáo là gì? ➔ Đáp: Quảng bá một dịch vụ dọn dẹp."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q230",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 7,
+      "rule_code": "P7-05",
+      "group_id": "MEGA_DRILL_100_RULES_G229",
+      "level": "hard",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "Which plan will Mr. Haddad most likely choose?",
+      "options": {
+        "A": "Basic plan",
+        "B": "A one-time cleaning",
+        "C": "Standard plan",
+        "D": "Premium plan"
+      },
+      "correct_answer": "C",
+      "signal_hint": "Bài 2: cần 'floors and windows', 'no carpets'.",
+      "visual_rule": "Nối 2 bài: floors + windows ➔ dòng Standard.",
+      "trap_warning": "D Premium có thêm carpets ➔ thừa. A thiếu windows.",
+      "xray_keywords": [
+        "floors and windows",
+        "Standard plan"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Mr. Haddad có lẽ chọn gói nào? ➔ Đáp: Gói Standard."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q231",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 7,
+      "rule_code": "P7-07",
+      "group_id": "MEGA_DRILL_100_RULES_G229",
+      "level": "medium",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "What is suggested about Mr. Haddad?",
+      "options": {
+        "A": "His current office has carpets.",
+        "B": "He works in the cleaning business.",
+        "C": "He wants a cleaning on weekends.",
+        "D": "He may get one week of service at no cost."
+      },
+      "correct_answer": "D",
+      "signal_hint": "Bài 1: 'New customers receive their first week free'.",
+      "visual_rule": "Suy luận mềm: khách mới ➔ may get free week ➔ Khoanh D.",
+      "trap_warning": "C ngược: ông rảnh 'weekday morning'.",
+      "xray_keywords": [
+        "first week free",
+        "New customers"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Có thể đoán gì về Mr. Haddad? ➔ Đáp: Ông ấy có thể được dùng miễn phí 1 tuần."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q232",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 7,
+      "rule_code": "P7-12",
+      "group_id": "MEGA_DRILL_100_RULES_G229",
+      "level": "easy",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "Who most likely is Mr. Haddad?",
+      "options": {
+        "A": "An employee at a company that is moving",
+        "B": "A carpet seller",
+        "C": "A cleaner at Freshway",
+        "D": "A building owner"
+      },
+      "correct_answer": "A",
+      "signal_hint": "Bài 2, dòng From + 'Our company is moving to a larger office'.",
+      "visual_rule": "Soi From + câu đầu thư ➔ người của công ty sắp chuyển.",
+      "trap_warning": "C: ông gửi thư TỚI Freshway, không làm ở đó.",
+      "xray_keywords": [
+        "From: Omar Haddad",
+        "Our company is moving"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Mr. Haddad có lẽ là ai? ➔ Đáp: Nhân viên một công ty sắp chuyển văn phòng."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q233",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 7,
+      "rule_code": "P7-16",
+      "group_id": "MEGA_DRILL_100_RULES_G233",
+      "level": "hard",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "Which workshop will Ms. Torres attend?",
+      "options": {
+        "A": "Speaking with Confidence",
+        "B": "Leading a Small Team",
+        "C": "Managing Your Time",
+        "D": "Writing Better E-mails"
+      },
+      "correct_answer": "B",
+      "signal_hint": "Bài 2: 'the last workshop of the month'. Bài 3: 'New workshop: April 25'.",
+      "visual_rule": "Nối bài 3 April 25 ➔ dò bảng bài 1 ➔ Leading a Small Team.",
+      "trap_warning": "C là lớp CŨ (Hall C, April 11) ➔ bẫy nhầm lớp.",
+      "xray_keywords": [
+        "April 25",
+        "last workshop"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Ms. Torres sẽ dự buổi hội thảo nào? ➔ Đáp: Lãnh đạo nhóm nhỏ."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q234",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 7,
+      "rule_code": "P7-05",
+      "group_id": "MEGA_DRILL_100_RULES_G233",
+      "level": "medium",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "Why does Ms. Torres want to change her registration?",
+      "options": {
+        "A": "The fee is too high.",
+        "B": "She wants a different teacher.",
+        "C": "She will be traveling for work.",
+        "D": "The room is too small."
+      },
+      "correct_answer": "C",
+      "signal_hint": "Bài 2: 'I will be on a business trip that day'.",
+      "visual_rule": "business trip = traveling for work ➔ Khoanh C.",
+      "trap_warning": "A ngược: bài 3 ghi 'Fee difference: $0'.",
+      "xray_keywords": [
+        "business trip"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Vì sao Ms. Torres muốn đổi đăng ký? ➔ Đáp: Cô ấy sẽ đi công tác."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q235",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 7,
+      "rule_code": "P7-13",
+      "group_id": "MEGA_DRILL_100_RULES_G233",
+      "level": "medium",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "When did Ms. Torres originally plan to attend a workshop?",
+      "options": {
+        "A": "April 4",
+        "B": "April 25",
+        "C": "April 1",
+        "D": "April 11"
+      },
+      "correct_answer": "D",
+      "signal_hint": "Bài 3: 'Old workshop: April 11' (bài 2: Hall C).",
+      "visual_rule": "Hỏi ngày CŨ ➔ dòng Old workshop ➔ April 11.",
+      "trap_warning": "C April 1 là ngày gửi email ➔ bẫy ngày gửi.",
+      "xray_keywords": [
+        "Old workshop",
+        "April 11"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Ban đầu Ms. Torres định dự hội thảo ngày nào? ➔ Đáp: Ngày 11 tháng 4."
+    },
+    {
+      "id": "MEGA_DRILL_100_RULES_Q236",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "question_number": null,
+      "part": 7,
+      "rule_code": "P7-12",
+      "group_id": "MEGA_DRILL_100_RULES_G233",
+      "level": "easy",
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc)",
+      "question_text": "Who most likely is Mr. Lee?",
+      "options": {
+        "A": "A worker in the registration office",
+        "B": "Ms. Torres's manager",
+        "C": "A hotel employee",
+        "D": "A workshop speaker"
+      },
+      "correct_answer": "A",
+      "signal_hint": "Bài 3: 'Approved by: Sam Lee, Registration Office'.",
+      "visual_rule": "Soi chức danh cạnh tên ➔ Khoanh A.",
+      "trap_warning": "D: bài không nói ai dạy lớp ➔ ngoài bài.",
+      "xray_keywords": [
+        "Sam Lee",
+        "Registration Office"
+      ],
+      "scene_desc": null,
+      "speaker_gender": null,
+      "audio_url": null,
+      "image_url": null,
+      "translation_vi": "Hỏi: Mr. Lee có lẽ là ai? ➔ Đáp: Nhân viên phòng đăng ký."
     }
   ]
 }

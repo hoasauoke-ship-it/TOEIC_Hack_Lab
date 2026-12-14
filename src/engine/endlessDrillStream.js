@@ -32,9 +32,10 @@ export function ruleAccuracy(attempts = []) {
 /**
  * Tạo băng chuyền.
  * @param settings  config.engine.endless_drill_stream
- * @param ctx { drillPool, engine, attempts, filter: { parts?, codes? } }
+ * @param ctx { drillPool, engine, attempts, filter: { parts?, codes? }, stages?: [{ parts, blocks }] }
+ *   stages (roi600_priority): đi lần lượt từng chặng Part theo thứ tự dễ ăn điểm, hết vòng lặp lại.
  */
-export function createStream(settings, { drillPool, engine, attempts = [], filter = {} }) {
+export function createStream(settings, { drillPool, engine, attempts = [], filter = {}, stages = null }) {
   const parts = filter.parts?.length ? new Set(filter.parts.map(Number)) : null
   const codes = filter.codes?.length ? new Set(filter.codes) : null
   const fits = (q) => (!parts || parts.has(Number(q.part))) && (!codes || codes.has(q.rule_code))
@@ -89,15 +90,27 @@ export function createStream(settings, { drillPool, engine, attempts = [], filte
     return { questions: v.questions, pool: { questions: v.questions, groups: new Map([[v.group.group_id, v.group]]) } }
   }
 
+  // Chặng hiện tại (theo số màn đã ra) ➔ chỉ bốc mã thuộc các Part của chặng đó.
+  const plan = (stages ?? []).map((st) => ({ ...st, codes: ruleCodes.filter((c) => st.parts.includes(Number(byRule.get(c)[0].part))) }))
+    .filter((st) => st.codes.length && st.blocks > 0)
+  const cycle = plan.reduce((s, st) => s + st.blocks, 0)
+  const stageCodes = () => {
+    if (!cycle) return null
+    let k = served % cycle
+    for (const st of plan) { if (k < st.blocks) return st.codes; k -= st.blocks }
+    return null
+  }
+
   const nextQuestion = () => {
     const i = requeue.findIndex((r) => r.due <= served)
     if (i >= 0) return { requeued: requeue.splice(i, 1)[0].q }
     if (fs && settings.due_every && served > 0 && served % settings.due_every === 0) {
-      const due = fs.dueIds(fs.settings).map((id) => byBase.get(id)).filter((q) => q && !recent.includes(baseOf(q)))
+      const inStage = stageCodes()
+      const due = fs.dueIds(fs.settings).map((id) => byBase.get(id)).filter((q) => q && !recent.includes(baseOf(q)) && (!inStage || inStage.includes(q.rule_code)))
       if (due.length) return { q: due[0] }
     }
     if (!ruleCodes.length) return null
-    return { q: pickInRule(pickWeighted(ruleCodes, weightOf)) }
+    return { q: pickInRule(pickWeighted(stageCodes() ?? ruleCodes, weightOf)) }
   }
 
   function take(n = 3) {

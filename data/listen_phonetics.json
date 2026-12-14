@@ -916,6 +916,71 @@
    "w": "moved to",
    "say": "mu-vđ tu",
    "vi": "dời sang"
+  },
+  {
+   "w": "oven",
+   "say": "ấ-vần",
+   "vi": "lò nướng"
+  },
+  {
+   "w": "stopped heating",
+   "say": "xtóp-t hi-ting",
+   "vi": "không nóng nữa"
+  },
+  {
+   "w": "fully booked",
+   "say": "phú-li búc-t",
+   "vi": "kín lịch"
+  },
+  {
+   "w": "i can send",
+   "say": "ai ken xen-đ",
+   "vi": "tôi có thể cử / gửi"
+  },
+  {
+   "w": "rent a car",
+   "say": "ren-tơ ca",
+   "vi": "thuê xe"
+  },
+  {
+   "w": "compact car",
+   "say": "com-péc-t ca",
+   "vi": "xe cỡ nhỏ"
+  },
+  {
+   "w": "same price",
+   "say": "xêm prai-x",
+   "vi": "cùng giá"
+  },
+  {
+   "w": "full tank",
+   "say": "phun teng-k",
+   "vi": "đầy bình xăng"
+  },
+  {
+   "w": "yes, please",
+   "say": "dét, pli-z",
+   "vi": "vâng, làm ơn"
+  },
+  {
+   "w": "staff picnic",
+   "say": "xtáp pích-ních",
+   "vi": "dã ngoại công ty"
+  },
+  {
+   "w": "june 17 it is",
+   "say": "giun xe-vần-tin ít iz",
+   "vi": "chốt ngày 17/6"
+  },
+  {
+   "w": "after this meeting",
+   "say": "áp-tơ đít mi-ting",
+   "vi": "sau buổi họp này"
+  },
+  {
+   "w": "calling from",
+   "say": "co-ling phrom",
+   "vi": "gọi từ (nơi làm)"
   }
  ]
 }

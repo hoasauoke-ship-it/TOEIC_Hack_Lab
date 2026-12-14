@@ -64,9 +64,15 @@ export function assembleFullTest(config, pool, cfg = {}) {
       .sort(([a, i], [b, j]) => (a.question_number ?? Infinity) - (b.question_number ?? Infinity) || i - j)
       .map(([q]) => q)
     let have = 0
-    for (const b of blocksOf(inPart, pool.groups)) {
-      if (have >= need) break
-      const take = b.questions.slice(0, need - have)
+    // Ưu tiên lấy NGUYÊN nhóm: nhóm to hơn số câu còn thiếu ➔ bỏ qua nếu phía sau còn nhóm vừa khít; không có mới cắt.
+    const blocks = blocksOf(inPart, pool.groups)
+    const used = new Set()
+    for (let i = 0; i < blocks.length && have < need; i++) {
+      const b = blocks[i]
+      const left = need - have
+      if (b.questions.length > left && blocks.some((x, j) => j > i && !used.has(j) && x.questions.length <= left)) continue
+      used.add(i)
+      const take = b.questions.slice(0, left)
       out.push({ part, group: b.group, questions: take.map((q) => ({ ...q, number: number++ })) })
       have += take.length
     }

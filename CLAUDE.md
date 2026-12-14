@@ -15,7 +15,7 @@ tự kiểm tra, rồi đẩy thẳng lên web mà **không hỏi lại**. Mọi
 | `data/tests/*.json` | Mỗi file = 1 bộ đề (`type: "full_test"` hoặc `"rule_drill"`). `MEGA_DRILL_100_RULES.json` = 210 câu gốc tự soạn, mỗi mã ≥ 2 câu (28 câu Part 1 có tranh SVG). |
 | `data/survival_glossary.json` | Từ điển chạm dịch (Top 300+ từ khoá TOEIC, `{ w, vi }`). Nghĩa `vi` cũng bị `check:grammar` quét. |
 | `data/tests/tests_manifest.json` | Danh sách đề cho nút "Đồng bộ đề từ GitHub". **Không sửa tay** – do `npm run register` sinh ra. |
-| `src/engine/` | **V4.0: 4 thuật toán Nước Rút** (mục 7) + **V3.0: 7 thuật toán cấp cao** (mục 6) + 4 thuật toán lõi cũ: `xrayHighlighter`, `reflexTimer`, `adaptiveScheduler` (radar mẹo), `fullTestAssembler` (ghép đề 200 câu + quy đổi điểm). Đăng ký ở `src/engine/index.js`, bật/tắt và chỉnh số trong `config.engine`. |
+| `src/engine/` | **V6.0: roi600PriorityEngine** (mục 10) + **V5.0: synonymLens, sniperMode** (mục 8) + **V4.0: 4 thuật toán Nước Rút** (mục 7) + **V3.0: 7 thuật toán cấp cao** (mục 6) + 4 thuật toán lõi cũ: `xrayHighlighter`, `reflexTimer`, `adaptiveScheduler` (radar mẹo), `fullTestAssembler` (ghép đề 200 câu + quy đổi điểm). Đăng ký ở `src/engine/index.js`, bật/tắt và chỉnh số trong `config.engine`. |
 | `src/plugins/` | Module cắm thêm, khai báo trong `config.plugins`. V3.0: `spaced_repetition` và `speech_reader` đã tắt (thay bằng FSRS và neuralVoiceEngine), `zero_grammar_guard` vẫn bật. |
 | `src/core/dataLoader.js` | Lớp đọc dữ liệu duy nhất (GitHub Raw ➔ cache ➔ bản đóng gói). UI không đọc JSON trực tiếp. |
 | `src/core/progressStore.js` | Nhật ký làm bài chung (localStorage `thl_attempts_v3`) – nguồn dữ liệu cho FSRS, MIRT, DVP, Bayesian. |
@@ -190,3 +190,12 @@ Nút 🔥 Cày Liên Tục · công tắc ⏱ Phản Xạ · ô 🎯 Bắn Tỉa
 - **Lời giải gọn**: kết quả ➔ 🇻🇳 dịch nghĩa ➔ 🔊 từ khoá bắt âm ➔ ✍ `visual_rule` ➔ ✂ `trap_warning` (chữ to, không khung). Đáp án sai vẫn gạch đỏ + nhãn ngắn.
 - **Sổ Tay / mọi danh sách mẹo**: `normalizeRules` luôn xếp Part 1 ➔ 7, trong Part theo số mã tăng dần.
 - **Trang chủ** = đúng 3 khu vực ở `config.home.areas` (1. Thẻ Lật Anh – Việt · 2. Cày Liên Tục Theo Mẹo · 3. Phòng Thi), mỗi khu vực có `links` phụ; công tắc ⏱ Phản Xạ (mặc định TẮT); thống kê thu vào mục "Xem tiến độ". `FlashCards` có 3 bộ: `words` (từ điển + phiên âm), `suffix` (`data/suffix_cards.json`), `rules` (100 mẹo).
+
+## 10. V6.0 – 600+ ETS/Hacker Sprint Edition
+
+- **`roi600_priority`** (`src/engine/roi600PriorityEngine.js`, `config.engine.roi600_priority`):
+  - `stages()` ➔ Cày Liên Tục (không chọn Part / mã) đi theo chặng **P5 ➔ P1 ➔ P2 ➔ P6 ➔ P3/4 ➔ P7** rồi lặp; Part vững bớt màn, Part yếu thêm màn. `endlessDrillStream.createStream(..., { stages })` chỉ bốc mã của chặng hiện tại (câu FSRS tới hạn cũng lọc theo chặng; câu sai quay lại vẫn chen vào).
+  - `target600()` ➔ thanh "🎯 Mục tiêu 600+" đầu trang chủ: số câu đúng cần có mỗi phần (tra `score_table`), chia cho từng Part theo `roi_weight`, so với độ chính xác dự báo (Bayesian) ➔ còn thiếu bao nhiêu câu.
+- **Phòng thi đủ 200/200** (P1 6, P2 25, P3 39, P4 30, P5 30, P6 16, P7 54). `assembleFullTest` ưu tiên lấy NGUYÊN nhóm (bỏ qua nhóm to hơn số câu còn thiếu nếu phía sau có nhóm vừa). Thêm đề ➔ kiểm lại bằng `assembleFullTest` (report từng Part).
+- **Thẻ từ khoá**: `survival_glossary.json` mỗi từ có `say` (đọc bồi) + `ex` (cụm hay gặp). Loa 🔊 dùng speechSynthesis + `neural_voice_engine.pickVoice` (US / UK, lưu `thl_flash_accent`), "Tự đọc" khi mở thẻ (`thl_flash_autoplay`). Thẻ 100 mẹo = đúng 2 dòng 👁 tên mẹo ➔ ✍ `visual_rule`.
+- **Ảnh Part 1**: `config.ui.part1_picture_filter` (đen trắng + tương phản kiểu đề in). Ảnh chụp thật: trường `photo_url` + `photo_credit`, file đóng gói ở `public/images/photos/`, ghi nguồn ở `public/images/photos/CREDITS.md`; chỉ dùng ảnh CC0 / Public Domain / Unsplash / Pexels License. Ảnh lỗi ➔ tự quay về SVG. Ảnh phải khớp `scene_desc` và đáp án (sửa đáp án theo ảnh nếu cần).

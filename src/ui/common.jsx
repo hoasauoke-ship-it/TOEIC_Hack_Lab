@@ -56,7 +56,22 @@ export function XrayLegend({ labels }) {
  * Tranh 16:9 sắc nét. Ưu tiên SVG nhúng thẳng (inlinePictures) ➔ không phụ thuộc đường dẫn web.
  * Link ngoài ➔ <img>; ảnh lỗi ➔ thử lại 1 lần, vẫn lỗi ➔ hiện khung mô tả tranh (không bao giờ hiện dấu [?]).
  */
-export function Picture({ src, alt, desc }) {
+export function Picture({ src, alt, desc, photo, filter }) {
+  // V6: ảnh chụp thật (photo, đóng gói trong public/images/photos/) ưu tiên trước; lỗi ➔ quay về tranh SVG nhúng sẵn.
+  const [photoFail, setPhotoFail] = useState(false)
+  if (photo && !photoFail) {
+    return (
+      <figure className="mx-auto w-full max-w-[min(42rem,71dvh)]">
+        <div className="aspect-video w-full overflow-hidden rounded-lg border border-slate-300 bg-white dark:border-slate-600">
+          <img src={mediaUrl(photo)} alt={alt ?? ''} decoding="async" className="h-full w-full" style={{ objectFit: 'cover', filter }} onError={() => setPhotoFail(true)} />
+        </div>
+      </figure>
+    )
+  }
+  return <SvgPicture src={src} alt={alt} desc={desc} filter={filter} />
+}
+
+function SvgPicture({ src, alt, desc, filter }) {
   const loader = inlineLoader(src)
   const [svg, setSvg] = useState(null)
   const [fail, setFail] = useState(0)
@@ -70,7 +85,7 @@ export function Picture({ src, alt, desc }) {
   if (!src) return null
   const box = 'aspect-video w-full overflow-hidden rounded-lg border border-slate-300 bg-white dark:border-slate-600'
   let body
-  if (svg) body = <div className={`${box} [&>svg]:block [&>svg]:h-full [&>svg]:w-full`} role="img" aria-label={alt ?? ''} dangerouslySetInnerHTML={{ __html: svg }} />
+  if (svg) body = <div className={`${box} [&>svg]:block [&>svg]:h-full [&>svg]:w-full`} style={{ filter }} role="img" aria-label={alt ?? ''} dangerouslySetInnerHTML={{ __html: svg }} />
   else if (loader && !fail) body = <div className={`${box} animate-pulse bg-slate-100 dark:bg-slate-800`} />
   else if (fail < 2) {
     const url = mediaUrl(src) + (fail ? `?r=${Date.now()}` : '')

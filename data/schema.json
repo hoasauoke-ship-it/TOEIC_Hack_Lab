@@ -342,6 +342,20 @@
             "null"
           ],
           "description": "Dịch nghĩa tiếng Việt câu hỏi + đáp án đúng (hiện sau khi khoanh)."
+        },
+        "photo_url": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Ảnh chụp thật Part 1 (giấy phép tự do, đóng gói ở public/images/photos/, nguồn ghi trong public/images/photos/CREDITS.md). Lỗi ➔ dùng image_url (SVG)."
+        },
+        "photo_credit": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Tác giả + giấy phép + link nguồn của photo_url."
         }
       },
       "allOf": [

@@ -23,6 +23,9 @@ export default function Dashboard({ config, engine, rules, pool, labels, attempt
 
   const modes = config.modes
   const [reflex, setReflex] = useReflexMode(config)
+  const roi = engine.roi600_priority
+  const goal = useMemo(() => (roi ? roi.target600(roi.settings, config,
+    Object.fromEntries(Object.entries(pred?.parts ?? {}).filter(([, v]) => v?.n).map(([k, v]) => [k, v.mean]))) : null), [roi, config, pred])
   const go = (name, request) => onOpen(name, request ?? (name === 'endless' ? {} : null))
 
   return (
@@ -35,6 +38,28 @@ export default function Dashboard({ config, engine, rules, pool, labels, attempt
         <button type="button" onClick={onSync} className="min-h-12 rounded-xl bg-[#13284b] px-4 font-semibold text-white active:scale-95">🔄 {config.ui.sync_button_label}</button>
       </header>
       {syncMsg && <p className="text-sm">{syncMsg}</p>}
+
+      {/* 🎯 Mục tiêu 600+: còn thiếu bao nhiêu câu đúng ở mỗi Part (roi600_priority) */}
+      {goal && (
+        <section className="rounded-2xl border-2 border-emerald-500 bg-white p-3 shadow-sm dark:bg-slate-800">
+          <div className="flex items-baseline justify-between gap-2">
+            <h2 className="text-lg font-black">🎯 {fill(labels.goal_title, { goal: goal.goal })}</h2>
+            <span className="text-sm font-bold tabular-nums text-slate-500">{fill(labels.goal_now, { score: pred?.n ? pred.total.mean : '–' })}</span>
+          </div>
+          <div className="mt-2"><Bar value={pred?.n ? Math.min(100, (pred.total.mean / goal.goal) * 100) : 2} /></div>
+          <p className="mt-2 text-sm">{goal.missingTotal ? fill(labels.goal_missing, { n: goal.missingTotal }) : labels.goal_done}</p>
+          <div className="mt-2 grid grid-cols-4 gap-1.5 sm:grid-cols-7">
+            {goal.parts.map((p) => (
+              <div key={p.part} className={`rounded-lg p-1.5 text-center ${p.missing ? 'bg-rose-50 dark:bg-rose-900/30' : 'bg-emerald-50 dark:bg-emerald-900/30'}`}>
+                <p className="text-xs font-bold">P{p.part}</p>
+                <p className="text-sm font-black tabular-nums">{p.now}/{p.target}</p>
+                <p className={`text-[11px] font-semibold ${p.missing ? 'text-rose-600' : 'text-emerald-600'}`}>{p.missing ? `−${p.missing}` : '✓'}</p>
+              </div>
+            ))}
+          </div>
+          <p className="mt-1 text-[11px] text-slate-500">{labels.goal_hint}</p>
+        </section>
+      )}
 
       {/* Trang chủ gọn: đúng 3 khu vực theo lộ trình người mất gốc (config.home.areas) */}
       <section className="space-y-3">

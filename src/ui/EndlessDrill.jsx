@@ -11,6 +11,9 @@ export default function EndlessDrill({ config, engine, drillPool, labels, glossa
   const counter = useRef(0)
   const stream = useMemo(() => (es ? es.createStream(es.settings, {
     drillPool, engine, attempts: loadAttempts(), filter: { parts: request.parts, codes: request.codes },
+    // Không lọc Part / mã ➔ đi theo thứ tự ROI 600+: P5 ➔ P1 ➔ P2 ➔ P6 ➔ P3/4 ➔ P7.
+    stages: !request.parts?.length && !request.codes?.length && engine.roi600_priority
+      ? engine.roi600_priority.stages(engine.roi600_priority.settings, loadAttempts()) : null,
   }) : null), [es, drillPool, engine, request])
 
   // Mỗi lần hiện câu = 1 bản riêng (id kèm số thứ tự) ➔ câu lặp lại vẫn khoanh lại được; base_id giữ câu gốc cho FSRS.

@@ -2,8 +2,8 @@
   "app": {
     "name": "TOEIC Hack Lab",
     "slogan": "TOEIC MƯU MẸO CẤP TỐC",
-    "version": "5.1.0",
-    "edition": "Grandmaster Edition",
+    "version": "6.0.0",
+    "edition": "600+ ETS/Hacker Sprint Edition",
     "language": "vi",
     "theme": {
       "primary_color": "#2563eb",
@@ -394,6 +394,29 @@
         ]
       }
     },
+    "roi600_priority": {
+      "enabled": true,
+      "file": "src/engine/roi600PriorityEngine.js",
+      "note": "ROI 600+: Cày Liên Tục (không chọn Part/mã) đi lần lượt các chặng theo thứ tự dễ ăn điểm nhất, hết vòng lặp lại. Part đã vững (≥ strong_accuracy) bớt màn, Part yếu (< weak_accuracy) thêm màn. Thanh 'Mục tiêu 600+' chia số câu đúng cần có theo roi_weight (mỗi Part tối đa max_accuracy).",
+      "stages": [
+        { "parts": [5], "blocks": 8 },
+        { "parts": [1], "blocks": 4 },
+        { "parts": [2], "blocks": 6 },
+        { "parts": [6], "blocks": 2 },
+        { "parts": [3, 4], "blocks": 3 },
+        { "parts": [7], "blocks": 2 }
+      ],
+      "min_attempts": 5,
+      "strong_accuracy": 0.85,
+      "strong_factor": 0.5,
+      "weak_accuracy": 0.6,
+      "weak_factor": 1.5,
+      "goal": 600,
+      "section_split": { "listening": 300, "reading": 300 },
+      "roi_weight": { "1": 1, "2": 0.8, "3": 0.6, "4": 0.6, "5": 0.9, "6": 0.75, "7": 0.5 },
+      "max_accuracy": 0.95,
+      "prior_accuracy": 0.3
+    },
     "endless_drill_stream": {
       "enabled": true,
       "file": "src/engine/endlessDrillStream.js",
@@ -559,6 +582,11 @@
     "xray_legend_key": "Từ khoá chốt",
     "xray_legend_signal": "Dấu hiệu mặt chữ / đuôi từ",
     "xray_legend_trap": "Chữ bẫy",
+    "goal_title": "Mục tiêu {goal}+ điểm",
+    "goal_now": "Dự báo: {score}",
+    "goal_missing": "Còn thiếu khoảng {n} câu đúng (đề 200 câu) để chạm mốc. Cày theo thứ tự P5 ➔ P1 ➔ P2 ➔ P6 ➔ P3/4 ➔ P7.",
+    "goal_done": "Đã đủ số câu đúng dự báo cho mốc này – giữ phong độ!",
+    "goal_hint": "Mỗi ô: câu đúng dự báo / câu đúng cần có ở Part đó (đề 200 câu). Ô đỏ = còn thiếu.",
     "translation_title": "Dịch nghĩa câu hỏi & đáp án đúng",
     "listen_keys_title": "Từ khóa bắt âm",
     "cbt_slow": "Nghe chậm {r}x",
@@ -566,6 +594,8 @@
     "flash_deck_words": "🔤 Từ khoá",
     "flash_deck_suffix": "✂ Đuôi từ",
     "flash_deck_rules": "💡 100 mẹo",
+    "flash_auto": "Tự đọc",
+    "flash_speak": "Nghe đọc",
     "flash_tap_word": "Đoán nghĩa trong 1 giây rồi chạm để lật",
     "feedback_signal": "Mắt nhìn / Tai nghe",
     "feedback_tip": "Tay khoanh",
@@ -644,16 +674,17 @@
     },
     {
       "test_id": "MEGA_DRILL_100_RULES",
-      "title": "MEGA DRILL – 100 mã mẹo (210 câu gốc, nhân bản vô hạn)",
+      "title": "MEGA DRILL – 100 mã mẹo (236 câu gốc, nhân bản vô hạn)",
       "type": "rule_drill",
       "file": "data/tests/MEGA_DRILL_100_RULES.json",
-      "total_questions": 210,
+      "total_questions": 236,
       "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc, không chép sách)",
       "status": "ready"
     }
   ],
 
   "ui": {
+    "part1_picture_filter": "grayscale(1) contrast(1.2)",
     "mobile_first": true,
     "breakpoints": { "mobile": 0, "tablet": 768, "desktop": 1024 },
     "font_size_options": ["sm", "md", "lg"],

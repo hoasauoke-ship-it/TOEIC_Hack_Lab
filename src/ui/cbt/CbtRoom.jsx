@@ -229,7 +229,7 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
         </button>,
       )
     }
-    if (part === 1) items.push(<Picture key="pic" src={block.questions[0].image_url} alt={labels.picture_alt} desc={block.questions[0].scene_desc} />)
+    if (part === 1) items.push(<Picture key="pic" src={block.questions[0].image_url} photo={block.questions[0].photo_url} alt={labels.picture_alt} desc={block.questions[0].scene_desc} filter={config.ui?.part1_picture_filter} />)
     if (block.group?.image_url) items.push(<Picture key="gpic" src={block.group.image_url} />)
     if (isListening) items.push(<AudioBar key={`audio-${idx}`} questions={block.questions} group={block.group} engine={engine} labels={labels}
       rate={rate} accent={accent} playKey={idx} autoPlay={mode === 'exam' && config.audio.autoplay_in_exam} slowRate={config.audio.slow_speed ?? 0.75} />)

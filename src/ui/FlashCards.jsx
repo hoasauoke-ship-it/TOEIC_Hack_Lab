@@ -1,11 +1,16 @@
 // 🃏 Thẻ Lật Anh – Việt (khu vực 1 trang chủ): 3 bộ thẻ
-//   words  : từ khoá TOEIC (từ điển chạm dịch) ➔ mặt sau = cách đọc kiểu Việt (nếu có) + nghĩa
+//   words  : từ khoá TOEIC (từ điển chạm dịch) ➔ 🔊 loa đọc giọng Mỹ / Anh (tự đọc khi mở thẻ nếu bật loa),
+//            mặt sau = đọc bồi kiểu Việt (say) + nghĩa + 1 cụm hay gặp trong đề (ex)
 //   suffix : đuôi từ sống còn (data/suffix_cards.json) ➔ mặt sau = thấy đuôi này thì khoanh khi nào + ví dụ
-//   rules  : 100 công thức mẹo ➔ mặt sau = "Thấy A ➔ Khoanh B" + bẫy, nút "Luyện mã này"
+//   rules  : 100 công thức mẹo ➔ đúng 2 dòng: 👁 Mắt nhìn / Tai nghe (tên mẹo) ➔ ✍ Tay khoanh (visual_rule), nút "Luyện mã này"
 // "Thuộc rồi" lưu ở localStorage thl_flash_known (khoá = bộ:mặt trước).
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 
 const KEY = 'thl_flash_known'
+const AUTO_KEY = 'thl_flash_autoplay'
+const ACC_KEY = 'thl_flash_accent'
+const readPref = (k, d) => { try { return localStorage.getItem(k) ?? d } catch { return d } }
+const savePref = (k, v) => { try { localStorage.setItem(k, v) } catch { /* bỏ qua */ } }
 const readKnown = () => { try { return new Set(JSON.parse(localStorage.getItem(KEY) ?? '[]')) } catch { return new Set() } }
 const shuffle = (list) => {
   const a = [...list]
@@ -13,15 +18,30 @@ const shuffle = (list) => {
   return a
 }
 
-export default function FlashCards({ rules, glossary, phonetics, suffixCards, labels, request = {}, onExit, onTrain }) {
+export default function FlashCards({ rules, glossary, phonetics, suffixCards, engine, labels, request = {}, onExit, onTrain }) {
+  const ve = engine?.neural_voice_engine
+  const canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window
+  const [auto, setAuto] = useState(() => readPref(AUTO_KEY, '1') === '1')
+  const [accent, setAccent] = useState(() => readPref(ACC_KEY, 'US'))
+  const speak = (text) => {
+    if (!canSpeak || !text) return
+    const ss = window.speechSynthesis
+    ss.cancel()
+    const u = new SpeechSynthesisUtterance(text)
+    const pv = ve?.pickVoice?.(accent, 'narrator', ve.settings?.accents)
+    if (pv?.voice) u.voice = pv.voice
+    u.lang = pv?.lang ?? (accent === 'UK' ? 'en-GB' : 'en-US')
+    u.rate = 0.85
+    ss.speak(u)
+  }
   const [deckKey, setDeckKey] = useState(request.deck ?? 'words')
   const decks = useMemo(() => {
     const say = new Map((phonetics ?? []).map((p) => [p.w.toLowerCase(), p.say]))
     const words = glossary ? [...glossary.single.values(), ...glossary.phrases] : []
     return {
-      words: words.map((e) => ({ id: 'w:' + e.w, front: e.w, say: say.get(String(e.w).toLowerCase()), back: e.vi })),
+      words: words.map((e) => ({ id: 'w:' + e.w, front: e.w, say: e.say ?? say.get(String(e.w).toLowerCase()), back: e.vi, ex: e.ex, speak: true })),
       suffix: (suffixCards ?? []).map((c) => ({ id: 's:' + c.front, front: c.front, back: c.back, ex: c.ex })),
-      rules: (rules?.parts ?? []).flatMap((p) => p.rules.map((r) => ({ id: 'r:' + r.rule_code, code: r.rule_code, part: p.part, front: r.name, back: r.visual_rule, trap: r.trap_warning }))),
+      rules: (rules?.parts ?? []).flatMap((p) => p.rules.map((r) => ({ id: 'r:' + r.rule_code, code: r.rule_code, part: p.part, front: r.name, back: r.visual_rule }))),
     }
   }, [glossary, phonetics, suffixCards, rules])
   const [part, setPart] = useState(0)
@@ -36,6 +56,11 @@ export default function FlashCards({ rules, glossary, phonetics, suffixCards, la
   const [flip, setFlip] = useState(false)
   const card = deck[Math.min(i, deck.length - 1)]
   const reset = () => { setI(0); setFlip(false) }
+  // Bật loa ➔ mở thẻ từ khoá mới là tự đọc 1 lần.
+  useEffect(() => {
+    if (auto && card?.speak) { const t = setTimeout(() => speak(card.front), 250); return () => clearTimeout(t) }
+    return undefined
+  }, [card?.id, auto]) // eslint-disable-line react-hooks/exhaustive-deps
   const go = (d) => { setFlip(false); setI((x) => (deck.length ? (x + d + deck.length) % deck.length : 0)) }
   const toggleKnown = () => {
     const n = new Set(known)
@@ -65,15 +90,21 @@ export default function FlashCards({ rules, glossary, phonetics, suffixCards, la
           ))}
         </div>
       )}
-      <div className="flex gap-2 text-sm">
+      <div className="flex flex-wrap gap-2 text-sm">
         <button type="button" onClick={() => { setSeed(seed + 1); reset() }} className="min-h-12 rounded-lg bg-white px-3 font-semibold dark:bg-slate-800">🔀 {labels.flash_shuffle}</button>
+        {deckKey === 'words' && canSpeak && (
+          <>
+            <button type="button" onClick={() => { setAuto(!auto); savePref(AUTO_KEY, auto ? '0' : '1') }} className={`min-h-12 rounded-lg px-3 font-semibold ${auto ? 'bg-sky-600 text-white' : 'bg-white dark:bg-slate-800'}`}>{auto ? '🔊' : '🔇'} {labels.flash_auto}</button>
+            <button type="button" onClick={() => { const a = accent === 'US' ? 'UK' : 'US'; setAccent(a); savePref(ACC_KEY, a) }} className="min-h-12 rounded-lg bg-white px-3 font-semibold dark:bg-slate-800">{accent === 'US' ? '🇺🇸 US' : '🇬🇧 UK'}</button>
+          </>
+        )}
         <button type="button" onClick={() => { setHideKnown(!hideKnown); reset() }} className={`min-h-12 rounded-lg px-3 font-semibold ${hideKnown ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-slate-800'}`}>{labels.flash_hide_known}</button>
       </div>
 
       {!card ? <p className="rounded-xl bg-emerald-50 p-4 text-center dark:bg-emerald-900/30">{labels.flash_done}</p> : (
         <>
-          <button type="button" onClick={() => setFlip(!flip)}
-            className={`flex min-h-72 w-full flex-col justify-center gap-3 rounded-3xl p-5 text-left shadow-lg transition active:scale-[0.99] ${flip ? 'bg-white dark:bg-slate-800' : 'bg-gradient-to-br from-[#13284b] to-indigo-600 text-white'}`}>
+          <div role="button" tabIndex={0} onClick={() => setFlip(!flip)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setFlip(!flip) }}
+            className={`relative flex min-h-72 w-full cursor-pointer flex-col justify-center gap-3 rounded-3xl p-5 text-left shadow-lg transition active:scale-[0.99] ${flip ? 'bg-white dark:bg-slate-800' : 'bg-gradient-to-br from-[#13284b] to-indigo-600 text-white'}`}>
             <p className="flex items-center gap-2 text-xs font-bold uppercase opacity-80">
               <span>{card.code ?? ''}</span>{known.has(card.id) && <span>✓</span>}
               <span className="ml-auto tabular-nums">{Math.min(i, deck.length - 1) + 1}/{deck.length}</span>
@@ -85,13 +116,25 @@ export default function FlashCards({ rules, glossary, phonetics, suffixCards, la
               </>
             ) : (
               <>
-                <p className="text-lg font-bold text-slate-500">{card.front}{card.say && <span className="ml-2 text-amber-600">({card.say})</span>}</p>
-                <p className="rounded-xl border-l-4 border-emerald-500 bg-emerald-50 p-3 text-xl font-bold leading-snug text-slate-900 dark:bg-emerald-900/30 dark:text-emerald-50">{deckKey === 'rules' ? '✍ ' : ''}{card.back}</p>
-                {card.ex && <p className="text-base leading-snug text-slate-700 dark:text-slate-200">📌 {card.ex}</p>}
-                {card.trap && <p className="rounded-xl border-l-4 border-rose-500 bg-rose-50 p-3 text-sm leading-snug text-slate-900 dark:bg-rose-900/30 dark:text-rose-50">✂ {card.trap}</p>}
+                {deckKey === 'rules' ? (
+                  <>
+                    <p className="text-lg font-bold leading-snug text-slate-700 dark:text-slate-200">👁 {card.front}</p>
+                    <p className="text-xl font-bold leading-snug text-emerald-700 dark:text-emerald-300">✍ {card.back}</p>
+                  </>
+                ) : (
+                  <>
+                    <p className="text-2xl font-black text-slate-900 dark:text-white">{card.front}{card.say && <span className="ml-2 text-xl text-amber-600">➔ {card.say}</span>}</p>
+                    <p className="text-2xl font-bold leading-snug text-emerald-700 dark:text-emerald-300">= {card.back}</p>
+                    {card.ex && <p className="pr-14 text-base leading-snug text-slate-700 dark:text-slate-200">📌 {card.ex}</p>}
+                  </>
+                )}
               </>
             )}
-          </button>
+            {card.speak && canSpeak && (
+              <button type="button" aria-label={labels.flash_speak} onClick={(e) => { e.stopPropagation(); speak(card.front) }}
+                className={`absolute bottom-3 right-3 size-14 rounded-full text-2xl shadow-md active:scale-95 ${flip ? 'bg-sky-600 text-white' : 'bg-white/90 text-[#13284b]'}`}>🔊</button>
+            )}
+          </div>
           <div className="grid grid-cols-3 gap-2">
             <button type="button" onClick={() => go(-1)} className="min-h-12 rounded-xl bg-white font-semibold dark:bg-slate-800">◀</button>
             <button type="button" onClick={toggleKnown} className={`min-h-12 rounded-xl font-semibold ${known.has(card.id) ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-slate-800'}`}>{labels.flash_known}</button>

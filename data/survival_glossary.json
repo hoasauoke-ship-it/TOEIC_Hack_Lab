@@ -1,1415 +1,359 @@
 {
  "version": "1.0.0",
  "title": "Từ điển sống sót – Top từ khóa hay gặp trong đề TOEIC",
- "note": "Chạm vào chữ tiếng Anh trên màn hình làm bài để xem nghĩa. Thêm từ: thêm 1 dòng { w, vi }. Nghĩa tiếng Việt cũng phải theo luật Zero-Grammar.",
+ "note": "Chạm vào chữ tiếng Anh trên màn hình làm bài để xem nghĩa. Mỗi từ: { w, vi, say (đọc bồi kiểu Việt), ex (cụm hay gặp trong đề) }. Nghĩa tiếng Việt cũng phải theo luật Zero-Grammar.",
  "words": [
-  {
-   "w": "accept",
-   "vi": "chấp nhận"
-  },
-  {
-   "w": "access",
-   "vi": "truy cập, lối vào"
-  },
-  {
-   "w": "accommodate",
-   "vi": "chứa được, đáp ứng"
-  },
-  {
-   "w": "accompany",
-   "vi": "đi cùng"
-  },
-  {
-   "w": "according to",
-   "vi": "theo như"
-  },
-  {
-   "w": "account",
-   "vi": "tài khoản"
-  },
-  {
-   "w": "accountant",
-   "vi": "kế toán viên"
-  },
-  {
-   "w": "accounting",
-   "vi": "phòng kế toán"
-  },
-  {
-   "w": "accurate",
-   "vi": "chính xác"
-  },
-  {
-   "w": "achieve",
-   "vi": "đạt được"
-  },
-  {
-   "w": "additional",
-   "vi": "thêm, bổ sung"
-  },
-  {
-   "w": "address",
-   "vi": "địa chỉ; giải quyết"
-  },
-  {
-   "w": "adjacent",
-   "vi": "sát bên, kế bên"
-  },
-  {
-   "w": "adjust",
-   "vi": "điều chỉnh"
-  },
-  {
-   "w": "admission",
-   "vi": "vé vào cửa, sự nhận vào"
-  },
-  {
-   "w": "advance",
-   "vi": "trước (in advance = trước)"
-  },
-  {
-   "w": "advertise",
-   "vi": "quảng cáo"
-  },
-  {
-   "w": "advertisement",
-   "vi": "bài quảng cáo"
-  },
-  {
-   "w": "affordable",
-   "vi": "giá phải chăng"
-  },
-  {
-   "w": "agenda",
-   "vi": "chương trình họp"
-  },
-  {
-   "w": "agreement",
-   "vi": "thỏa thuận, hợp đồng"
-  },
-  {
-   "w": "airline",
-   "vi": "hãng bay"
-  },
-  {
-   "w": "annual",
-   "vi": "hằng năm"
-  },
-  {
-   "w": "announce",
-   "vi": "thông báo"
-  },
-  {
-   "w": "announcement",
-   "vi": "lời thông báo"
-  },
-  {
-   "w": "anticipate",
-   "vi": "dự đoán, mong đợi"
-  },
-  {
-   "w": "apologize",
-   "vi": "xin lỗi"
-  },
-  {
-   "w": "applicant",
-   "vi": "người nộp đơn"
-  },
-  {
-   "w": "application",
-   "vi": "đơn xin, ứng dụng"
-  },
-  {
-   "w": "apply",
-   "vi": "nộp đơn, áp dụng"
-  },
-  {
-   "w": "appointment",
-   "vi": "cuộc hẹn"
-  },
-  {
-   "w": "appreciate",
-   "vi": "cảm kích, đánh giá cao"
-  },
-  {
-   "w": "approve",
-   "vi": "phê duyệt"
-  },
-  {
-   "w": "approximately",
-   "vi": "khoảng chừng"
-  },
-  {
-   "w": "arrange",
-   "vi": "sắp xếp"
-  },
-  {
-   "w": "arrival",
-   "vi": "sự đến nơi"
-  },
-  {
-   "w": "assemble",
-   "vi": "lắp ráp, tập hợp"
-  },
-  {
-   "w": "assign",
-   "vi": "giao (việc)"
-  },
-  {
-   "w": "assignment",
-   "vi": "nhiệm vụ được giao"
-  },
-  {
-   "w": "assist",
-   "vi": "hỗ trợ"
-  },
-  {
-   "w": "assistant",
-   "vi": "trợ lý"
-  },
-  {
-   "w": "attach",
-   "vi": "đính kèm"
-  },
-  {
-   "w": "attend",
-   "vi": "tham dự"
-  },
-  {
-   "w": "attendance",
-   "vi": "sự tham dự"
-  },
-  {
-   "w": "attention",
-   "vi": "sự chú ý"
-  },
-  {
-   "w": "audience",
-   "vi": "khán giả"
-  },
-  {
-   "w": "authorize",
-   "vi": "cho phép, ủy quyền"
-  },
-  {
-   "w": "available",
-   "vi": "có sẵn, rảnh"
-  },
-  {
-   "w": "award",
-   "vi": "giải thưởng"
-  },
-  {
-   "w": "aware",
-   "vi": "biết, nhận thức"
-  },
-  {
-   "w": "background",
-   "vi": "kinh nghiệm, lý lịch"
-  },
-  {
-   "w": "badge",
-   "vi": "thẻ đeo"
-  },
-  {
-   "w": "balance",
-   "vi": "số dư"
-  },
-  {
-   "w": "banquet",
-   "vi": "tiệc lớn"
-  },
-  {
-   "w": "benefit",
-   "vi": "lợi ích, phúc lợi"
-  },
-  {
-   "w": "bill",
-   "vi": "hóa đơn"
-  },
-  {
-   "w": "board",
-   "vi": "ban giám đốc; lên (xe, tàu)"
-  },
-  {
-   "w": "book",
-   "vi": "đặt chỗ; cuốn sách"
-  },
-  {
-   "w": "booth",
-   "vi": "gian hàng"
-  },
-  {
-   "w": "branch",
-   "vi": "chi nhánh"
-  },
-  {
-   "w": "brochure",
-   "vi": "tờ quảng cáo gấp"
-  },
-  {
-   "w": "budget",
-   "vi": "ngân sách"
-  },
-  {
-   "w": "cabinet",
-   "vi": "tủ"
-  },
-  {
-   "w": "cancel",
-   "vi": "hủy"
-  },
-  {
-   "w": "candidate",
-   "vi": "ứng viên"
-  },
-  {
-   "w": "capacity",
-   "vi": "sức chứa"
-  },
-  {
-   "w": "cashier",
-   "vi": "thu ngân"
-  },
-  {
-   "w": "catering",
-   "vi": "dịch vụ suất ăn"
-  },
-  {
-   "w": "ceremony",
-   "vi": "buổi lễ"
-  },
-  {
-   "w": "certificate",
-   "vi": "chứng chỉ"
-  },
-  {
-   "w": "charge",
-   "vi": "tính phí; phụ trách"
-  },
-  {
-   "w": "checkout",
-   "vi": "thanh toán, trả phòng"
-  },
-  {
-   "w": "client",
-   "vi": "khách hàng"
-  },
-  {
-   "w": "colleague",
-   "vi": "đồng nghiệp"
-  },
-  {
-   "w": "commute",
-   "vi": "đi làm hằng ngày"
-  },
-  {
-   "w": "commuter",
-   "vi": "người đi làm xa"
-  },
-  {
-   "w": "company",
-   "vi": "công ty"
-  },
-  {
-   "w": "complaint",
-   "vi": "lời phàn nàn"
-  },
-  {
-   "w": "complete",
-   "vi": "hoàn thành; đầy đủ"
-  },
-  {
-   "w": "complimentary",
-   "vi": "miễn phí"
-  },
-  {
-   "w": "comply",
-   "vi": "tuân thủ"
-  },
-  {
-   "w": "conduct",
-   "vi": "tiến hành"
-  },
-  {
-   "w": "conference",
-   "vi": "hội nghị"
-  },
-  {
-   "w": "confirm",
-   "vi": "xác nhận"
-  },
-  {
-   "w": "confirmation",
-   "vi": "sự xác nhận"
-  },
-  {
-   "w": "construction",
-   "vi": "việc xây dựng"
-  },
-  {
-   "w": "consult",
-   "vi": "tham khảo ý kiến"
-  },
-  {
-   "w": "contact",
-   "vi": "liên hệ"
-  },
-  {
-   "w": "contract",
-   "vi": "hợp đồng"
-  },
-  {
-   "w": "contractor",
-   "vi": "nhà thầu"
-  },
-  {
-   "w": "convenient",
-   "vi": "tiện lợi"
-  },
-  {
-   "w": "coordinator",
-   "vi": "người điều phối"
-  },
-  {
-   "w": "copy",
-   "vi": "bản sao"
-  },
-  {
-   "w": "corporate",
-   "vi": "thuộc công ty"
-  },
-  {
-   "w": "cost",
-   "vi": "chi phí"
-  },
-  {
-   "w": "coupon",
-   "vi": "phiếu giảm giá"
-  },
-  {
-   "w": "cover",
-   "vi": "chi trả; đảm nhận; che"
-  },
-  {
-   "w": "customer",
-   "vi": "khách hàng"
-  },
-  {
-   "w": "damage",
-   "vi": "hư hỏng"
-  },
-  {
-   "w": "damaged",
-   "vi": "bị hỏng"
-  },
-  {
-   "w": "deadline",
-   "vi": "hạn chót"
-  },
-  {
-   "w": "decision",
-   "vi": "quyết định"
-  },
-  {
-   "w": "decline",
-   "vi": "từ chối; giảm"
-  },
-  {
-   "w": "delay",
-   "vi": "trì hoãn, sự chậm trễ"
-  },
-  {
-   "w": "deliver",
-   "vi": "giao hàng"
-  },
-  {
-   "w": "delivery",
-   "vi": "việc giao hàng"
-  },
-  {
-   "w": "demonstrate",
-   "vi": "trình bày, minh họa"
-  },
-  {
-   "w": "department",
-   "vi": "phòng ban"
-  },
-  {
-   "w": "depart",
-   "vi": "khởi hành"
-  },
-  {
-   "w": "departure",
-   "vi": "sự khởi hành"
-  },
-  {
-   "w": "deposit",
-   "vi": "tiền đặt cọc"
-  },
-  {
-   "w": "describe",
-   "vi": "mô tả"
-  },
-  {
-   "w": "design",
-   "vi": "thiết kế"
-  },
-  {
-   "w": "destination",
-   "vi": "điểm đến"
-  },
-  {
-   "w": "detail",
-   "vi": "chi tiết"
-  },
-  {
-   "w": "develop",
-   "vi": "phát triển"
-  },
-  {
-   "w": "direct",
-   "vi": "trực tiếp; chỉ đường"
-  },
-  {
-   "w": "director",
-   "vi": "giám đốc"
-  },
-  {
-   "w": "discount",
-   "vi": "giảm giá"
-  },
-  {
-   "w": "display",
-   "vi": "trưng bày"
-  },
-  {
-   "w": "distribute",
-   "vi": "phân phát"
-  },
-  {
-   "w": "document",
-   "vi": "tài liệu"
-  },
-  {
-   "w": "donate",
-   "vi": "quyên góp"
-  },
-  {
-   "w": "draft",
-   "vi": "bản nháp"
-  },
-  {
-   "w": "due",
-   "vi": "đến hạn"
-  },
-  {
-   "w": "duty",
-   "vi": "nhiệm vụ"
-  },
-  {
-   "w": "earn",
-   "vi": "kiếm được"
-  },
-  {
-   "w": "effective",
-   "vi": "có hiệu lực, hiệu quả"
-  },
-  {
-   "w": "efficient",
-   "vi": "hiệu quả, năng suất"
-  },
-  {
-   "w": "eligible",
-   "vi": "đủ điều kiện"
-  },
-  {
-   "w": "employee",
-   "vi": "nhân viên"
-  },
-  {
-   "w": "employer",
-   "vi": "chủ lao động"
-  },
-  {
-   "w": "enclose",
-   "vi": "gửi kèm"
-  },
-  {
-   "w": "encourage",
-   "vi": "khuyến khích"
-  },
-  {
-   "w": "enroll",
-   "vi": "đăng ký học"
-  },
-  {
-   "w": "ensure",
-   "vi": "đảm bảo"
-  },
-  {
-   "w": "entrance",
-   "vi": "lối vào"
-  },
-  {
-   "w": "equipment",
-   "vi": "thiết bị"
-  },
-  {
-   "w": "estimate",
-   "vi": "ước tính, báo giá"
-  },
-  {
-   "w": "event",
-   "vi": "sự kiện"
-  },
-  {
-   "w": "exhibit",
-   "vi": "cuộc triển lãm"
-  },
-  {
-   "w": "exhibition",
-   "vi": "triển lãm"
-  },
-  {
-   "w": "expand",
-   "vi": "mở rộng"
-  },
-  {
-   "w": "expect",
-   "vi": "mong đợi"
-  },
-  {
-   "w": "expense",
-   "vi": "chi phí"
-  },
-  {
-   "w": "experience",
-   "vi": "kinh nghiệm"
-  },
-  {
-   "w": "expire",
-   "vi": "hết hạn"
-  },
-  {
-   "w": "extend",
-   "vi": "kéo dài, gia hạn"
-  },
-  {
-   "w": "extension",
-   "vi": "số máy lẻ; sự gia hạn"
-  },
-  {
-   "w": "facility",
-   "vi": "cơ sở vật chất"
-  },
-  {
-   "w": "fare",
-   "vi": "giá vé"
-  },
-  {
-   "w": "feature",
-   "vi": "tính năng; có đặc điểm"
-  },
-  {
-   "w": "fee",
-   "vi": "phí"
-  },
-  {
-   "w": "feedback",
-   "vi": "ý kiến phản hồi"
-  },
-  {
-   "w": "figure",
-   "vi": "con số"
-  },
-  {
-   "w": "file",
-   "vi": "hồ sơ; nộp"
-  },
-  {
-   "w": "finance",
-   "vi": "tài chính"
-  },
-  {
-   "w": "flight",
-   "vi": "chuyến bay"
-  },
-  {
-   "w": "floor",
-   "vi": "sàn, tầng"
-  },
-  {
-   "w": "following",
-   "vi": "sau đây"
-  },
-  {
-   "w": "form",
-   "vi": "mẫu đơn"
-  },
-  {
-   "w": "forward",
-   "vi": "chuyển tiếp"
-  },
-  {
-   "w": "founder",
-   "vi": "người sáng lập"
-  },
-  {
-   "w": "free",
-   "vi": "miễn phí; rảnh, trống"
-  },
-  {
-   "w": "freight",
-   "vi": "hàng hóa vận chuyển"
-  },
-  {
-   "w": "fund",
-   "vi": "quỹ"
-  },
-  {
-   "w": "furniture",
-   "vi": "đồ nội thất"
-  },
-  {
-   "w": "gate",
-   "vi": "cổng"
-  },
-  {
-   "w": "goods",
-   "vi": "hàng hóa"
-  },
-  {
-   "w": "grand opening",
-   "vi": "khai trương"
-  },
-  {
-   "w": "guest",
-   "vi": "khách"
-  },
-  {
-   "w": "guide",
-   "vi": "hướng dẫn viên; sách hướng dẫn"
-  },
-  {
-   "w": "handle",
-   "vi": "xử lý, đảm nhận"
-  },
-  {
-   "w": "handout",
-   "vi": "tài liệu phát tay"
-  },
-  {
-   "w": "headquarters",
-   "vi": "trụ sở chính"
-  },
-  {
-   "w": "hire",
-   "vi": "thuê, tuyển"
-  },
-  {
-   "w": "host",
-   "vi": "tổ chức; chủ nhà"
-  },
-  {
-   "w": "improve",
-   "vi": "cải thiện"
-  },
-  {
-   "w": "include",
-   "vi": "bao gồm"
-  },
-  {
-   "w": "increase",
-   "vi": "tăng"
-  },
-  {
-   "w": "inexpensive",
-   "vi": "rẻ"
-  },
-  {
-   "w": "inform",
-   "vi": "thông báo"
-  },
-  {
-   "w": "information",
-   "vi": "thông tin"
-  },
-  {
-   "w": "inquire",
-   "vi": "hỏi thông tin"
-  },
-  {
-   "w": "inquiry",
-   "vi": "câu hỏi, yêu cầu thông tin"
-  },
-  {
-   "w": "inspect",
-   "vi": "kiểm tra"
-  },
-  {
-   "w": "inspection",
-   "vi": "sự kiểm tra"
-  },
-  {
-   "w": "install",
-   "vi": "lắp đặt"
-  },
-  {
-   "w": "instead",
-   "vi": "thay vào đó"
-  },
-  {
-   "w": "instruction",
-   "vi": "hướng dẫn"
-  },
-  {
-   "w": "insurance",
-   "vi": "bảo hiểm"
-  },
-  {
-   "w": "interview",
-   "vi": "phỏng vấn"
-  },
-  {
-   "w": "introduce",
-   "vi": "giới thiệu"
-  },
-  {
-   "w": "inventory",
-   "vi": "hàng tồn kho"
-  },
-  {
-   "w": "invitation",
-   "vi": "lời mời"
-  },
-  {
-   "w": "invoice",
-   "vi": "hóa đơn"
-  },
-  {
-   "w": "issue",
-   "vi": "vấn đề; số (báo); phát hành"
-  },
-  {
-   "w": "item",
-   "vi": "món hàng"
-  },
-  {
-   "w": "itinerary",
-   "vi": "lịch trình"
-  },
-  {
-   "w": "journal",
-   "vi": "tạp chí"
-  },
-  {
-   "w": "landscape",
-   "vi": "phong cảnh"
-  },
-  {
-   "w": "launch",
-   "vi": "ra mắt"
-  },
-  {
-   "w": "lead",
-   "vi": "dẫn dắt"
-  },
-  {
-   "w": "lease",
-   "vi": "hợp đồng thuê"
-  },
-  {
-   "w": "leave",
-   "vi": "nghỉ phép; rời đi"
-  },
-  {
-   "w": "lecture",
-   "vi": "bài giảng"
-  },
-  {
-   "w": "lobby",
-   "vi": "sảnh"
-  },
-  {
-   "w": "local",
-   "vi": "địa phương"
-  },
-  {
-   "w": "location",
-   "vi": "địa điểm"
-  },
-  {
-   "w": "luggage",
-   "vi": "hành lý"
-  },
-  {
-   "w": "maintain",
-   "vi": "duy trì, bảo trì"
-  },
-  {
-   "w": "maintenance",
-   "vi": "bảo trì"
-  },
-  {
-   "w": "manage",
-   "vi": "quản lý"
-  },
-  {
-   "w": "manager",
-   "vi": "quản lý"
-  },
-  {
-   "w": "manufacture",
-   "vi": "sản xuất"
-  },
-  {
-   "w": "manufacturer",
-   "vi": "nhà sản xuất"
-  },
-  {
-   "w": "material",
-   "vi": "tài liệu, vật liệu"
-  },
-  {
-   "w": "measure",
-   "vi": "đo lường; biện pháp"
-  },
-  {
-   "w": "merchandise",
-   "vi": "hàng hóa"
-  },
-  {
-   "w": "merger",
-   "vi": "sáp nhập"
-  },
-  {
-   "w": "method",
-   "vi": "phương pháp"
-  },
-  {
-   "w": "minutes",
-   "vi": "biên bản họp; phút"
-  },
-  {
-   "w": "negotiate",
-   "vi": "đàm phán"
-  },
-  {
-   "w": "notice",
-   "vi": "thông báo; để ý"
-  },
-  {
-   "w": "notify",
-   "vi": "thông báo"
-  },
-  {
-   "w": "offer",
-   "vi": "đề nghị, cung cấp"
-  },
-  {
-   "w": "office",
-   "vi": "văn phòng"
-  },
-  {
-   "w": "opening",
-   "vi": "vị trí trống; khai trương"
-  },
-  {
-   "w": "operate",
-   "vi": "vận hành"
-  },
-  {
-   "w": "order",
-   "vi": "đơn hàng; đặt hàng"
-  },
-  {
-   "w": "organize",
-   "vi": "tổ chức"
-  },
-  {
-   "w": "outstanding",
-   "vi": "xuất sắc; chưa thanh toán"
-  },
-  {
-   "w": "overtime",
-   "vi": "làm thêm giờ"
-  },
-  {
-   "w": "owner",
-   "vi": "chủ sở hữu"
-  },
-  {
-   "w": "package",
-   "vi": "gói hàng"
-  },
-  {
-   "w": "participant",
-   "vi": "người tham gia"
-  },
-  {
-   "w": "participate",
-   "vi": "tham gia"
-  },
-  {
-   "w": "patience",
-   "vi": "sự kiên nhẫn"
-  },
-  {
-   "w": "payment",
-   "vi": "thanh toán"
-  },
-  {
-   "w": "performance",
-   "vi": "hiệu suất; buổi biểu diễn"
-  },
-  {
-   "w": "permit",
-   "vi": "giấy phép; cho phép"
-  },
-  {
-   "w": "personnel",
-   "vi": "nhân sự"
-  },
-  {
-   "w": "position",
-   "vi": "vị trí công việc"
-  },
-  {
-   "w": "postpone",
-   "vi": "hoãn lại"
-  },
-  {
-   "w": "prefer",
-   "vi": "thích hơn"
-  },
-  {
-   "w": "preparation",
-   "vi": "sự chuẩn bị"
-  },
-  {
-   "w": "prepare",
-   "vi": "chuẩn bị"
-  },
-  {
-   "w": "presentation",
-   "vi": "bài thuyết trình"
-  },
-  {
-   "w": "previous",
-   "vi": "trước đó"
-  },
-  {
-   "w": "procedure",
-   "vi": "thủ tục"
-  },
-  {
-   "w": "process",
-   "vi": "quy trình; xử lý"
-  },
-  {
-   "w": "produce",
-   "vi": "sản xuất; nông sản"
-  },
-  {
-   "w": "product",
-   "vi": "sản phẩm"
-  },
-  {
-   "w": "productivity",
-   "vi": "năng suất"
-  },
-  {
-   "w": "professional",
-   "vi": "chuyên nghiệp"
-  },
-  {
-   "w": "profit",
-   "vi": "lợi nhuận"
-  },
-  {
-   "w": "promote",
-   "vi": "thăng chức; quảng bá"
-  },
-  {
-   "w": "promotion",
-   "vi": "thăng chức; khuyến mãi"
-  },
-  {
-   "w": "property",
-   "vi": "bất động sản, tài sản"
-  },
-  {
-   "w": "proposal",
-   "vi": "đề xuất"
-  },
-  {
-   "w": "provide",
-   "vi": "cung cấp"
-  },
-  {
-   "w": "purchase",
-   "vi": "mua; món đã mua"
-  },
-  {
-   "w": "purpose",
-   "vi": "mục đích"
-  },
-  {
-   "w": "qualified",
-   "vi": "đủ năng lực"
-  },
-  {
-   "w": "quarter",
-   "vi": "quý"
-  },
-  {
-   "w": "quote",
-   "vi": "báo giá"
-  },
-  {
-   "w": "receipt",
-   "vi": "biên lai"
-  },
-  {
-   "w": "receive",
-   "vi": "nhận"
-  },
-  {
-   "w": "reception",
-   "vi": "quầy lễ tân; tiệc chiêu đãi"
-  },
-  {
-   "w": "recommend",
-   "vi": "giới thiệu, khuyên"
-  },
-  {
-   "w": "record",
-   "vi": "hồ sơ; ghi lại"
-  },
-  {
-   "w": "recruit",
-   "vi": "tuyển dụng"
-  },
-  {
-   "w": "reduce",
-   "vi": "giảm"
-  },
-  {
-   "w": "refer",
-   "vi": "giới thiệu; tham khảo"
-  },
-  {
-   "w": "refund",
-   "vi": "hoàn tiền"
-  },
-  {
-   "w": "register",
-   "vi": "đăng ký"
-  },
-  {
-   "w": "registration",
-   "vi": "sự đăng ký"
-  },
-  {
-   "w": "regular",
-   "vi": "thường xuyên"
-  },
-  {
-   "w": "reimburse",
-   "vi": "hoàn trả tiền"
-  },
-  {
-   "w": "release",
-   "vi": "phát hành"
-  },
-  {
-   "w": "relocate",
-   "vi": "chuyển địa điểm"
-  },
-  {
-   "w": "remind",
-   "vi": "nhắc nhở"
-  },
-  {
-   "w": "reminder",
-   "vi": "lời nhắc"
-  },
-  {
-   "w": "renovate",
-   "vi": "cải tạo, sửa sang"
-  },
-  {
-   "w": "renovation",
-   "vi": "việc cải tạo"
-  },
-  {
-   "w": "rent",
-   "vi": "thuê; tiền thuê"
-  },
-  {
-   "w": "repair",
-   "vi": "sửa chữa"
-  },
-  {
-   "w": "replace",
-   "vi": "thay thế"
-  },
-  {
-   "w": "replacement",
-   "vi": "đồ thay thế; người thay"
-  },
-  {
-   "w": "report",
-   "vi": "báo cáo"
-  },
-  {
-   "w": "represent",
-   "vi": "đại diện"
-  },
-  {
-   "w": "representative",
-   "vi": "người đại diện"
-  },
-  {
-   "w": "request",
-   "vi": "yêu cầu"
-  },
-  {
-   "w": "require",
-   "vi": "yêu cầu, đòi hỏi"
-  },
-  {
-   "w": "requirement",
-   "vi": "điều kiện bắt buộc"
-  },
-  {
-   "w": "reservation",
-   "vi": "sự đặt chỗ"
-  },
-  {
-   "w": "reserve",
-   "vi": "đặt trước"
-  },
-  {
-   "w": "resident",
-   "vi": "cư dân"
-  },
-  {
-   "w": "respond",
-   "vi": "trả lời"
-  },
-  {
-   "w": "response",
-   "vi": "câu trả lời"
-  },
-  {
-   "w": "responsible",
-   "vi": "chịu trách nhiệm"
-  },
-  {
-   "w": "result",
-   "vi": "kết quả"
-  },
-  {
-   "w": "retail",
-   "vi": "bán lẻ"
-  },
-  {
-   "w": "retire",
-   "vi": "nghỉ hưu"
-  },
-  {
-   "w": "revenue",
-   "vi": "doanh thu"
-  },
-  {
-   "w": "review",
-   "vi": "xem lại, đánh giá"
-  },
-  {
-   "w": "revise",
-   "vi": "chỉnh sửa"
-  },
-  {
-   "w": "rush",
-   "vi": "gấp, khẩn"
-  },
-  {
-   "w": "salary",
-   "vi": "lương"
-  },
-  {
-   "w": "sale",
-   "vi": "đợt giảm giá; việc bán"
-  },
-  {
-   "w": "schedule",
-   "vi": "lịch trình; lên lịch"
-  },
-  {
-   "w": "seat",
-   "vi": "chỗ ngồi"
-  },
-  {
-   "w": "secure",
-   "vi": "bảo đảm, an toàn"
-  },
-  {
-   "w": "session",
-   "vi": "buổi, phiên"
-  },
-  {
-   "w": "shift",
-   "vi": "ca làm"
-  },
-  {
-   "w": "shipment",
-   "vi": "lô hàng"
-  },
-  {
-   "w": "shipping",
-   "vi": "vận chuyển"
-  },
-  {
-   "w": "shortage",
-   "vi": "sự thiếu hụt"
-  },
-  {
-   "w": "sign",
-   "vi": "ký; biển báo"
-  },
-  {
-   "w": "signature",
-   "vi": "chữ ký"
-  },
-  {
-   "w": "sold out",
-   "vi": "bán hết"
-  },
-  {
-   "w": "specific",
-   "vi": "cụ thể"
-  },
-  {
-   "w": "staff",
-   "vi": "nhân viên"
-  },
-  {
-   "w": "stock",
-   "vi": "hàng trong kho"
-  },
-  {
-   "w": "storage",
-   "vi": "kho chứa"
-  },
-  {
-   "w": "submit",
-   "vi": "nộp"
-  },
-  {
-   "w": "subscription",
-   "vi": "sự đăng ký dài hạn"
-  },
-  {
-   "w": "suggest",
-   "vi": "gợi ý"
-  },
-  {
-   "w": "supervisor",
-   "vi": "người giám sát"
-  },
-  {
-   "w": "supplier",
-   "vi": "nhà cung cấp"
-  },
-  {
-   "w": "supply",
-   "vi": "nguồn cung, văn phòng phẩm"
-  },
-  {
-   "w": "survey",
-   "vi": "khảo sát"
-  },
-  {
-   "w": "technician",
-   "vi": "kỹ thuật viên"
-  },
-  {
-   "w": "temporary",
-   "vi": "tạm thời"
-  },
-  {
-   "w": "tenant",
-   "vi": "người thuê nhà"
-  },
-  {
-   "w": "terminal",
-   "vi": "nhà ga"
-  },
-  {
-   "w": "training",
-   "vi": "đào tạo"
-  },
-  {
-   "w": "transfer",
-   "vi": "chuyển"
-  },
-  {
-   "w": "transportation",
-   "vi": "phương tiện đi lại"
-  },
-  {
-   "w": "upcoming",
-   "vi": "sắp tới"
-  },
-  {
-   "w": "update",
-   "vi": "cập nhật"
-  },
-  {
-   "w": "urgent",
-   "vi": "khẩn cấp"
-  },
-  {
-   "w": "vacation",
-   "vi": "kỳ nghỉ"
-  },
-  {
-   "w": "vacancy",
-   "vi": "chỗ trống"
-  },
-  {
-   "w": "valid",
-   "vi": "có hiệu lực"
-  },
-  {
-   "w": "vendor",
-   "vi": "người bán hàng"
-  },
-  {
-   "w": "venue",
-   "vi": "địa điểm tổ chức"
-  },
-  {
-   "w": "volunteer",
-   "vi": "tình nguyện viên"
-  },
-  {
-   "w": "voucher",
-   "vi": "phiếu quà tặng"
-  },
-  {
-   "w": "warehouse",
-   "vi": "nhà kho"
-  },
-  {
-   "w": "warranty",
-   "vi": "bảo hành"
-  },
-  {
-   "w": "workshop",
-   "vi": "hội thảo"
-  }
+  {"w": "accept", "vi": "chấp nhận", "say": "ậc-xép", "ex": "accept an offer"},
+  {"w": "access", "vi": "truy cập, lối vào", "say": "ác-xét", "ex": "access the website"},
+  {"w": "accommodate", "vi": "chứa được, đáp ứng", "say": "ơ-có-mơ-đây-t", "ex": "accommodate 50 guests"},
+  {"w": "accompany", "vi": "đi cùng", "say": "ơ-cấm-pơ-ni", "ex": "accompany the visitors"},
+  {"w": "according to", "vi": "theo như", "say": "ơ-co-đing tu", "ex": "according to the report"},
+  {"w": "account", "vi": "tài khoản", "say": "ơ-cao-n-t", "ex": "open an account"},
+  {"w": "accountant", "vi": "kế toán viên", "say": "ơ-cao-n-tần-t", "ex": "hire an accountant"},
+  {"w": "accounting", "vi": "phòng kế toán", "say": "ơ-cao-n-ting", "ex": "accounting department"},
+  {"w": "accurate", "vi": "chính xác", "say": "ác-kiu-rịt", "ex": "accurate information"},
+  {"w": "achieve", "vi": "đạt được", "say": "ơ-chi-v", "ex": "achieve a goal"},
+  {"w": "additional", "vi": "thêm, bổ sung", "say": "ơ-đí-sơ-nồ", "ex": "additional fee"},
+  {"w": "address", "vi": "địa chỉ; giải quyết", "say": "ơ-đrét-x", "ex": "address the problem"},
+  {"w": "adjacent", "vi": "sát bên, kế bên", "say": "ơ-giây-xần-t", "ex": "adjacent to the lobby"},
+  {"w": "adjust", "vi": "điều chỉnh", "say": "ơ-giắt-xt", "ex": "adjust the schedule"},
+  {"w": "admission", "vi": "vé vào cửa, sự nhận vào", "say": "ợt-mí-sần", "ex": "admission fee"},
+  {"w": "advance", "vi": "trước (in advance = trước)", "say": "ợt-ven-x", "ex": "in advance"},
+  {"w": "advertise", "vi": "quảng cáo", "say": "ét-vơ-tai-z", "ex": "advertise a job"},
+  {"w": "advertisement", "vi": "bài quảng cáo", "say": "ợt-vơ-tít-x-mần-t", "ex": "newspaper advertisement"},
+  {"w": "affordable", "vi": "giá phải chăng", "say": "ơ-pho-đơ-bồ", "ex": "affordable price"},
+  {"w": "agenda", "vi": "chương trình họp", "say": "ơ-gien-đơ", "ex": "meeting agenda"},
+  {"w": "agreement", "vi": "thỏa thuận, hợp đồng", "say": "ơ-gri-mần-t", "ex": "sign an agreement"},
+  {"w": "airline", "vi": "hãng bay", "say": "e-lai-n", "ex": "airline ticket"},
+  {"w": "annual", "vi": "hằng năm", "say": "é-niu-ồ", "ex": "annual meeting"},
+  {"w": "announce", "vi": "thông báo", "say": "ơ-nao-n-x", "ex": "announce the winner"},
+  {"w": "announcement", "vi": "lời thông báo", "say": "ơ-nao-n-x-mần-t", "ex": "make an announcement"},
+  {"w": "anticipate", "vi": "dự đoán, mong đợi", "say": "en-tí-xi-pây-t", "ex": "anticipate a delay"},
+  {"w": "apologize", "vi": "xin lỗi", "say": "ơ-pó-lơ-giai-z", "ex": "apologize for the delay"},
+  {"w": "applicant", "vi": "người nộp đơn", "say": "é-pli-cần-t", "ex": "job applicant"},
+  {"w": "application", "vi": "đơn xin, ứng dụng", "say": "ép-pli-kây-sần", "ex": "application form"},
+  {"w": "apply", "vi": "nộp đơn, áp dụng", "say": "ơ-plai", "ex": "apply for a position"},
+  {"w": "appointment", "vi": "cuộc hẹn", "say": "ơ-point-mần-t", "ex": "make an appointment"},
+  {"w": "appreciate", "vi": "cảm kích, đánh giá cao", "say": "ơ-pri-si-ây-t", "ex": "appreciate your help"},
+  {"w": "approve", "vi": "phê duyệt", "say": "ơ-pru-v", "ex": "approve the budget"},
+  {"w": "approximately", "vi": "khoảng chừng", "say": "ơ-próc-xi-mợt-li", "ex": "approximately 20 minutes"},
+  {"w": "arrange", "vi": "sắp xếp", "say": "ơ-rên-ch", "ex": "arrange a meeting"},
+  {"w": "arrival", "vi": "sự đến nơi", "say": "ơ-rai-vồ", "ex": "arrival time"},
+  {"w": "assemble", "vi": "lắp ráp, tập hợp", "say": "ơ-xem-bồ", "ex": "assemble the furniture"},
+  {"w": "assign", "vi": "giao (việc)", "say": "ơ-xai-n", "ex": "assign a task"},
+  {"w": "assignment", "vi": "nhiệm vụ được giao", "say": "ơ-xai-n-mần-t", "ex": "new assignment"},
+  {"w": "assist", "vi": "hỗ trợ", "say": "ơ-xít-xt", "ex": "assist customers"},
+  {"w": "assistant", "vi": "trợ lý", "say": "ơ-xít-xtần-t", "ex": "administrative assistant"},
+  {"w": "attach", "vi": "đính kèm", "say": "ơ-tét-ch", "ex": "attach a file"},
+  {"w": "attend", "vi": "tham dự", "say": "ơ-ten-đ", "ex": "attend a meeting"},
+  {"w": "attendance", "vi": "sự tham dự", "say": "ơ-ten-đần-x", "ex": "attendance is required"},
+  {"w": "attention", "vi": "sự chú ý", "say": "ơ-ten-sần", "ex": "pay attention to"},
+  {"w": "audience", "vi": "khán giả", "say": "o-đi-ần-x", "ex": "a large audience"},
+  {"w": "authorize", "vi": "cho phép, ủy quyền", "say": "ó-thơ-rai-z", "ex": "authorize a payment"},
+  {"w": "available", "vi": "có sẵn, rảnh", "say": "ơ-vây-lơ-bồ", "ex": "available seats"},
+  {"w": "award", "vi": "giải thưởng", "say": "ơ-uo-đ", "ex": "win an award"},
+  {"w": "aware", "vi": "biết, nhận thức", "say": "ơ-que", "ex": "be aware of"},
+  {"w": "background", "vi": "kinh nghiệm, lý lịch", "say": "béc-grao-n-đ", "ex": "background check"},
+  {"w": "badge", "vi": "thẻ đeo", "say": "bét-ch", "ex": "ID badge"},
+  {"w": "balance", "vi": "số dư", "say": "ba-lần-x", "ex": "account balance"},
+  {"w": "banquet", "vi": "tiệc lớn", "say": "beng-quít", "ex": "awards banquet"},
+  {"w": "benefit", "vi": "lợi ích, phúc lợi", "say": "be-nơ-phít", "ex": "employee benefits"},
+  {"w": "bill", "vi": "hóa đơn", "say": "biu", "ex": "pay the bill"},
+  {"w": "board", "vi": "ban giám đốc; lên (xe, tàu)", "say": "bo-đ", "ex": "board of directors"},
+  {"w": "book", "vi": "đặt chỗ; cuốn sách", "say": "búc", "ex": "book a room"},
+  {"w": "booth", "vi": "gian hàng", "say": "bu-th", "ex": "information booth"},
+  {"w": "branch", "vi": "chi nhánh", "say": "bren-ch", "ex": "branch office"},
+  {"w": "brochure", "vi": "tờ quảng cáo gấp", "say": "brâu-sua", "ex": "travel brochure"},
+  {"w": "budget", "vi": "ngân sách", "say": "bắt-chịt", "ex": "budget report"},
+  {"w": "cabinet", "vi": "tủ", "say": "ké-bi-nịt", "ex": "file cabinet"},
+  {"w": "cancel", "vi": "hủy", "say": "ken-xồ", "ex": "cancel an order"},
+  {"w": "candidate", "vi": "ứng viên", "say": "ken-đi-đây-t", "ex": "qualified candidate"},
+  {"w": "capacity", "vi": "sức chứa", "say": "cơ-pé-xi-ti", "ex": "seating capacity"},
+  {"w": "cashier", "vi": "thu ngân", "say": "ke-sia", "ex": "pay the cashier"},
+  {"w": "catering", "vi": "dịch vụ suất ăn", "say": "kây-tơ-ring", "ex": "catering service"},
+  {"w": "ceremony", "vi": "buổi lễ", "say": "xe-rơ-mâu-ni", "ex": "opening ceremony"},
+  {"w": "certificate", "vi": "chứng chỉ", "say": "xơ-tí-phi-cợt", "ex": "gift certificate"},
+  {"w": "charge", "vi": "tính phí; phụ trách", "say": "cha-ch", "ex": "free of charge"},
+  {"w": "checkout", "vi": "thanh toán, trả phòng", "say": "chéc-ao-t", "ex": "checkout time"},
+  {"w": "client", "vi": "khách hàng", "say": "clai-ần-t", "ex": "meet a client"},
+  {"w": "colleague", "vi": "đồng nghiệp", "say": "có-li-g", "ex": "a new colleague"},
+  {"w": "commute", "vi": "đi làm hằng ngày", "say": "cờ-miu-t", "ex": "daily commute"},
+  {"w": "commuter", "vi": "người đi làm xa", "say": "cờ-miu-tơ", "ex": "commuter train"},
+  {"w": "company", "vi": "công ty", "say": "cấm-pơ-ni", "ex": "company policy"},
+  {"w": "complaint", "vi": "lời phàn nàn", "say": "cầm-plên-t", "ex": "customer complaint"},
+  {"w": "complete", "vi": "hoàn thành; đầy đủ", "say": "cầm-pli-t", "ex": "complete the form"},
+  {"w": "complimentary", "vi": "miễn phí", "say": "com-pli-men-tơ-ri", "ex": "complimentary breakfast"},
+  {"w": "comply", "vi": "tuân thủ", "say": "cầm-plai", "ex": "comply with the rules"},
+  {"w": "conduct", "vi": "tiến hành", "say": "cần-đắc-t", "ex": "conduct a survey"},
+  {"w": "conference", "vi": "hội nghị", "say": "con-phơ-rần-x", "ex": "conference room"},
+  {"w": "confirm", "vi": "xác nhận", "say": "cần-phơm", "ex": "confirm a reservation"},
+  {"w": "confirmation", "vi": "sự xác nhận", "say": "con-phơ-mây-sần", "ex": "confirmation number"},
+  {"w": "construction", "vi": "việc xây dựng", "say": "cần-xtrắc-sần", "ex": "construction site"},
+  {"w": "consult", "vi": "tham khảo ý kiến", "say": "cần-xâu-t", "ex": "consult a doctor"},
+  {"w": "contact", "vi": "liên hệ", "say": "con-téc-t", "ex": "contact us"},
+  {"w": "contract", "vi": "hợp đồng", "say": "con-trác-t", "ex": "sign a contract"},
+  {"w": "contractor", "vi": "nhà thầu", "say": "con-trác-tơ", "ex": "hire a contractor"},
+  {"w": "convenient", "vi": "tiện lợi", "say": "cần-vi-ni-ần-t", "ex": "convenient location"},
+  {"w": "coordinator", "vi": "người điều phối", "say": "câu-o-đi-nây-tơ", "ex": "event coordinator"},
+  {"w": "copy", "vi": "bản sao", "say": "có-pi", "ex": "make a copy"},
+  {"w": "corporate", "vi": "thuộc công ty", "say": "co-pơ-rợt", "ex": "corporate event"},
+  {"w": "cost", "vi": "chi phí", "say": "cót-xt", "ex": "shipping cost"},
+  {"w": "coupon", "vi": "phiếu giảm giá", "say": "cu-pon", "ex": "discount coupon"},
+  {"w": "cover", "vi": "chi trả; đảm nhận; che", "say": "cấ-vơ", "ex": "cover the cost"},
+  {"w": "customer", "vi": "khách hàng", "say": "cấc-xtờ-mơ", "ex": "customer service"},
+  {"w": "damage", "vi": "hư hỏng", "say": "đe-mịch", "ex": "damage to the box"},
+  {"w": "damaged", "vi": "bị hỏng", "say": "đe-mịch-đ", "ex": "damaged item"},
+  {"w": "deadline", "vi": "hạn chót", "say": "đét-lai-n", "ex": "meet the deadline"},
+  {"w": "decision", "vi": "quyết định", "say": "đi-xí-giần", "ex": "make a decision"},
+  {"w": "decline", "vi": "từ chối; giảm", "say": "đi-clai-n", "ex": "decline an offer"},
+  {"w": "delay", "vi": "trì hoãn, sự chậm trễ", "say": "đi-lây", "ex": "flight delay"},
+  {"w": "deliver", "vi": "giao hàng", "say": "đi-lí-vơ", "ex": "deliver a package"},
+  {"w": "delivery", "vi": "việc giao hàng", "say": "đi-lí-vơ-ri", "ex": "free delivery"},
+  {"w": "demonstrate", "vi": "trình bày, minh họa", "say": "đe-mần-xtrây-t", "ex": "demonstrate a product"},
+  {"w": "department", "vi": "phòng ban", "say": "đi-pa-t-mần-t", "ex": "sales department"},
+  {"w": "depart", "vi": "khởi hành", "say": "đi-pa-t", "ex": "depart at 9"},
+  {"w": "departure", "vi": "sự khởi hành", "say": "đi-pa-chơ", "ex": "departure gate"},
+  {"w": "deposit", "vi": "tiền đặt cọc", "say": "đi-pó-zịt", "ex": "security deposit"},
+  {"w": "describe", "vi": "mô tả", "say": "đi-xcrai-b", "ex": "describe the problem"},
+  {"w": "design", "vi": "thiết kế", "say": "đi-zai-n", "ex": "design a website"},
+  {"w": "destination", "vi": "điểm đến", "say": "đét-xti-nây-sần", "ex": "travel destination"},
+  {"w": "detail", "vi": "chi tiết", "say": "đi-tây-l", "ex": "more details"},
+  {"w": "develop", "vi": "phát triển", "say": "đi-ve-lợp", "ex": "develop a product"},
+  {"w": "direct", "vi": "trực tiếp; chỉ đường", "say": "đơ-réc-t", "ex": "direct questions to"},
+  {"w": "director", "vi": "giám đốc", "say": "đơ-réc-tơ", "ex": "marketing director"},
+  {"w": "discount", "vi": "giảm giá", "say": "đít-xcao-n-t", "ex": "10 percent discount"},
+  {"w": "display", "vi": "trưng bày", "say": "đít-xplây", "ex": "on display"},
+  {"w": "distribute", "vi": "phân phát", "say": "đi-xtrí-biu-t", "ex": "distribute handouts"},
+  {"w": "document", "vi": "tài liệu", "say": "đó-kiu-mần-t", "ex": "sign the document"},
+  {"w": "donate", "vi": "quyên góp", "say": "đâu-nây-t", "ex": "donate money"},
+  {"w": "draft", "vi": "bản nháp", "say": "đráp-t", "ex": "first draft"},
+  {"w": "due", "vi": "đến hạn", "say": "điu", "ex": "due date"},
+  {"w": "duty", "vi": "nhiệm vụ", "say": "điu-ti", "ex": "on duty"},
+  {"w": "earn", "vi": "kiếm được", "say": "ơn", "ex": "earn money"},
+  {"w": "effective", "vi": "có hiệu lực, hiệu quả", "say": "i-phéc-típ", "ex": "effective immediately"},
+  {"w": "efficient", "vi": "hiệu quả, năng suất", "say": "i-phí-sần-t", "ex": "efficient service"},
+  {"w": "eligible", "vi": "đủ điều kiện", "say": "é-li-giơ-bồ", "ex": "eligible for a discount"},
+  {"w": "employee", "vi": "nhân viên", "say": "em-ploi-i", "ex": "new employee"},
+  {"w": "employer", "vi": "chủ lao động", "say": "em-ploi-ơ", "ex": "a large employer"},
+  {"w": "enclose", "vi": "gửi kèm", "say": "in-clâu-z", "ex": "enclosed is a copy"},
+  {"w": "encourage", "vi": "khuyến khích", "say": "in-cơ-rịch", "ex": "encourage employees to"},
+  {"w": "enroll", "vi": "đăng ký học", "say": "in-râu-l", "ex": "enroll in a course"},
+  {"w": "ensure", "vi": "đảm bảo", "say": "in-sua", "ex": "ensure safety"},
+  {"w": "entrance", "vi": "lối vào", "say": "en-trần-x", "ex": "main entrance"},
+  {"w": "equipment", "vi": "thiết bị", "say": "i-quíp-mần-t", "ex": "office equipment"},
+  {"w": "estimate", "vi": "ước tính, báo giá", "say": "ét-xti-mợt", "ex": "cost estimate"},
+  {"w": "event", "vi": "sự kiện", "say": "i-ven-t", "ex": "company event"},
+  {"w": "exhibit", "vi": "cuộc triển lãm", "say": "ích-zí-bịt", "ex": "art exhibit"},
+  {"w": "exhibition", "vi": "triển lãm", "say": "éc-xi-bí-sần", "ex": "trade exhibition"},
+  {"w": "expand", "vi": "mở rộng", "say": "ích-xpen-đ", "ex": "expand the business"},
+  {"w": "expect", "vi": "mong đợi", "say": "ích-xpéc-t", "ex": "expect a delay"},
+  {"w": "expense", "vi": "chi phí", "say": "ích-xpen-x", "ex": "travel expenses"},
+  {"w": "experience", "vi": "kinh nghiệm", "say": "ích-xpia-ri-ần-x", "ex": "work experience"},
+  {"w": "expire", "vi": "hết hạn", "say": "ích-xpai-ơ", "ex": "expire next month"},
+  {"w": "extend", "vi": "kéo dài, gia hạn", "say": "ích-xten-đ", "ex": "extend the deadline"},
+  {"w": "extension", "vi": "số máy lẻ; sự gia hạn", "say": "ích-xten-sần", "ex": "phone extension"},
+  {"w": "facility", "vi": "cơ sở vật chất", "say": "phơ-xí-li-ti", "ex": "sports facility"},
+  {"w": "fare", "vi": "giá vé", "say": "phe", "ex": "bus fare"},
+  {"w": "feature", "vi": "tính năng; có đặc điểm", "say": "phi-chơ", "ex": "new feature"},
+  {"w": "fee", "vi": "phí", "say": "phi", "ex": "late fee"},
+  {"w": "feedback", "vi": "ý kiến phản hồi", "say": "phít-béc", "ex": "customer feedback"},
+  {"w": "figure", "vi": "con số", "say": "phí-giơ", "ex": "sales figures"},
+  {"w": "file", "vi": "hồ sơ; nộp", "say": "phai-l", "ex": "file a report"},
+  {"w": "finance", "vi": "tài chính", "say": "phai-nen-x", "ex": "finance department"},
+  {"w": "flight", "vi": "chuyến bay", "say": "phlai-t", "ex": "flight schedule"},
+  {"w": "floor", "vi": "sàn, tầng", "say": "phlo", "ex": "second floor"},
+  {"w": "following", "vi": "sau đây", "say": "phó-lâu-ing", "ex": "the following day"},
+  {"w": "form", "vi": "mẫu đơn", "say": "pho-m", "ex": "fill out a form"},
+  {"w": "forward", "vi": "chuyển tiếp", "say": "pho-uơ-đ", "ex": "forward an e-mail"},
+  {"w": "founder", "vi": "người sáng lập", "say": "phao-n-đơ", "ex": "company founder"},
+  {"w": "free", "vi": "miễn phí; rảnh, trống", "say": "phri", "ex": "free of charge"},
+  {"w": "freight", "vi": "hàng hóa vận chuyển", "say": "phrây-t", "ex": "freight elevator"},
+  {"w": "fund", "vi": "quỹ", "say": "phân-đ", "ex": "raise funds"},
+  {"w": "furniture", "vi": "đồ nội thất", "say": "phơ-ni-chơ", "ex": "office furniture"},
+  {"w": "gate", "vi": "cổng", "say": "ghây-t", "ex": "boarding gate"},
+  {"w": "goods", "vi": "hàng hóa", "say": "gút-z", "ex": "home goods"},
+  {"w": "grand opening", "vi": "khai trương", "say": "gren âu-pần-ning", "ex": "grand opening sale"},
+  {"w": "guest", "vi": "khách", "say": "ghét-xt", "ex": "hotel guest"},
+  {"w": "guide", "vi": "hướng dẫn viên; sách hướng dẫn", "say": "gai-đ", "ex": "tour guide"},
+  {"w": "handle", "vi": "xử lý, đảm nhận", "say": "hen-đồ", "ex": "handle complaints"},
+  {"w": "handout", "vi": "tài liệu phát tay", "say": "hen-đao-t", "ex": "meeting handout"},
+  {"w": "headquarters", "vi": "trụ sở chính", "say": "hét-quo-tơ-z", "ex": "company headquarters"},
+  {"w": "hire", "vi": "thuê, tuyển", "say": "hai-ơ", "ex": "hire new staff"},
+  {"w": "host", "vi": "tổ chức; chủ nhà", "say": "hâu-xt", "ex": "host an event"},
+  {"w": "improve", "vi": "cải thiện", "say": "im-pru-v", "ex": "improve service"},
+  {"w": "include", "vi": "bao gồm", "say": "in-clu-đ", "ex": "price includes tax"},
+  {"w": "increase", "vi": "tăng", "say": "in-cri-x", "ex": "increase sales"},
+  {"w": "inexpensive", "vi": "rẻ", "say": "in-ích-xpen-xíp", "ex": "inexpensive hotel"},
+  {"w": "inform", "vi": "thông báo", "say": "in-pho-m", "ex": "inform the staff"},
+  {"w": "information", "vi": "thông tin", "say": "in-phơ-mây-sần", "ex": "contact information"},
+  {"w": "inquire", "vi": "hỏi thông tin", "say": "in-quai-ơ", "ex": "inquire about prices"},
+  {"w": "inquiry", "vi": "câu hỏi, yêu cầu thông tin", "say": "in-quai-ơ-ri", "ex": "customer inquiry"},
+  {"w": "inspect", "vi": "kiểm tra", "say": "in-xpéc-t", "ex": "inspect the building"},
+  {"w": "inspection", "vi": "sự kiểm tra", "say": "in-xpéc-sần", "ex": "safety inspection"},
+  {"w": "install", "vi": "lắp đặt", "say": "in-xtôl", "ex": "install software"},
+  {"w": "instead", "vi": "thay vào đó", "say": "in-xtét", "ex": "instead of"},
+  {"w": "instruction", "vi": "hướng dẫn", "say": "in-xtrắc-sần", "ex": "follow the instructions"},
+  {"w": "insurance", "vi": "bảo hiểm", "say": "in-sua-rần-x", "ex": "health insurance"},
+  {"w": "interview", "vi": "phỏng vấn", "say": "in-tơ-viu", "ex": "job interview"},
+  {"w": "introduce", "vi": "giới thiệu", "say": "in-trờ-điu-x", "ex": "introduce a speaker"},
+  {"w": "inventory", "vi": "hàng tồn kho", "say": "in-vần-to-ri", "ex": "check inventory"},
+  {"w": "invitation", "vi": "lời mời", "say": "in-vi-tây-sần", "ex": "accept an invitation"},
+  {"w": "invoice", "vi": "hóa đơn", "say": "in-voi-x", "ex": "send an invoice"},
+  {"w": "issue", "vi": "vấn đề; số (báo); phát hành", "say": "í-siu", "ex": "discuss an issue"},
+  {"w": "item", "vi": "món hàng", "say": "ai-tầm", "ex": "sale item"},
+  {"w": "itinerary", "vi": "lịch trình", "say": "ai-tí-nơ-re-ri", "ex": "travel itinerary"},
+  {"w": "journal", "vi": "tạp chí", "say": "giơ-nồ", "ex": "trade journal"},
+  {"w": "landscape", "vi": "phong cảnh", "say": "lén-xkêp", "ex": "landscape design"},
+  {"w": "launch", "vi": "ra mắt", "say": "lôn-ch", "ex": "launch a product"},
+  {"w": "lead", "vi": "dẫn dắt", "say": "li-đ", "ex": "lead a workshop"},
+  {"w": "lease", "vi": "hợp đồng thuê", "say": "li-x", "ex": "sign a lease"},
+  {"w": "leave", "vi": "nghỉ phép; rời đi", "say": "li-v", "ex": "on leave"},
+  {"w": "lecture", "vi": "bài giảng", "say": "léc-chơ", "ex": "give a lecture"},
+  {"w": "lobby", "vi": "sảnh", "say": "ló-bi", "ex": "hotel lobby"},
+  {"w": "local", "vi": "địa phương", "say": "lâu-cồ", "ex": "local business"},
+  {"w": "location", "vi": "địa điểm", "say": "lâu-kây-sần", "ex": "new location"},
+  {"w": "luggage", "vi": "hành lý", "say": "lấ-ghịch", "ex": "carry luggage"},
+  {"w": "maintain", "vi": "duy trì, bảo trì", "say": "mên-tên", "ex": "maintain equipment"},
+  {"w": "maintenance", "vi": "bảo trì", "say": "mên-tơ-nần-x", "ex": "maintenance work"},
+  {"w": "manage", "vi": "quản lý", "say": "me-nịch", "ex": "manage a team"},
+  {"w": "manager", "vi": "quản lý", "say": "me-nị-giơ", "ex": "store manager"},
+  {"w": "manufacture", "vi": "sản xuất", "say": "me-niu-phéc-chơ", "ex": "manufacture products"},
+  {"w": "manufacturer", "vi": "nhà sản xuất", "say": "me-niu-phéc-chơ-rơ", "ex": "car manufacturer"},
+  {"w": "material", "vi": "tài liệu, vật liệu", "say": "mơ-tia-ri-ồ", "ex": "training materials"},
+  {"w": "measure", "vi": "đo lường; biện pháp", "say": "me-giơ", "ex": "safety measures"},
+  {"w": "merchandise", "vi": "hàng hóa", "say": "mơ-chần-đai-z", "ex": "new merchandise"},
+  {"w": "merger", "vi": "sáp nhập", "say": "mơ-giơ", "ex": "company merger"},
+  {"w": "method", "vi": "phương pháp", "say": "me-thợt", "ex": "payment method"},
+  {"w": "minutes", "vi": "biên bản họp; phút", "say": "mí-nịt-s", "ex": "meeting minutes"},
+  {"w": "negotiate", "vi": "đàm phán", "say": "ni-gâu-si-ây-t", "ex": "negotiate a contract"},
+  {"w": "notice", "vi": "thông báo; để ý", "say": "nâu-tịt", "ex": "notice board"},
+  {"w": "notify", "vi": "thông báo", "say": "nâu-ti-phai", "ex": "notify customers"},
+  {"w": "offer", "vi": "đề nghị, cung cấp", "say": "ó-phơ", "ex": "special offer"},
+  {"w": "office", "vi": "văn phòng", "say": "ó-phịt", "ex": "head office"},
+  {"w": "opening", "vi": "vị trí trống; khai trương", "say": "âu-pần-ning", "ex": "job opening"},
+  {"w": "operate", "vi": "vận hành", "say": "ó-pơ-rây-t", "ex": "operate a machine"},
+  {"w": "order", "vi": "đơn hàng; đặt hàng", "say": "o-đơ", "ex": "place an order"},
+  {"w": "organize", "vi": "tổ chức", "say": "o-gơ-nai-z", "ex": "organize an event"},
+  {"w": "outstanding", "vi": "xuất sắc; chưa thanh toán", "say": "ao-t-xten-đing", "ex": "outstanding balance"},
+  {"w": "overtime", "vi": "làm thêm giờ", "say": "âu-vơ-tai-m", "ex": "work overtime"},
+  {"w": "owner", "vi": "chủ sở hữu", "say": "âu-nơ", "ex": "store owner"},
+  {"w": "package", "vi": "gói hàng", "say": "pé-kịch", "ex": "send a package"},
+  {"w": "participant", "vi": "người tham gia", "say": "pa-tí-xi-pần-t", "ex": "workshop participants"},
+  {"w": "participate", "vi": "tham gia", "say": "pa-tí-xi-pây-t", "ex": "participate in"},
+  {"w": "patience", "vi": "sự kiên nhẫn", "say": "pây-sần-x", "ex": "thank you for your patience"},
+  {"w": "payment", "vi": "thanh toán", "say": "pây-mần-t", "ex": "make a payment"},
+  {"w": "performance", "vi": "hiệu suất; buổi biểu diễn", "say": "pơ-pho-mần-x", "ex": "job performance"},
+  {"w": "permit", "vi": "giấy phép; cho phép", "say": "pơ-mít", "ex": "parking permit"},
+  {"w": "personnel", "vi": "nhân sự", "say": "pơ-xơ-neo", "ex": "personnel department"},
+  {"w": "position", "vi": "vị trí công việc", "say": "pơ-zí-sần", "ex": "apply for a position"},
+  {"w": "postpone", "vi": "hoãn lại", "say": "pâu-xt-pâu-n", "ex": "postpone the meeting"},
+  {"w": "prefer", "vi": "thích hơn", "say": "pri-phơ", "ex": "prefer to"},
+  {"w": "preparation", "vi": "sự chuẩn bị", "say": "pre-pơ-rây-sần", "ex": "in preparation for"},
+  {"w": "prepare", "vi": "chuẩn bị", "say": "pri-pe", "ex": "prepare a report"},
+  {"w": "presentation", "vi": "bài thuyết trình", "say": "pre-zần-tây-sần", "ex": "give a presentation"},
+  {"w": "previous", "vi": "trước đó", "say": "pri-vi-ợt-x", "ex": "previous experience"},
+  {"w": "procedure", "vi": "thủ tục", "say": "prờ-xi-giơ", "ex": "safety procedure"},
+  {"w": "process", "vi": "quy trình; xử lý", "say": "pró-xét", "ex": "process an order"},
+  {"w": "produce", "vi": "sản xuất; nông sản", "say": "prờ-điu-x", "ex": "produce goods"},
+  {"w": "product", "vi": "sản phẩm", "say": "pró-đắc-t", "ex": "new product"},
+  {"w": "productivity", "vi": "năng suất", "say": "prâu-đắc-tí-vi-ti", "ex": "increase productivity"},
+  {"w": "professional", "vi": "chuyên nghiệp", "say": "prờ-phé-sơ-nồ", "ex": "professional service"},
+  {"w": "profit", "vi": "lợi nhuận", "say": "pró-phịt", "ex": "make a profit"},
+  {"w": "promote", "vi": "thăng chức; quảng bá", "say": "prờ-mâu-t", "ex": "be promoted to manager"},
+  {"w": "promotion", "vi": "thăng chức; khuyến mãi", "say": "prờ-mâu-sần", "ex": "get a promotion"},
+  {"w": "property", "vi": "bất động sản, tài sản", "say": "pró-pơ-ti", "ex": "rental property"},
+  {"w": "proposal", "vi": "đề xuất", "say": "prờ-pâu-zồ", "ex": "submit a proposal"},
+  {"w": "provide", "vi": "cung cấp", "say": "prờ-vai-đ", "ex": "provide service"},
+  {"w": "purchase", "vi": "mua; món đã mua", "say": "pơ-chợt", "ex": "make a purchase"},
+  {"w": "purpose", "vi": "mục đích", "say": "pơ-pợt", "ex": "the purpose of"},
+  {"w": "qualified", "vi": "đủ năng lực", "say": "quó-li-phai-đ", "ex": "qualified applicant"},
+  {"w": "quarter", "vi": "quý", "say": "quo-tơ", "ex": "second quarter"},
+  {"w": "quote", "vi": "báo giá", "say": "quâu-t", "ex": "price quote"},
+  {"w": "receipt", "vi": "biên lai", "say": "ri-xít", "ex": "keep the receipt"},
+  {"w": "receive", "vi": "nhận", "say": "ri-xi-v", "ex": "receive a package"},
+  {"w": "reception", "vi": "quầy lễ tân; tiệc chiêu đãi", "say": "ri-xép-sần", "ex": "reception desk"},
+  {"w": "recommend", "vi": "giới thiệu, khuyên", "say": "re-cờ-men-đ", "ex": "highly recommend"},
+  {"w": "record", "vi": "hồ sơ; ghi lại", "say": "ré-cợt", "ex": "sales record"},
+  {"w": "recruit", "vi": "tuyển dụng", "say": "ri-crut", "ex": "recruit staff"},
+  {"w": "reduce", "vi": "giảm", "say": "ri-điu-x", "ex": "reduce costs"},
+  {"w": "refer", "vi": "giới thiệu; tham khảo", "say": "ri-phơ", "ex": "refer to the manual"},
+  {"w": "refund", "vi": "hoàn tiền", "say": "ri-phân-đ", "ex": "full refund"},
+  {"w": "register", "vi": "đăng ký", "say": "ré-gít-xtơ", "ex": "register for a class"},
+  {"w": "registration", "vi": "sự đăng ký", "say": "re-gít-xtrây-sần", "ex": "registration fee"},
+  {"w": "regular", "vi": "thường xuyên", "say": "ré-giu-lơ", "ex": "regular customer"},
+  {"w": "reimburse", "vi": "hoàn trả tiền", "say": "ri-im-bơ-x", "ex": "reimburse expenses"},
+  {"w": "release", "vi": "phát hành", "say": "ri-li-x", "ex": "press release"},
+  {"w": "relocate", "vi": "chuyển địa điểm", "say": "ri-lâu-kây-t", "ex": "relocate the office"},
+  {"w": "remind", "vi": "nhắc nhở", "say": "ri-mai-n-đ", "ex": "remind you that"},
+  {"w": "reminder", "vi": "lời nhắc", "say": "ri-mai-n-đơ", "ex": "friendly reminder"},
+  {"w": "renovate", "vi": "cải tạo, sửa sang", "say": "ré-nơ-vây-t", "ex": "renovate the lobby"},
+  {"w": "renovation", "vi": "việc cải tạo", "say": "re-nơ-vây-sần", "ex": "under renovation"},
+  {"w": "rent", "vi": "thuê; tiền thuê", "say": "ren-t", "ex": "rent a car"},
+  {"w": "repair", "vi": "sửa chữa", "say": "ri-pe", "ex": "repair the printer"},
+  {"w": "replace", "vi": "thay thế", "say": "ri-plây-x", "ex": "replace a part"},
+  {"w": "replacement", "vi": "đồ thay thế; người thay", "say": "ri-plây-x-mần-t", "ex": "free replacement"},
+  {"w": "report", "vi": "báo cáo", "say": "ri-po-t", "ex": "submit a report"},
+  {"w": "represent", "vi": "đại diện", "say": "re-pri-zen-t", "ex": "represent the company"},
+  {"w": "representative", "vi": "người đại diện", "say": "re-pri-zen-tơ-típ", "ex": "sales representative"},
+  {"w": "request", "vi": "yêu cầu", "say": "ri-quét-xt", "ex": "upon request"},
+  {"w": "require", "vi": "yêu cầu, đòi hỏi", "say": "ri-quai-ơ", "ex": "be required to"},
+  {"w": "requirement", "vi": "điều kiện bắt buộc", "say": "ri-quai-ơ-mần-t", "ex": "job requirements"},
+  {"w": "reservation", "vi": "sự đặt chỗ", "say": "re-zơ-vây-sần", "ex": "make a reservation"},
+  {"w": "reserve", "vi": "đặt trước", "say": "ri-zơ-v", "ex": "reserve a table"},
+  {"w": "resident", "vi": "cư dân", "say": "ré-zi-đần-t", "ex": "local residents"},
+  {"w": "respond", "vi": "trả lời", "say": "ri-xpon-đ", "ex": "respond to e-mails"},
+  {"w": "response", "vi": "câu trả lời", "say": "ri-xpon-x", "ex": "in response to"},
+  {"w": "responsible", "vi": "chịu trách nhiệm", "say": "ri-xpón-xi-bồ", "ex": "be responsible for"},
+  {"w": "result", "vi": "kết quả", "say": "ri-zâu-t", "ex": "survey results"},
+  {"w": "retail", "vi": "bán lẻ", "say": "ri-tây-l", "ex": "retail store"},
+  {"w": "retire", "vi": "nghỉ hưu", "say": "ri-tai-ơ", "ex": "retire next year"},
+  {"w": "revenue", "vi": "doanh thu", "say": "ré-vơ-niu", "ex": "increase revenue"},
+  {"w": "review", "vi": "xem lại, đánh giá", "say": "ri-viu", "ex": "review the report"},
+  {"w": "revise", "vi": "chỉnh sửa", "say": "ri-vai-z", "ex": "revise the plan"},
+  {"w": "rush", "vi": "gấp, khẩn", "say": "rắt-sh", "ex": "rush order"},
+  {"w": "salary", "vi": "lương", "say": "xé-lơ-ri", "ex": "annual salary"},
+  {"w": "sale", "vi": "đợt giảm giá; việc bán", "say": "xây-l", "ex": "on sale"},
+  {"w": "schedule", "vi": "lịch trình; lên lịch", "say": "xkê-điu-ồ", "ex": "ahead of schedule"},
+  {"w": "seat", "vi": "chỗ ngồi", "say": "xít", "ex": "take a seat"},
+  {"w": "secure", "vi": "bảo đảm, an toàn", "say": "xi-kiu-ơ", "ex": "secure a loan"},
+  {"w": "session", "vi": "buổi, phiên", "say": "xé-sần", "ex": "training session"},
+  {"w": "shift", "vi": "ca làm", "say": "síp-t", "ex": "night shift"},
+  {"w": "shipment", "vi": "lô hàng", "say": "síp-mần-t", "ex": "shipment delay"},
+  {"w": "shipping", "vi": "vận chuyển", "say": "síp-ping", "ex": "free shipping"},
+  {"w": "shortage", "vi": "sự thiếu hụt", "say": "so-tịch", "ex": "staff shortage"},
+  {"w": "sign", "vi": "ký; biển báo", "say": "xai-n", "ex": "sign up for"},
+  {"w": "signature", "vi": "chữ ký", "say": "xíc-nơ-chơ", "ex": "need your signature"},
+  {"w": "sold out", "vi": "bán hết", "say": "xâu-đ ao-t", "ex": "tickets are sold out"},
+  {"w": "specific", "vi": "cụ thể", "say": "xpơ-xí-phíc", "ex": "specific date"},
+  {"w": "staff", "vi": "nhân viên", "say": "xtáp", "ex": "staff meeting"},
+  {"w": "stock", "vi": "hàng trong kho", "say": "xtóc", "ex": "out of stock"},
+  {"w": "storage", "vi": "kho chứa", "say": "xto-rịch", "ex": "storage room"},
+  {"w": "submit", "vi": "nộp", "say": "xấp-mít", "ex": "submit a form"},
+  {"w": "subscription", "vi": "sự đăng ký dài hạn", "say": "xấp-xcríp-sần", "ex": "magazine subscription"},
+  {"w": "suggest", "vi": "gợi ý", "say": "xấc-giét-xt", "ex": "suggest a change"},
+  {"w": "supervisor", "vi": "người giám sát", "say": "xu-pơ-vai-zơ", "ex": "report to your supervisor"},
+  {"w": "supplier", "vi": "nhà cung cấp", "say": "xơ-plai-ơ", "ex": "office supplier"},
+  {"w": "supply", "vi": "nguồn cung, văn phòng phẩm", "say": "xơ-plai", "ex": "office supplies"},
+  {"w": "survey", "vi": "khảo sát", "say": "xơ-vây", "ex": "customer survey"},
+  {"w": "technician", "vi": "kỹ thuật viên", "say": "téc-ní-sần", "ex": "repair technician"},
+  {"w": "temporary", "vi": "tạm thời", "say": "tem-pơ-re-ri", "ex": "temporary pass"},
+  {"w": "tenant", "vi": "người thuê nhà", "say": "te-nần-t", "ex": "building tenants"},
+  {"w": "terminal", "vi": "nhà ga", "say": "tơ-mi-nồ", "ex": "airport terminal"},
+  {"w": "training", "vi": "đào tạo", "say": "trây-ning", "ex": "training session"},
+  {"w": "transfer", "vi": "chuyển", "say": "tren-xphơ", "ex": "transfer to another branch"},
+  {"w": "transportation", "vi": "phương tiện đi lại", "say": "tren-xpo-tây-sần", "ex": "public transportation"},
+  {"w": "upcoming", "vi": "sắp tới", "say": "ắp-cấm-ming", "ex": "upcoming event"},
+  {"w": "update", "vi": "cập nhật", "say": "ấp-đây-t", "ex": "software update"},
+  {"w": "urgent", "vi": "khẩn cấp", "say": "ơ-giần-t", "ex": "urgent matter"},
+  {"w": "vacation", "vi": "kỳ nghỉ", "say": "vây-kây-sần", "ex": "on vacation"},
+  {"w": "vacancy", "vi": "chỗ trống", "say": "vây-cần-xi", "ex": "job vacancy"},
+  {"w": "valid", "vi": "có hiệu lực", "say": "vé-lịt", "ex": "valid ID"},
+  {"w": "vendor", "vi": "người bán hàng", "say": "ven-đơ", "ex": "food vendor"},
+  {"w": "venue", "vi": "địa điểm tổ chức", "say": "ve-niu", "ex": "event venue"},
+  {"w": "volunteer", "vi": "tình nguyện viên", "say": "vo-lần-tia", "ex": "volunteer work"},
+  {"w": "voucher", "vi": "phiếu quà tặng", "say": "vao-chơ", "ex": "meal voucher"},
+  {"w": "warehouse", "vi": "nhà kho", "say": "que-hao-x", "ex": "warehouse manager"},
+  {"w": "warranty", "vi": "bảo hành", "say": "quo-rần-ti", "ex": "one-year warranty"},
+  {"w": "workshop", "vi": "hội thảo", "say": "uơ-k-sóp", "ex": "attend a workshop"}
  ]
 }
