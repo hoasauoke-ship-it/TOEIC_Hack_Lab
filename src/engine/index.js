@@ -1,5 +1,6 @@
 // Đăng ký thuật toán. Bật/tắt bằng config.engine.<tên>.enabled – UI chỉ hỏi qua đây.
 // V3.0 Pro: 7 thuật toán cấp cao + 4 thuật toán lõi cũ (vẫn dùng: đồng hồ, radar mẹo, ghép đề 200 câu, quy đổi điểm).
+// V4.0 Nước Rút: + 4 thuật toán cày liên tục (nhân bản biến thể, băng chuyền vô hạn, từ điển chạm dịch, lộ trình cứu điểm).
 import * as xray_highlighter from './xrayHighlighter.js'
 import * as reflex_timer from './reflexTimer.js'
 import * as adaptive_scheduler from './adaptiveScheduler.js'
@@ -11,11 +12,16 @@ import * as xray_tokenizer from './xrayTokenizer.js'
 import * as dynamic_pacing_controller from './dynamicPacingController.js'
 import * as neural_voice_engine from './neuralVoiceEngine.js'
 import * as bayesian_score_predictor from './bayesianScorePredictor.js'
+import * as question_mutator from './questionMutator.js'
+import * as endless_drill_stream from './endlessDrillStream.js'
+import * as survival_glossary from './survivalGlossary.js'
+import * as emergency_triage from './emergencyTriage.js'
 
 const ALL = {
   xray_highlighter, reflex_timer, adaptive_scheduler, full_test_assembler,
   fsrs_reflex_scheduler, mirt_adaptive_engine, trap_profiler, xray_tokenizer,
   dynamic_pacing_controller, neural_voice_engine, bayesian_score_predictor,
+  question_mutator, endless_drill_stream, survival_glossary, emergency_triage,
 }
 
 export function loadEngine(config) {

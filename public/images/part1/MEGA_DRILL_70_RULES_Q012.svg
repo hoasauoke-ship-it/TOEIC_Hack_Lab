@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Part 1 picture">
+  <rect x="0" y="0" width="640" height="360" rx="0" fill="#ede7f6" />
+  <rect x="0" y="290" width="640" height="70" rx="0" fill="#a1887f" />
+  <rect x="0" y="286" width="640" height="6" rx="0" fill="#8a7a66" />
+  <rect x="210" y="50" width="220" height="120" rx="4" fill="#8b5e3c" />
+  <rect x="222" y="62" width="196" height="96" rx="0" fill="#cde7f7" />
+  <path d="M222 158 l60 -54 l40 34 l30 -24 l66 44 z" fill="#4c9a6a" />
+  <circle cx="390" cy="86" r="12" fill="#fbe7a1" />
+  <rect x="150" y="200" width="340" height="70" rx="18" fill="#2f6f9f" />
+  <rect x="150" y="190" width="340" height="40" rx="16" fill="#3e86bf" />
+  <rect x="130" y="200" width="40" height="80" rx="12" fill="#2f6f9f" />
+  <rect x="470" y="200" width="40" height="80" rx="12" fill="#2f6f9f" />
+  <rect x="220" y="196" width="60" height="40" rx="10" fill="#fde68a" />
+  <rect x="360" y="196" width="60" height="40" rx="10" fill="#fecaca" />
+  <rect x="540" y="230" width="70" height="10" rx="0" fill="#8b5e3c" />
+  <rect x="548" y="240" width="8" height="50" rx="0" fill="#6f4a2f" />
+  <rect x="594" y="240" width="8" height="50" rx="0" fill="#6f4a2f" />
+</svg>

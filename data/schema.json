@@ -78,8 +78,9 @@
         "options":         { "$ref": "#/$defs/options" },
         "correct_answer":  { "type": "string", "enum": ["A", "B", "C", "D"] },
 
-        "visual_rule":     { "type": "string", "minLength": 1, "description": "MẸO KHOANH NHANH – chỉ dùng mặt chữ, đuôi từ, mũi tên ➔. Cấm thuật ngữ ngữ pháp (xem config.zero_grammar.blacklist)." },
-        "trap_warning":    { "type": "string", "description": "Bẫy hay gặp ở câu này. Cùng luật Zero-Grammar. Để chuỗi rỗng nếu không có." },
+        "signal_hint":     { "type": "string", "description": "V4.0 – Dòng 1 khung giải thích 3 dòng: [Dấu hiệu mặt chữ / âm thanh] chỉ rõ từ khoá hoặc đuôi từ nhận diện. Thiếu ➔ app tự ghép từ xray_keywords. Cùng luật Zero-Grammar." },
+        "visual_rule":     { "type": "string", "minLength": 1, "description": "Dòng 2 [Mẹo khoanh 3 giây]: công thức chốt 'Thấy A ➔ Khoanh B' – chỉ dùng mặt chữ, đuôi từ, mũi tên ➔. Cấm thuật ngữ ngữ pháp (xem config.zero_grammar.blacklist)." },
+        "trap_warning":    { "type": "string", "description": "Dòng 3 [Bẫy cần tránh]: bẫy của đáp án nhiễu để gạch bỏ. Cùng luật Zero-Grammar. Để chuỗi rỗng nếu không có." },
         "xray_keywords":   { "type": "array", "items": { "type": "string" }, "default": [], "description": "Các mặt chữ cần làm sáng (X-ray) trong câu/đoạn văn" },
         "explanation":     { "type": "string", "description": "Giải thích thêm (tuỳ chọn), cùng luật Zero-Grammar" },
 

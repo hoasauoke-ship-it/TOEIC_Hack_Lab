@@ -2,17 +2,23 @@
 //   exam     : thi thử, khoá gợi ý, đổi đáp án thoải mái, Nộp bài mới chấm.
 //   practice : Luyện Phản Xạ X-Ray – chọn xong là khoá câu, mở transcript + tô 3 màu + soi bẫy ngay.
 //   review   : xem lại sau khi nộp – mở hết, không khoanh được nữa.
+// V4.0: endless (Cày Liên Tục) = practice không có câu cuối, khoanh xong tự trượt sau autoAdvanceMs;
+//       Part 1 có nút "Nhìn tranh (tắt âm)"; chạm chữ tiếng Anh ➔ nghĩa (survivalGlossary); lời giải khung 3 dòng.
 // Bố cục: thanh công cụ trên cùng + chia đôi màn hình (máy tính: trái/phải; điện thoại: trên/dưới, mỗi khung cuộn riêng).
 import { useEffect, useMemo, useRef, useState } from 'react'
 import AudioBar, { canListen } from './AudioBar.jsx'
-import { Picture, XrayText, XrayLegend } from '../common.jsx'
+import { Picture, XrayText, XrayLegend, fill } from '../common.jsx'
 import { recordPractice } from '../../core/session.js'
 
 const LISTENING = [1, 2, 3, 4]
 const fmt = (sec) => `${Math.floor(sec / 60)}:${String(Math.max(0, sec % 60)).padStart(2, '0')}`
 const passageOf = (g) => (g?.passages?.length ? g.passages : g?.passage ? [g.passage] : [])
 
-export default function CbtRoom({ mode, blocks, config, engine, labels, title, timeLimitSec, initialAnswers, onExit, onSubmit, onFinish }) {
+const SILENT_KEY = 'thl_p1_silent'
+const readSilent = () => { try { return localStorage.getItem(SILENT_KEY) === '1' } catch { return false } }
+
+export default function CbtRoom({ mode, blocks, config, engine, labels, title, timeLimitSec, initialAnswers, onExit, onSubmit, onFinish,
+  endless = false, onNeedMore, onAnswer, autoAdvanceMs = 0, autoAdvanceWrongMs, initialSilent, glossary, headerExtra }) {
   const total = blocks.reduce((s, b) => s + b.questions.length, 0)
   const [idx, setIdx] = useState(0)
   const [answers, setAnswers] = useState(() => initialAnswers ?? {})
@@ -27,6 +33,11 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
   const [accent, setAccent] = useState(ve?.settings?.default_accent ?? 'mix')
   const [now, setNow] = useState(Date.now())
   const [size, setSize] = useState(1)
+  const [silent, setSilentState] = useState(() => initialSilent ?? readSilent())
+  const setSilent = (v) => { setSilentState(v); try { localStorage.setItem(SILENT_KEY, v ? '1' : '0') } catch { /* bỏ qua */ } }
+  const [paused, setPaused] = useState(false)
+  const [advAt, setAdvAt] = useState(null)
+  const [glossPick, setGlossPick] = useState(null)
   const startRef = useRef(Date.now())
   const blockStart = useRef(Date.now())
   const lastPick = useRef(Date.now())
@@ -37,7 +48,36 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
 
   const block = blocks[idx]
   const part = block?.part
-  const isListening = LISTENING.includes(part)
+  const silentNow = part === 1 && silent && mode !== 'exam'
+  const isListening = LISTENING.includes(part) && !silentNow
+
+  // Cày Liên Tục: sắp hết màn ➔ xin thêm câu từ băng chuyền.
+  useEffect(() => {
+    if (endless && idx >= blocks.length - 2) onNeedMore?.()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [endless, idx, blocks.length])
+
+  // Từ điển chạm dịch: tự ẩn sau vài giây.
+  const sg = engine.survival_glossary
+  useEffect(() => {
+    if (!glossPick) return undefined
+    const t = setTimeout(() => setGlossPick(null), (sg?.settings?.popup_seconds ?? 4) * 1000)
+    return () => clearTimeout(t)
+  }, [glossPick, sg])
+  const gloss = sg && glossary && (sg.settings.modes ?? ['practice', 'review']).includes(mode)
+    ? { tokenize: (t) => sg.tokenize(glossary, t), onWord: (e) => setGlossPick(e), words: (texts) => sg.wordsIn(glossary, texts, sg.settings.after_answer_max_words ?? 8) }
+    : null
+
+  // Cày Liên Tục: khoanh xong cả màn ➔ hiện X-Ray rồi tự trượt sang màn mới (sai ➔ chờ lâu hơn để soi bẫy).
+  const doneBlock = !!block && mode === 'practice' && block.questions.every((q) => answers[q.id] != null)
+  const doneCorrect = doneBlock && block.questions.every((q) => answers[q.id] === q.correct_answer)
+  useEffect(() => {
+    if (!endless || !autoAdvanceMs || paused || !doneBlock) { setAdvAt(null); return undefined }
+    const wait = doneCorrect ? autoAdvanceMs : (autoAdvanceWrongMs ?? autoAdvanceMs)
+    setAdvAt(Date.now() + wait)
+    const t = setTimeout(() => setIdx((i) => i + 1), wait)
+    return () => clearTimeout(t)
+  }, [endless, autoAdvanceMs, autoAdvanceWrongMs, paused, doneBlock, doneCorrect, idx])
 
   // Đồng hồ
   useEffect(() => {
@@ -86,7 +126,7 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
   const revealBlock = mode === 'review' || (mode === 'practice' && block.questions.every((q) => answers[q.id] != null))
   const listenOk = canListen(engine, block.questions, block.group)
   const hideCfg = config.audio.hide_text_in_exam ?? { 1: 'options', 2: 'all', 3: 'transcript', 4: 'transcript' }
-  const hideRule = listenOk ? hideCfg[String(part)] : null // không nghe được ➔ không giấu chữ (tránh câu "câm")
+  const hideRule = listenOk && !silentNow ? hideCfg[String(part)] : null // không nghe được / đang tắt âm ➔ không giấu chữ (tránh câu "câm")
 
   // X-Ray
   const xt = engine.xray_tokenizer
@@ -100,7 +140,9 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
       if (answers[q.id] != null) return
       const ms = Date.now() - lastPick.current
       lastPick.current = Date.now()
-      setResults((r) => ({ ...r, [q.id]: recordPractice(engine, q, block.group, k, ms) }))
+      const res = recordPractice(engine, q, block.group, k, ms)
+      setResults((r) => ({ ...r, [q.id]: res }))
+      onAnswer?.(q, res)
     }
     setAnswers((a) => ({ ...a, [q.id]: k }))
   }
@@ -113,12 +155,12 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
     return n
   })
   const flagged = block.questions.every((q) => flags.has(q.id))
-  const last = idx === blocks.length - 1
+  const last = !endless && idx === blocks.length - 1
   const go = (i) => { setIdx(Math.max(0, Math.min(blocks.length - 1, i))); setPalette(false) }
 
   const firstNo = block.questions[0].number
   const lastNo = block.questions.at(-1).number
-  const qLabel = `${labels.cbt_question} ${firstNo}${lastNo !== firstNo ? `–${lastNo}` : ''} / ${mode === 'practice' ? total : (config.modes.full_test?.total_questions ?? 200)}`
+  const qLabel = `${labels.cbt_question} ${firstNo}${lastNo !== firstNo ? `–${lastNo}` : ''} / ${endless ? '∞' : mode === 'practice' ? total : (config.modes.full_test?.total_questions ?? 200)}`
 
   // Đồng hồ: thi ➔ đếm ngược tổng; luyện ➔ đếm giây phản xạ màn hiện tại so với chuẩn.
   const fs = engine.fsrs_reflex_scheduler
@@ -135,9 +177,20 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
   const toolbar = (
     <div className="flex items-center gap-1.5 px-2 pb-2 lg:pb-0">
       <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto [scrollbar-width:none]">
+      {headerExtra && <span className="shrink-0 rounded bg-white/15 px-2 py-1 text-xs font-semibold tabular-nums sm:hidden">{headerExtra}</span>}
       <button type="button" onClick={toggleFlag} disabled={mode === 'review'} aria-label={labels.cbt_flag}
         className={`${btn} ${flagged ? 'bg-amber-400 text-slate-900' : 'bg-white/10 text-white'}`}>🚩<span className="hidden sm:inline"> {flagged ? labels.cbt_flagged : labels.cbt_flag}</span></button>
       <button type="button" onClick={() => setPalette(true)} aria-label={labels.cbt_palette} className={`${btn} bg-white/10 text-white`}>▦<span className="hidden sm:inline"> {labels.cbt_palette}</span></button>
+      {endless && autoAdvanceMs > 0 && (
+        <button type="button" onClick={() => setPaused((p) => !p)} className={`${btn} ${paused ? 'bg-amber-400 text-slate-900' : 'bg-white/10 text-white'}`}>
+          {paused ? '▶' : '⏸'}<span className="hidden sm:inline"> {paused ? labels.endless_paused : labels.endless_auto}</span>
+        </button>
+      )}
+      {part === 1 && mode !== 'exam' && (
+        <button type="button" onClick={() => setSilent(!silent)} className={`${btn} ${silent ? 'bg-amber-400 text-slate-900' : 'bg-white/10 text-white'}`}>
+          {silent ? labels.silent_on : labels.silent_off}
+        </button>
+      )}
       {isListening && (
         <button type="button" onClick={() => setRate(speeds[(speeds.indexOf(rate) + 1) % speeds.length] ?? speeds[0])}
           className={`${btn} bg-white/10 text-white`}>🔊 {rate}x</button>
@@ -165,6 +218,16 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
   const transcriptHidden = (hideRule === 'transcript') && !revealBlock
   const stimulus = (() => {
     const items = []
+    if (part === 1 && mode !== 'exam') {
+      items.push(
+        <button key="silent" type="button" onClick={() => setSilent(!silent)}
+          className={`flex min-h-12 w-full items-center gap-2 rounded-xl border-2 px-3 text-left text-sm font-semibold ${silent ? 'border-amber-400 bg-amber-50 text-amber-900 dark:bg-amber-900/30 dark:text-amber-100' : 'border-slate-300 dark:border-slate-600'}`}>
+          <span className="text-lg">{silent ? '🔇' : '🔊'}</span>
+          <span className="flex-1">{config.modes.picture_sprint?.label ?? labels.silent_on}</span>
+          <span className={`rounded-full px-2 py-0.5 text-xs ${silent ? 'bg-amber-400 text-slate-900' : 'bg-slate-200 dark:bg-slate-700'}`}>{silent ? 'ON' : 'OFF'}</span>
+        </button>,
+      )
+    }
     if (part === 1) items.push(<Picture key="pic" src={block.questions[0].image_url} alt={labels.picture_alt} />)
     if (block.group?.image_url) items.push(<Picture key="gpic" src={block.group.image_url} />)
     if (isListening) items.push(<AudioBar key={`audio-${idx}`} questions={block.questions} group={block.group} engine={engine} labels={labels}
@@ -184,7 +247,7 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
             {texts.map((t, i) => (
               <div key={i} className="overflow-x-auto whitespace-pre-wrap rounded-lg border border-slate-200 bg-white p-3 font-serif text-[15px] leading-relaxed text-slate-900 sm:text-base dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
                 {texts.length > 1 && <p className="mb-1 font-sans text-xs font-bold text-indigo-600">{`Text ${i + 1} / ${texts.length}`}</p>}
-                <XrayText segments={mark(t, showMarks)} text={t} />
+                <XrayText segments={mark(t, showMarks)} text={t} gloss={gloss} />
               </div>
             ))}
             {showMarks && xt && <XrayLegend labels={labels} />}
@@ -203,9 +266,16 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
       {block.questions.map((q) => (
         <QuestionItem key={q.id} q={q} part={part} mode={mode} labels={labels} engine={engine}
           picked={answers[q.id]} result={results[q.id]} reveal={revealQ(q)} hideRule={hideRule}
-          flagged={flags.has(q.id)} mark={mark} onPick={(k) => pick(q, k)} sourceText={texts.join('\n')} />
+          flagged={flags.has(q.id)} mark={mark} onPick={(k) => pick(q, k)} sourceText={texts.join('\n')} gloss={gloss} />
       ))}
       {mode === 'exam' && <p className="text-center text-xs text-slate-400">{labels.cbt_exam_locked}</p>}
+      {endless && revealBlock && (
+        <div className="sticky bottom-0 flex items-center gap-2 rounded-xl bg-slate-900/90 p-2 text-sm text-white">
+          <span className="flex-1">{paused || !advAt ? labels.endless_paused : fill(labels.endless_next_in, { s: Math.max(0, Math.ceil((advAt - now) / 1000)) })}</span>
+          <button type="button" onClick={() => setPaused((p) => !p)} className="min-h-10 rounded-lg bg-white/15 px-3">{paused ? '▶' : '⏸'}</button>
+          <button type="button" onClick={() => go(idx + 1)} className="min-h-10 rounded-lg bg-white px-3 font-semibold text-[#13284b]">{labels.cbt_next} ▶</button>
+        </div>
+      )}
     </div>
   )
 
@@ -219,6 +289,7 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
           <span className="shrink-0 rounded bg-white/15 px-2 py-0.5 text-xs font-bold">PART {part}</span>
           <span className="min-w-0 flex-1 truncate text-sm font-semibold">{qLabel}</span>
           <span className="hidden truncate text-xs text-white/60 lg:inline">{title}</span>
+          {headerExtra && <span className="hidden shrink-0 rounded bg-white/15 px-2 py-0.5 text-xs font-semibold tabular-nums sm:inline">{headerExtra}</span>}
           {clock}
           <div className="hidden lg:block">{toolbar}</div>
         </div>
@@ -252,6 +323,14 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
         </div>
       )}
 
+      {glossPick && (
+        <button type="button" onClick={() => setGlossPick(null)}
+          className="fixed inset-x-3 bottom-[calc(1rem+env(safe-area-inset-bottom))] z-30 mx-auto max-w-md rounded-2xl bg-[#13284b] p-3 text-left text-white shadow-2xl">
+          <p className="text-lg font-bold">📖 {glossPick.w}</p>
+          <p className="text-base">{glossPick.vi}</p>
+        </button>
+      )}
+
       {palette && (
         <Palette blocks={blocks} idx={idx} answers={answers} flags={flags} results={results} mode={mode} labels={labels}
           onGo={go} onClose={() => setPalette(false)} onSubmit={mode === 'exam' ? submit : null} />
@@ -260,7 +339,7 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
   )
 }
 
-function QuestionItem({ q, part, mode, labels, engine, picked, result, reveal, hideRule, flagged, mark, onPick, sourceText }) {
+function QuestionItem({ q, part, mode, labels, engine, picked, result, reveal, hideRule, flagged, mark, onPick, sourceText, gloss }) {
   const hideOptions = !reveal && (hideRule === 'options' || hideRule === 'all')
   const hideStem = !reveal && hideRule === 'all'
   const xt = engine.xray_tokenizer
@@ -301,7 +380,7 @@ function QuestionItem({ q, part, mode, labels, engine, picked, result, reveal, h
 
       {part === 2 && hideStem && <p className="text-base font-medium text-slate-600 dark:text-slate-300">{labels.cbt_mark_answer}</p>}
       {part !== 1 && !hideStem && q.question_text && (
-        <p className="text-base font-medium leading-relaxed sm:text-lg"><XrayText segments={mark(q.question_text, reveal)} text={q.question_text} /></p>
+        <p className="text-base font-medium leading-relaxed sm:text-lg"><XrayText segments={mark(q.question_text, reveal)} text={q.question_text} gloss={gloss} /></p>
       )}
 
       {hideOptions ? (
@@ -321,7 +400,7 @@ function QuestionItem({ q, part, mode, labels, engine, picked, result, reveal, h
               className={`flex min-h-12 w-full touch-manipulation items-center gap-3 rounded-xl border-2 px-3 py-2.5 text-left text-base leading-snug transition ${cls[state(k)]} ${locked ? 'cursor-default' : 'active:scale-[0.99]'}`}>
               <span className={`flex size-8 shrink-0 items-center justify-center rounded-full border-2 text-sm font-bold ${dot[state(k)]}`}>{k}</span>
               <span className="min-w-0 flex-1 break-words">
-                {q.options[k] ? <XrayText segments={optSegs?.[k]} text={q.options[k]} /> : <span className="text-slate-400">({k})</span>}
+                {q.options[k] ? <XrayText segments={optSegs?.[k]} text={q.options[k]} gloss={locked ? gloss : null} /> : <span className="text-slate-400">({k})</span>}
                 {reveal && dmap[k] && <span className="ml-2 inline-block rounded bg-rose-100 px-1.5 text-[11px] font-semibold text-rose-700 dark:bg-rose-900/50 dark:text-rose-200">{trapLabel(dmap[k])}</span>}
               </span>
             </button>
@@ -329,12 +408,23 @@ function QuestionItem({ q, part, mode, labels, engine, picked, result, reveal, h
         </div>
       )}
 
-      {reveal && <Feedback q={q} picked={picked} result={result} labels={labels} trapLabel={trapLabel} dmap={dmap} engine={engine} />}
+      {reveal && <Feedback q={q} picked={picked} result={result} labels={labels} trapLabel={trapLabel} dmap={dmap} engine={engine} gloss={gloss} sourceText={sourceText} />}
     </article>
   )
 }
 
-function Feedback({ q, picked, result, labels, trapLabel, dmap, engine }) {
+function Line({ icon, cls, label, text }) {
+  if (!text) return null
+  return (
+    <div className={`border-l-4 px-3 py-2 ${cls}`}>
+      <span className="text-xs font-bold uppercase opacity-80">{icon} [{label}]</span>
+      <p className="leading-snug">{text}</p>
+    </div>
+  )
+}
+
+function Feedback({ q, picked, result, labels, trapLabel, dmap, engine, gloss, sourceText }) {
+  const words = gloss ? gloss.words([q.question_text, ...Object.values(q.options ?? {}), sourceText]) : []
   const ok = picked === q.correct_answer
   const verdict = result?.verdict ?? (picked && !ok ? 'trap' : null)
   const tip = !ok && picked && dmap[picked] ? engine.trap_profiler?.settings?.tips?.[dmap[picked]] : null
@@ -348,17 +438,18 @@ function Feedback({ q, picked, result, labels, trapLabel, dmap, engine }) {
       {!ok && picked && dmap[picked] && (
         <p className="rounded-lg bg-rose-50 p-2 text-rose-800 dark:bg-rose-900/30 dark:text-rose-200">💥 <b>{trapLabel(dmap[picked])}</b>{tip ? ` – ${tip}` : ''}</p>
       )}
-      {q.visual_rule && (
-        <div className="rounded-xl border-l-4 border-emerald-500 bg-emerald-50 p-3 dark:bg-emerald-900/30">
-          <p className="text-xs font-semibold uppercase text-emerald-700 dark:text-emerald-300">{labels.visual_rule}</p>
-          <p>{q.visual_rule}</p>
-        </div>
-      )}
-      {q.trap_warning && (
-        <div className="rounded-xl border-l-4 border-amber-500 bg-amber-50 p-3 dark:bg-amber-900/30">
-          <p className="text-xs font-semibold uppercase text-amber-700 dark:text-amber-300">{labels.trap_warning}</p>
-          <p>{q.trap_warning}</p>
-        </div>
+      {/* Khung giải thích 3 dòng: Dấu hiệu ➔ Mẹo 3 giây ➔ Bẫy */}
+      <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700">
+        <Line icon="👁" cls="border-sky-500 bg-sky-50 dark:bg-sky-900/30" label={labels.feedback_signal}
+          text={q.signal_hint || ((q.xray_keywords ?? []).length ? fill(labels.feedback_signal_fallback, { words: q.xray_keywords.join(', ') }) : '')} />
+        <Line icon="⚡" cls="border-emerald-500 bg-emerald-50 dark:bg-emerald-900/30" label={labels.feedback_tip} text={q.visual_rule} />
+        <Line icon="⚠" cls="border-amber-500 bg-amber-50 dark:bg-amber-900/30" label={labels.feedback_trap} text={q.trap_warning} />
+      </div>
+      {!!words.length && (
+        <p className="rounded-xl bg-slate-50 p-2 text-sm leading-relaxed dark:bg-slate-800">
+          <b>{labels.feedback_words}:</b>{' '}
+          {words.map((w, i) => <span key={w.w}>{i ? ' · ' : ''}<b className="text-[#1d3b6e] dark:text-blue-300">{w.w}</b> = {w.vi}</span>)}
+        </p>
       )}
     </div>
   )

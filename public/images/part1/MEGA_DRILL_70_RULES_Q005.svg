@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Part 1 picture">
+  <rect x="0" y="0" width="640" height="360" rx="0" fill="#f3efe6" />
+  <rect x="0" y="290" width="640" height="70" rx="0" fill="#c9b79c" />
+  <rect x="0" y="286" width="640" height="6" rx="0" fill="#8a7a66" />
+  <rect x="260" y="50" width="120" height="60" rx="4" fill="#fff" stroke="#94a3b8" stroke-width="3"/>
+  <circle cx="560" cy="70" r="20" fill="#fff" stroke="#334155" stroke-width="3"/>
+  <path d="M560 70 L560 58" stroke="#334155" stroke-width="3" stroke-linecap="round" fill="none" />
+  <path d="M560 70 L570 74" stroke="#334155" stroke-width="3" stroke-linecap="round" fill="none" />
+  <rect x="140" y="214" width="60" height="12" rx="4" fill="#2f6f9f" />
+  <rect x="144" y="170" width="52" height="46" rx="6" fill="#3e86bf" />
+  <rect x="146" y="226" width="6" height="60" rx="0" fill="#334155" />
+  <rect x="188" y="226" width="6" height="60" rx="0" fill="#334155" />
+  <rect x="212" y="214" width="60" height="12" rx="4" fill="#2f6f9f" />
+  <rect x="216" y="170" width="52" height="46" rx="6" fill="#3e86bf" />
+  <rect x="218" y="226" width="6" height="60" rx="0" fill="#334155" />
+  <rect x="260" y="226" width="6" height="60" rx="0" fill="#334155" />
+  <rect x="284" y="214" width="60" height="12" rx="4" fill="#2f6f9f" />
+  <rect x="288" y="170" width="52" height="46" rx="6" fill="#3e86bf" />
+  <rect x="290" y="226" width="6" height="60" rx="0" fill="#334155" />
+  <rect x="332" y="226" width="6" height="60" rx="0" fill="#334155" />
+  <rect x="356" y="214" width="60" height="12" rx="4" fill="#2f6f9f" />
+  <rect x="360" y="170" width="52" height="46" rx="6" fill="#3e86bf" />
+  <rect x="362" y="226" width="6" height="60" rx="0" fill="#334155" />
+  <rect x="404" y="226" width="6" height="60" rx="0" fill="#334155" />
+  <rect x="428" y="214" width="60" height="12" rx="4" fill="#2f6f9f" />
+  <rect x="432" y="170" width="52" height="46" rx="6" fill="#3e86bf" />
+  <rect x="434" y="226" width="6" height="60" rx="0" fill="#334155" />
+  <rect x="476" y="226" width="6" height="60" rx="0" fill="#334155" />
+  <path d="M50.8 258 h38.4 l-5 36.0 h-26.4 z" fill="#b5651d" />
+  <ellipse cx="58.0" cy="241.2" rx="14.399999999999999" ry="24.0" fill="#4c9a6a" />
+  <ellipse cx="82.0" cy="238.8" rx="14.399999999999999" ry="26.4" fill="#3f8a5c" />
+  <ellipse cx="70" cy="226.8" rx="14.399999999999999" ry="26.4" fill="#5aae78" />
+</svg>

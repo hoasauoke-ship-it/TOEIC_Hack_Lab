@@ -14,7 +14,8 @@ Kiến trúc **Plugin-based + Config-driven**: dữ liệu JSON tách rời hoà
    - **Mũi tên ➔:** dấu hiệu ➔ hành động ➔ đáp án.
 3. Ví dụ đúng luật: `the / a / my + ___ + of ➔ chọn đuôi -tion / -ment / -ness`
    Ví dụ SAI luật: ~~"Sau mạo từ cần một danh từ"~~
-4. Các trường bị kiểm tra: `visual_rule`, `trap_warning`, `explanation`, và trong `rules_index.json`: `title`, `name`, `visual_rule`, `trap_warning`.
+4. Khung giải thích sau mỗi câu đúng 3 dòng: `signal_hint` [Dấu hiệu mặt chữ / âm thanh] ➔ `visual_rule` [Mẹo khoanh 3 giây: Thấy A ➔ Khoanh B] ➔ `trap_warning` [Bẫy cần tránh].
+5. Các trường bị kiểm tra: `signal_hint`, `visual_rule`, `trap_warning`, `explanation`, nghĩa trong `data/survival_glossary.json`, và trong `rules_index.json`: `title`, `name`, `visual_rule`, `trap_warning`.
    Chạy `npm run check:grammar` trước khi đẩy dữ liệu; GitHub Actions cũng tự chạy và **chặn deploy** nếu vi phạm.
 
 ---
@@ -27,7 +28,8 @@ TOEIC_Hack_Lab/
 │   └── app_config.json        # Cấu hình chung: 7 Part, 2 chế độ, link GitHub, plugin, blacklist
 ├── data/
 │   ├── schema.json            # Khuôn mẫu bắt buộc cho file đề / câu hỏi
-│   ├── rules_index.json       # Danh mục mã mẹo rule_code theo Part 1 ➔ 7
+│   ├── rules_index.json       # 70 mã mẹo rule_code phủ kín Part 1 ➔ 7
+│   ├── survival_glossary.json # Từ điển chạm dịch Top 300+ từ khoá TOEIC
 │   └── tests/
 │       ├── tests_manifest.json   # Danh sách đề (nút Đồng bộ đọc file này)
 │       └── practice_sample.json  # Bộ mẫu 7 câu (1 câu / Part)
@@ -36,8 +38,8 @@ TOEIC_Hack_Lab/
 │   ├── core/dataLoader.js     # Lớp đọc dữ liệu: GitHub Raw ➔ cache ➔ bản trong repo
 │   ├── core/progressStore.js  # Nhật ký làm bài dùng chung cho các thuật toán V3.0
 │   ├── core/session.js        # Ghép câu thành màn hình CBT + ghi kết quả
-│   ├── engine/                # 7 thuật toán V3.0 + 4 thuật toán lõi
-│   ├── ui/                    # Dashboard, ExamFlow, PracticeHub, RuleBook, cbt/CbtRoom, cbt/AudioBar
+│   ├── engine/                # 4 thuật toán V4.0 Nước Rút + 7 thuật toán V3.0 + 4 thuật toán lõi
+│   ├── ui/                    # Dashboard, EndlessDrill, TriagePlan, ExamFlow, PracticeHub, RuleBook, cbt/CbtRoom, cbt/AudioBar
 │   └── plugins/               # Module độc lập, bật/tắt trong config.plugins
 │       ├── registry.js
 │       ├── xray_engine.js         # Tô sáng xray_keywords

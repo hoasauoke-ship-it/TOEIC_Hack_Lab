@@ -4,6 +4,7 @@
   "tests": [
     { "test_id": "PRACTICE_SAMPLE", "file": "practice_sample.json", "type": "rule_drill", "title": "Bộ mẫu – 1 câu mỗi Part", "total_questions": 7 },
     { "test_id": "DRILL_ALL_PARTS_01", "file": "DRILL_ALL_PARTS_01.json", "type": "rule_drill", "title": "Drill thực chiến 7 Part – Bộ 01", "total_questions": 28 },
-    { "test_id": "P1_PICTURE_SET_01", "file": "P1_PICTURE_SET_01.json", "type": "rule_drill", "title": "Bộ tranh Part 1 – Bộ 01 (tranh vector SVG)", "total_questions": 3 }
+    { "test_id": "P1_PICTURE_SET_01", "file": "P1_PICTURE_SET_01.json", "type": "rule_drill", "title": "Bộ tranh Part 1 – Bộ 01 (tranh vector SVG)", "total_questions": 3 },
+    { "test_id": "MEGA_DRILL_70_RULES", "file": "MEGA_DRILL_70_RULES.json", "type": "rule_drill", "title": "MEGA DRILL – 70 mã mẹo (144 câu gốc, nhân bản vô hạn)", "total_questions": 144 }
   ]
 }

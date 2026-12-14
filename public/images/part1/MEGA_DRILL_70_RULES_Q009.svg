@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Part 1 picture">
+  <rect x="0" y="0" width="640" height="360" rx="0" fill="#eef2f7" />
+  <rect x="0" y="290" width="640" height="70" rx="0" fill="#b9a48a" />
+  <rect x="0" y="286" width="640" height="6" rx="0" fill="#8a7a66" />
+  <rect x="60" y="40" width="150" height="110" rx="4" fill="#7f8ea3" />
+  <rect x="68" y="48" width="134" height="94" rx="0" fill="#cde7f7" />
+  <rect x="131.0" y="48" width="8" height="94" rx="0" fill="#7f8ea3" />
+  <path d="M299 126 q0 -26 21 -26 q21 0 21 26 l4 40 h-50 z" fill="#6b3f22" />
+  <rect x="300" y="208" width="40" height="18" rx="6" fill="#334155" />
+  <rect x="298" y="148" width="44" height="70" rx="14" fill="#7c3aed" />
+  <circle cx="320" cy="130" r="18" fill="#e9b88f" />
+  <path d="M302 126 q2 -18 18 -18 q16 0 18 18 q-14 -8 -36 0 z" fill="#6b3f22" />
+  <circle cx="314" cy="128" r="2" fill="#222" />
+  <circle cx="326" cy="128" r="2" fill="#222" />
+  <circle cx="313" cy="128" r="6" fill="none" stroke="#222" stroke-width="2"/>
+  <circle cx="327" cy="128" r="6" fill="none" stroke="#222" stroke-width="2"/>
+  <path d="M319 128 L321 128" stroke="#222" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M304 158 L300 192" stroke="#7c3aed" stroke-width="11" stroke-linecap="round" fill="none" />
+  <circle cx="300" cy="192" r="6.5" fill="#e9b88f" />
+  <path d="M336 158 L340 192" stroke="#7c3aed" stroke-width="11" stroke-linecap="round" fill="none" />
+  <circle cx="340" cy="192" r="6.5" fill="#e9b88f" />
+  <rect x="292" y="170" width="56" height="34" rx="2" fill="#fff" stroke="#cbd5e1" stroke-width="2"/>
+  <path d="M298 180 L340 180" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" fill="none" />
+  <path d="M298 188 L334 188" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" fill="none" />
+  <rect x="160" y="222" width="330" height="12" rx="0" fill="#8b5e3c" />
+  <rect x="172" y="234" width="10" height="56" rx="0" fill="#6f4a2f" />
+  <rect x="468" y="234" width="10" height="56" rx="0" fill="#6f4a2f" />
+  <rect x="430" y="214" width="30" height="8" rx="0" fill="#334155" />
+  <path d="M445 214 L455 168" stroke="#334155" stroke-width="5" stroke-linecap="round" fill="none" />
+  <path d="M440 166 h36 l-8 -22 h-20 z" fill="#f59e0b" />
+  <path d="M444 168 l-14 40 h60 l-14 -40 z" fill="#fde68a" opacity=".45"/>
+</svg>

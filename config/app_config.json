@@ -2,8 +2,8 @@
   "app": {
     "name": "TOEIC Hack Lab",
     "slogan": "TOEIC MƯU MẸO CẤP TỐC",
-    "version": "3.0.0",
-    "edition": "Pro Edition",
+    "version": "4.0.0",
+    "edition": "Nước Rút Edition",
     "language": "vi",
     "theme": {
       "primary_color": "#2563eb",
@@ -21,7 +21,8 @@
       "schema": "data/schema.json",
       "rules_index": "data/rules_index.json",
       "tests_manifest": "data/tests/tests_manifest.json",
-      "tests_folder": "data/tests/"
+      "tests_folder": "data/tests/",
+      "glossary": "data/survival_glossary.json"
     },
     "auto_sync_on_start": true,
     "cache_hours": 12,
@@ -39,6 +40,27 @@
   ],
 
   "modes": {
+    "endless_drill": {
+      "enabled": true,
+      "label": "🔥 CÀY LIÊN TỤC KHÔNG NGỪNG NGHỈ (Cấp tốc mất gốc)",
+      "icon": "🔥",
+      "description": "Câu hỏi tuôn ra liên tiếp từ 70 mã mẹo, khoanh xong hiện X-Ray rồi tự trượt sang câu mới. Câu sai tự quay lại dưới dạng biến thể mới.",
+      "auto_advance_seconds": 2.5,
+      "auto_advance_wrong_seconds": 6,
+      "batch": 3
+    },
+    "emergency_triage": {
+      "enabled": true,
+      "label": "Lộ Trình Nước Rút Trước Ngày Thi",
+      "icon": "⚡",
+      "description": "Nhập ngày thi ➔ app chia các dạng dễ ăn điểm nhất (Part 5 đuôi từ, Part 2, Part 1, Part 6 từ nối) thành nhiệm vụ từng ngày."
+    },
+    "picture_sprint": {
+      "enabled": true,
+      "label": "Luyện Nhìn Tranh Khoanh Nhanh (Tắt âm thanh)",
+      "icon": "🖼",
+      "description": "Part 1 không âm thanh: nhìn tranh + đọc 4 câu, khoanh trong 5 giây, cày liên tục."
+    },
     "cbt_exam": {
       "enabled": true,
       "label": "Phòng Thi Chuẩn Máy Tính IIG/ETS",
@@ -55,9 +77,9 @@
     },
     "rulebook": {
       "enabled": true,
-      "label": "Sổ Tay Tra Cứu 42 Mưu Mẹo",
+      "label": "Sổ Tay Tra Cứu 70 Mưu Mẹo",
       "icon": "📒",
-      "description": "Tra nhanh công thức mặt chữ + bẫy của từng mã mẹo, xem mức thành thạo, bấm 1 chạm để luyện riêng mã đó."
+      "description": "Tra nhanh công thức mặt chữ + bẫy của 70 mã mẹo phủ kín 7 Part, xem mức thành thạo, bấm 1 chạm để cày liên tục riêng mã đó (≥ 20 câu biến thể)."
     },
     "rule_drill": {
       "enabled": false,
@@ -106,7 +128,7 @@
 
   "zero_grammar": {
     "enforce": true,
-    "apply_to_fields": ["visual_rule", "trap_warning", "explanation", "rule_name", "rule_formula"],
+    "apply_to_fields": ["signal_hint", "visual_rule", "trap_warning", "explanation", "rule_name", "rule_formula"],
     "allowed_tools": ["mặt chữ cụ thể", "đuôi từ (-tion, -ly, -ive, -ed, -ing...)", "mũi tên ➔", "vị trí đứng trước/sau một từ cụ thể"],
     "blacklist": [
       "danh từ", "động từ", "tính từ", "trạng từ", "giới từ", "liên từ", "đại từ",
@@ -116,7 +138,9 @@
       "danh động từ", "phân từ", "nguyên mẫu", "to-infinitive", "câu điều kiện",
       "mệnh đề quan hệ", "đại từ quan hệ", "so sánh hơn", "so sánh nhất", "ngữ pháp",
       "noun", "verb", "adjective", "adverb", "preposition", "conjunction", "pronoun",
-      "clause", "passive", "gerund", "participle", "infinitive", "tense", "subject", "object"
+      "clause", "passive", "gerund", "participle", "infinitive", "tense", "subject", "object",
+      "trợ từ", "phó từ", "từ loại", "số ít", "số nhiều", "chia thì", "đảo ngữ", "sở hữu cách",
+      "ngôi thứ", "modal", "auxiliary", "plural", "singular", "determiner"
     ],
     "on_violation": "block_and_log"
   },
@@ -266,6 +290,87 @@
       "confident_after": 120,
       "target_accuracy": 0.9,
       "bottleneck_top": 3
+    },
+    "question_mutator": {
+      "enabled": true,
+      "file": "src/engine/questionMutator.js",
+      "note": "Nhân bản biến thể: đảo vị trí đáp án (đổi luôn chữ A/B/C/D trong lời giải) + hoán đổi từ khoá cùng quy luật mặt chữ. Biến thể ghi nhật ký về câu gốc (base_id).",
+      "variants_per_question": 9,
+      "min_per_rule": 20,
+      "swap_parts": [2, 5],
+      "family_rules": ["P5-01", "P5-02", "P5-03", "P5-10", "P6-01"],
+      "fixed_order_rules": ["P3-05", "P4-05", "P7-08"],
+      "families": [
+        ["carefulness", "careful", "carefully", "care"],
+        ["success", "successful", "successfully", "succeed"],
+        ["construction", "constructive", "constructively", "construct"],
+        ["information", "informative", "informatively", "inform"],
+        ["effectiveness", "effective", "effectively", "effect"],
+        ["convenience", "convenient", "conveniently", "convene"],
+        ["anonymity", "anonymous", "anonymously", "anonymize"],
+        ["creation", "creative", "creatively", "create"],
+        ["attraction", "attractive", "attractively", "attract"],
+        ["production", "productive", "productively", "produce"],
+        ["protection", "protective", "protectively", "protect"],
+        ["competition", "competitive", "competitively", "compete"],
+        ["decision", "decisive", "decisively", "decide"],
+        ["impression", "impressive", "impressively", "impress"],
+        ["extension", "extensive", "extensively", "extend"],
+        ["innovation", "innovative", "innovatively", "innovate"],
+        ["persuasion", "persuasive", "persuasively", "persuade"],
+        ["usefulness", "useful", "usefully", "use"],
+        ["helpfulness", "helpful", "helpfully", "help"],
+        ["attentiveness", "attentive", "attentively", "attend"],
+        ["responsiveness", "responsive", "responsively", "respond"],
+        ["confidence", "confident", "confidently", "confide"],
+        ["persistence", "persistent", "persistently", "persist"]
+      ],
+      "swap_sets": {
+        "surnames": ["Lee", "Kim", "Tanaka", "Patel", "Diaz", "Lopez", "Harper", "Park", "Cho", "Garcia", "Nguyen", "Chen", "Wilson", "Brown", "Rossi", "Silva", "Novak", "Moreno", "Clark", "Evans"],
+        "lists": [
+          ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+          ["Chicago", "Denver", "Boston", "Seattle", "Toronto", "Sydney", "London", "Singapore", "Dallas", "Atlanta"]
+        ]
+      }
+    },
+    "endless_drill_stream": {
+      "enabled": true,
+      "file": "src/engine/endlessDrillStream.js",
+      "note": "Băng chuyền vô hạn: bốc mã mẹo theo trọng số (mã yếu × weak_boost, mã dễ ăn điểm × priority_boost), câu sai quay lại sau requeue_gap màn dưới dạng biến thể mới, mỗi due_every màn chèn 1 câu FSRS tới hạn.",
+      "weak_threshold": 70,
+      "weak_boost": 2,
+      "new_rule_boost": 1.3,
+      "priority_boost": 1.5,
+      "requeue_wrong": true,
+      "requeue_gap": 4,
+      "due_every": 6,
+      "recent_window": 12
+    },
+    "survival_glossary": {
+      "enabled": true,
+      "file": "src/engine/survivalGlossary.js",
+      "note": "Từ điển chạm dịch: dữ liệu ở data/survival_glossary.json. Chạm chữ tiếng Anh ➔ hiện nghĩa; khoanh xong tự liệt kê nghĩa từ khoá trong câu.",
+      "modes": ["practice", "review"],
+      "after_answer_max_words": 8,
+      "popup_seconds": 4
+    },
+    "emergency_triage": {
+      "enabled": true,
+      "file": "src/engine/emergencyTriage.js",
+      "note": "Lộ trình cứu điểm: chia các nhóm mã dễ ăn điểm cho số ngày còn lại tới ngày thi, mã đang yếu lên trước, ngày cuối tổng ôn.",
+      "storage_key": "thl_exam_date",
+      "default_days": 5,
+      "max_days": 30,
+      "min_rules_per_day": 3,
+      "minutes_per_day": 90,
+      "labels": { "day": "Ngày", "review": "Tổng ôn trước giờ thi" },
+      "priority_rules": ["P5-01", "P5-02", "P5-03", "P5-09", "P5-10", "P5-04", "P5-08", "P5-12", "P2-01", "P2-02", "P2-08", "P2-07", "P1-03", "P1-01", "P1-05", "P1-08", "P6-01", "P6-02", "P6-05", "P7-04"],
+      "groups": [
+        { "key": "p5", "label": "Part 5 – Nhìn đuôi từ khoanh 3 giây", "icon": "🔤", "codes": ["P5-01", "P5-02", "P5-03", "P5-10", "P5-09", "P5-04", "P5-08", "P5-12", "P5-11", "P5-15", "P5-05", "P5-06"] },
+        { "key": "p2", "label": "Part 2 – Hỏi đáp ngắn, gạch bẫy", "icon": "💬", "codes": ["P2-01", "P2-02", "P2-08", "P2-07", "P2-04", "P2-05", "P2-03", "P2-09", "P2-06", "P2-10"] },
+        { "key": "p1", "label": "Part 1 – Nhìn tranh khoanh nhanh", "icon": "🖼", "codes": ["P1-03", "P1-01", "P1-05", "P1-08", "P1-04", "P1-06", "P1-07", "P1-02", "P1-09", "P1-10"] },
+        { "key": "p6", "label": "Part 6 – Từ nối & mốc email", "icon": "✉", "codes": ["P6-01", "P6-02", "P6-05", "P6-04", "P6-06", "P6-08", "P6-03", "P6-07"] }
+      ]
     }
   },
 
@@ -363,7 +468,7 @@
     "practice_empty": "Chưa có câu phù hợp trong kho.",
     "practice_done": "Xong lượt! Xem tóm tắt bên dưới.",
 
-    "rulebook_title": "Sổ Tay 42 Mưu Mẹo",
+    "rulebook_title": "Sổ Tay 70 Mưu Mẹo",
     "rulebook_search": "Tìm mã / tên mẹo...",
     "rulebook_train": "Luyện mã này ➔",
 
@@ -375,7 +480,34 @@
     "result_again": "Thi lại",
     "xray_legend_key": "Từ khoá chốt",
     "xray_legend_signal": "Dấu hiệu mặt chữ / đuôi từ",
-    "xray_legend_trap": "Chữ bẫy"
+    "xray_legend_trap": "Chữ bẫy",
+    "feedback_signal": "Dấu hiệu mặt chữ / âm thanh",
+    "feedback_tip": "Mẹo khoanh 3 giây",
+    "feedback_trap": "Bẫy cần tránh",
+    "feedback_signal_fallback": "Bắt chữ: {words}",
+    "feedback_words": "📖 Từ khoá câu này",
+    "endless_title": "Cày Liên Tục",
+    "endless_auto": "⏩ Tự trượt",
+    "endless_paused": "⏸ Đã dừng trượt",
+    "endless_next_in": "Câu mới sau {s}s",
+    "endless_stats": "✓ {ok} · ✗ {bad} · chuỗi {streak}",
+    "endless_requeued": "🔁 Câu từng sai – biến thể mới",
+    "endless_empty": "Chưa có câu nào cho lựa chọn này.",
+    "silent_on": "🔇 Tắt âm",
+    "silent_off": "🔊 Bật âm",
+    "silent_hint": "Luyện Nhìn Tranh Khoanh Nhanh (Tắt âm thanh): đọc 4 câu dưới tranh, khoanh trong 5 giây.",
+    "gloss_tap_hint": "Chạm vào chữ gạch chấm để xem nghĩa",
+    "triage_title": "Lộ Trình Nước Rút Trước Ngày Thi",
+    "triage_exam_date": "Ngày thi của bạn",
+    "triage_days_left": "Còn {n} ngày",
+    "triage_today": "🎯 Nhiệm vụ hôm nay",
+    "triage_go_today": "🔥 Cày ngay nhiệm vụ hôm nay",
+    "triage_groups": "4 nhóm dễ ăn điểm nhất cho người mất gốc",
+    "triage_go_group": "Cày cả nhóm ➔",
+    "triage_plan": "Lộ trình từng ngày",
+    "triage_minutes": "~{m} phút",
+    "triage_new": "mới",
+    "rulebook_count": "{n} câu luyện (gốc + biến thể)"
   },
 
   "test_sets": [
@@ -404,6 +536,15 @@
       "file": "data/tests/P1_PICTURE_SET_01.json",
       "total_questions": 3,
       "source": "Tự soạn theo phong cách ETS (câu gốc, tranh tự vẽ)",
+      "status": "ready"
+    },
+    {
+      "test_id": "MEGA_DRILL_70_RULES",
+      "title": "MEGA DRILL – 70 mã mẹo (144 câu gốc, nhân bản vô hạn)",
+      "type": "rule_drill",
+      "file": "data/tests/MEGA_DRILL_70_RULES.json",
+      "total_questions": 144,
+      "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc, không chép sách)",
       "status": "ready"
     }
   ],

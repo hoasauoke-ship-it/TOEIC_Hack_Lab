@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { getConfig, getRules, getManifest, getTest, syncFromGitHub } from './core/dataLoader.js'
+import { getConfig, getRules, getManifest, getTest, getGlossary, syncFromGitHub } from './core/dataLoader.js'
 import { loadAttempts, clearAttempts } from './core/progressStore.js'
 import { loadPlugins } from './plugins/registry.js'
 import { loadEngine } from './engine/index.js'
@@ -7,6 +7,8 @@ import Dashboard from './ui/Dashboard.jsx'
 import ExamFlow from './ui/ExamFlow.jsx'
 import PracticeHub from './ui/PracticeHub.jsx'
 import RuleBook from './ui/RuleBook.jsx'
+import EndlessDrill from './ui/EndlessDrill.jsx'
+import TriagePlan from './ui/TriagePlan.jsx'
 import { InstallGuide } from './ui/Layout.jsx'
 
 // Gom mọi đề trong manifest ➔ 1 kho câu hỏi. Lời giải dính từ cấm Zero-Grammar ➔ ẩn trường đó.
@@ -40,7 +42,12 @@ export default function App() {
     const pool = engine.full_test_assembler
       ? engine.full_test_assembler.buildPool(files, { preferFull: engine.full_test_assembler.settings.prefer_full_test_files })
       : { questions: files.flatMap((f) => f.questions ?? []), groups: new Map(files.flatMap((f) => (f.groups ?? []).map((g) => [g.group_id, g]))) }
-    setState({ config, rules, manifest, plugins, engine, pool })
+    // V4.0: kho luyện = câu gốc + biến thể (questionMutator) ➔ mỗi mã mẹo có ≥ 20 câu cày liên tục.
+    const qm = engine.question_mutator
+    const drillPool = qm ? qm.mergePools(pool, qm.expand(qm.settings, pool)) : pool
+    const sg = engine.survival_glossary
+    const glossary = sg ? sg.buildIndex((await getGlossary(loaded.opts).catch(() => null))?.words ?? []) : null
+    setState({ config, rules, manifest, plugins, engine, pool, drillPool, glossary })
   }, [])
 
   useEffect(() => {
@@ -60,17 +67,19 @@ export default function App() {
   }
 
   if (!state) return <p className="p-6 pt-[calc(1.5rem+env(safe-area-inset-top))]">Đang tải...</p>
-  const { config, rules, engine, pool } = state
+  const { config, rules, engine, pool, drillPool, glossary } = state
   const labels = config.labels ?? {}
   const home = () => { setAttempts(loadAttempts()); setView({ name: 'home' }) }
   const open = (name, request = null) => setView({ name, request, key: Date.now() })
-  const common = { config, engine, rules, pool, labels }
+  const common = { config, engine, rules, pool, drillPool, glossary, labels }
 
   return (
     <main className="mx-auto min-h-dvh px-3 text-slate-900 sm:px-6 dark:text-slate-100">
       {view.name === 'cbt_exam' && <ExamFlow {...common} onExit={home} />}
       {view.name === 'xray_practice' && <PracticeHub key={view.key} {...common} request={view.request} onExit={home} />}
-      {view.name === 'rulebook' && <RuleBook {...common} attempts={attempts} onExit={home} onTrain={(code) => open('xray_practice', { kind: 'rule', code })} />}
+      {view.name === 'rulebook' && <RuleBook {...common} attempts={attempts} onExit={home} onTrain={(code) => open('endless', { codes: [code], title: code })} />}
+      {view.name === 'endless' && <EndlessDrill key={view.key} {...common} request={view.request ?? {}} onExit={home} />}
+      {view.name === 'triage' && <TriagePlan {...common} attempts={attempts} onExit={home} onDrill={(req) => open('endless', req)} />}
       {view.name === 'home' && (
         <Dashboard {...common} attempts={attempts} onOpen={open} onSync={sync} syncMsg={msg}
           extra={(

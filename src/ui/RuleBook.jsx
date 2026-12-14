@@ -1,8 +1,8 @@
-// Sổ Tay Tra Cứu 42 Mưu Mẹo: tìm nhanh, xem công thức mặt chữ + bẫy, mức thành thạo, bấm 1 chạm để luyện.
+// Sổ Tay Tra Cứu 70 Mưu Mẹo: tìm nhanh, xem công thức mặt chữ + bẫy, mức thành thạo, bấm 1 chạm để luyện.
 import { useMemo, useState } from 'react'
-import { Bar } from './common.jsx'
+import { Bar, fill } from './common.jsx'
 
-export default function RuleBook({ rules, pool, labels, attempts, onTrain, onExit }) {
+export default function RuleBook({ rules, pool, drillPool, labels, attempts, onTrain, onExit }) {
   const [q, setQ] = useState('')
   const stat = useMemo(() => {
     const m = new Map()
@@ -18,9 +18,9 @@ export default function RuleBook({ rules, pool, labels, attempts, onTrain, onExi
   }, [attempts])
   const count = useMemo(() => {
     const m = new Map()
-    for (const x of pool.questions) m.set(x.rule_code, (m.get(x.rule_code) ?? 0) + 1)
+    for (const x of (drillPool ?? pool).questions) m.set(x.rule_code, (m.get(x.rule_code) ?? 0) + 1)
     return m
-  }, [pool])
+  }, [pool, drillPool])
   const needle = q.trim().toLowerCase()
   const match = (r) => !needle || [r.rule_code, r.name, r.visual_rule, r.trap_warning].some((t) => String(t ?? '').toLowerCase().includes(needle))
 
@@ -54,7 +54,7 @@ export default function RuleBook({ rules, pool, labels, attempts, onTrain, onExi
                     </div>
                     <button type="button" disabled={!n} onClick={() => onTrain(r.rule_code)}
                       className="min-h-12 w-full rounded-xl bg-amber-400 font-semibold text-slate-900 active:scale-95 disabled:opacity-40">
-                      {labels.rulebook_train} ({n} câu)
+                      🔥 {labels.rulebook_train} · {fill(labels.rulebook_count, { n })}
                     </button>
                   </li>
                 )

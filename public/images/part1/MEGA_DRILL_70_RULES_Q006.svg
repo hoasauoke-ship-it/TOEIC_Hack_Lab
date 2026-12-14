@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Part 1 picture">
+  <rect x="0" y="0" width="640" height="360" rx="0" fill="#cfe8f7" />
+  <rect x="0" y="170" width="640" height="190" rx="0" fill="#4a90c2" />
+  <path d="M0 196 q40 -8 80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0 t80 0" fill="none" stroke="#7fb3d9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="0" y="270" width="640" height="26" rx="0" fill="#8b5e3c" />
+  <rect x="0" y="296" width="640" height="10" rx="0" fill="#6f4a2f" />
+  <rect x="90" y="262" width="12" height="70" rx="0" fill="#5b3b24" />
+  <rect x="290" y="262" width="12" height="70" rx="0" fill="#5b3b24" />
+  <rect x="490" y="262" width="12" height="70" rx="0" fill="#5b3b24" />
+  <path d="M60 232 h140 l-22 30 h-96 z" fill="#f8fafc" stroke="#334155" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="100" y="206" width="50" height="26" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+  <path d="M190 240 Q210 262 96 268" fill="none" stroke="#a16207" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M260 232 h140 l-22 30 h-96 z" fill="#fde68a" stroke="#334155" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="300" y="206" width="50" height="26" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+  <path d="M390 240 Q410 262 296 268" fill="none" stroke="#a16207" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M460 232 h140 l-22 30 h-96 z" fill="#fecaca" stroke="#334155" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="500" y="206" width="50" height="26" rx="3" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+  <path d="M590 240 Q610 262 496 268" fill="none" stroke="#a16207" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

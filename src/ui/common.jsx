@@ -3,9 +3,22 @@ import { mediaUrl } from '../core/media.js'
 
 const KIND = { key: 'xr-key', signal: 'xr-signal', trap: 'xr-trap', blank: 'xr-blank' }
 
-export function XrayText({ segments, text }) {
-  if (!segments) return <>{text}</>
-  return segments.map((s, i) => (s.kind ? <mark key={i} className={KIND[s.kind]}>{s.text}</mark> : <span key={i}>{s.text}</span>))
+// gloss (tuỳ chọn): { tokenize(text) ➔ [{ text, entry }], onWord(entry) } ➔ chữ có trong từ điển gạch chấm, chạm để xem nghĩa.
+export function XrayText({ segments, text, gloss }) {
+  if (!segments && !gloss) return <>{text}</>
+  const list = segments ?? [{ text, kind: null }]
+  return list.map((s, i) => {
+    const inner = gloss ? <Glossed text={s.text} gloss={gloss} /> : s.text
+    return s.kind ? <mark key={i} className={KIND[s.kind]}>{inner}</mark> : <span key={i}>{inner}</span>
+  })
+}
+
+function Glossed({ text, gloss }) {
+  return gloss.tokenize(text).map((t, i) => (t.entry ? (
+    <span key={i} role="button" tabIndex={0} className="gl-word"
+      onClick={(e) => { e.stopPropagation(); gloss.onWord(t.entry) }}
+      onKeyDown={(e) => { if (e.key === 'Enter') { e.stopPropagation(); gloss.onWord(t.entry) } }}>{t.text}</span>
+  ) : <span key={i}>{t.text}</span>))
 }
 
 export function XrayLegend({ labels }) {

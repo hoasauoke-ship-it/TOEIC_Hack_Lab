@@ -10,23 +10,26 @@ tự kiểm tra, rồi đẩy thẳng lên web mà **không hỏi lại**. Mọi
 | Đường dẫn | Vai trò |
 |---|---|
 | `config/app_config.json` | Toàn bộ cấu hình: giao diện, nhãn chữ (`labels`), chế độ học (`modes`), thuật toán (`engine`), danh sách từ cấm (`zero_grammar.blacklist`), danh sách bộ đề (`test_sets`), đường dẫn GitHub Raw (`data_source`). Đổi hành vi app ➔ sửa ở đây trước, hạn chế sửa code. |
-| `data/rules_index.json` | Kho 42 mã mẹo (`P1-01` … `P7-05`): `parts[] ➔ rules[] { rule_code, name, visual_rule, trap_warning }`. Mỗi câu hỏi phải trỏ tới 1 `rule_code` có ở đây. |
+| `data/rules_index.json` | Kho **70 mã mẹo** phủ kín 7 Part (P1 ×10, P2 ×10, P3 ×8, P4 ×8, P5 ×16, P6 ×8, P7 ×10): `parts[] ➔ rules[] { rule_code, name, visual_rule, trap_warning }`. Mỗi câu hỏi phải trỏ tới 1 `rule_code` có ở đây. |
 | `data/schema.json` | Khuôn bắt buộc cho mọi file đề (JSON Schema 2020-12). Đọc file này trước khi soạn đề. |
-| `data/tests/*.json` | Mỗi file = 1 bộ đề (`type: "full_test"` hoặc `"rule_drill"`). |
+| `data/tests/*.json` | Mỗi file = 1 bộ đề (`type: "full_test"` hoặc `"rule_drill"`). `MEGA_DRILL_70_RULES.json` = 144 câu gốc, mỗi mã ≥ 2 câu. |
+| `data/survival_glossary.json` | Từ điển chạm dịch (Top 300+ từ khoá TOEIC, `{ w, vi }`). Nghĩa `vi` cũng bị `check:grammar` quét. |
 | `data/tests/tests_manifest.json` | Danh sách đề cho nút "Đồng bộ đề từ GitHub". **Không sửa tay** – do `npm run register` sinh ra. |
-| `src/engine/` | **V3.0: 7 thuật toán cấp cao** (xem mục 6) + 4 thuật toán lõi cũ: `xrayHighlighter`, `reflexTimer`, `adaptiveScheduler` (radar mẹo), `fullTestAssembler` (ghép đề 200 câu + quy đổi điểm). Đăng ký ở `src/engine/index.js`, bật/tắt và chỉnh số trong `config.engine`. |
+| `src/engine/` | **V4.0: 4 thuật toán Nước Rút** (mục 7) + **V3.0: 7 thuật toán cấp cao** (mục 6) + 4 thuật toán lõi cũ: `xrayHighlighter`, `reflexTimer`, `adaptiveScheduler` (radar mẹo), `fullTestAssembler` (ghép đề 200 câu + quy đổi điểm). Đăng ký ở `src/engine/index.js`, bật/tắt và chỉnh số trong `config.engine`. |
 | `src/plugins/` | Module cắm thêm, khai báo trong `config.plugins`. V3.0: `spaced_repetition` và `speech_reader` đã tắt (thay bằng FSRS và neuralVoiceEngine), `zero_grammar_guard` vẫn bật. |
 | `src/core/dataLoader.js` | Lớp đọc dữ liệu duy nhất (GitHub Raw ➔ cache ➔ bản đóng gói). UI không đọc JSON trực tiếp. |
 | `src/core/progressStore.js` | Nhật ký làm bài chung (localStorage `thl_attempts_v3`) – nguồn dữ liệu cho FSRS, MIRT, DVP, Bayesian. |
 | `src/core/session.js` | Ghép câu thành màn hình CBT (`blocksFor`, nhóm Part 3/4/6/7 không bị cắt) + ghi kết quả luyện / thi. |
-| `src/ui/` | V3.0: `Dashboard` (Executive Dashboard), `ExamFlow` (Phòng Thi CBT + bảng điểm), `PracticeHub` (Luyện Phản Xạ X-Ray), `RuleBook` (Sổ Tay 42 mẹo), `cbt/CbtRoom` (phòng thi dùng chung 3 chế độ exam / practice / review), `cbt/AudioBar`, `common.jsx`, `Layout` (hướng dẫn cài app). |
+| `src/ui/` | V4.0: `EndlessDrill` (🔥 Cày Liên Tục), `TriagePlan` (⚡ Lộ Trình Nước Rút). V3.0: `Dashboard` (Executive Dashboard), `ExamFlow` (Phòng Thi CBT + bảng điểm), `PracticeHub` (Luyện Phản Xạ X-Ray), `RuleBook` (Sổ Tay 70 mẹo), `cbt/CbtRoom` (phòng thi dùng chung 3 chế độ exam / practice / review), `cbt/AudioBar`, `common.jsx`, `Layout` (hướng dẫn cài app). |
 | `public/` | `manifest.webmanifest`, `sw.js`, `icons/` (PWA). Icon vẽ lại bằng `npm run icons`. |
 | `scripts/` | `register_tests.mjs`, `validate_data.mjs`, `check_zero_grammar.mjs`, `make_icons.mjs`. |
 | `.github/workflows/deploy-pages.yml` | Cổng kiểm tra + deploy (xem mục 4). |
 
 ## 2. Quy tắc bất biến
 
-1. **Zero-Grammar – cấm 100% thuật ngữ ngữ pháp hàn lâm** trong mọi chữ người học nhìn thấy: lời giải (`visual_rule`, `trap_warning`, `explanation`), tên mẹo, nhãn giao diện, chữ trong `src/`.
+1. **Zero-Grammar – cấm 100% thuật ngữ ngữ pháp hàn lâm** trong mọi chữ người học nhìn thấy: lời giải (`signal_hint`, `visual_rule`, `trap_warning`, `explanation`), tên mẹo, nhãn giao diện, chữ trong `src/`, nghĩa trong từ điển.
+   - Chủ dự án là người **mất gốc hoàn toàn, sắp thi**: không dạy lý thuyết, chỉ dạy nhận diện mặt chữ / hình ảnh. Từ thay thế chuẩn: "từ chỉ sự vật / đuôi -tion, -ment, -ness, -ity", "từ mô tả / đuôi -ive, -ous, -ful, -able", "từ có đuôi -ly", "từ chỉ hành động", "từ nối ngắn (in, on, at, for, with, to, by)", "công thức be + đuôi -ed / cột 3".
+   - **Khung giải thích 3 dòng** cho mỗi câu: `signal_hint` = [Dấu hiệu mặt chữ / âm thanh] · `visual_rule` = [Mẹo khoanh 3 giây] dạng "Thấy A ➔ Khoanh B" · `trap_warning` = [Bẫy cần tránh]. Mỗi dòng 1–2 câu ngắn.
    - Danh sách cấm đầy đủ: `config/app_config.json ➔ zero_grammar.blacklist` (vd "danh từ", "động từ", "tính từ", "trạng từ", "giới từ", "mệnh đề", "bị động", "thì hoàn thành", "noun", "verb", "passive"…).
    - Chỉ được dùng: **mặt chữ cụ thể**, **đuôi từ** (-tion, -ment, -ly, -ive, -ed, -ing…), **mũi tên ➔**, vị trí đứng trước/sau một chữ cụ thể.
    - Ví dụ đúng: `the ------- of ➔ chọn đuôi -tion / -ment`. Ví dụ sai: "sau mạo từ cần danh từ".
@@ -113,9 +116,34 @@ Thuật toán chỉ là hàm thuần (không React). UI lấy qua `engine.<tên>
 - **Chia đôi màn hình**: máy tính (≥1024px) trái = đề (tranh / âm thanh / bài đọc), phải = câu hỏi; điện thoại trên / dưới, mỗi khung cuộn riêng, nút "Đổi cỡ khung".
 - **Luật giấu chữ khi làm bài** (`config.audio.hide_text_in_exam`): Part 1 giấu chữ 4 đáp án (chỉ tranh + âm thanh + 4 ô tròn); Part 2 giấu cả câu hỏi và 3 đáp án; Part 3–4 hiện cả nhóm 3 câu, giấu transcript; Part 6–7 bài đọc 1 khung + cả nhóm câu 1 khung. Máy không có giọng đọc và câu không có `audio_url` ➔ không giấu (tránh câu "câm").
 - **3 chế độ**: `exam` khoá gợi ý tới khi Nộp bài ➔ `ExamFlow` ra bảng điểm Bayesian + điểm quy đổi + bẫy đã sập + Xem lại; `practice` chọn là khoá câu, mở transcript + X-Ray 3 màu + loại bẫy + trạng thái phản xạ ngay; `review` mở hết.
-- **Part 1 bắt buộc có tranh SVG** trong `public/images/part1/` (mục 2.6). Hiện có 6 câu Part 1 đủ cho 1 đề 200 câu.
+- **Part 1 bắt buộc có tranh SVG** trong `public/images/part1/` (mục 2.6). V4.0: 26 câu Part 1 (20 tranh mới cho P1-01 ➔ P1-10). Bảng biểu Part 3/4 (Graphic) vẽ SVG ở `public/images/graphics/<group_id>.svg`, gắn vào `groups[].image_url`.
 
 ### 6.3 Dữ liệu tuỳ chọn mới trong `schema.json`
 
 `trap_types` (`{ "A": "repeat_sound", ... }`), `accent` (`US`/`UK`/`AU`/`CA`), `irt_a`, `irt_b`. Không bắt buộc – thiếu thì thuật toán tự đoán / dùng số mặc định.
 
+
+## 7. Kiến trúc V4.0 Nước Rút Edition (70 mã Zero-Grammar + Endless Drill + CBT Layout)
+
+### 7.1 Bốn thuật toán cày liên tục (`src/engine/`, cấu hình ở `config.engine.<tên>`)
+
+| Tên trong config | File | Việc làm | Số chỉnh trong config |
+|---|---|---|---|
+| `question_mutator` | `questionMutator.js` | Nhân bản biến thể: đảo vị trí đáp án (đổi luôn chữ A/B/C/D nhắc trong lời giải, `trap_types`, transcript) + hoán đổi từ khoá cùng quy luật mặt chữ (bộ 4 chữ cùng gốc có **cùng đuôi từng vị trí**; tên Mr./Ms., thứ, thành phố ở Part trong `swap_parts`). Biến thể `id = <gốc>~v<k>`, `base_id = <gốc>` ➔ FSRS / nhật ký ghi về câu gốc. Kho gốc 182 câu ➔ ~1.750 câu luyện. | `variants_per_question`, `min_per_rule` (≥ 20 câu/mã), `families`, `swap_sets`, `fixed_order_rules` (câu bảng biểu / chèn câu giữ thứ tự) |
+| `endless_drill_stream` | `endlessDrillStream.js` | Băng chuyền vô hạn: bốc mã theo trọng số (mã yếu, mã chưa làm, mã dễ ăn điểm), câu sai quay lại sau `requeue_gap` màn dưới dạng biến thể mới, xen câu FSRS tới hạn. | `weak_threshold`, `weak_boost`, `priority_boost`, `requeue_gap`, `due_every`, `recent_window` |
+| `survival_glossary` | `survivalGlossary.js` | Chạm chữ tiếng Anh ➔ hiện nghĩa (chữ có nghĩa gạch chấm); khoanh xong tự liệt kê nghĩa từ khoá trong câu. Tắt ở chế độ thi. | `modes`, `after_answer_max_words`, `popup_seconds` |
+| `emergency_triage` | `emergencyTriage.js` | Lộ trình cứu điểm: nhập ngày thi ➔ chia 4 nhóm dễ ăn điểm (`groups`: P5 đuôi từ, P2, P1, P6 từ nối) cho số ngày còn lại, mã yếu lên trước, ngày cuối tổng ôn. | `groups`, `priority_rules`, `default_days`, `minutes_per_day` |
+
+### 7.2 Giao diện
+
+- Trang chủ: nút lớn nhất **🔥 CÀY LIÊN TỤC KHÔNG NGỪNG NGHỈ** (`modes.endless_drill`) + ô **⚡ Lộ Trình Nước Rút** (`modes.emergency_triage`) + ô **🖼 Luyện Nhìn Tranh Khoanh Nhanh (Tắt âm thanh)** (`modes.picture_sprint`).
+- `EndlessDrill` chạy trong `CbtRoom` chế độ `practice` với `endless`: không có câu cuối, khoanh xong hiện X-Ray rồi tự trượt sau `auto_advance_seconds` (đúng) / `auto_advance_wrong_seconds` (sai), nút ⏸ dừng trượt, đếm ✓ / ✗ / chuỗi đúng.
+- Part 1 (ngoài chế độ thi): nút bật/tắt **Tắt âm** – tắt giọng đọc, hiện chữ 4 đáp án dưới tranh (lưu ở `localStorage thl_p1_silent`).
+- Sổ Tay 70 mẹo: nút "Luyện mã này" mở Cày Liên Tục chỉ với mã đó (gốc + biến thể ≥ 20 câu). Luyện X-Ray theo 1 mã cũng lấy biến thể.
+- Giữ nguyên chuẩn CBT mục 6.2 (giấu transcript phần Nghe, hiện cả nhóm 3–5 câu Part 3/4/6/7, màn dọc 390×844).
+
+### 7.3 Soạn câu mới cho 70 mã
+
+- Câu gốc phải tự viết (không chép ETS / Hacker). Đáp án đúng chia đều A/B/C/D.
+- Lời giải nhắc chữ cái đáp án (vd "C lặp 'budget'") phải viết dạng chữ cái đứng riêng (`A`, `B,`, `C:`) để `questionMutator` đổi đúng khi đảo đáp án.
+- Câu bảng biểu (P3-05, P4-05) và chèn câu (P7-08) giữ thứ tự đáp án (`fixed_order_rules`).

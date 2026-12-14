@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Part 1 picture">
+  <rect x="0" y="0" width="640" height="360" rx="0" fill="#f7efe4" />
+  <rect x="0" y="290" width="640" height="70" rx="0" fill="#a1887f" />
+  <rect x="0" y="286" width="640" height="6" rx="0" fill="#8a7a66" />
+  <rect x="60" y="50" width="140" height="80" rx="4" fill="#fff" stroke="#d6c7b0" stroke-width="3"/>
+  <rect x="440" y="60" width="150" height="14" rx="0" fill="#8b5e3c" />
+  <rect x="450" y="30" width="30" height="30" rx="3" fill="#d97706" />
+  <rect x="500" y="36" width="30" height="24" rx="3" fill="#16a34a" />
+  <path d="M279 98 q0 -26 21 -26 q21 0 21 26 l4 40 h-50 z" fill="#1d1d1d" />
+  <rect x="282" y="184" width="15" height="100" rx="4" fill="#334155" />
+  <rect x="303" y="184" width="15" height="100" rx="4" fill="#334155" />
+  <rect x="279" y="282" width="20" height="9" rx="3" fill="#222" />
+  <rect x="301" y="282" width="20" height="9" rx="3" fill="#222" />
+  <rect x="278" y="120" width="44" height="70" rx="14" fill="#475569" />
+  <circle cx="300" cy="102" r="18" fill="#c98e62" />
+  <path d="M282 98 q2 -18 18 -18 q16 0 18 18 q-14 -8 -36 0 z" fill="#1d1d1d" />
+  <circle cx="294" cy="100" r="2" fill="#222" />
+  <circle cx="306" cy="100" r="2" fill="#222" />
+  <path d="M316 130 L372 182" stroke="#475569" stroke-width="11" stroke-linecap="round" fill="none" />
+  <circle cx="372" cy="182" r="6.5" fill="#c98e62" />
+  <path d="M284 130 L280 190" stroke="#475569" stroke-width="11" stroke-linecap="round" fill="none" />
+  <circle cx="280" cy="190" r="6.5" fill="#c98e62" />
+  <rect x="160" y="230" width="360" height="60" rx="0" fill="#6f4a2f" />
+  <rect x="150" y="222" width="380" height="12" rx="0" fill="#8b5e3c" />
+  <path d="M362 170 h34 l-4 34 h-26 z" fill="#1f2937" />
+  <path d="M396 176 q14 4 8 18" fill="none" stroke="#1f2937" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M372 176 L352 166" stroke="#1f2937" stroke-width="4" stroke-linecap="round" fill="none" />
+  <path d="M386 196 q14 16 12 30" fill="none" stroke="#7c4a1e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="386" y="206" width="26" height="18" rx="3" fill="#fff" stroke="#94a3b8" stroke-width="2"/>
+  <rect x="210" y="186" width="44" height="36" rx="4" fill="#334155" />
+  <rect x="218" y="196" width="28" height="18" rx="3" fill="#94a3b8" />
+</svg>

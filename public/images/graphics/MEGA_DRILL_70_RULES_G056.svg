@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Printing Services">
+  <rect x="0" y="0" width="640" height="360" rx="0" fill="#fff" />
+  <rect x="60" y="24" width="520" height="50" rx="6" fill="#13284b" />
+  <text x="320" y="57" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#fff">Printing Services</text>
+  <rect x="60" y="84" width="520" height="46" rx="0" fill="#e2e8f0" />
+  <text x="90" y="115" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#13284b">Item</text>
+  <text x="350" y="115" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#13284b">Price</text>
+  <rect x="60" y="130" width="520" height="50" rx="0" fill="#fff" stroke="#cbd5e1"/>
+  <text x="90" y="163" font-family="Arial, sans-serif" font-size="22" fill="#0f172a">Business cards</text>
+  <text x="350" y="163" font-family="Arial, sans-serif" font-size="22" fill="#0f172a">$25</text>
+  <rect x="60" y="180" width="520" height="50" rx="0" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="90" y="213" font-family="Arial, sans-serif" font-size="22" fill="#0f172a">Flyers</text>
+  <text x="350" y="213" font-family="Arial, sans-serif" font-size="22" fill="#0f172a">$40</text>
+  <rect x="60" y="230" width="520" height="50" rx="0" fill="#fff" stroke="#cbd5e1"/>
+  <text x="90" y="263" font-family="Arial, sans-serif" font-size="22" fill="#0f172a">Posters</text>
+  <text x="350" y="263" font-family="Arial, sans-serif" font-size="22" fill="#0f172a">$60</text>
+  <rect x="60" y="280" width="520" height="50" rx="0" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="90" y="313" font-family="Arial, sans-serif" font-size="22" fill="#0f172a">Banners</text>
+  <text x="350" y="313" font-family="Arial, sans-serif" font-size="22" fill="#0f172a">$90</text>
+</svg>

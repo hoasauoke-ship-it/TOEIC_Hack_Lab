@@ -25,6 +25,11 @@ for (const f of readdirSync(join(root, 'data/tests')).filter((f) => f.endsWith('
   for (const q of read(`data/tests/${f}`).questions ?? [])
     for (const field of zg.apply_to_fields) report(`${f} ${q.id}.${field}`, q[field])
 
+// Từ điển chạm dịch: nghĩa tiếng Việt cũng theo luật Zero-Grammar.
+try {
+  for (const e of read('data/survival_glossary.json').words ?? []) report(`survival_glossary "${e.w}".vi`, e.vi)
+} catch { /* chưa có file từ điển */ }
+
 // Nhãn giao diện trong config (labels, tên chế độ, tên Part).
 const cfg = read('config/app_config.json')
 for (const [k, v] of Object.entries(cfg.labels ?? {})) report(`config labels.${k}`, v)

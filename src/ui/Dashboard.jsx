@@ -1,5 +1,6 @@
 // Executive Dashboard: dự báo điểm 990 (Bayesian), năng lực 7 Part, 4 kỹ năng MIRT, tử huyệt bẫy (DVP),
-// nút thắt cổ chai, và 3 khu vực chính: Phòng Thi CBT · Luyện Phản Xạ X-Ray · Sổ Tay 42 Mưu Mẹo.
+// nút thắt cổ chai, và các khu vực chính: Phòng Thi CBT · Luyện Phản Xạ X-Ray · Sổ Tay 70 Mưu Mẹo.
+// V4.0: nút lớn đầu trang 🔥 Cày Liên Tục + ⚡ Lộ Trình Nước Rút + 🖼 Luyện Nhìn Tranh (tắt âm).
 import { useMemo } from 'react'
 import { Bar, Card, fill } from './common.jsx'
 
@@ -16,8 +17,15 @@ export default function Dashboard({ config, engine, rules, pool, labels, attempt
   const fstats = useMemo(() => (fs ? fs.stats(fs.settings) : null), [fs, attempts]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const modes = config.modes
-  const tiles = ['cbt_exam', 'xray_practice', 'rulebook'].filter((k) => modes[k]?.enabled)
+  const tiles = ['emergency_triage', 'picture_sprint', 'cbt_exam', 'xray_practice', 'rulebook'].filter((k) => modes[k]?.enabled)
+  const openTile = (k) => {
+    if (k === 'emergency_triage') return onOpen('triage')
+    if (k === 'picture_sprint') return onOpen('endless', { parts: [1], silent: true, title: 'Part 1' })
+    return onOpen(k)
+  }
   const tileStyle = {
+    emergency_triage: 'from-rose-500 to-pink-600 text-white',
+    picture_sprint: 'from-sky-500 to-indigo-600 text-white',
     cbt_exam: 'from-[#13284b] to-[#1d3b6e] text-white',
     xray_practice: 'from-amber-400 to-orange-500 text-slate-900',
     rulebook: 'from-emerald-500 to-teal-600 text-white',
@@ -34,10 +42,19 @@ export default function Dashboard({ config, engine, rules, pool, labels, attempt
       </header>
       {syncMsg && <p className="text-sm">{syncMsg}</p>}
 
+      {/* Nút lớn nhất trang: Cày Liên Tục Không Ngừng Nghỉ */}
+      {modes.endless_drill?.enabled && (
+        <button type="button" onClick={() => onOpen('endless', {})}
+          className="block min-h-24 w-full animate-[pulse_2.5s_ease-in-out_infinite] rounded-3xl bg-gradient-to-r from-orange-500 via-rose-500 to-red-600 p-4 text-left text-white shadow-lg active:scale-[0.99]">
+          <p className="text-xl font-black leading-tight sm:text-2xl">{modes.endless_drill.label}</p>
+          <p className="mt-1 text-sm opacity-90">{modes.endless_drill.description}</p>
+        </button>
+      )}
+
       {/* 3 khu vực chức năng chính */}
-      <section className="grid gap-3 md:grid-cols-3">
+      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
         {tiles.map((k) => (
-          <button key={k} type="button" onClick={() => onOpen(k)}
+          <button key={k} type="button" onClick={() => openTile(k)}
             className={`min-h-28 rounded-2xl bg-gradient-to-br p-4 text-left shadow-md active:scale-[0.99] ${tileStyle[k]}`}>
             <p className="text-2xl">{modes[k].icon}</p>
             <h2 className="text-lg font-extrabold leading-tight">{modes[k].label}</h2>

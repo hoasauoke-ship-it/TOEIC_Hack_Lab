@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Part 1 picture">
+  <rect x="0" y="0" width="640" height="360" rx="0" fill="#fdf6ec" />
+  <rect x="0" y="290" width="640" height="70" rx="0" fill="#b08968" />
+  <rect x="0" y="286" width="640" height="6" rx="0" fill="#8a7a66" />
+  <path d="M320 0 L320 50" stroke="#334155" stroke-width="3" stroke-linecap="round" fill="none" />
+  <path d="M290 50 h60 l-10 26 h-40 z" fill="#f59e0b" />
+  <rect x="140" y="120" width="60" height="110" rx="8" fill="#7c2d12" />
+  <rect x="440" y="120" width="60" height="110" rx="8" fill="#7c2d12" />
+  <path d="M110 200 h420 l30 40 h-480 z" fill="#fff" />
+  <rect x="80" y="240" width="480" height="46" rx="0" fill="#f8fafc" />
+  <rect x="110" y="286" width="10" height="4" rx="0" fill="#6f4a2f" />
+  <ellipse cx="170" cy="220" rx="30" ry="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+  <ellipse cx="170" cy="220" rx="18" ry="6" fill="#fff" />
+  <path d="M204 196 h12 l-2 22 h-8 z" fill="#cfe8f7" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="126" y="212" width="8" height="18" rx="2" fill="#dc2626" />
+  <ellipse cx="270" cy="220" rx="30" ry="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+  <ellipse cx="270" cy="220" rx="18" ry="6" fill="#fff" />
+  <path d="M304 196 h12 l-2 22 h-8 z" fill="#cfe8f7" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="226" y="212" width="8" height="18" rx="2" fill="#dc2626" />
+  <ellipse cx="370" cy="220" rx="30" ry="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+  <ellipse cx="370" cy="220" rx="18" ry="6" fill="#fff" />
+  <path d="M404 196 h12 l-2 22 h-8 z" fill="#cfe8f7" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="326" y="212" width="8" height="18" rx="2" fill="#dc2626" />
+  <ellipse cx="470" cy="220" rx="30" ry="10" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
+  <ellipse cx="470" cy="220" rx="18" ry="6" fill="#fff" />
+  <path d="M504 196 h12 l-2 22 h-8 z" fill="#cfe8f7" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+  <rect x="426" y="212" width="8" height="18" rx="2" fill="#dc2626" />
+</svg>

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Part 1 picture">
+  <rect x="0" y="0" width="640" height="360" rx="0" fill="#f1f5f9" />
+  <rect x="0" y="290" width="640" height="70" rx="0" fill="#b9a48a" />
+  <rect x="0" y="286" width="640" height="6" rx="0" fill="#8a7a66" />
+  <rect x="500" y="70" width="8" height="220" rx="0" fill="#6f4a2f" />
+  <rect x="470" y="284" width="70" height="6" rx="0" fill="#6f4a2f" />
+  <path d="M504 90 L478 80" stroke="#6f4a2f" stroke-width="5" stroke-linecap="round" fill="none" />
+  <path d="M504 90 L530 80" stroke="#6f4a2f" stroke-width="5" stroke-linecap="round" fill="none" />
+  <ellipse cx="530" cy="72" rx="22" ry="8" fill="#1e3a8a" />
+  <path d="M514 72 q16 -26 32 0 z" fill="#1e3a8a" />
+  <rect x="80" y="70" width="90" height="220" rx="3" fill="#a16207" />
+  <circle cx="160" cy="180" r="4" fill="#fde68a" />
+  <rect x="292" y="184" width="15" height="100" rx="4" fill="#334155" />
+  <rect x="313" y="184" width="15" height="100" rx="4" fill="#334155" />
+  <rect x="289" y="282" width="20" height="9" rx="3" fill="#222" />
+  <rect x="311" y="282" width="20" height="9" rx="3" fill="#222" />
+  <rect x="288" y="120" width="44" height="70" rx="14" fill="#f8fafc" />
+  <circle cx="310" cy="102" r="18" fill="#f1c7a0" />
+  <path d="M292 100 q0 -20 18 -20 q18 0 18 20 q-8 -9 -36 0 z" fill="#1d1d1d" />
+  <circle cx="304" cy="100" r="2" fill="#222" />
+  <circle cx="316" cy="100" r="2" fill="#222" />
+  <path d="M294 130 L270 196" stroke="#f8fafc" stroke-width="11" stroke-linecap="round" fill="none" />
+  <circle cx="270" cy="196" r="6.5" fill="#f1c7a0" />
+  <path d="M326 130 L350 116" stroke="#f8fafc" stroke-width="11" stroke-linecap="round" fill="none" />
+  <circle cx="350" cy="116" r="6.5" fill="#f1c7a0" />
+  <path d="M288 122 h22 v70 h-22 z" fill="#92400e" />
+  <path d="M292 130 L270 196" stroke="#92400e" stroke-width="13" stroke-linecap="round" fill="none" />
+  <circle cx="270" cy="196" r="6.5" fill="#f1c7a0" />
+  <path d="M310 124 q36 -16 40 -8 l-6 80 q-14 12 -30 4 z" fill="#92400e" opacity=".9"/>
+  <path d="M346 140 q16 40 6 74" fill="none" stroke="#92400e" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+</svg>

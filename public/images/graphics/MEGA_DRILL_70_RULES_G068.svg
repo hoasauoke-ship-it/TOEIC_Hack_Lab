@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Workshop Schedule">
+  <rect x="0" y="0" width="640" height="360" rx="0" fill="#fff" />
+  <rect x="60" y="24" width="520" height="50" rx="6" fill="#13284b" />
+  <text x="320" y="57" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#fff">Workshop Schedule</text>
+  <rect x="60" y="84" width="520" height="46" rx="0" fill="#e2e8f0" />
+  <text x="90" y="115" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#13284b">Time</text>
+  <text x="350" y="115" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#13284b">Session</text>
+  <rect x="60" y="130" width="520" height="50" rx="0" fill="#fff" stroke="#cbd5e1"/>
+  <text x="90" y="163" font-family="Arial, sans-serif" font-size="22" fill="#0f172a">9:00</text>
+  <text x="350" y="163" font-family="Arial, sans-serif" font-size="22" fill="#0f172a">Welcome</text>
+  <rect x="60" y="180" width="520" height="50" rx="0" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="90" y="213" font-family="Arial, sans-serif" font-size="22" fill="#0f172a">10:00</text>
+  <text x="350" y="213" font-family="Arial, sans-serif" font-size="22" fill="#0f172a">Sales Tips</text>
+  <rect x="60" y="230" width="520" height="50" rx="0" fill="#fff" stroke="#cbd5e1"/>
+  <text x="90" y="263" font-family="Arial, sans-serif" font-size="22" fill="#0f172a">11:00</text>
+  <text x="350" y="263" font-family="Arial, sans-serif" font-size="22" fill="#0f172a">Social Media</text>
+  <rect x="60" y="280" width="520" height="50" rx="0" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="90" y="313" font-family="Arial, sans-serif" font-size="22" fill="#0f172a">1:00</text>
+  <text x="350" y="313" font-family="Arial, sans-serif" font-size="22" fill="#0f172a">Customer Service</text>
+</svg>

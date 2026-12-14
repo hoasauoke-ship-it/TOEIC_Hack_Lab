@@ -52,7 +52,7 @@ function entryFor(engine, q, group, picked, ms, mode) {
   const dmap = tp ? tp.distractorMap(q, group, tp.settings) : {}
   const verdict = fs ? fs.classify({ correct, ms, limitMs }) : correct ? 'lightning' : 'trap'
   return {
-    qid: q.id, part: Number(q.part), rule_code: q.rule_code, level: q.level ?? 'medium',
+    qid: q.base_id ?? q.id, part: Number(q.part), rule_code: q.rule_code, level: q.level ?? 'medium',
     nOpt: Object.keys(q.options ?? {}).length, correct, ms: Math.round(ms), limitMs, picked: picked ?? null,
     trap: correct || picked == null ? null : dmap[picked] ?? null,
     exposed: [...new Set(Object.values(dmap))], verdict, mode,
@@ -63,7 +63,7 @@ function entryFor(engine, q, group, picked, ms, mode) {
 export function recordPractice(engine, q, group, picked, ms) {
   const e = entryFor(engine, q, group, picked, ms, 'practice')
   const fs = engine.fsrs_reflex_scheduler
-  if (fs) fs.recordReview(fs.settings, q.id, { correct: e.correct, ms: e.ms, limitMs: e.limitMs })
+  if (fs) fs.recordReview(fs.settings, q.base_id ?? q.id, { correct: e.correct, ms: e.ms, limitMs: e.limitMs })
   const sched = engine.adaptive_scheduler
   if (sched) sched.recordAttempt(sched.settings, q.rule_code, { correct: e.correct, ms: e.ms, limitMs: e.limitMs })
   logAttempt(e)

@@ -8,7 +8,7 @@ import { loadAttempts } from '../core/progressStore.js'
 
 const shuffle = (list) => list.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1])
 
-export function buildPractice(engine, config, pool, req) {
+export function buildPractice(engine, config, pool, req, drillPool = pool) {
   const size = config.modes.xray_practice?.session_size ?? 12
   const fs = engine.fsrs_reflex_scheduler
   const mi = engine.mirt_adaptive_engine
@@ -20,7 +20,12 @@ export function buildPractice(engine, config, pool, req) {
   switch (req?.kind) {
     case 'part': ordered = boundary(pool.questions.filter((q) => Number(q.part) === req.part)); break
     case 'dim': ordered = boundary(pool.questions, { dim: req.dim }); break
-    case 'rule': ordered = shuffle(pool.questions.filter((q) => q.rule_code === req.code)); break
+    case 'rule': {
+      // V4.0: 1 mã chỉ có vài câu gốc ➔ lấy thêm biến thể (questionMutator) cho đủ buổi luyện.
+      const qm = engine.question_mutator
+      if (!qm) { ordered = shuffle(pool.questions.filter((q) => q.rule_code === req.code)); break }
+      return blocksFor(drillPool, takeQuestions(drillPool, qm.ruleQueue(qm.settings, drillPool, req.code, { size }), size))
+    }
     case 'speed': ordered = (fs ? fs.speedLaneIds(fs.settings) : []).map((id) => byId.get(id)).filter(Boolean); break
     case 'trap': ordered = tp ? tp.antibodyQuestions(tp.settings, pool, req.type) : []; break
     default: {
@@ -32,18 +37,18 @@ export function buildPractice(engine, config, pool, req) {
   return blocksFor(pool, takeQuestions(pool, ordered, size))
 }
 
-export default function PracticeHub({ config, engine, pool, labels, request, onExit }) {
+export default function PracticeHub({ config, engine, pool, drillPool, glossary, labels, request, onExit }) {
   const [req, setReq] = useState(request ?? null)
   const [summary, setSummary] = useState(null)
   const [round, setRound] = useState(0)
-  const blocks = useMemo(() => (req ? buildPractice(engine, config, pool, req) : null), [req, round, engine, config, pool]) // eslint-disable-line react-hooks/exhaustive-deps
+  const blocks = useMemo(() => (req ? buildPractice(engine, config, pool, req, drillPool) : null), [req, round, engine, config, pool, drillPool]) // eslint-disable-line react-hooks/exhaustive-deps
   const tp = engine.trap_profiler
   const mi = engine.mirt_adaptive_engine
 
   if (req && blocks?.length && !summary) {
     const name = { trap: tp?.settings?.labels?.[req.type], rule: req.code, part: `Part ${req.part}` }[req.kind] ?? labels.practice_title
     return (
-      <CbtRoom key={`${round}-${JSON.stringify(req)}`} mode="practice" blocks={blocks} config={config} engine={engine} labels={labels}
+      <CbtRoom key={`${round}-${JSON.stringify(req)}`} mode="practice" blocks={blocks} config={config} engine={engine} labels={labels} glossary={glossary}
         title={`${labels.practice_title} · ${name}`} onExit={() => (request && req === request ? onExit() : setReq(null))}
         onFinish={(results) => setSummary(Object.values(results))} />
     )
