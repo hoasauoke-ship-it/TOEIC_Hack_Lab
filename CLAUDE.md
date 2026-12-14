@@ -10,9 +10,9 @@ tự kiểm tra, rồi đẩy thẳng lên web mà **không hỏi lại**. Mọi
 | Đường dẫn | Vai trò |
 |---|---|
 | `config/app_config.json` | Toàn bộ cấu hình: giao diện, nhãn chữ (`labels`), chế độ học (`modes`), thuật toán (`engine`), danh sách từ cấm (`zero_grammar.blacklist`), danh sách bộ đề (`test_sets`), đường dẫn GitHub Raw (`data_source`). Đổi hành vi app ➔ sửa ở đây trước, hạn chế sửa code. |
-| `data/rules_index.json` | Kho **70 mã mẹo** phủ kín 7 Part (P1 ×10, P2 ×10, P3 ×8, P4 ×8, P5 ×16, P6 ×8, P7 ×10): `parts[] ➔ rules[] { rule_code, name, visual_rule, trap_warning }`. Mỗi câu hỏi phải trỏ tới 1 `rule_code` có ở đây. |
+| `data/rules_index.json` | Kho **100 mã mẹo** phủ kín 7 Part (P1 ×14, P2 ×14, P3 ×12, P4 ×12, P5 ×22, P6 ×10, P7 ×16): `parts[] ➔ rules[] { rule_code, name, visual_rule, trap_warning }`. Mỗi câu hỏi phải trỏ tới 1 `rule_code` có ở đây. |
 | `data/schema.json` | Khuôn bắt buộc cho mọi file đề (JSON Schema 2020-12). Đọc file này trước khi soạn đề. |
-| `data/tests/*.json` | Mỗi file = 1 bộ đề (`type: "full_test"` hoặc `"rule_drill"`). `MEGA_DRILL_70_RULES.json` = 144 câu gốc, mỗi mã ≥ 2 câu. |
+| `data/tests/*.json` | Mỗi file = 1 bộ đề (`type: "full_test"` hoặc `"rule_drill"`). `MEGA_DRILL_100_RULES.json` = 210 câu gốc tự soạn, mỗi mã ≥ 2 câu (28 câu Part 1 có tranh SVG). |
 | `data/survival_glossary.json` | Từ điển chạm dịch (Top 300+ từ khoá TOEIC, `{ w, vi }`). Nghĩa `vi` cũng bị `check:grammar` quét. |
 | `data/tests/tests_manifest.json` | Danh sách đề cho nút "Đồng bộ đề từ GitHub". **Không sửa tay** – do `npm run register` sinh ra. |
 | `src/engine/` | **V4.0: 4 thuật toán Nước Rút** (mục 7) + **V3.0: 7 thuật toán cấp cao** (mục 6) + 4 thuật toán lõi cũ: `xrayHighlighter`, `reflexTimer`, `adaptiveScheduler` (radar mẹo), `fullTestAssembler` (ghép đề 200 câu + quy đổi điểm). Đăng ký ở `src/engine/index.js`, bật/tắt và chỉnh số trong `config.engine`. |
@@ -20,7 +20,8 @@ tự kiểm tra, rồi đẩy thẳng lên web mà **không hỏi lại**. Mọi
 | `src/core/dataLoader.js` | Lớp đọc dữ liệu duy nhất (GitHub Raw ➔ cache ➔ bản đóng gói). UI không đọc JSON trực tiếp. |
 | `src/core/progressStore.js` | Nhật ký làm bài chung (localStorage `thl_attempts_v3`) – nguồn dữ liệu cho FSRS, MIRT, DVP, Bayesian. |
 | `src/core/session.js` | Ghép câu thành màn hình CBT (`blocksFor`, nhóm Part 3/4/6/7 không bị cắt) + ghi kết quả luyện / thi. |
-| `src/ui/` | V4.0: `EndlessDrill` (🔥 Cày Liên Tục), `TriagePlan` (⚡ Lộ Trình Nước Rút). V3.0: `Dashboard` (Executive Dashboard), `ExamFlow` (Phòng Thi CBT + bảng điểm), `PracticeHub` (Luyện Phản Xạ X-Ray), `RuleBook` (Sổ Tay 70 mẹo), `cbt/CbtRoom` (phòng thi dùng chung 3 chế độ exam / practice / review), `cbt/AudioBar`, `common.jsx`, `Layout` (hướng dẫn cài app). |
+| `data/ets_synonyms.json` | Cặp từ đồng nghĩa ETS (`{ a, b[], vi }`) cho nút 🔄 Soi Từ Đồng Nghĩa (Part 6, 7). |
+| `src/ui/` | V5.0: `SniperDrill` (🎯 Bắn Tỉa Tử Huyệt), `FlashCards` (🃏 Thẻ Lật). V4.0: `EndlessDrill` (🔥 Cày Liên Tục), `TriagePlan` (⚡ Lộ Trình Nước Rút). V3.0: `Dashboard` (Executive Dashboard), `ExamFlow` (Phòng Thi CBT + bảng điểm), `PracticeHub` (Luyện Phản Xạ X-Ray), `RuleBook` (Sổ Tay 100 mẹo), `cbt/CbtRoom` (phòng thi dùng chung 3 chế độ exam / practice / review), `cbt/AudioBar`, `common.jsx`, `Layout` (hướng dẫn cài app). |
 | `public/` | `manifest.webmanifest`, `sw.js`, `icons/` (PWA). Icon vẽ lại bằng `npm run icons`. |
 | `scripts/` | `register_tests.mjs`, `validate_data.mjs`, `check_zero_grammar.mjs`, `make_icons.mjs`. |
 | `.github/workflows/deploy-pages.yml` | Cổng kiểm tra + deploy (xem mục 4). |
@@ -139,11 +140,42 @@ Thuật toán chỉ là hàm thuần (không React). UI lấy qua `engine.<tên>
 - Trang chủ: nút lớn nhất **🔥 CÀY LIÊN TỤC KHÔNG NGỪNG NGHỈ** (`modes.endless_drill`) + ô **⚡ Lộ Trình Nước Rút** (`modes.emergency_triage`) + ô **🖼 Luyện Nhìn Tranh Khoanh Nhanh (Tắt âm thanh)** (`modes.picture_sprint`).
 - `EndlessDrill` chạy trong `CbtRoom` chế độ `practice` với `endless`: không có câu cuối, khoanh xong hiện X-Ray rồi tự trượt sau `auto_advance_seconds` (đúng) / `auto_advance_wrong_seconds` (sai), nút ⏸ dừng trượt, đếm ✓ / ✗ / chuỗi đúng.
 - Part 1 (ngoài chế độ thi): nút bật/tắt **Tắt âm** – tắt giọng đọc, hiện chữ 4 đáp án dưới tranh (lưu ở `localStorage thl_p1_silent`).
-- Sổ Tay 70 mẹo: nút "Luyện mã này" mở Cày Liên Tục chỉ với mã đó (gốc + biến thể ≥ 20 câu). Luyện X-Ray theo 1 mã cũng lấy biến thể.
+- Sổ Tay mẹo: nút "Luyện mã này" mở Cày Liên Tục chỉ với mã đó (gốc + biến thể ≥ 20 câu). Luyện X-Ray theo 1 mã cũng lấy biến thể.
 - Giữ nguyên chuẩn CBT mục 6.2 (giấu transcript phần Nghe, hiện cả nhóm 3–5 câu Part 3/4/6/7, màn dọc 390×844).
 
-### 7.3 Soạn câu mới cho 70 mã
+### 7.3 Soạn câu mới cho các mã mẹo
 
 - Câu gốc phải tự viết (không chép ETS / Hacker). Đáp án đúng chia đều A/B/C/D.
 - Lời giải nhắc chữ cái đáp án (vd "C lặp 'budget'") phải viết dạng chữ cái đứng riêng (`A`, `B,`, `C:`) để `questionMutator` đổi đúng khi đảo đáp án.
 - Câu bảng biểu (P3-05, P4-05) và chèn câu (P7-08) giữ thứ tự đáp án (`fixed_order_rules`).
+
+
+## 8. Kiến trúc V5.0 Grandmaster Edition (100 mã + công tắc Phản Xạ + Bắn Tỉa + Đồng Nghĩa + Thẻ Lật)
+
+### 8.1 Công tắc ⏱ Chế độ Phản Xạ (Ép giờ) – mặc định TẮT
+
+- `src/core/reflexMode.js` (`useReflexMode`, localStorage `thl_reflex_mode`, mặc định lấy `config.modes.reflex_mode.default_on` = `false`). Nút gạt ở Dashboard và trên thanh công cụ phòng thi (đồng bộ qua sự kiện `thl-reflex`).
+- TẮT: ẩn đồng hồ giây khi luyện, tắt cảnh báo nhịp độ (dynamic_pacing_controller) khi thi, `recordPractice(..., timed=false)` ➔ `limitMs = null` ➔ không có trạng thái "chậm", lời giải không hiện giây / nhãn phản xạ. Đồng hồ 120 phút của phòng thi vẫn giữ.
+- **Không tự nhảy câu ở mọi chế độ** (`modes.endless_drill.auto_advance = false`, đã bỏ code tự trượt). Khoanh xong màn hình đứng yên, thanh dưới có nút Next ▶.
+
+### 8.2 Lời giải "Sơ Đồ Mũi Tên Mặt Chữ"
+
+- 3 dòng đổi nhãn: 👁 [Mắt nhìn / Tai nghe] = `signal_hint` · ✍ [Tay khoanh] = `visual_rule` · ✂ [Gạch bẫy] = `trap_warning` (tên trường giữ nguyên).
+- Dòng 🧭 Sơ đồ mũi tên: chip vàng = `xray_keywords` (từ mỏ neo) ➔ chip xanh = đáp án đúng, phần ĐUÔI chữ tô đậm (`Ending` trong `common.jsx`, dùng `xray_tokenizer.suffixes`).
+- Đáp án sai bị gạch đỏ + nhãn ngắn `trap_profiler.short_labels` (Lặp âm, Gần âm, Sai đuôi, Lệch thời gian, Ngoài bài), thiếu thì `labels.trap_short_default`.
+
+### 8.3 Hai thuật toán mới (`config.engine.<tên>`)
+
+| Tên | File | Việc làm |
+|---|---|---|
+| `synonym_lens` | `synonymLens.js` | `findPairs` tìm chữ ở câu hỏi/đáp án ⇄ chữ cùng nghĩa trong bài đọc (`data/ets_synonyms.json`), `paint` tô cùng màu. Nút 🔄 hiện sau khi khoanh xong màn Part trong `parts` ([6, 7]). |
+| `sniper_mode` | `sniperMode.js` | `rankTargets` xếp mã từ yếu ➔ mạnh (tỷ lệ đúng, ≥ `min_attempts` lần), chưa có dữ liệu ➔ `fallback_rules`. `SniperDrill` bắn biến thể 1 mã tới khi đúng liền `streak_goal` (5) câu ➔ ăn mừng ➔ mã kế tiếp. |
+
+### 8.4 Trang chủ
+
+Nút 🔥 Cày Liên Tục · công tắc ⏱ Phản Xạ · ô 🎯 Bắn Tỉa (`modes.sniper_mode`) · 🃏 Thẻ Lật (`modes.flashcards`, lọc Part, xáo, "Thuộc rồi" lưu `thl_flash_known`, nút "Luyện mã này") · ⚡ Lộ Trình · 🖼 Nhìn Tranh (tắt âm) · Phòng Thi · X-Ray · Sổ Tay 100 mẹo.
+
+### 8.5 Số liệu kho
+
+210 câu gốc MEGA + 38 câu các bộ khác = 248 câu gốc ➔ ~2.140 biến thể ➔ ~2.390 câu luyện; mọi mã có ≥ 20 câu trong hàng luyện (Part 2 chỉ ~12 biến thể khác nhau/mã, tự quay vòng).
+

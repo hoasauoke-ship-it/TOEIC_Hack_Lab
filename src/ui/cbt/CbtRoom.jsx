@@ -2,13 +2,16 @@
 //   exam     : thi thử, khoá gợi ý, đổi đáp án thoải mái, Nộp bài mới chấm.
 //   practice : Luyện Phản Xạ X-Ray – chọn xong là khoá câu, mở transcript + tô 3 màu + soi bẫy ngay.
 //   review   : xem lại sau khi nộp – mở hết, không khoanh được nữa.
-// V4.0: endless (Cày Liên Tục) = practice không có câu cuối, khoanh xong tự trượt sau autoAdvanceMs;
+// Grandmaster: công tắc ⏱ Chế độ Phản Xạ (mặc định TẮT ➔ không đồng hồ giây, không cảnh báo tốc độ, không chấm chậm);
+//       KHÔNG tự nhảy câu ở mọi chế độ (tự bấm Next ▶); Sơ Đồ Mũi Tên Mặt Chữ; 🔄 Soi Từ Đồng Nghĩa ETS (Part 6, 7).
+// V4.0: endless (Cày Liên Tục) = practice không có câu cuối;
 //       Part 1 có nút "Nhìn tranh (tắt âm)"; chạm chữ tiếng Anh ➔ nghĩa (survivalGlossary); lời giải khung 3 dòng.
 // Bố cục: thanh công cụ trên cùng + chia đôi màn hình (máy tính: trái/phải; điện thoại: trên/dưới, mỗi khung cuộn riêng).
 import { useEffect, useMemo, useRef, useState } from 'react'
 import AudioBar, { canListen } from './AudioBar.jsx'
-import { Picture, XrayText, XrayLegend, fill } from '../common.jsx'
+import { Picture, XrayText, XrayLegend, SynText, Ending, fill } from '../common.jsx'
 import { recordPractice } from '../../core/session.js'
+import { useReflexMode } from '../../core/reflexMode.js'
 
 const LISTENING = [1, 2, 3, 4]
 const fmt = (sec) => `${Math.floor(sec / 60)}:${String(Math.max(0, sec % 60)).padStart(2, '0')}`
@@ -18,7 +21,7 @@ const SILENT_KEY = 'thl_p1_silent'
 const readSilent = () => { try { return localStorage.getItem(SILENT_KEY) === '1' } catch { return false } }
 
 export default function CbtRoom({ mode, blocks, config, engine, labels, title, timeLimitSec, initialAnswers, onExit, onSubmit, onFinish,
-  endless = false, onNeedMore, onAnswer, autoAdvanceMs = 0, autoAdvanceWrongMs, initialSilent, glossary, headerExtra }) {
+  endless = false, onNeedMore, onAnswer, initialSilent, glossary, synonyms, headerExtra, banner }) {
   const total = blocks.reduce((s, b) => s + b.questions.length, 0)
   const [idx, setIdx] = useState(0)
   const [answers, setAnswers] = useState(() => initialAnswers ?? {})
@@ -35,8 +38,8 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
   const [size, setSize] = useState(1)
   const [silent, setSilentState] = useState(() => initialSilent ?? readSilent())
   const setSilent = (v) => { setSilentState(v); try { localStorage.setItem(SILENT_KEY, v ? '1' : '0') } catch { /* bỏ qua */ } }
-  const [paused, setPaused] = useState(false)
-  const [advAt, setAdvAt] = useState(null)
+  const [reflex, setReflex] = useReflexMode(config)
+  const [synOn, setSynOn] = useState(false)
   const [glossPick, setGlossPick] = useState(null)
   const startRef = useRef(Date.now())
   const blockStart = useRef(Date.now())
@@ -67,17 +70,6 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
   const gloss = sg && glossary && (sg.settings.modes ?? ['practice', 'review']).includes(mode)
     ? { tokenize: (t) => sg.tokenize(glossary, t), onWord: (e) => setGlossPick(e), words: (texts) => sg.wordsIn(glossary, texts, sg.settings.after_answer_max_words ?? 8) }
     : null
-
-  // Cày Liên Tục: khoanh xong cả màn ➔ hiện X-Ray rồi tự trượt sang màn mới (sai ➔ chờ lâu hơn để soi bẫy).
-  const doneBlock = !!block && mode === 'practice' && block.questions.every((q) => answers[q.id] != null)
-  const doneCorrect = doneBlock && block.questions.every((q) => answers[q.id] === q.correct_answer)
-  useEffect(() => {
-    if (!endless || !autoAdvanceMs || paused || !doneBlock) { setAdvAt(null); return undefined }
-    const wait = doneCorrect ? autoAdvanceMs : (autoAdvanceWrongMs ?? autoAdvanceMs)
-    setAdvAt(Date.now() + wait)
-    const t = setTimeout(() => setIdx((i) => i + 1), wait)
-    return () => clearTimeout(t)
-  }, [endless, autoAdvanceMs, autoAdvanceWrongMs, paused, doneBlock, doneCorrect, idx])
 
   // Đồng hồ
   useEffect(() => {
@@ -111,14 +103,14 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
   // Nhịp độ Reading (chỉ khi thi)
   const pacing = useMemo(() => {
     const pc = engine.dynamic_pacing_controller
-    if (mode !== 'exam' || !pc || !(pc.settings.apply_parts ?? []).includes(part)) return null
+    if (mode !== 'exam' || !reflex || !pc || !(pc.settings.apply_parts ?? []).includes(part)) return null
     const readingIdx = blocks.map((b, i) => [b, i]).filter(([b]) => (pc.settings.apply_parts ?? []).includes(b.part))
     const spent = readingIdx.reduce((s, [, i]) => s + (dwell.current?.dwellMs(i, now) ?? 0), 0) / 1000
     const sectionLeftSec = (pc.settings.section_minutes?.reading ?? 75) * 60 - spent
     const remaining = readingIdx.filter(([, i]) => i >= idx).flatMap(([b]) => b.questions.filter((q) => !answers[q.id] || b === block))
     const res = pc.assess(pc.settings, { block: block.questions, dwellSec: (dwell.current?.dwellMs(idx, now) ?? 0) / 1000, sectionLeftSec, remaining })
     return { ...res, text: pc.message(labels, res) }
-  }, [engine, mode, part, blocks, idx, now, answers, block, labels])
+  }, [engine, mode, reflex, part, blocks, idx, now, answers, block, labels])
 
   if (!block) return null
 
@@ -140,7 +132,7 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
       if (answers[q.id] != null) return
       const ms = Date.now() - lastPick.current
       lastPick.current = Date.now()
-      const res = recordPractice(engine, q, block.group, k, ms)
+      const res = recordPractice(engine, q, block.group, k, ms, reflex)
       setResults((r) => ({ ...r, [q.id]: res }))
       onAnswer?.(q, res)
     }
@@ -169,7 +161,7 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
   const clock = mode === 'exam'
     ? <span className={`font-mono text-base font-bold tabular-nums ${leftSec < 300 ? 'text-rose-300' : ''}`}>⏱ {fmt(leftSec)}</span>
     : mode === 'practice'
-      ? <span className={`font-mono text-sm font-bold tabular-nums ${!revealBlock && stdSec && elapsedBlock > stdSec ? 'text-amber-300' : ''}`}>⏱ {revealBlock ? '✓' : `${elapsedBlock.toFixed(1)}s`}{stdSec ? ` / ${Math.round(stdSec)}s` : ''}</span>
+      ? reflex && <span className={`font-mono text-sm font-bold tabular-nums ${!revealBlock && stdSec && elapsedBlock > stdSec ? 'text-amber-300' : ''}`}>⏱ {revealBlock ? '✓' : `${elapsedBlock.toFixed(1)}s`}{stdSec ? ` / ${Math.round(stdSec)}s` : ''}</span>
       : <span className="text-xs">{labels.review}</span>
 
   const btn = 'min-h-12 shrink-0 rounded-lg px-3 text-sm font-semibold active:scale-95 disabled:opacity-40'
@@ -178,14 +170,15 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
     <div className="flex items-center gap-1.5 px-2 pb-2 lg:pb-0">
       <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto [scrollbar-width:none]">
       {headerExtra && <span className="shrink-0 rounded bg-white/15 px-2 py-1 text-xs font-semibold tabular-nums sm:hidden">{headerExtra}</span>}
+      {mode !== 'review' && (
+        <button type="button" onClick={() => setReflex(!reflex)} aria-pressed={reflex}
+          className={`${btn} ${reflex ? 'bg-amber-400 text-slate-900' : 'bg-white/10 text-white'}`}>
+          ⏱<span className="hidden sm:inline"> {labels.reflex_short}</span> {reflex ? labels.reflex_on : labels.reflex_off}
+        </button>
+      )}
       <button type="button" onClick={toggleFlag} disabled={mode === 'review'} aria-label={labels.cbt_flag}
         className={`${btn} ${flagged ? 'bg-amber-400 text-slate-900' : 'bg-white/10 text-white'}`}>🚩<span className="hidden sm:inline"> {flagged ? labels.cbt_flagged : labels.cbt_flag}</span></button>
       <button type="button" onClick={() => setPalette(true)} aria-label={labels.cbt_palette} className={`${btn} bg-white/10 text-white`}>▦<span className="hidden sm:inline"> {labels.cbt_palette}</span></button>
-      {endless && autoAdvanceMs > 0 && (
-        <button type="button" onClick={() => setPaused((p) => !p)} className={`${btn} ${paused ? 'bg-amber-400 text-slate-900' : 'bg-white/10 text-white'}`}>
-          {paused ? '▶' : '⏸'}<span className="hidden sm:inline"> {paused ? labels.endless_paused : labels.endless_auto}</span>
-        </button>
-      )}
       {part === 1 && mode !== 'exam' && (
         <button type="button" onClick={() => setSilent(!silent)} className={`${btn} ${silent ? 'bg-amber-400 text-slate-900' : 'bg-white/10 text-white'}`}>
           {silent ? labels.silent_on : labels.silent_off}
@@ -200,7 +193,7 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
           className={`${btn} bg-white/10 text-white`}>{accent === 'mix' ? <>🌐<span className="hidden sm:inline"> {labels.accent_mix}</span></> : `${ve.settings.accents[accent]?.flag ?? ''} ${accent}`}</button>
       )}
       </div>
-      <button type="button" onClick={() => go(idx - 1)} disabled={idx === 0} className={`${btn} bg-white/10 text-white`}>◀ {labels.cbt_back}</button>
+      <button type="button" onClick={() => go(idx - 1)} disabled={idx === 0} className={`${btn} bg-white/10 text-white`} aria-label={labels.cbt_back}>◀<span className="hidden sm:inline"> {labels.cbt_back}</span></button>
       {!last && <button type="button" onClick={() => go(idx + 1)} className={`${btn} bg-white text-[#13284b]`}>{labels.cbt_next} ▶</button>}
       {last && mode === 'exam' && (
         <button type="button" onClick={() => (confirm ? submit() : setConfirm(true))} className={`${btn} bg-rose-500 text-white`}>
@@ -216,6 +209,13 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
   // ----- Khung đề (stimulus) -----
   const texts = passageOf(block.group)
   const transcriptHidden = (hideRule === 'transcript') && !revealBlock
+  // 🔄 Soi Từ Đồng Nghĩa ETS: chỉ Part 6, 7, sau khi khoanh xong cả màn.
+  const sl = engine.synonym_lens
+  const synAllowed = !!(sl && synonyms && revealBlock && (sl.settings.parts ?? [6, 7]).includes(part))
+  const synPairs = synAllowed ? sl.findPairs(sl.settings, synonyms, block.questions.flatMap((q) => [q.question_text, ...Object.values(q.options ?? {})]), texts.join('\n')) : []
+  const synActive = synOn && synPairs.length > 0
+  const synSeen = synActive ? synPairs.map((p) => ({ word: p.seen, color: p.color })) : null
+  const synAsk = synActive ? (t) => sl.paint(t, synPairs.map((p) => ({ word: p.ask, color: p.color }))) : null
   const stimulus = (() => {
     const items = []
     if (part === 1 && mode !== 'exam') {
@@ -247,10 +247,30 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
             {texts.map((t, i) => (
               <div key={i} className="overflow-x-auto whitespace-pre-wrap rounded-lg border border-slate-200 bg-white p-3 font-serif text-[15px] leading-relaxed text-slate-900 sm:text-base dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
                 {texts.length > 1 && <p className="mb-1 font-sans text-xs font-bold text-indigo-600">{`Text ${i + 1} / ${texts.length}`}</p>}
-                <XrayText segments={mark(t, showMarks)} text={t} gloss={gloss} />
+                {synSeen ? <SynText parts={sl.paint(t, synSeen)} /> : <XrayText segments={mark(t, showMarks)} text={t} gloss={gloss} />}
               </div>
             ))}
-            {showMarks && xt && <XrayLegend labels={labels} />}
+            {showMarks && xt && !synActive && <XrayLegend labels={labels} />}
+            {synAllowed && (
+              <div className="space-y-2 rounded-xl border-2 border-violet-300 p-2 dark:border-violet-700">
+                <button type="button" onClick={() => setSynOn(!synOn)} disabled={!synPairs.length}
+                  className={`min-h-12 w-full rounded-lg px-3 text-sm font-bold disabled:opacity-50 ${synOn ? 'bg-violet-600 text-white' : 'bg-violet-100 text-violet-900 dark:bg-violet-900/40 dark:text-violet-100'}`}>
+                  🔄 {labels.synonym_button} {synPairs.length ? `(${synPairs.length})` : `– ${labels.synonym_none}`}
+                </button>
+                {synActive && (
+                  <ul className="space-y-1 text-sm">
+                    {synPairs.map((p) => (
+                      <li key={p.ask + p.seen} className="flex flex-wrap items-center gap-1.5">
+                        <mark className="rounded px-1 font-bold text-slate-900" style={{ background: p.color }}>{p.ask}</mark>
+                        <span>=</span>
+                        <mark className="rounded px-1 font-bold text-slate-900" style={{ background: p.color }}>{p.seen}</mark>
+                        <span className="text-slate-500">({p.vi})</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
           </div>,
         )
       }
@@ -266,14 +286,13 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
       {block.questions.map((q) => (
         <QuestionItem key={q.id} q={q} part={part} mode={mode} labels={labels} engine={engine}
           picked={answers[q.id]} result={results[q.id]} reveal={revealQ(q)} hideRule={hideRule}
-          flagged={flags.has(q.id)} mark={mark} onPick={(k) => pick(q, k)} sourceText={texts.join('\n')} gloss={gloss} />
+          flagged={flags.has(q.id)} mark={mark} onPick={(k) => pick(q, k)} sourceText={texts.join('\n')} gloss={gloss} syn={synAsk} reflex={reflex} />
       ))}
       {mode === 'exam' && <p className="text-center text-xs text-slate-400">{labels.cbt_exam_locked}</p>}
-      {endless && revealBlock && (
+      {mode === 'practice' && revealBlock && !last && (
         <div className="sticky bottom-0 flex items-center gap-2 rounded-xl bg-slate-900/90 p-2 text-sm text-white">
-          <span className="flex-1">{paused || !advAt ? labels.endless_paused : fill(labels.endless_next_in, { s: Math.max(0, Math.ceil((advAt - now) / 1000)) })}</span>
-          <button type="button" onClick={() => setPaused((p) => !p)} className="min-h-10 rounded-lg bg-white/15 px-3">{paused ? '▶' : '⏸'}</button>
-          <button type="button" onClick={() => go(idx + 1)} className="min-h-10 rounded-lg bg-white px-3 font-semibold text-[#13284b]">{labels.cbt_next} ▶</button>
+          <span className="flex-1">{labels.next_when_ready}</span>
+          <button type="button" onClick={() => go(idx + 1)} className="min-h-12 rounded-lg bg-white px-4 font-semibold text-[#13284b]">{labels.cbt_next} ▶</button>
         </div>
       )}
     </div>
@@ -303,6 +322,7 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
           </div>
         )}
       </header>
+      {banner}
 
       {split ? (
         <div className="flex min-h-0 flex-1 flex-col gap-2 p-2 lg:grid lg:grid-cols-2 lg:gap-3 lg:p-3" style={{ '--b': basis }}>
@@ -339,7 +359,7 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
   )
 }
 
-function QuestionItem({ q, part, mode, labels, engine, picked, result, reveal, hideRule, flagged, mark, onPick, sourceText, gloss }) {
+function QuestionItem({ q, part, mode, labels, engine, picked, result, reveal, hideRule, flagged, mark, onPick, sourceText, gloss, syn, reflex }) {
   const hideOptions = !reveal && (hideRule === 'options' || hideRule === 'all')
   const hideStem = !reveal && hideRule === 'all'
   const xt = engine.xray_tokenizer
@@ -347,6 +367,8 @@ function QuestionItem({ q, part, mode, labels, engine, picked, result, reveal, h
   const tp = engine.trap_profiler
   const dmap = reveal && tp ? (result?.dmap ?? tp.distractorMap(q, null, tp.settings)) : {}
   const trapLabel = (t) => tp?.settings?.labels?.[t] ?? t
+  const shortLabel = (t) => tp?.settings?.short_labels?.[t] ?? trapLabel(t)
+  const sfx = xt ? xt.defaults(xt.settings).suffixes : []
   const correct = q.correct_answer
   const locked = mode === 'review' || (mode === 'practice' && picked != null)
 
@@ -380,7 +402,7 @@ function QuestionItem({ q, part, mode, labels, engine, picked, result, reveal, h
 
       {part === 2 && hideStem && <p className="text-base font-medium text-slate-600 dark:text-slate-300">{labels.cbt_mark_answer}</p>}
       {part !== 1 && !hideStem && q.question_text && (
-        <p className="text-base font-medium leading-relaxed sm:text-lg"><XrayText segments={mark(q.question_text, reveal)} text={q.question_text} gloss={gloss} /></p>
+        <p className="text-base font-medium leading-relaxed sm:text-lg">{syn ? <SynText parts={syn(q.question_text)} /> : <XrayText segments={mark(q.question_text, reveal)} text={q.question_text} gloss={gloss} />}</p>
       )}
 
       {hideOptions ? (
@@ -400,15 +422,18 @@ function QuestionItem({ q, part, mode, labels, engine, picked, result, reveal, h
               className={`flex min-h-12 w-full touch-manipulation items-center gap-3 rounded-xl border-2 px-3 py-2.5 text-left text-base leading-snug transition ${cls[state(k)]} ${locked ? 'cursor-default' : 'active:scale-[0.99]'}`}>
               <span className={`flex size-8 shrink-0 items-center justify-center rounded-full border-2 text-sm font-bold ${dot[state(k)]}`}>{k}</span>
               <span className="min-w-0 flex-1 break-words">
-                {q.options[k] ? <XrayText segments={optSegs?.[k]} text={q.options[k]} gloss={locked ? gloss : null} /> : <span className="text-slate-400">({k})</span>}
-                {reveal && dmap[k] && <span className="ml-2 inline-block rounded bg-rose-100 px-1.5 text-[11px] font-semibold text-rose-700 dark:bg-rose-900/50 dark:text-rose-200">{trapLabel(dmap[k])}</span>}
+                {!q.options[k] ? <span className="text-slate-400">({k})</span>
+                  : syn ? <SynText parts={syn(q.options[k])} />
+                    : reveal && k === correct ? <Ending text={q.options[k]} suffixes={sfx} />
+                      : <span className={reveal ? 'line-through decoration-rose-600 decoration-2' : ''}><XrayText segments={optSegs?.[k]} text={q.options[k]} gloss={locked ? gloss : null} /></span>}
+                {reveal && k !== correct && <span className="ml-2 inline-block rounded bg-rose-600 px-1.5 text-[11px] font-bold text-white">✗ {dmap[k] ? shortLabel(dmap[k]) : labels.trap_short_default}</span>}
               </span>
             </button>
           ))}
         </div>
       )}
 
-      {reveal && <Feedback q={q} picked={picked} result={result} labels={labels} trapLabel={trapLabel} dmap={dmap} engine={engine} gloss={gloss} sourceText={sourceText} />}
+      {reveal && <Feedback q={q} picked={picked} result={result} labels={labels} trapLabel={trapLabel} dmap={dmap} engine={engine} gloss={gloss} sourceText={sourceText} reflex={reflex} sfx={sfx} />}
     </article>
   )
 }
@@ -423,27 +448,38 @@ function Line({ icon, cls, label, text }) {
   )
 }
 
-function Feedback({ q, picked, result, labels, trapLabel, dmap, engine, gloss, sourceText }) {
+function Feedback({ q, picked, result, labels, trapLabel, dmap, engine, gloss, sourceText, reflex, sfx }) {
   const words = gloss ? gloss.words([q.question_text, ...Object.values(q.options ?? {}), sourceText]) : []
   const ok = picked === q.correct_answer
-  const verdict = result?.verdict ?? (picked && !ok ? 'trap' : null)
+  const verdict = reflex ? result?.verdict ?? (picked && !ok ? 'trap' : null) : null // Phản Xạ TẮT ➔ không chấm nhanh / chậm
   const tip = !ok && picked && dmap[picked] ? engine.trap_profiler?.settings?.tips?.[dmap[picked]] : null
   return (
     <div className="space-y-2 text-sm sm:text-base">
       <p className={`font-bold ${ok ? 'text-emerald-600' : 'text-rose-600'}`}>
         {ok ? labels.right : picked ? `✗ ${picked} ➔ ${q.correct_answer}` : `${labels.cbt_unanswered} ➔ ${q.correct_answer}`}
         {verdict && <span className="ml-2 text-xs font-semibold text-slate-600 dark:text-slate-300">{labels[`verdict_${verdict}`]}</span>}
-        {result?.ms != null && <span className="ml-2 font-mono text-xs text-slate-500">{(result.ms / 1000).toFixed(1)}s{result.limitMs ? ` / ${result.limitMs / 1000}s` : ''}</span>}
+        {reflex && result?.ms != null && <span className="ml-2 font-mono text-xs text-slate-500">{(result.ms / 1000).toFixed(1)}s{result.limitMs ? ` / ${result.limitMs / 1000}s` : ''}</span>}
       </p>
       {!ok && picked && dmap[picked] && (
         <p className="rounded-lg bg-rose-50 p-2 text-rose-800 dark:bg-rose-900/30 dark:text-rose-200">💥 <b>{trapLabel(dmap[picked])}</b>{tip ? ` – ${tip}` : ''}</p>
       )}
-      {/* Khung giải thích 3 dòng: Dấu hiệu ➔ Mẹo 3 giây ➔ Bẫy */}
+      {/* Sơ Đồ Mũi Tên Mặt Chữ: từ mỏ neo ➔ đáp án đúng (đuôi tô đậm) */}
+      <div className="flex flex-wrap items-center gap-1.5 rounded-xl bg-indigo-50 p-2 dark:bg-indigo-900/30">
+        <span className="text-xs font-bold uppercase text-indigo-700 dark:text-indigo-200">🧭 {labels.arrow_map}</span>
+        {(q.xray_keywords ?? []).slice(0, 3).map((w) => (
+          <span key={w} className="rounded-full bg-yellow-200 px-2 py-0.5 font-semibold text-slate-900 ring-2 ring-yellow-500">{w}</span>
+        ))}
+        <span className="text-lg font-black text-indigo-600">➔</span>
+        <span className="rounded-lg bg-emerald-100 px-2 py-0.5 text-slate-900 ring-2 ring-emerald-500 dark:bg-emerald-900/50 dark:text-emerald-50">
+          <b>{q.correct_answer}</b> <Ending text={q.options?.[q.correct_answer] ?? ''} suffixes={sfx} />
+        </span>
+      </div>
+      {/* Khung 3 dòng: Mắt nhìn / Tai nghe ➔ Tay khoanh ➔ Gạch bẫy */}
       <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700">
         <Line icon="👁" cls="border-sky-500 bg-sky-50 dark:bg-sky-900/30" label={labels.feedback_signal}
           text={q.signal_hint || ((q.xray_keywords ?? []).length ? fill(labels.feedback_signal_fallback, { words: q.xray_keywords.join(', ') }) : '')} />
-        <Line icon="⚡" cls="border-emerald-500 bg-emerald-50 dark:bg-emerald-900/30" label={labels.feedback_tip} text={q.visual_rule} />
-        <Line icon="⚠" cls="border-amber-500 bg-amber-50 dark:bg-amber-900/30" label={labels.feedback_trap} text={q.trap_warning} />
+        <Line icon="✍" cls="border-emerald-500 bg-emerald-50 dark:bg-emerald-900/30" label={labels.feedback_tip} text={q.visual_rule} />
+        <Line icon="✂" cls="border-amber-500 bg-amber-50 dark:bg-amber-900/30" label={labels.feedback_trap} text={q.trap_warning} />
       </div>
       {!!words.length && (
         <p className="rounded-xl bg-slate-50 p-2 text-sm leading-relaxed dark:bg-slate-800">

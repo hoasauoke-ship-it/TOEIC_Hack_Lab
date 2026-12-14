@@ -1,5 +1,6 @@
 // Đăng ký thuật toán. Bật/tắt bằng config.engine.<tên>.enabled – UI chỉ hỏi qua đây.
 // V3.0 Pro: 7 thuật toán cấp cao + 4 thuật toán lõi cũ (vẫn dùng: đồng hồ, radar mẹo, ghép đề 200 câu, quy đổi điểm).
+// Grandmaster (V5.0): + Soi Từ Đồng Nghĩa ETS (synonym_lens) + Bắn Tỉa Tử Huyệt (sniper_mode).
 // V4.0 Nước Rút: + 4 thuật toán cày liên tục (nhân bản biến thể, băng chuyền vô hạn, từ điển chạm dịch, lộ trình cứu điểm).
 import * as xray_highlighter from './xrayHighlighter.js'
 import * as reflex_timer from './reflexTimer.js'
@@ -16,12 +17,15 @@ import * as question_mutator from './questionMutator.js'
 import * as endless_drill_stream from './endlessDrillStream.js'
 import * as survival_glossary from './survivalGlossary.js'
 import * as emergency_triage from './emergencyTriage.js'
+import * as synonym_lens from './synonymLens.js'
+import * as sniper_mode from './sniperMode.js'
 
 const ALL = {
   xray_highlighter, reflex_timer, adaptive_scheduler, full_test_assembler,
   fsrs_reflex_scheduler, mirt_adaptive_engine, trap_profiler, xray_tokenizer,
   dynamic_pacing_controller, neural_voice_engine, bayesian_score_predictor,
   question_mutator, endless_drill_stream, survival_glossary, emergency_triage,
+  synonym_lens, sniper_mode,
 }
 
 export function loadEngine(config) {

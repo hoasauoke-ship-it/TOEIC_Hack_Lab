@@ -21,6 +21,25 @@ function Glossed({ text, gloss }) {
   ) : <span key={i}>{t.text}</span>))
 }
 
+// 🔄 Soi Từ Đồng Nghĩa: mảnh [{ text, color }] ➔ tô nền cùng màu cho cặp chữ cùng nghĩa.
+export function SynText({ parts }) {
+  return parts.map((p, i) => (p.color
+    ? <mark key={i} className="rounded px-0.5 font-bold text-slate-900" style={{ background: p.color }}>{p.text}</mark>
+    : <span key={i}>{p.text}</span>))
+}
+
+// Sơ Đồ Mũi Tên: tô đậm + gạch chân phần ĐUÔI chữ (-tion, -ly, -ing...) của đáp án đúng.
+export function Ending({ text = '', suffixes = [] }) {
+  const sorted = [...suffixes].sort((a, b) => b.length - a.length)
+  return text.split(/(\s+)/).map((w, i) => {
+    const m = /^([A-Za-z]+)(.*)$/.exec(w)
+    const s = m && sorted.find((x) => m[1].length >= x.length + 3 && m[1].toLowerCase().endsWith(x))
+    if (!s) return <span key={i}>{w}</span>
+    const cut = m[1].length - s.length
+    return <span key={i}>{m[1].slice(0, cut)}<b className="text-emerald-700 underline decoration-2 dark:text-emerald-300">{m[1].slice(cut)}</b>{m[2]}</span>
+  })
+}
+
 export function XrayLegend({ labels }) {
   return (
     <p className="flex flex-wrap gap-x-3 gap-y-1 text-xs">

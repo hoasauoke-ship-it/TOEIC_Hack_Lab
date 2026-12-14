@@ -2,8 +2,8 @@
   "app": {
     "name": "TOEIC Hack Lab",
     "slogan": "TOEIC MƯU MẸO CẤP TỐC",
-    "version": "4.0.0",
-    "edition": "Nước Rút Edition",
+    "version": "5.0.0",
+    "edition": "Grandmaster Edition",
     "language": "vi",
     "theme": {
       "primary_color": "#2563eb",
@@ -22,7 +22,8 @@
       "rules_index": "data/rules_index.json",
       "tests_manifest": "data/tests/tests_manifest.json",
       "tests_folder": "data/tests/",
-      "glossary": "data/survival_glossary.json"
+      "glossary": "data/survival_glossary.json",
+      "synonyms": "data/ets_synonyms.json"
     },
     "auto_sync_on_start": true,
     "cache_hours": 12,
@@ -44,10 +45,26 @@
       "enabled": true,
       "label": "🔥 CÀY LIÊN TỤC KHÔNG NGỪNG NGHỈ (Cấp tốc mất gốc)",
       "icon": "🔥",
-      "description": "Câu hỏi tuôn ra liên tiếp từ 70 mã mẹo, khoanh xong hiện X-Ray rồi tự trượt sang câu mới. Câu sai tự quay lại dưới dạng biến thể mới.",
-      "auto_advance_seconds": 2.5,
-      "auto_advance_wrong_seconds": 6,
+      "description": "Câu hỏi tuôn ra liên tiếp từ 100 mã mẹo, không phải thoát ra menu. Khoanh xong màn hình đứng yên để đọc giải thích, tự bấm Next ▶. Câu sai quay lại dưới dạng biến thể mới.",
+      "auto_advance": false,
       "batch": 3
+    },
+    "reflex_mode": {
+      "enabled": true,
+      "default_on": false,
+      "note": "Công tắc ⏱ Chế độ Phản Xạ (Ép giờ). TẮT (mặc định): ẩn đồng hồ giây, tắt cảnh báo tốc độ, không chấm 'chậm'. BẬT: bật lại đồng hồ chuẩn giây + chấm phản xạ FSRS + cảnh báo nhịp độ khi thi. Lưu ở localStorage thl_reflex_mode."
+    },
+    "sniper_mode": {
+      "enabled": true,
+      "label": "Bắn Tỉa Tử Huyệt (Sniper Mode)",
+      "icon": "🎯",
+      "description": "Khoá vào đúng mã mẹo bạn sai nhiều nhất, bắn liên tục biến thể tới khi đúng liền 5 câu ➔ tự chuyển sang tử huyệt kế tiếp."
+    },
+    "flashcards": {
+      "enabled": true,
+      "label": "Thẻ Lật Phản Xạ 1 Giây",
+      "icon": "🃏",
+      "description": "Ôn nhẩm 100 công thức mặt chữ dạng thẻ lật: nhìn tên mẹo ➔ đoán công thức ➔ chạm lật xem đáp án."
     },
     "emergency_triage": {
       "enabled": true,
@@ -59,7 +76,7 @@
       "enabled": true,
       "label": "Luyện Nhìn Tranh Khoanh Nhanh (Tắt âm thanh)",
       "icon": "🖼",
-      "description": "Part 1 không âm thanh: nhìn tranh + đọc 4 câu, khoanh trong 5 giây, cày liên tục."
+      "description": "Part 1 không âm thanh: nhìn tranh + đọc 4 câu, khoanh nhanh, cày liên tục qua 28 tranh gốc + biến thể."
     },
     "cbt_exam": {
       "enabled": true,
@@ -77,9 +94,9 @@
     },
     "rulebook": {
       "enabled": true,
-      "label": "Sổ Tay Tra Cứu 70 Mưu Mẹo",
+      "label": "Sổ Tay Tra Cứu 100 Mưu Mẹo",
       "icon": "📒",
-      "description": "Tra nhanh công thức mặt chữ + bẫy của 70 mã mẹo phủ kín 7 Part, xem mức thành thạo, bấm 1 chạm để cày liên tục riêng mã đó (≥ 20 câu biến thể)."
+      "description": "Tra nhanh công thức mặt chữ + bẫy của 100 mã mẹo phủ kín 7 Part, xem mức thành thạo, bấm 1 chạm để cày liên tục riêng mã đó (≥ 20 câu biến thể)."
     },
     "rule_drill": {
       "enabled": false,
@@ -238,6 +255,13 @@
         "time_shift": "Bẫy đổi thời gian",
         "outside_inference": "Bẫy suy diễn ngoài bài"
       },
+      "short_labels": {
+        "repeat_sound": "Lặp âm",
+        "homophone": "Gần âm",
+        "wrong_ending": "Sai đuôi",
+        "time_shift": "Lệch thời gian",
+        "outside_inference": "Ngoài bài"
+      },
       "tips": {
         "repeat_sound": "Nghe lại đúng chữ vừa nghe ➔ nghi ngờ ngay. Đáp án đúng thường đổi cách nói.",
         "homophone": "Chữ nghe na ná (report ↔ reporter, walk ↔ work) ➔ gạch, bám nghĩa cả câu.",
@@ -354,6 +378,23 @@
       "after_answer_max_words": 8,
       "popup_seconds": 4
     },
+    "synonym_lens": {
+      "enabled": true,
+      "file": "src/engine/synonymLens.js",
+      "note": "🔄 Soi Từ Đồng Nghĩa ETS: sau khi khoanh xong màn Part 6/7, tô cùng màu cặp chữ cùng nghĩa giữa câu hỏi/đáp án và bài đọc. Dữ liệu ở data/ets_synonyms.json.",
+      "parts": [6, 7],
+      "max_pairs": 6,
+      "colors": ["#fde047", "#86efac", "#93c5fd", "#f9a8d4", "#fdba74", "#c4b5fd"]
+    },
+    "sniper_mode": {
+      "enabled": true,
+      "file": "src/engine/sniperMode.js",
+      "note": "🎯 Bắn Tỉa Tử Huyệt: xếp mã theo tỷ lệ đúng thấp nhất (≥ min_attempts lần làm), chưa có dữ liệu ➔ fallback_rules. Đúng liền streak_goal câu ➔ chuyển mã.",
+      "streak_goal": 5,
+      "min_attempts": 2,
+      "strong_threshold": 0.85,
+      "fallback_rules": ["P5-01", "P5-02", "P2-01", "P2-02", "P1-03", "P5-17", "P5-18", "P2-11", "P6-01", "P7-11"]
+    },
     "emergency_triage": {
       "enabled": true,
       "file": "src/engine/emergencyTriage.js",
@@ -366,10 +407,10 @@
       "labels": { "day": "Ngày", "review": "Tổng ôn trước giờ thi" },
       "priority_rules": ["P5-01", "P5-02", "P5-03", "P5-09", "P5-10", "P5-04", "P5-08", "P5-12", "P2-01", "P2-02", "P2-08", "P2-07", "P1-03", "P1-01", "P1-05", "P1-08", "P6-01", "P6-02", "P6-05", "P7-04"],
       "groups": [
-        { "key": "p5", "label": "Part 5 – Nhìn đuôi từ khoanh 3 giây", "icon": "🔤", "codes": ["P5-01", "P5-02", "P5-03", "P5-10", "P5-09", "P5-04", "P5-08", "P5-12", "P5-11", "P5-15", "P5-05", "P5-06"] },
-        { "key": "p2", "label": "Part 2 – Hỏi đáp ngắn, gạch bẫy", "icon": "💬", "codes": ["P2-01", "P2-02", "P2-08", "P2-07", "P2-04", "P2-05", "P2-03", "P2-09", "P2-06", "P2-10"] },
-        { "key": "p1", "label": "Part 1 – Nhìn tranh khoanh nhanh", "icon": "🖼", "codes": ["P1-03", "P1-01", "P1-05", "P1-08", "P1-04", "P1-06", "P1-07", "P1-02", "P1-09", "P1-10"] },
-        { "key": "p6", "label": "Part 6 – Từ nối & mốc email", "icon": "✉", "codes": ["P6-01", "P6-02", "P6-05", "P6-04", "P6-06", "P6-08", "P6-03", "P6-07"] }
+        { "key": "p5", "label": "Part 5 – Nhìn đuôi từ khoanh 3 giây", "icon": "🔤", "codes": ["P5-01", "P5-02", "P5-03", "P5-10", "P5-09", "P5-04", "P5-08", "P5-12", "P5-11", "P5-15", "P5-05", "P5-06", "P5-17", "P5-18", "P5-19", "P5-20", "P5-21", "P5-22"] },
+        { "key": "p2", "label": "Part 2 – Hỏi đáp ngắn, gạch bẫy", "icon": "💬", "codes": ["P2-01", "P2-02", "P2-08", "P2-07", "P2-04", "P2-05", "P2-03", "P2-09", "P2-06", "P2-10", "P2-11", "P2-12", "P2-13", "P2-14"] },
+        { "key": "p1", "label": "Part 1 – Nhìn tranh khoanh nhanh", "icon": "🖼", "codes": ["P1-03", "P1-01", "P1-05", "P1-08", "P1-04", "P1-06", "P1-07", "P1-02", "P1-09", "P1-10", "P1-11", "P1-12", "P1-13", "P1-14"] },
+        { "key": "p6", "label": "Part 6 – Từ nối & mốc email", "icon": "✉", "codes": ["P6-01", "P6-02", "P6-05", "P6-04", "P6-06", "P6-08", "P6-03", "P6-07", "P6-09", "P6-10"] }
       ]
     }
   },
@@ -468,7 +509,7 @@
     "practice_empty": "Chưa có câu phù hợp trong kho.",
     "practice_done": "Xong lượt! Xem tóm tắt bên dưới.",
 
-    "rulebook_title": "Sổ Tay 70 Mưu Mẹo",
+    "rulebook_title": "Sổ Tay 100 Mưu Mẹo",
     "rulebook_search": "Tìm mã / tên mẹo...",
     "rulebook_train": "Luyện mã này ➔",
 
@@ -481,15 +522,33 @@
     "xray_legend_key": "Từ khoá chốt",
     "xray_legend_signal": "Dấu hiệu mặt chữ / đuôi từ",
     "xray_legend_trap": "Chữ bẫy",
-    "feedback_signal": "Dấu hiệu mặt chữ / âm thanh",
-    "feedback_tip": "Mẹo khoanh 3 giây",
-    "feedback_trap": "Bẫy cần tránh",
+    "feedback_signal": "Mắt nhìn / Tai nghe",
+    "feedback_tip": "Tay khoanh",
+    "feedback_trap": "Gạch bẫy",
+    "arrow_map": "Sơ đồ mũi tên",
+    "trap_short_default": "Sai",
+    "next_when_ready": "Đọc kỹ giải thích xong ➔ tự bấm Next",
+    "reflex_title": "⏱ Chế độ Phản Xạ (Ép giờ)",
+    "reflex_short": "Phản Xạ",
+    "reflex_on": "BẬT",
+    "reflex_off": "TẮT",
+    "reflex_desc_off": "Đang TẮT: học chậm rãi, không đồng hồ giây, không bị chấm chậm.",
+    "reflex_desc_on": "Đang BẬT: hiện đồng hồ chuẩn giây, chấm phản xạ nhanh / chậm, cảnh báo nhịp độ khi thi.",
+    "synonym_button": "Soi Từ Đồng Nghĩa ETS",
+    "synonym_none": "câu này chưa có cặp",
+    "sniper_title": "🎯 Bắn Tỉa Tử Huyệt",
+    "sniper_stats": "🎯 {n}/{goal}",
+    "sniper_win": "🎉 Hạ gục {code}! Chuyển sang tử huyệt {next}",
+    "flash_title": "Thẻ Lật Phản Xạ 1 Giây",
+    "flash_all": "Tất cả",
+    "flash_shuffle": "Xáo thẻ",
+    "flash_hide_known": "Ẩn thẻ đã thuộc",
+    "flash_known": "✓ Thuộc rồi",
+    "flash_tap": "Đoán công thức trong 1 giây rồi chạm để lật",
+    "flash_done": "Đã thuộc hết thẻ ở nhóm này 🎉",
     "feedback_signal_fallback": "Bắt chữ: {words}",
     "feedback_words": "📖 Từ khoá câu này",
     "endless_title": "Cày Liên Tục",
-    "endless_auto": "⏩ Tự trượt",
-    "endless_paused": "⏸ Đã dừng trượt",
-    "endless_next_in": "Câu mới sau {s}s",
     "endless_stats": "✓ {ok} · ✗ {bad} · chuỗi {streak}",
     "endless_requeued": "🔁 Câu từng sai – biến thể mới",
     "endless_empty": "Chưa có câu nào cho lựa chọn này.",
@@ -539,11 +598,11 @@
       "status": "ready"
     },
     {
-      "test_id": "MEGA_DRILL_70_RULES",
-      "title": "MEGA DRILL – 70 mã mẹo (144 câu gốc, nhân bản vô hạn)",
+      "test_id": "MEGA_DRILL_100_RULES",
+      "title": "MEGA DRILL – 100 mã mẹo (210 câu gốc, nhân bản vô hạn)",
       "type": "rule_drill",
-      "file": "data/tests/MEGA_DRILL_70_RULES.json",
-      "total_questions": 144,
+      "file": "data/tests/MEGA_DRILL_100_RULES.json",
+      "total_questions": 210,
       "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc, không chép sách)",
       "status": "ready"
     }

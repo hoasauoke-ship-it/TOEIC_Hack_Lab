@@ -37,7 +37,7 @@ export function buildPractice(engine, config, pool, req, drillPool = pool) {
   return blocksFor(pool, takeQuestions(pool, ordered, size))
 }
 
-export default function PracticeHub({ config, engine, pool, drillPool, glossary, labels, request, onExit }) {
+export default function PracticeHub({ config, engine, pool, drillPool, glossary, synonyms, labels, request, onExit }) {
   const [req, setReq] = useState(request ?? null)
   const [summary, setSummary] = useState(null)
   const [round, setRound] = useState(0)
@@ -48,7 +48,7 @@ export default function PracticeHub({ config, engine, pool, drillPool, glossary,
   if (req && blocks?.length && !summary) {
     const name = { trap: tp?.settings?.labels?.[req.type], rule: req.code, part: `Part ${req.part}` }[req.kind] ?? labels.practice_title
     return (
-      <CbtRoom key={`${round}-${JSON.stringify(req)}`} mode="practice" blocks={blocks} config={config} engine={engine} labels={labels} glossary={glossary}
+      <CbtRoom key={`${round}-${JSON.stringify(req)}`} mode="practice" blocks={blocks} config={config} engine={engine} labels={labels} glossary={glossary} synonyms={synonyms}
         title={`${labels.practice_title} · ${name}`} onExit={() => (request && req === request ? onExit() : setReq(null))}
         onFinish={(results) => setSummary(Object.values(results))} />
     )

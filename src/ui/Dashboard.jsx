@@ -1,8 +1,10 @@
 // Executive Dashboard: dự báo điểm 990 (Bayesian), năng lực 7 Part, 4 kỹ năng MIRT, tử huyệt bẫy (DVP),
-// nút thắt cổ chai, và các khu vực chính: Phòng Thi CBT · Luyện Phản Xạ X-Ray · Sổ Tay 70 Mưu Mẹo.
+// nút thắt cổ chai, và các khu vực chính: Phòng Thi CBT · Luyện Phản Xạ X-Ray · Sổ Tay 100 Mưu Mẹo.
+// Grandmaster: công tắc ⏱ Chế độ Phản Xạ (mặc định TẮT) + 🎯 Bắn Tỉa Tử Huyệt + 🃏 Thẻ Lật Phản Xạ.
 // V4.0: nút lớn đầu trang 🔥 Cày Liên Tục + ⚡ Lộ Trình Nước Rút + 🖼 Luyện Nhìn Tranh (tắt âm).
 import { useMemo } from 'react'
 import { Bar, Card, fill } from './common.jsx'
+import { useReflexMode } from '../core/reflexMode.js'
 
 export default function Dashboard({ config, engine, rules, pool, labels, attempts, onOpen, onSync, syncMsg, extra }) {
   const bp = engine.bayesian_score_predictor
@@ -17,13 +19,18 @@ export default function Dashboard({ config, engine, rules, pool, labels, attempt
   const fstats = useMemo(() => (fs ? fs.stats(fs.settings) : null), [fs, attempts]) // eslint-disable-line react-hooks/exhaustive-deps
 
   const modes = config.modes
-  const tiles = ['emergency_triage', 'picture_sprint', 'cbt_exam', 'xray_practice', 'rulebook'].filter((k) => modes[k]?.enabled)
+  const [reflex, setReflex] = useReflexMode(config)
+  const tiles = ['sniper_mode', 'flashcards', 'emergency_triage', 'picture_sprint', 'cbt_exam', 'xray_practice', 'rulebook'].filter((k) => modes[k]?.enabled)
   const openTile = (k) => {
     if (k === 'emergency_triage') return onOpen('triage')
+    if (k === 'sniper_mode') return onOpen('sniper')
+    if (k === 'flashcards') return onOpen('flashcards')
     if (k === 'picture_sprint') return onOpen('endless', { parts: [1], silent: true, title: 'Part 1' })
     return onOpen(k)
   }
   const tileStyle = {
+    sniper_mode: 'from-red-600 to-rose-800 text-white',
+    flashcards: 'from-violet-500 to-fuchsia-600 text-white',
     emergency_triage: 'from-rose-500 to-pink-600 text-white',
     picture_sprint: 'from-sky-500 to-indigo-600 text-white',
     cbt_exam: 'from-[#13284b] to-[#1d3b6e] text-white',
@@ -51,8 +58,24 @@ export default function Dashboard({ config, engine, rules, pool, labels, attempt
         </button>
       )}
 
-      {/* 3 khu vực chức năng chính */}
-      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      {/* Công tắc ⏱ Chế độ Phản Xạ (Ép giờ) – mặc định TẮT để học chậm rãi */}
+      {modes.reflex_mode?.enabled !== false && (
+        <button type="button" onClick={() => setReflex(!reflex)} aria-pressed={reflex}
+          className={`flex min-h-16 w-full items-center gap-3 rounded-2xl border-2 p-3 text-left shadow-sm active:scale-[0.99] ${reflex ? 'border-amber-500 bg-amber-50 dark:bg-amber-900/30' : 'border-slate-300 bg-white dark:border-slate-600 dark:bg-slate-800'}`}>
+          <span className="text-2xl">⏱</span>
+          <span className="min-w-0 flex-1">
+            <span className="block font-extrabold">{labels.reflex_title}</span>
+            <span className="block text-xs text-slate-500 dark:text-slate-300">{reflex ? labels.reflex_desc_on : labels.reflex_desc_off}</span>
+          </span>
+          <span className={`relative h-8 w-14 shrink-0 rounded-full transition ${reflex ? 'bg-amber-500' : 'bg-slate-300 dark:bg-slate-600'}`}>
+            <span className={`absolute top-1 size-6 rounded-full bg-white shadow transition-all ${reflex ? 'left-7' : 'left-1'}`} />
+          </span>
+          <span className={`w-12 shrink-0 text-center text-sm font-black ${reflex ? 'text-amber-600' : 'text-slate-500'}`}>{reflex ? labels.reflex_on : labels.reflex_off}</span>
+        </button>
+      )}
+
+      {/* Các khu vực chức năng chính */}
+      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {tiles.map((k) => (
           <button key={k} type="button" onClick={() => openTile(k)}
             className={`min-h-28 rounded-2xl bg-gradient-to-br p-4 text-left shadow-md active:scale-[0.99] ${tileStyle[k]}`}>

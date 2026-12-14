@@ -44,11 +44,11 @@ export function takeQuestions(pool, ordered, size) {
   return out
 }
 
-function entryFor(engine, q, group, picked, ms, mode) {
+function entryFor(engine, q, group, picked, ms, mode, timed = true) {
   const correct = picked != null && picked === q.correct_answer
   const fs = engine.fsrs_reflex_scheduler
   const tp = engine.trap_profiler
-  const limitMs = fs ? fs.standardMs(fs.settings, q.part) : null
+  const limitMs = fs && timed ? fs.standardMs(fs.settings, q.part) : null // Phản Xạ TẮT ➔ không chấm chậm
   const dmap = tp ? tp.distractorMap(q, group, tp.settings) : {}
   const verdict = fs ? fs.classify({ correct, ms, limitMs }) : correct ? 'lightning' : 'trap'
   return {
@@ -60,8 +60,8 @@ function entryFor(engine, q, group, picked, ms, mode) {
 }
 
 /** Ghi 1 câu luyện tập: FSRS + radar mẹo + nhật ký chung. Trả { correct, verdict, trap, dmap, ms, limitMs }. */
-export function recordPractice(engine, q, group, picked, ms) {
-  const e = entryFor(engine, q, group, picked, ms, 'practice')
+export function recordPractice(engine, q, group, picked, ms, timed = true) {
+  const e = entryFor(engine, q, group, picked, ms, 'practice', timed)
   const fs = engine.fsrs_reflex_scheduler
   if (fs) fs.recordReview(fs.settings, q.base_id ?? q.id, { correct: e.correct, ms: e.ms, limitMs: e.limitMs })
   const sched = engine.adaptive_scheduler

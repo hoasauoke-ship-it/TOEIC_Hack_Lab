@@ -4,6 +4,7 @@ import localConfig from '../../config/app_config.json'
 import localRules from '../../data/rules_index.json'
 import localManifest from '../../data/tests/tests_manifest.json'
 import localGlossary from '../../data/survival_glossary.json'
+import localSynonyms from '../../data/ets_synonyms.json'
 
 const localTests = import.meta.glob(['../../data/tests/*.json', '!../../data/tests/tests_manifest.json'])
 const CACHE_PREFIX = 'thl_cache:'
@@ -86,10 +87,14 @@ export const getTest = (file, opts) =>
 export const getGlossary = (opts) =>
   load(localConfig.data_source.paths.glossary ?? 'data/survival_glossary.json', 'glossary', localGlossary, opts)
 
+// Cặp từ đồng nghĩa ETS (Part 6, 7).
+export const getSynonyms = (opts) =>
+  load(localConfig.data_source.paths.synonyms ?? 'data/ets_synonyms.json', 'synonyms', localSynonyms, opts)
+
 // Nút "Đồng bộ đề từ GitHub": bỏ qua cache, tải lại toàn bộ.
 export async function syncFromGitHub() {
   const opts = { force: true }
   const [config, rules, manifest] = await Promise.all([getConfig(opts), getRules(opts), getManifest(opts)])
-  await Promise.all([...manifest.tests.map((t) => getTest(t.file, opts)), getGlossary(opts).catch(() => null)])
+  await Promise.all([...manifest.tests.map((t) => getTest(t.file, opts)), getGlossary(opts).catch(() => null), getSynonyms(opts).catch(() => null)])
   return { config, rules, manifest, syncedAt: new Date().toISOString() }
 }

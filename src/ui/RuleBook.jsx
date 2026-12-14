@@ -1,4 +1,4 @@
-// Sổ Tay Tra Cứu 70 Mưu Mẹo: tìm nhanh, xem công thức mặt chữ + bẫy, mức thành thạo, bấm 1 chạm để luyện.
+// Sổ Tay Tra Cứu 100 Mưu Mẹo: tìm nhanh, xem công thức mặt chữ + bẫy, mức thành thạo, bấm 1 chạm để luyện.
 import { useMemo, useState } from 'react'
 import { Bar, fill } from './common.jsx'
 

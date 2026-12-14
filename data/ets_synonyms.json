@@ -1,0 +1,320 @@
+{
+ "version": "1.0.0",
+ "note": "Cặp từ đồng nghĩa ETS hay gặp ở Part 6, 7. 'a' = chữ trong câu hỏi/đáp án, 'b' = chữ có thể nằm trong bài đọc (2 chiều đều soi).",
+ "pairs": [
+  {
+   "a": "complimentary",
+   "b": [
+    "free",
+    "at no charge",
+    "at no cost",
+    "no charge"
+   ],
+   "vi": "miễn phí"
+  },
+  {
+   "a": "reimburse",
+   "b": [
+    "refund",
+    "pay back",
+    "repay"
+   ],
+   "vi": "hoàn tiền"
+  },
+  {
+   "a": "itinerary",
+   "b": [
+    "schedule",
+    "travel plan"
+   ],
+   "vi": "lịch trình"
+  },
+  {
+   "a": "adjacent to",
+   "b": [
+    "next to",
+    "beside"
+   ],
+   "vi": "sát bên"
+  },
+  {
+   "a": "mandatory",
+   "b": [
+    "required",
+    "compulsory",
+    "obligatory"
+   ],
+   "vi": "bắt buộc"
+  },
+  {
+   "a": "postpone",
+   "b": [
+    "reschedule",
+    "delay",
+    "put off",
+    "postponed",
+    "rescheduled"
+   ],
+   "vi": "dời lại"
+  },
+  {
+   "a": "cancel",
+   "b": [
+    "call off",
+    "canceled",
+    "cancelled"
+   ],
+   "vi": "huỷ"
+  },
+  {
+   "a": "purchase",
+   "b": [
+    "buy",
+    "bought"
+   ],
+   "vi": "mua"
+  },
+  {
+   "a": "inexpensive",
+   "b": [
+    "affordable",
+    "low price",
+    "cheap",
+    "reasonable"
+   ],
+   "vi": "rẻ"
+  },
+  {
+   "a": "renovate",
+   "b": [
+    "remodel",
+    "repair",
+    "renovated",
+    "renovation"
+   ],
+   "vi": "sửa sang"
+  },
+  {
+   "a": "relocate",
+   "b": [
+    "moved",
+    "transfer"
+   ],
+   "vi": "chuyển chỗ"
+  },
+  {
+   "a": "employee",
+   "b": [
+    "staff",
+    "worker",
+    "personnel"
+   ],
+   "vi": "nhân viên"
+  },
+  {
+   "a": "supervisor",
+   "b": [
+    "manager",
+    "boss",
+    "in charge"
+   ],
+   "vi": "quản lý"
+  },
+  {
+   "a": "expand",
+   "b": [
+    "grow",
+    "enlarge",
+    "increase",
+    "expansion"
+   ],
+   "vi": "mở rộng"
+  },
+  {
+   "a": "decline",
+   "b": [
+    "decrease",
+    "drop",
+    "fall",
+    "reduce"
+   ],
+   "vi": "giảm"
+  },
+  {
+   "a": "lower",
+   "b": [
+    "reduce",
+    "decrease"
+   ],
+   "vi": "giảm"
+  },
+  {
+   "a": "expense",
+   "b": [
+    "cost",
+    "fee",
+    "spending"
+   ],
+   "vi": "chi phí"
+  },
+  {
+   "a": "vacant",
+   "b": [
+    "empty",
+    "unoccupied",
+    "available"
+   ],
+   "vi": "trống"
+  },
+  {
+   "a": "submit",
+   "b": [
+    "send",
+    "hand in",
+    "turn in"
+   ],
+   "vi": "nộp"
+  },
+  {
+   "a": "assist",
+   "b": [
+    "help",
+    "support"
+   ],
+   "vi": "giúp"
+  },
+  {
+   "a": "reservation",
+   "b": [
+    "booking"
+   ],
+   "vi": "đặt chỗ"
+  },
+  {
+   "a": "deadline",
+   "b": [
+    "no later than"
+   ],
+   "vi": "hạn chót"
+  },
+  {
+   "a": "brochure",
+   "b": [
+    "pamphlet",
+    "leaflet",
+    "flyer"
+   ],
+   "vi": "tờ rơi"
+  },
+  {
+   "a": "recently",
+   "b": [
+    "newest",
+    "just opened"
+   ],
+   "vi": "mới đây"
+  },
+  {
+   "a": "lighting",
+   "b": [
+    "lamp"
+   ],
+   "vi": "đèn"
+  },
+  {
+   "a": "founder",
+   "b": [
+    "founded",
+    "started",
+    "established"
+   ],
+   "vi": "người sáng lập"
+  },
+  {
+   "a": "attend",
+   "b": [
+    "participate",
+    "join",
+    "attendance"
+   ],
+   "vi": "tham dự"
+  },
+  {
+   "a": "notify",
+   "b": [
+    "inform",
+    "tell",
+    "let know"
+   ],
+   "vi": "báo"
+  },
+  {
+   "a": "estimate",
+   "b": [
+    "quote",
+    "approximately"
+   ],
+   "vi": "báo giá / ước tính"
+  },
+  {
+   "a": "defective",
+   "b": [
+    "broken",
+    "damaged",
+    "faulty",
+    "not working"
+   ],
+   "vi": "bị hỏng"
+  },
+  {
+   "a": "previous",
+   "b": [
+    "former",
+    "earlier"
+   ],
+   "vi": "trước đó"
+  },
+  {
+   "a": "subscription",
+   "b": [
+    "membership",
+    "sign up",
+    "joined"
+   ],
+   "vi": "đăng ký"
+  },
+  {
+   "a": "venue",
+   "b": [
+    "location",
+    "place",
+    "site"
+   ],
+   "vi": "địa điểm"
+  },
+  {
+   "a": "hire",
+   "b": [
+    "employ",
+    "recruit"
+   ],
+   "vi": "tuyển"
+  },
+  {
+   "a": "revise",
+   "b": [
+    "modify"
+   ],
+   "vi": "sửa đổi"
+  },
+  {
+   "a": "prompt",
+   "b": [
+    "quick",
+    "fast",
+    "immediately"
+   ],
+   "vi": "nhanh"
+  }
+ ]
+}

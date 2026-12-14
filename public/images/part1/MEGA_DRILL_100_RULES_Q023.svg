@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Part 1 picture">
+  <rect x="0" y="0" width="640" height="360" rx="0" fill="#e8eef5" />
+  <rect x="0" y="290" width="640" height="70" rx="0" fill="#b9a48a" />
+  <rect x="0" y="286" width="640" height="6" rx="0" fill="#8a7a66" />
+  <rect x="330" y="30" width="310" height="260" rx="0" fill="#9fd3c7" />
+  <path d="M160 290 L230 40" stroke="#a16207" stroke-width="8" stroke-linecap="round" fill="none" />
+  <path d="M200 290 L270 40" stroke="#a16207" stroke-width="8" stroke-linecap="round" fill="none" />
+  <path d="M165 270 L205 270" stroke="#a16207" stroke-width="6" stroke-linecap="round" fill="none" />
+  <path d="M174 236 L214 236" stroke="#a16207" stroke-width="6" stroke-linecap="round" fill="none" />
+  <path d="M183 202 L223 202" stroke="#a16207" stroke-width="6" stroke-linecap="round" fill="none" />
+  <path d="M192 168 L232 168" stroke="#a16207" stroke-width="6" stroke-linecap="round" fill="none" />
+  <path d="M201 134 L241 134" stroke="#a16207" stroke-width="6" stroke-linecap="round" fill="none" />
+  <path d="M210 100 L250 100" stroke="#a16207" stroke-width="6" stroke-linecap="round" fill="none" />
+  <path d="M219 66 L259 66" stroke="#a16207" stroke-width="6" stroke-linecap="round" fill="none" />
+  <rect x="402" y="192" width="15" height="92" rx="4" fill="#475569" />
+  <rect x="423" y="192" width="15" height="92" rx="4" fill="#475569" />
+  <rect x="399" y="282" width="20" height="9" rx="3" fill="#222" />
+  <rect x="421" y="282" width="20" height="9" rx="3" fill="#222" />
+  <rect x="398" y="128" width="44" height="70" rx="14" fill="#f8fafc" />
+  <circle cx="426" cy="110" r="18" fill="#c98e62" />
+  <path d="M408 108 q0 -20 18 -20 q18 0 18 20 q-8 -9 -36 0 z" fill="#1d1d1d" />
+  <circle cx="435" cy="108" r="2.2" fill="#222" />
+  <path d="M428 138 L470 120" stroke="#f8fafc" stroke-width="11" stroke-linecap="round" fill="none" />
+  <circle cx="470" cy="120" r="6.5" fill="#c98e62" />
+  <path d="M470 120 L470 60" stroke="#6b7280" stroke-width="5" stroke-linecap="round" fill="none" />
+  <rect x="452" y="40" width="40" height="20" rx="4" fill="#5fbfae" />
+  <rect x="560" y="250" width="40" height="40" rx="3" fill="#cbd5e1" />
+  <ellipse cx="580" cy="250" rx="20" ry="6" fill="#5fbfae" />
+</svg>

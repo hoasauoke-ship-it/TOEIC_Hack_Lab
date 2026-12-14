@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { getConfig, getRules, getManifest, getTest, getGlossary, syncFromGitHub } from './core/dataLoader.js'
+import { getConfig, getRules, getManifest, getTest, getGlossary, getSynonyms, syncFromGitHub } from './core/dataLoader.js'
 import { loadAttempts, clearAttempts } from './core/progressStore.js'
 import { loadPlugins } from './plugins/registry.js'
 import { loadEngine } from './engine/index.js'
@@ -8,6 +8,8 @@ import ExamFlow from './ui/ExamFlow.jsx'
 import PracticeHub from './ui/PracticeHub.jsx'
 import RuleBook from './ui/RuleBook.jsx'
 import EndlessDrill from './ui/EndlessDrill.jsx'
+import SniperDrill from './ui/SniperDrill.jsx'
+import FlashCards from './ui/FlashCards.jsx'
 import TriagePlan from './ui/TriagePlan.jsx'
 import { InstallGuide } from './ui/Layout.jsx'
 
@@ -47,7 +49,8 @@ export default function App() {
     const drillPool = qm ? qm.mergePools(pool, qm.expand(qm.settings, pool)) : pool
     const sg = engine.survival_glossary
     const glossary = sg ? sg.buildIndex((await getGlossary(loaded.opts).catch(() => null))?.words ?? []) : null
-    setState({ config, rules, manifest, plugins, engine, pool, drillPool, glossary })
+    const synonyms = engine.synonym_lens ? ((await getSynonyms(loaded.opts).catch(() => null))?.pairs ?? []) : null
+    setState({ config, rules, manifest, plugins, engine, pool, drillPool, glossary, synonyms })
   }, [])
 
   useEffect(() => {
@@ -67,11 +70,11 @@ export default function App() {
   }
 
   if (!state) return <p className="p-6 pt-[calc(1.5rem+env(safe-area-inset-top))]">Đang tải...</p>
-  const { config, rules, engine, pool, drillPool, glossary } = state
+  const { config, rules, engine, pool, drillPool, glossary, synonyms } = state
   const labels = config.labels ?? {}
   const home = () => { setAttempts(loadAttempts()); setView({ name: 'home' }) }
   const open = (name, request = null) => setView({ name, request, key: Date.now() })
-  const common = { config, engine, rules, pool, drillPool, glossary, labels }
+  const common = { config, engine, rules, pool, drillPool, glossary, synonyms, labels }
 
   return (
     <main className="mx-auto min-h-dvh px-3 text-slate-900 sm:px-6 dark:text-slate-100">
@@ -79,6 +82,8 @@ export default function App() {
       {view.name === 'xray_practice' && <PracticeHub key={view.key} {...common} request={view.request} onExit={home} />}
       {view.name === 'rulebook' && <RuleBook {...common} attempts={attempts} onExit={home} onTrain={(code) => open('endless', { codes: [code], title: code })} />}
       {view.name === 'endless' && <EndlessDrill key={view.key} {...common} request={view.request ?? {}} onExit={home} />}
+      {view.name === 'sniper' && <SniperDrill key={view.key} {...common} attempts={attempts} onExit={home} />}
+      {view.name === 'flashcards' && <FlashCards {...common} onExit={home} onTrain={(code) => open('endless', { codes: [code], title: code })} />}
       {view.name === 'triage' && <TriagePlan {...common} attempts={attempts} onExit={home} onDrill={(req) => open('endless', req)} />}
       {view.name === 'home' && (
         <Dashboard {...common} attempts={attempts} onOpen={open} onSync={sync} syncMsg={msg}

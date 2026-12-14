@@ -28,7 +28,7 @@ TOEIC_Hack_Lab/
 │   └── app_config.json        # Cấu hình chung: 7 Part, 2 chế độ, link GitHub, plugin, blacklist
 ├── data/
 │   ├── schema.json            # Khuôn mẫu bắt buộc cho file đề / câu hỏi
-│   ├── rules_index.json       # 70 mã mẹo rule_code phủ kín Part 1 ➔ 7
+│   ├── rules_index.json       # 100 mã mẹo rule_code phủ kín Part 1 ➔ 7
 │   ├── survival_glossary.json # Từ điển chạm dịch Top 300+ từ khoá TOEIC
 │   └── tests/
 │       ├── tests_manifest.json   # Danh sách đề (nút Đồng bộ đọc file này)
@@ -38,7 +38,7 @@ TOEIC_Hack_Lab/
 │   ├── core/dataLoader.js     # Lớp đọc dữ liệu: GitHub Raw ➔ cache ➔ bản trong repo
 │   ├── core/progressStore.js  # Nhật ký làm bài dùng chung cho các thuật toán V3.0
 │   ├── core/session.js        # Ghép câu thành màn hình CBT + ghi kết quả
-│   ├── engine/                # 4 thuật toán V4.0 Nước Rút + 7 thuật toán V3.0 + 4 thuật toán lõi
+│   ├── engine/                # 2 thuật toán V5.0 + 4 thuật toán V4.0 Nước Rút + 7 thuật toán V3.0 + 4 thuật toán lõi
 │   ├── ui/                    # Dashboard, EndlessDrill, TriagePlan, ExamFlow, PracticeHub, RuleBook, cbt/CbtRoom, cbt/AudioBar
 │   └── plugins/               # Module độc lập, bật/tắt trong config.plugins
 │       ├── registry.js

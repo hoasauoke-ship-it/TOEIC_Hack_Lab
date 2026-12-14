@@ -1,12 +1,12 @@
 // 🔥 Cày Liên Tục Không Ngừng Nghỉ: băng chuyền vô hạn (endlessDrillStream) chạy trong phòng thi CBT chế độ practice.
-// Khoanh xong ➔ X-Ray + lời giải 3 dòng ➔ tự trượt sau vài giây (hoặc bấm Next). Câu sai quay lại dưới dạng biến thể mới.
+// Khoanh xong ➔ X-Ray + lời giải 3 dòng, màn hình đứng yên tới khi bấm Next ▶ (không tự nhảy). Câu sai quay lại dưới dạng biến thể mới.
 // request: { parts?: [1..7], codes?: ['P5-01', ...], silent?: true, title?: '...' }
 import { useMemo, useRef, useState } from 'react'
 import CbtRoom from './cbt/CbtRoom.jsx'
 import { fill } from './common.jsx'
 import { loadAttempts } from '../core/progressStore.js'
 
-export default function EndlessDrill({ config, engine, drillPool, labels, glossary, request = {}, onExit }) {
+export default function EndlessDrill({ config, engine, drillPool, labels, glossary, synonyms, request = {}, onExit }) {
   const es = engine.endless_drill_stream
   const counter = useRef(0)
   const stream = useMemo(() => (es ? es.createStream(es.settings, {
@@ -34,12 +34,10 @@ export default function EndlessDrill({ config, engine, drillPool, labels, glossa
     )
   }
 
-  const sec = (k, d) => Math.round((config.modes.endless_drill?.[k] ?? d) * 1000)
   return (
-    <CbtRoom mode="practice" endless blocks={blocks} config={config} engine={engine} labels={labels} glossary={glossary}
+    <CbtRoom mode="practice" endless blocks={blocks} config={config} engine={engine} labels={labels} glossary={glossary} synonyms={synonyms}
       title={`${labels.endless_title}${request.title ? ' · ' + request.title : ''}`}
       initialSilent={request.silent}
-      autoAdvanceMs={sec('auto_advance_seconds', 2.5)} autoAdvanceWrongMs={sec('auto_advance_wrong_seconds', 6)}
       headerExtra={fill(labels.endless_stats, stat)}
       onNeedMore={() => setBlocks((b) => [...b, ...stamp(stream.take(batch))])}
       onAnswer={(q, res) => {
