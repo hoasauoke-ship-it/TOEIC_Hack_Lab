@@ -5,7 +5,7 @@ import CbtRoom from './cbt/CbtRoom.jsx'
 import { fill } from './common.jsx'
 import { loadAttempts } from '../core/progressStore.js'
 
-export default function SniperDrill({ config, engine, drillPool, rules, labels, glossary, synonyms, onExit }) {
+export default function SniperDrill({ config, engine, drillPool, rules, labels, glossary, synonyms, phonetics, onExit }) {
   const sm = engine.sniper_mode
   const es = engine.endless_drill_stream
   const goal = sm?.settings?.streak_goal ?? 5
@@ -62,7 +62,7 @@ export default function SniperDrill({ config, engine, drillPool, rules, labels, 
   )
 
   return (
-    <CbtRoom mode="practice" endless blocks={blocks} config={config} engine={engine} labels={labels} glossary={glossary} synonyms={synonyms}
+    <CbtRoom mode="practice" endless blocks={blocks} config={config} engine={engine} labels={labels} glossary={glossary} synonyms={synonyms} phonetics={phonetics}
       title={labels.sniper_title} banner={banner} headerExtra={fill(labels.sniper_stats, { n: streak, goal })}
       onNeedMore={() => setBlocks((b) => [...b, ...stamp(stream.current.take(2))])}
       onAnswer={onAnswer} onExit={onExit} />

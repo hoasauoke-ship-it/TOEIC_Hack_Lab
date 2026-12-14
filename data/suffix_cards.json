@@ -1,0 +1,26 @@
+{
+  "version": "1.0.0",
+  "note": "Thẻ lật 'Đuôi từ sống còn': mặt trước = đuôi chữ, mặt sau = nhìn thấy đuôi này thì khoanh khi nào + ví dụ. Không dùng thuật ngữ ngữ pháp.",
+  "cards": [
+    { "front": "-tion / -sion", "back": "Từ chỉ sự vật. Thấy the / a / your / their ___ of ➔ khoanh đuôi này.", "ex": "application (đơn), construction (việc xây), decision (quyết định)" },
+    { "front": "-ment", "back": "Từ chỉ sự vật. Đứng sau the / an / your, trước of.", "ex": "agreement (thoả thuận), payment (khoản trả), equipment (thiết bị)" },
+    { "front": "-ness", "back": "Từ chỉ sự vật (tính chất). Sau the / your.", "ex": "business (kinh doanh), kindness (sự tử tế), effectiveness (hiệu quả)" },
+    { "front": "-ity", "back": "Từ chỉ sự vật. Sau the / your / of.", "ex": "quality (chất lượng), security (an ninh), capacity (sức chứa)" },
+    { "front": "-ance / -ence", "back": "Từ chỉ sự vật. Sau the / your / for.", "ex": "attendance (sự có mặt), experience (kinh nghiệm), performance (thành tích)" },
+    { "front": "-er / -or / -ant", "back": "Chỉ NGƯỜI làm việc đó. Sau a / an / the khi câu nói về người.", "ex": "manager (quản lý), supervisor (giám sát), applicant (người nộp đơn)" },
+    { "front": "-ly", "back": "Đứng sát từ chỉ hành động: has ___ reduced, ___ reviewed, works ___.", "ex": "significantly (đáng kể), carefully (cẩn thận), quickly (nhanh)" },
+    { "front": "-ive", "back": "Từ mô tả. Thấy is / very / an ___ + vật ➔ khoanh.", "ex": "effective (hiệu quả), informative (nhiều thông tin), expensive (đắt)" },
+    { "front": "-ous", "back": "Từ mô tả. Sau is / very / a.", "ex": "various (nhiều loại), generous (hào phóng), anonymous (giấu tên)" },
+    { "front": "-ful", "back": "Từ mô tả. Sau very / is / a.", "ex": "useful (hữu ích), successful (thành công), careful (cẩn thận)" },
+    { "front": "-able / -ible", "back": "Từ mô tả (có thể ...). Sau is / be / a.", "ex": "available (có sẵn), reliable (đáng tin), flexible (linh hoạt)" },
+    { "front": "-al", "back": "Từ mô tả hoặc từ chỉ sự vật. Đứng trước 1 vật: an ___ meeting.", "ex": "annual (hằng năm), additional (thêm), approval (sự duyệt)" },
+    { "front": "-ed", "back": "be / was / has been + ___ed (được làm). Người cảm thấy: satisfied, interested.", "ex": "was prepared (đã được chuẩn bị), are shipped (được gửi), satisfied (hài lòng)" },
+    { "front": "-ing", "back": "Sau look forward to / prior to / is / for / before ➔ khoanh đuôi -ing. Vật gây cảm xúc: surprising.", "ex": "seeing, entering, surprising (bất ngờ), interesting (thú vị)" },
+    { "front": "-er + than", "back": "Thấy than ➔ khoanh đuôi -er hoặc more + từ dài.", "ex": "lighter than, more efficient than" },
+    { "front": "the + -est", "back": "Thấy the ___ in / of / ever ➔ khoanh đuôi -est hoặc most.", "ex": "the lowest price, the most successful" },
+    { "front": "as ___ as", "back": "Kẹp giữa as ... as ➔ khoanh chữ gốc, KHÔNG có -er / -est.", "ex": "as soon as possible, as quickly as" },
+    { "front": "Please ___", "back": "Đầu câu Please ➔ khoanh chữ gốc trơn (không -s, -ed, -ing).", "ex": "Please complete / contact / submit" },
+    { "front": "will / can / must / should ___", "back": "Sau will, can, must, should, to ➔ khoanh chữ gốc trơn.", "ex": "will announce, must sign, to show" },
+    { "front": "both / either / between / from", "back": "Cặp khoá cứng: both ➔ and · either ➔ or · between ➔ and · from ➔ to.", "ex": "both A and B, either A or B, from 9 to 5" }
+  ]
+}

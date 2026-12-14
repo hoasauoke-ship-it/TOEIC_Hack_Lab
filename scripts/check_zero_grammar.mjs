@@ -28,6 +28,9 @@ for (const f of readdirSync(join(root, 'data/tests')).filter((f) => f.endsWith('
 // Từ điển chạm dịch: nghĩa tiếng Việt cũng theo luật Zero-Grammar.
 try {
   for (const e of read('data/survival_glossary.json').words ?? []) report(`survival_glossary "${e.w}".vi`, e.vi)
+  for (const e of read('data/listen_phonetics.json').words ?? []) report(`listen_phonetics "${e.w}".vi`, e.vi)
+  for (const e of read('data/suffix_cards.json').cards ?? []) { report(`suffix_cards "${e.front}".back`, e.back); report(`suffix_cards "${e.front}".ex`, e.ex) }
+  for (const e of read('data/ets_synonyms.json').pairs ?? []) report(`ets_synonyms "${e.a}".vi`, e.vi)
 } catch { /* chưa có file từ điển */ }
 
 // Nhãn giao diện trong config (labels, tên chế độ, tên Part).

@@ -1,10 +1,13 @@
 // Executive Dashboard: dự báo điểm 990 (Bayesian), năng lực 7 Part, 4 kỹ năng MIRT, tử huyệt bẫy (DVP),
 // nút thắt cổ chai, và các khu vực chính: Phòng Thi CBT · Luyện Phản Xạ X-Ray · Sổ Tay 100 Mưu Mẹo.
+// Bản sửa iPhone: trang chủ chỉ còn 3 khu vực (Thẻ Lật Anh – Việt · Cày Liên Tục · Phòng Thi), thống kê thu vào mục "Xem tiến độ".
 // Grandmaster: công tắc ⏱ Chế độ Phản Xạ (mặc định TẮT) + 🎯 Bắn Tỉa Tử Huyệt + 🃏 Thẻ Lật Phản Xạ.
 // V4.0: nút lớn đầu trang 🔥 Cày Liên Tục + ⚡ Lộ Trình Nước Rút + 🖼 Luyện Nhìn Tranh (tắt âm).
 import { useMemo } from 'react'
 import { Bar, Card, fill } from './common.jsx'
 import { useReflexMode } from '../core/reflexMode.js'
+
+const AREA_STYLE = ['from-violet-500 to-fuchsia-600', 'from-orange-500 via-rose-500 to-red-600', 'from-[#13284b] to-[#1d3b6e]']
 
 export default function Dashboard({ config, engine, rules, pool, labels, attempts, onOpen, onSync, syncMsg, extra }) {
   const bp = engine.bayesian_score_predictor
@@ -20,23 +23,7 @@ export default function Dashboard({ config, engine, rules, pool, labels, attempt
 
   const modes = config.modes
   const [reflex, setReflex] = useReflexMode(config)
-  const tiles = ['sniper_mode', 'flashcards', 'emergency_triage', 'picture_sprint', 'cbt_exam', 'xray_practice', 'rulebook'].filter((k) => modes[k]?.enabled)
-  const openTile = (k) => {
-    if (k === 'emergency_triage') return onOpen('triage')
-    if (k === 'sniper_mode') return onOpen('sniper')
-    if (k === 'flashcards') return onOpen('flashcards')
-    if (k === 'picture_sprint') return onOpen('endless', { parts: [1], silent: true, title: 'Part 1' })
-    return onOpen(k)
-  }
-  const tileStyle = {
-    sniper_mode: 'from-red-600 to-rose-800 text-white',
-    flashcards: 'from-violet-500 to-fuchsia-600 text-white',
-    emergency_triage: 'from-rose-500 to-pink-600 text-white',
-    picture_sprint: 'from-sky-500 to-indigo-600 text-white',
-    cbt_exam: 'from-[#13284b] to-[#1d3b6e] text-white',
-    xray_practice: 'from-amber-400 to-orange-500 text-slate-900',
-    rulebook: 'from-emerald-500 to-teal-600 text-white',
-  }
+  const go = (name, request) => onOpen(name, request ?? (name === 'endless' ? {} : null))
 
   return (
     <div className="mx-auto max-w-6xl space-y-4 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
@@ -49,14 +36,25 @@ export default function Dashboard({ config, engine, rules, pool, labels, attempt
       </header>
       {syncMsg && <p className="text-sm">{syncMsg}</p>}
 
-      {/* Nút lớn nhất trang: Cày Liên Tục Không Ngừng Nghỉ */}
-      {modes.endless_drill?.enabled && (
-        <button type="button" onClick={() => onOpen('endless', {})}
-          className="block min-h-24 w-full animate-[pulse_2.5s_ease-in-out_infinite] rounded-3xl bg-gradient-to-r from-orange-500 via-rose-500 to-red-600 p-4 text-left text-white shadow-lg active:scale-[0.99]">
-          <p className="text-xl font-black leading-tight sm:text-2xl">{modes.endless_drill.label}</p>
-          <p className="mt-1 text-sm opacity-90">{modes.endless_drill.description}</p>
-        </button>
-      )}
+      {/* Trang chủ gọn: đúng 3 khu vực theo lộ trình người mất gốc (config.home.areas) */}
+      <section className="space-y-3">
+        {(config.home?.areas ?? []).map((ar, i) => (
+          <div key={ar.key} className={`overflow-hidden rounded-3xl bg-gradient-to-r p-4 text-white shadow-lg ${AREA_STYLE[i % AREA_STYLE.length]}`}>
+            <button type="button" onClick={() => go(ar.open, ar.request)} className="block w-full text-left active:scale-[0.99]">
+              <p className="text-xl font-black leading-tight sm:text-2xl">{ar.icon} {i + 1}. {ar.label}</p>
+              <p className="mt-1 text-sm opacity-90">{ar.description}</p>
+            </button>
+            {!!ar.links?.length && (
+              <div className="mt-3 flex flex-wrap gap-2">
+                {ar.links.map((l) => (
+                  <button key={l.label} type="button" onClick={() => go(l.open, l.request)}
+                    className="min-h-12 rounded-xl bg-white/20 px-3 text-sm font-semibold active:scale-95">{l.label}</button>
+                ))}
+              </div>
+            )}
+          </div>
+        ))}
+      </section>
 
       {/* Công tắc ⏱ Chế độ Phản Xạ (Ép giờ) – mặc định TẮT để học chậm rãi */}
       {modes.reflex_mode?.enabled !== false && (
@@ -74,18 +72,9 @@ export default function Dashboard({ config, engine, rules, pool, labels, attempt
         </button>
       )}
 
-      {/* Các khu vực chức năng chính */}
-      <section className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        {tiles.map((k) => (
-          <button key={k} type="button" onClick={() => openTile(k)}
-            className={`min-h-28 rounded-2xl bg-gradient-to-br p-4 text-left shadow-md active:scale-[0.99] ${tileStyle[k]}`}>
-            <p className="text-2xl">{modes[k].icon}</p>
-            <h2 className="text-lg font-extrabold leading-tight">{modes[k].label}</h2>
-            <p className="mt-1 text-xs opacity-85">{modes[k].description}</p>
-          </button>
-        ))}
-      </section>
-
+      <details className="rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+        <summary className="min-h-10 cursor-pointer font-bold">📊 {labels.dash_more}</summary>
+        <div className="mt-3 space-y-4">
       <div className="grid gap-4 lg:grid-cols-3">
         {/* Thẻ dự báo điểm */}
         {pred && (
@@ -196,6 +185,9 @@ export default function Dashboard({ config, engine, rules, pool, labels, attempt
       )}
 
       <p className="text-xs text-slate-500">Bộ đề: {config.test_sets?.length ?? 0} · Kho câu: {pool.questions.length} · Thuật toán: {Object.keys(engine).length}</p>
+        </div>
+      </details>
+
       {extra}
     </div>
   )

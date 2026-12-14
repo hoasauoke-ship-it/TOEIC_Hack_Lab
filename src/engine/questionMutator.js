@@ -95,6 +95,7 @@ function applyToQuestion(q, { perm, words, k, gid }) {
     options: ordered,
     correct_answer: perm[q.correct_answer],
     xray_keywords: (q.xray_keywords ?? []).map(sw),
+    translation_vi: q.translation_vi ? sw(q.translation_vi) : q.translation_vi,
   }
   for (const f of TEXT_FIELDS) if (q[f]) out[f] = remapLetters(sw(q[f]), perm)
   if (q.trap_types) out.trap_types = Object.fromEntries(Object.entries(q.trap_types).map(([key, v]) => [perm[key], v]))
@@ -112,7 +113,8 @@ const isFixed = (settings, q) =>
 export function mutateQuestion(settings, q, k) {
   const r = rng(`${q.id}#${k}`)
   const swap = (settings.swap_parts ?? []).includes(Number(q.part))
-  const fam = swap || (settings.family_rules ?? []).includes(q.rule_code) ? familyMap(q, settings.families ?? [], r) : null
+  // Câu có dịch nghĩa (translation_vi) ➔ không đổi bộ chữ cùng gốc (tránh lệch nghĩa với bản dịch); tên / thứ / thành phố vẫn đổi.
+  const fam = (settings.family_rules ?? []).includes(q.rule_code) && !q.translation_vi ? familyMap(q, settings.families ?? [], r) : null
   const names = swap ? tokenMap([q.question_text, ...Object.values(q.options ?? {})], settings.swap_sets ?? {}, r) : {}
   const words = { ...names, ...(fam ?? {}) }
   return applyToQuestion(q, { perm: permutation(Object.keys(q.options ?? {}), r, isFixed(settings, q)), words, k })
@@ -123,7 +125,7 @@ export function mutateGroup(settings, group, questions, k) {
   const gid = `${group.group_id}~v${k}`
   const qs = questions.map((q) => {
     const r = rng(`${q.id}#${k}`)
-    const fam = (settings.family_rules ?? []).includes(q.rule_code) ? familyMap(q, settings.families ?? [], r) : null
+    const fam = (settings.family_rules ?? []).includes(q.rule_code) && !q.translation_vi ? familyMap(q, settings.families ?? [], r) : null
     return applyToQuestion(q, { perm: permutation(Object.keys(q.options ?? {}), r, isFixed(settings, q)), words: fam ?? {}, k, gid })
   })
   return {

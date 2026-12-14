@@ -179,3 +179,14 @@ Nút 🔥 Cày Liên Tục · công tắc ⏱ Phản Xạ · ô 🎯 Bắn Tỉa
 
 210 câu gốc MEGA + 38 câu các bộ khác = 248 câu gốc ➔ ~2.140 biến thể ➔ ~2.390 câu luyện; mọi mã có ≥ 20 câu trong hàng luyện (Part 2 chỉ ~12 biến thể khác nhau/mã, tự quay vòng).
 
+
+## 9. Bản sửa iPhone V5.1 (ảnh Part 1 · dịch nghĩa · trang chủ 3 khu vực)
+
+- **Ảnh không bao giờ vỡ**: `src/core/inlinePictures.js` đóng gói thẳng mọi SVG trong `public/images/**` vào app (`import.meta.glob ... ?raw`), `Picture` (common.jsx) vẽ SVG inline; link ngoài ➔ `<img>`, lỗi ➔ thử lại 1 lần ➔ hiện khung mô tả `scene_desc` (không hiện dấu [?]). Vẫn phải đặt file ở `public/images/part1/` như mục 2.6.
+- **Cache dữ liệu gắn phiên bản app** (`thl_cache:<app.version>:`): lên bản mới ➔ bỏ dữ liệu đề cũ trên máy (nguyên nhân lỗi ảnh vỡ cũ: đề V4 trong cache trỏ tới tranh đã đổi tên). Đổi cấu trúc dữ liệu / tên file tranh ➔ **tăng `app.version`**.
+- **Dịch nghĩa**: mỗi câu có `translation_vi` (schema) = dịch câu hỏi + đáp án đúng ("Hỏi: ... ➔ Đáp: ..." hoặc cả câu đã điền). Tên người, thứ, thành phố **giữ chữ tiếng Anh** trong bản dịch vì `questionMutator` đổi chúng ở biến thể (và đổi luôn trong `translation_vi`). Câu có `translation_vi` thì mutator không đổi bộ chữ cùng gốc (`families`) để bản dịch không lệch.
+- **Từ khoá bắt âm** (Part 1–4): `data/listen_phonetics.json` `{ w, say, vi }` (say = phiên âm kiểu Việt). `src/core/listenKeys.js` chọn tối đa 4 chữ có trong `xray_keywords` / đáp án đúng / câu hỏi Part 2. Câu Nghe mới ➔ thêm từ khoá vào file này.
+- **Nút 🐢 Nghe chậm** (`config.audio.slow_speed` = 0.75) trong `AudioBar`.
+- **Lời giải gọn**: kết quả ➔ 🇻🇳 dịch nghĩa ➔ 🔊 từ khoá bắt âm ➔ ✍ `visual_rule` ➔ ✂ `trap_warning` (chữ to, không khung). Đáp án sai vẫn gạch đỏ + nhãn ngắn.
+- **Sổ Tay / mọi danh sách mẹo**: `normalizeRules` luôn xếp Part 1 ➔ 7, trong Part theo số mã tăng dần.
+- **Trang chủ** = đúng 3 khu vực ở `config.home.areas` (1. Thẻ Lật Anh – Việt · 2. Cày Liên Tục Theo Mẹo · 3. Phòng Thi), mỗi khu vực có `links` phụ; công tắc ⏱ Phản Xạ (mặc định TẮT); thống kê thu vào mục "Xem tiến độ". `FlashCards` có 3 bộ: `words` (từ điển + phiên âm), `suffix` (`data/suffix_cards.json`), `rules` (100 mẹo).

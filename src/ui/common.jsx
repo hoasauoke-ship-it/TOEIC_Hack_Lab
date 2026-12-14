@@ -1,5 +1,7 @@
 // Mảnh giao diện dùng chung: tranh, chữ tô X-Ray 3 màu, thanh %, chú thích màu.
+import { useEffect, useState } from 'react'
 import { mediaUrl } from '../core/media.js'
+import { inlineLoader } from '../core/inlinePictures.js'
 
 const KIND = { key: 'xr-key', signal: 'xr-signal', trap: 'xr-trap', blank: 'xr-blank' }
 
@@ -50,16 +52,37 @@ export function XrayLegend({ labels }) {
   )
 }
 
-/** Tranh 16:9 sắc nét (SVG), co theo bề ngang, không cao quá ~40% màn hình. */
-export function Picture({ src, alt }) {
+/**
+ * Tranh 16:9 sắc nét. Ưu tiên SVG nhúng thẳng (inlinePictures) ➔ không phụ thuộc đường dẫn web.
+ * Link ngoài ➔ <img>; ảnh lỗi ➔ thử lại 1 lần, vẫn lỗi ➔ hiện khung mô tả tranh (không bao giờ hiện dấu [?]).
+ */
+export function Picture({ src, alt, desc }) {
+  const loader = inlineLoader(src)
+  const [svg, setSvg] = useState(null)
+  const [fail, setFail] = useState(0)
+  useEffect(() => {
+    let live = true
+    setSvg(null)
+    setFail(0)
+    if (loader) loader().then((t) => { if (live) setSvg(t) }).catch(() => { if (live) setFail(1) })
+    return () => { live = false }
+  }, [src]) // eslint-disable-line react-hooks/exhaustive-deps
   if (!src) return null
-  return (
-    <figure className="mx-auto w-full max-w-[min(42rem,71dvh)]">
-      <div className="aspect-video w-full overflow-hidden rounded-lg border border-slate-300 bg-white dark:border-slate-600">
-        <img src={mediaUrl(src)} alt={alt ?? ''} decoding="async" className="h-full w-full" style={{ objectFit: 'contain' }} />
+  const box = 'aspect-video w-full overflow-hidden rounded-lg border border-slate-300 bg-white dark:border-slate-600'
+  let body
+  if (svg) body = <div className={`${box} [&>svg]:block [&>svg]:h-full [&>svg]:w-full`} role="img" aria-label={alt ?? ''} dangerouslySetInnerHTML={{ __html: svg }} />
+  else if (loader && !fail) body = <div className={`${box} animate-pulse bg-slate-100 dark:bg-slate-800`} />
+  else if (fail < 2) {
+    const url = mediaUrl(src) + (fail ? `?r=${Date.now()}` : '')
+    body = (
+      <div className={box}>
+        <img key={url} src={url} alt={alt ?? ''} decoding="async" className="h-full w-full" style={{ objectFit: 'contain' }} onError={() => setFail((f) => f + 1)} />
       </div>
-    </figure>
-  )
+    )
+  } else {
+    body = <div className={`${box} flex items-center justify-center p-4 text-center text-sm text-slate-600 dark:text-slate-300`}>🖼 {desc || alt || ''}</div>
+  }
+  return <figure className="mx-auto w-full max-w-[min(42rem,71dvh)]">{body}</figure>
 }
 
 export function Bar({ value, color }) {

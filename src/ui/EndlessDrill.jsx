@@ -6,7 +6,7 @@ import CbtRoom from './cbt/CbtRoom.jsx'
 import { fill } from './common.jsx'
 import { loadAttempts } from '../core/progressStore.js'
 
-export default function EndlessDrill({ config, engine, drillPool, labels, glossary, synonyms, request = {}, onExit }) {
+export default function EndlessDrill({ config, engine, drillPool, labels, glossary, synonyms, phonetics, request = {}, onExit }) {
   const es = engine.endless_drill_stream
   const counter = useRef(0)
   const stream = useMemo(() => (es ? es.createStream(es.settings, {
@@ -35,7 +35,7 @@ export default function EndlessDrill({ config, engine, drillPool, labels, glossa
   }
 
   return (
-    <CbtRoom mode="practice" endless blocks={blocks} config={config} engine={engine} labels={labels} glossary={glossary} synonyms={synonyms}
+    <CbtRoom mode="practice" endless blocks={blocks} config={config} engine={engine} labels={labels} glossary={glossary} synonyms={synonyms} phonetics={phonetics}
       title={`${labels.endless_title}${request.title ? ' · ' + request.title : ''}`}
       initialSilent={request.silent}
       headerExtra={fill(labels.endless_stats, stat)}

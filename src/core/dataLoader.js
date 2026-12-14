@@ -5,9 +5,12 @@ import localRules from '../../data/rules_index.json'
 import localManifest from '../../data/tests/tests_manifest.json'
 import localGlossary from '../../data/survival_glossary.json'
 import localSynonyms from '../../data/ets_synonyms.json'
+import localPhonetics from '../../data/listen_phonetics.json'
+import localSuffix from '../../data/suffix_cards.json'
 
 const localTests = import.meta.glob(['../../data/tests/*.json', '!../../data/tests/tests_manifest.json'])
-const CACHE_PREFIX = 'thl_cache:'
+// Gắn số phiên bản app vào khoá cache ➔ lên bản mới là bỏ hết dữ liệu cũ (vd đề cũ trỏ tới tranh đã xoá ➔ ảnh vỡ).
+const CACHE_PREFIX = `thl_cache:${localConfig.app.version}:`
 
 function readCache(key, maxHours) {
   try {
@@ -67,6 +70,10 @@ export function normalizeRules(raw) {
       part: Number(p.part),
       rules: (p.rules ?? []).map((r) => ({ ...r, part: Number(p.part), visual_rule: r.visual_rule ?? r.formula ?? '', trap_warning: r.trap_warning ?? '' })),
     }))
+  // Luôn xếp đúng thứ tự tăng dần: Part 1 ➔ 7, trong Part P1-01, P1-02 ... (so số, không so chữ).
+  const num = (c) => Number(String(c ?? '').split('-')[1] ?? 0)
+  parts.sort((a, b) => a.part - b.part)
+  for (const p of parts) p.rules.sort((a, b) => num(a.rule_code) - num(b.rule_code))
   return { ...raw, parts, list: parts.flatMap((p) => p.rules) }
 }
 
@@ -91,10 +98,18 @@ export const getGlossary = (opts) =>
 export const getSynonyms = (opts) =>
   load(localConfig.data_source.paths.synonyms ?? 'data/ets_synonyms.json', 'synonyms', localSynonyms, opts)
 
+// Từ khoá bắt âm phần Nghe (chữ ➔ phiên âm kiểu Việt ➔ nghĩa).
+export const getPhonetics = (opts) =>
+  load(localConfig.data_source.paths.phonetics ?? 'data/listen_phonetics.json', 'phonetics', localPhonetics, opts)
+
+// Thẻ lật đuôi từ sống còn.
+export const getSuffixCards = (opts) =>
+  load(localConfig.data_source.paths.suffix_cards ?? 'data/suffix_cards.json', 'suffix', localSuffix, opts)
+
 // Nút "Đồng bộ đề từ GitHub": bỏ qua cache, tải lại toàn bộ.
 export async function syncFromGitHub() {
   const opts = { force: true }
   const [config, rules, manifest] = await Promise.all([getConfig(opts), getRules(opts), getManifest(opts)])
-  await Promise.all([...manifest.tests.map((t) => getTest(t.file, opts)), getGlossary(opts).catch(() => null), getSynonyms(opts).catch(() => null)])
+  await Promise.all([...manifest.tests.map((t) => getTest(t.file, opts)), getGlossary(opts).catch(() => null), getSynonyms(opts).catch(() => null), getPhonetics(opts).catch(() => null), getSuffixCards(opts).catch(() => null)])
   return { config, rules, manifest, syncedAt: new Date().toISOString() }
 }

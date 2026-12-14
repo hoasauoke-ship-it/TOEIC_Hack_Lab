@@ -1,0 +1,921 @@
+{
+ "version": "1.0.0",
+ "note": "Từ khoá bắt âm phần Nghe: chữ tiếng Anh ➔ cách đọc phiên âm kiểu Việt (gần đúng) ➔ nghĩa. App tự chọn từ có trong đáp án đúng / từ khoá X-Ray.",
+ "words": [
+  {
+   "w": "adjusting",
+   "say": "ờ-dắt-sting",
+   "vi": "đang chỉnh"
+  },
+  {
+   "w": "microphone",
+   "say": "mai-crồ-phôn",
+   "vi": "micro"
+  },
+  {
+   "w": "parked",
+   "say": "pác-t",
+   "vi": "được đỗ (xe)"
+  },
+  {
+   "w": "in a row",
+   "say": "in ơ râu",
+   "vi": "thành một hàng"
+  },
+  {
+   "w": "bicycles",
+   "say": "bai-xi-cồ-s",
+   "vi": "xe đạp"
+  },
+  {
+   "w": "desk",
+   "say": "đét-xk",
+   "vi": "bàn làm việc"
+  },
+  {
+   "w": "budget",
+   "say": "bắt-chịt",
+   "vi": "ngân sách"
+  },
+  {
+   "w": "report",
+   "say": "ri-po-t",
+   "vi": "báo cáo"
+  },
+  {
+   "w": "almost finished",
+   "say": "ôl-mâu-st phi-nít-sh-t",
+   "vi": "sắp xong"
+  },
+  {
+   "w": "works better",
+   "say": "uơ-kx bét-tơ",
+   "vi": "tiện hơn"
+  },
+  {
+   "w": "let me check",
+   "say": "lét mi chéc",
+   "vi": "để tôi xem"
+  },
+  {
+   "w": "schedule",
+   "say": "xkê-diu-ồ",
+   "vi": "lịch"
+  },
+  {
+   "w": "hotel",
+   "say": "hâu-teo",
+   "vi": "khách sạn"
+  },
+  {
+   "w": "chairs",
+   "say": "che-ơz",
+   "vi": "ghế"
+  },
+  {
+   "w": "guest list",
+   "say": "ghét-xt lít-xt",
+   "vi": "danh sách khách"
+  },
+  {
+   "w": "order",
+   "say": "o-đơ",
+   "vi": "đơn hàng"
+  },
+  {
+   "w": "out of stock",
+   "say": "ao-tờ-v xtóc",
+   "vi": "hết hàng"
+  },
+  {
+   "w": "unfortunately",
+   "say": "ân-pho-chờ-nợt-li",
+   "vi": "không may là"
+  },
+  {
+   "w": "however",
+   "say": "hao-e-vờ",
+   "vi": "tuy nhiên"
+  },
+  {
+   "w": "typing",
+   "say": "thai-ping",
+   "vi": "đang gõ phím"
+  },
+  {
+   "w": "keyboard",
+   "say": "ki-bo-đ",
+   "vi": "bàn phím"
+  },
+  {
+   "w": "watering",
+   "say": "uo-tơ-ring",
+   "vi": "đang tưới"
+  },
+  {
+   "w": "plants",
+   "say": "plen-ts",
+   "vi": "cây"
+  },
+  {
+   "w": "seated",
+   "say": "xi-tịt",
+   "vi": "đang ngồi"
+  },
+  {
+   "w": "around a table",
+   "say": "ơ-rao-n ơ tây-bồ",
+   "vi": "quanh cái bàn"
+  },
+  {
+   "w": "walking",
+   "say": "uo-king",
+   "vi": "đang đi bộ"
+  },
+  {
+   "w": "side by side",
+   "say": "xai bai xai",
+   "vi": "cạnh nhau"
+  },
+  {
+   "w": "lined up",
+   "say": "lai-n-đ ắp",
+   "vi": "xếp hàng"
+  },
+  {
+   "w": "against a wall",
+   "say": "ơ-ghen-xt ơ uôl",
+   "vi": "sát tường"
+  },
+  {
+   "w": "boats",
+   "say": "bâu-ts",
+   "vi": "thuyền"
+  },
+  {
+   "w": "tied",
+   "say": "tai-đ",
+   "vi": "được buộc"
+  },
+  {
+   "w": "dock",
+   "say": "đóc",
+   "vi": "bến tàu"
+  },
+  {
+   "w": "pouring",
+   "say": "po-ring",
+   "vi": "đang rót"
+  },
+  {
+   "w": "coffee",
+   "say": "có-phi",
+   "vi": "cà phê"
+  },
+  {
+   "w": "writing",
+   "say": "rai-ting",
+   "vi": "đang viết"
+  },
+  {
+   "w": "board",
+   "say": "bo-đ",
+   "vi": "bảng"
+  },
+  {
+   "w": "wearing",
+   "say": "que-ring",
+   "vi": "đang đeo / mặc sẵn"
+  },
+  {
+   "w": "glasses",
+   "say": "gla-xịz",
+   "vi": "kính"
+  },
+  {
+   "w": "putting on",
+   "say": "pút-ting on",
+   "vi": "đang mặc vào"
+  },
+  {
+   "w": "jacket",
+   "say": "gié-kịt",
+   "vi": "áo khoác"
+  },
+  {
+   "w": "stacked",
+   "say": "xtéc-t",
+   "vi": "được chồng lên"
+  },
+  {
+   "w": "hanging",
+   "say": "heng-ing",
+   "vi": "đang treo"
+  },
+  {
+   "w": "above",
+   "say": "ơ-bâv",
+   "vi": "phía trên"
+  },
+  {
+   "w": "looking at",
+   "say": "lúc-king ét",
+   "vi": "đang nhìn"
+  },
+  {
+   "w": "monitor",
+   "say": "mo-ni-tơ",
+   "vi": "màn hình"
+  },
+  {
+   "w": "studying",
+   "say": "xtấ-đi-ing",
+   "vi": "đang xem kỹ"
+  },
+  {
+   "w": "map",
+   "say": "mép",
+   "vi": "bản đồ"
+  },
+  {
+   "w": "has been set",
+   "say": "hez bin xét",
+   "vi": "đã được bày sẵn"
+  },
+  {
+   "w": "meal",
+   "say": "miu",
+   "vi": "bữa ăn"
+  },
+  {
+   "w": "arranged",
+   "say": "ơ-rên-chd",
+   "vi": "được sắp xếp"
+  },
+  {
+   "w": "in rows",
+   "say": "in râu-z",
+   "vi": "thành hàng"
+  },
+  {
+   "w": "fence",
+   "say": "phen-x",
+   "vi": "hàng rào"
+  },
+  {
+   "w": "vehicles",
+   "say": "vi-hi-cồ-s",
+   "vi": "xe cộ"
+  },
+  {
+   "w": "merchandise",
+   "say": "mơ-chần-đai-z",
+   "vi": "hàng hoá"
+  },
+  {
+   "w": "on display",
+   "say": "on đít-xplây",
+   "vi": "đang bày"
+  },
+  {
+   "w": "equipment",
+   "say": "i-quíp-mần-t",
+   "vi": "dụng cụ, thiết bị"
+  },
+  {
+   "w": "workbench",
+   "say": "uớc-ben-ch",
+   "vi": "bàn thợ"
+  },
+  {
+   "w": "some people",
+   "say": "xâm pi-pồ",
+   "vi": "vài người"
+  },
+  {
+   "w": "items",
+   "say": "ai-tầm-z",
+   "vi": "món hàng"
+  },
+  {
+   "w": "displayed",
+   "say": "đít-xplây-đ",
+   "vi": "được bày"
+  },
+  {
+   "w": "is being painted",
+   "say": "iz bi-ing pên-tịt",
+   "vi": "đang được sơn"
+  },
+  {
+   "w": "wall",
+   "say": "uôl",
+   "vi": "bức tường"
+  },
+  {
+   "w": "is being pushed",
+   "say": "iz bi-ing pút-sh-t",
+   "vi": "đang được đẩy"
+  },
+  {
+   "w": "cart",
+   "say": "ca-t",
+   "vi": "xe đẩy"
+  },
+  {
+   "w": "unoccupied",
+   "say": "ân-ó-kiu-pai-đ",
+   "vi": "bỏ trống"
+  },
+  {
+   "w": "bench",
+   "say": "ben-ch",
+   "vi": "ghế dài"
+  },
+  {
+   "w": "vacant",
+   "say": "vây-cần-t",
+   "vi": "trống"
+  },
+  {
+   "w": "seats",
+   "say": "xít-s",
+   "vi": "ghế ngồi"
+  },
+  {
+   "w": "holding",
+   "say": "hâu-đing",
+   "vi": "đang cầm"
+  },
+  {
+   "w": "cup",
+   "say": "cấp",
+   "vi": "cốc"
+  },
+  {
+   "w": "carrying",
+   "say": "ke-ri-ing",
+   "vi": "đang bê, mang"
+  },
+  {
+   "w": "box",
+   "say": "bóc-x",
+   "vi": "thùng"
+  },
+  {
+   "w": "who",
+   "say": "hu",
+   "vi": "ai"
+  },
+  {
+   "w": "where",
+   "say": "que",
+   "vi": "ở đâu"
+  },
+  {
+   "w": "when",
+   "say": "quen",
+   "vi": "khi nào"
+  },
+  {
+   "w": "why",
+   "say": "quai",
+   "vi": "vì sao"
+  },
+  {
+   "w": "next to",
+   "say": "néc-xt tu",
+   "vi": "bên cạnh"
+  },
+  {
+   "w": "printer",
+   "say": "prin-tơ",
+   "vi": "máy in"
+  },
+  {
+   "w": "draft",
+   "say": "đráp-t",
+   "vi": "bản nháp"
+  },
+  {
+   "w": "contract",
+   "say": "con-trác-t",
+   "vi": "hợp đồng"
+  },
+  {
+   "w": "copier",
+   "say": "có-pi-ơ",
+   "vi": "máy photo"
+  },
+  {
+   "w": "next tuesday",
+   "say": "néc-xt tiu-dây",
+   "vi": "thứ Ba tuần sau"
+  },
+  {
+   "w": "manager",
+   "say": "me-nị-giơ",
+   "vi": "quản lý"
+  },
+  {
+   "w": "i will",
+   "say": "ai uiu",
+   "vi": "tôi sẽ làm"
+  },
+  {
+   "w": "down the hall",
+   "say": "đao-n đờ hôl",
+   "vi": "cuối hành lang"
+  },
+  {
+   "w": "storage room",
+   "say": "xto-rịch rum",
+   "vi": "nhà kho"
+  },
+  {
+   "w": "at ten",
+   "say": "ét ten",
+   "vi": "lúc 10 giờ"
+  },
+  {
+   "w": "not until",
+   "say": "not ân-tiu",
+   "vi": "phải tới"
+  },
+  {
+   "w": "because of",
+   "say": "bi-co-z ờ-v",
+   "vi": "vì"
+  },
+  {
+   "w": "why don't we",
+   "say": "quai đôn-t uy",
+   "vi": "sao mình không"
+  },
+  {
+   "w": "good idea",
+   "say": "gút ai-đia",
+   "vi": "ý hay"
+  },
+  {
+   "w": "either",
+   "say": "i-đơ / ai-đơ",
+   "vi": "cái nào cũng được"
+  },
+  {
+   "w": "haven't checked",
+   "say": "he-vần-t chéc-t",
+   "vi": "chưa kiểm tra"
+  },
+  {
+   "w": "hasn't been decided",
+   "say": "he-zần-t bin đi-xai-địt",
+   "vi": "chưa được quyết"
+  },
+  {
+   "w": "how much",
+   "say": "hao mấc-ch",
+   "vi": "bao nhiêu tiền"
+  },
+  {
+   "w": "dollars",
+   "say": "đo-lơ-z",
+   "vi": "đô la"
+  },
+  {
+   "w": "how often",
+   "say": "hao óp-phần",
+   "vi": "bao lâu một lần"
+  },
+  {
+   "w": "times a day",
+   "say": "tai-mz ơ đây",
+   "vi": "lần mỗi ngày"
+  },
+  {
+   "w": "could you",
+   "say": "cút-đ diu",
+   "vi": "bạn có thể"
+  },
+  {
+   "w": "sure",
+   "say": "sua",
+   "vi": "được chứ"
+  },
+  {
+   "w": "would you like",
+   "say": "quút diu lai-k",
+   "vi": "bạn có muốn"
+  },
+  {
+   "w": "no, thanks",
+   "say": "nâu, theng-x",
+   "vi": "thôi, cảm ơn"
+  },
+  {
+   "w": "which report",
+   "say": "quít-ch ri-po-t",
+   "vi": "báo cáo nào"
+  },
+  {
+   "w": "which room",
+   "say": "quít-ch rum",
+   "vi": "phòng nào"
+  },
+  {
+   "w": "doesn't it",
+   "say": "đa-zần-t ít",
+   "vi": "phải không"
+  },
+  {
+   "w": "that's what i heard",
+   "say": "đét-s quót ai hơ-đ",
+   "vi": "tôi nghe vậy"
+  },
+  {
+   "w": "haven't you",
+   "say": "he-vần-t diu",
+   "vi": "phải không"
+  },
+  {
+   "w": "not yet",
+   "say": "not dét",
+   "vi": "chưa"
+  },
+  {
+   "w": "jammed",
+   "say": "gem-đ",
+   "vi": "bị kẹt"
+  },
+  {
+   "w": "i'll call",
+   "say": "ai-ồ con",
+   "vi": "tôi sẽ gọi"
+  },
+  {
+   "w": "isn't working",
+   "say": "i-zần-t uơ-king",
+   "vi": "không chạy"
+  },
+  {
+   "w": "let me report",
+   "say": "lét mi ri-po-t",
+   "vi": "để tôi báo"
+  },
+  {
+   "w": "did you",
+   "say": "đít-đ diu",
+   "vi": "bạn đã... chưa"
+  },
+  {
+   "w": "e-mailed",
+   "say": "i-mêu-đ",
+   "vi": "đã email"
+  },
+  {
+   "w": "is there",
+   "say": "iz đe",
+   "vi": "có... không"
+  },
+  {
+   "w": "across the street",
+   "say": "ơ-cróx đờ xtrít",
+   "vi": "bên kia đường"
+  },
+  {
+   "w": "office supply",
+   "say": "ó-phịt xờ-plai",
+   "vi": "đồ dùng văn phòng"
+  },
+  {
+   "w": "truck",
+   "say": "trấc",
+   "vi": "xe tải"
+  },
+  {
+   "w": "repaired",
+   "say": "ri-pe-đ",
+   "vi": "được sửa"
+  },
+  {
+   "w": "coupon",
+   "say": "cu-pon",
+   "vi": "phiếu giảm giá"
+  },
+  {
+   "w": "catering",
+   "say": "kây-tơ-ring",
+   "vi": "dịch vụ đồ ăn"
+  },
+  {
+   "w": "instead of",
+   "say": "in-xtét ờ-v",
+   "vi": "thay vì"
+  },
+  {
+   "w": "invoice",
+   "say": "in-voi-x",
+   "vi": "hoá đơn"
+  },
+  {
+   "w": "revised",
+   "say": "ri-vai-zđ",
+   "vi": "đã sửa lại"
+  },
+  {
+   "w": "parking",
+   "say": "pa-king",
+   "vi": "đỗ xe"
+  },
+  {
+   "w": "permit",
+   "say": "pơ-mít",
+   "vi": "giấy phép"
+  },
+  {
+   "w": "paper forms",
+   "say": "pây-pơ pho-mz",
+   "vi": "mẫu giấy"
+  },
+  {
+   "w": "after lunch",
+   "say": "áp-tơ lân-ch",
+   "vi": "sau bữa trưa"
+  },
+  {
+   "w": "marketing",
+   "say": "ma-kờ-ting",
+   "vi": "tiếp thị"
+  },
+  {
+   "w": "projector",
+   "say": "prờ-giéc-tơ",
+   "vi": "máy chiếu"
+  },
+  {
+   "w": "customer",
+   "say": "cấc-xtờ-mơ",
+   "vi": "khách hàng"
+  },
+  {
+   "w": "damaged",
+   "say": "đe-mịch-đ",
+   "vi": "bị hư"
+  },
+  {
+   "w": "instead",
+   "say": "in-xtét",
+   "vi": "thay vào đó"
+  },
+  {
+   "w": "posters",
+   "say": "pâu-xtơ-z",
+   "vi": "áp phích"
+  },
+  {
+   "w": "actually",
+   "say": "éc-chu-ơ-li",
+   "vi": "thật ra"
+  },
+  {
+   "w": "space",
+   "say": "xpây-x",
+   "vi": "chỗ, không gian"
+  },
+  {
+   "w": "by friday",
+   "say": "bai phrai-đây",
+   "vi": "trước thứ Sáu"
+  },
+  {
+   "w": "checking in",
+   "say": "chéc-king in",
+   "vi": "nhận phòng"
+  },
+  {
+   "w": "only twenty",
+   "say": "ôn-li tuen-ti",
+   "vi": "chỉ 20"
+  },
+  {
+   "w": "why don't you",
+   "say": "quai đôn-t diu",
+   "vi": "sao bạn không"
+  },
+  {
+   "w": "restaurant",
+   "say": "rét-xtơ-ron-t",
+   "vi": "nhà hàng"
+  },
+  {
+   "w": "i'm calling to",
+   "say": "ai-m co-ling tu",
+   "vi": "tôi gọi để"
+  },
+  {
+   "w": "appointment",
+   "say": "ơ-point-mần-t",
+   "vi": "lịch hẹn"
+  },
+  {
+   "w": "dental clinic",
+   "say": "đen-tồ cli-nic",
+   "vi": "phòng khám nha"
+  },
+  {
+   "w": "i can e-mail",
+   "say": "ai ken i-mêu",
+   "vi": "tôi có thể email"
+  },
+  {
+   "w": "laptops",
+   "say": "lép-top-s",
+   "vi": "máy tính xách tay"
+  },
+  {
+   "w": "five",
+   "say": "phai-v",
+   "vi": "năm"
+  },
+  {
+   "w": "place the order",
+   "say": "plây-x đi o-đơ",
+   "vi": "đặt hàng"
+  },
+  {
+   "w": "i'm calling about",
+   "say": "ai-m co-ling ơ-bao-t",
+   "vi": "tôi gọi về việc"
+  },
+  {
+   "w": "please call me back",
+   "say": "pli-z con mi béc",
+   "vi": "vui lòng gọi lại"
+  },
+  {
+   "w": "museum",
+   "say": "miu-zi-ầm",
+   "vi": "bảo tàng"
+  },
+  {
+   "w": "not allowed",
+   "say": "not ơ-lao-đ",
+   "vi": "không được phép"
+  },
+  {
+   "w": "third floor",
+   "say": "thơ-đ phlo",
+   "vi": "tầng 3"
+  },
+  {
+   "w": "gift shop",
+   "say": "ghíp-t sóp",
+   "vi": "cửa hàng quà"
+  },
+  {
+   "w": "flight",
+   "say": "phlai-t",
+   "vi": "chuyến bay"
+  },
+  {
+   "w": "gate",
+   "say": "ghây-t",
+   "vi": "cổng"
+  },
+  {
+   "w": "originally",
+   "say": "ơ-rí-gi-nồ-li",
+   "vi": "ban đầu"
+  },
+  {
+   "w": "changed to",
+   "say": "chên-chd tu",
+   "vi": "đổi thành"
+  },
+  {
+   "w": "moved from",
+   "say": "mu-vđ phrom",
+   "vi": "chuyển từ"
+  },
+  {
+   "w": "update",
+   "say": "ấp-đây-t",
+   "vi": "cập nhật"
+  },
+  {
+   "w": "feedback form",
+   "say": "phít-béc pho-m",
+   "vi": "phiếu góp ý"
+  },
+  {
+   "w": "attention",
+   "say": "ơ-ten-sần",
+   "vi": "xin chú ý"
+  },
+  {
+   "w": "percent off",
+   "say": "pơ-xen-t óp",
+   "vi": "giảm ...%"
+  },
+  {
+   "w": "home goods",
+   "say": "hâu-m gút-z",
+   "vi": "đồ gia dụng"
+  },
+  {
+   "w": "stay open",
+   "say": "xtây âu-pần",
+   "vi": "mở cửa tới"
+  },
+  {
+   "w": "next monday",
+   "say": "néc-xt mân-đây",
+   "vi": "thứ Hai tuần sau"
+  },
+  {
+   "w": "don't worry",
+   "say": "đôn-t uơ-ri",
+   "vi": "đừng lo"
+  },
+  {
+   "w": "only ten minutes",
+   "say": "ôn-li ten mí-nịt-s",
+   "vi": "chỉ 10 phút"
+  },
+  {
+   "w": "finished early",
+   "say": "phí-nít-sh-t ơ-li",
+   "vi": "xong sớm"
+  },
+  {
+   "w": "are you looking for",
+   "say": "a diu lúc-king pho",
+   "vi": "bạn đang tìm"
+  },
+  {
+   "w": "shared office",
+   "say": "se-đ ó-phịt",
+   "vi": "văn phòng chung"
+  },
+  {
+   "w": "newest",
+   "say": "niu-ịt-xt",
+   "vi": "mới nhất"
+  },
+  {
+   "w": "book a tour",
+   "say": "búc ơ tua",
+   "vi": "đặt lịch tham quan"
+  },
+  {
+   "w": "you should take",
+   "say": "diu sút-đ tây-k",
+   "vi": "bạn nên đi"
+  },
+  {
+   "w": "umbrella",
+   "say": "âm-bre-lơ",
+   "vi": "cây dù"
+  },
+  {
+   "w": "up next",
+   "say": "ắp néc-xt",
+   "vi": "tiếp theo là"
+  },
+  {
+   "w": "sports news",
+   "say": "xpo-ts niu-z",
+   "vi": "tin thể thao"
+  },
+  {
+   "w": "introduce",
+   "say": "in-trờ-điu-x",
+   "vi": "giới thiệu"
+  },
+  {
+   "w": "founded",
+   "say": "phao-n-địt",
+   "vi": "đã sáng lập"
+  },
+  {
+   "w": "energy costs",
+   "say": "e-nơ-gi cót-xts",
+   "vi": "chi phí năng lượng"
+  },
+  {
+   "w": "present the award",
+   "say": "pri-zen-t đi ơ-uo-đ",
+   "vi": "trao giải"
+  },
+  {
+   "w": "write down",
+   "say": "rai-t đao-n",
+   "vi": "ghi lại"
+  },
+  {
+   "w": "moved to",
+   "say": "mu-vđ tu",
+   "vi": "dời sang"
+  }
+ ]
+}

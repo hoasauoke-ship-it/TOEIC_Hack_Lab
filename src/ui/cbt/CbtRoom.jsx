@@ -12,6 +12,7 @@ import AudioBar, { canListen } from './AudioBar.jsx'
 import { Picture, XrayText, XrayLegend, SynText, Ending, fill } from '../common.jsx'
 import { recordPractice } from '../../core/session.js'
 import { useReflexMode } from '../../core/reflexMode.js'
+import { listenKeys } from '../../core/listenKeys.js'
 
 const LISTENING = [1, 2, 3, 4]
 const fmt = (sec) => `${Math.floor(sec / 60)}:${String(Math.max(0, sec % 60)).padStart(2, '0')}`
@@ -21,7 +22,7 @@ const SILENT_KEY = 'thl_p1_silent'
 const readSilent = () => { try { return localStorage.getItem(SILENT_KEY) === '1' } catch { return false } }
 
 export default function CbtRoom({ mode, blocks, config, engine, labels, title, timeLimitSec, initialAnswers, onExit, onSubmit, onFinish,
-  endless = false, onNeedMore, onAnswer, initialSilent, glossary, synonyms, headerExtra, banner }) {
+  endless = false, onNeedMore, onAnswer, initialSilent, glossary, synonyms, phonetics, headerExtra, banner }) {
   const total = blocks.reduce((s, b) => s + b.questions.length, 0)
   const [idx, setIdx] = useState(0)
   const [answers, setAnswers] = useState(() => initialAnswers ?? {})
@@ -228,10 +229,10 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
         </button>,
       )
     }
-    if (part === 1) items.push(<Picture key="pic" src={block.questions[0].image_url} alt={labels.picture_alt} />)
+    if (part === 1) items.push(<Picture key="pic" src={block.questions[0].image_url} alt={labels.picture_alt} desc={block.questions[0].scene_desc} />)
     if (block.group?.image_url) items.push(<Picture key="gpic" src={block.group.image_url} />)
     if (isListening) items.push(<AudioBar key={`audio-${idx}`} questions={block.questions} group={block.group} engine={engine} labels={labels}
-      rate={rate} accent={accent} playKey={idx} autoPlay={mode === 'exam' && config.audio.autoplay_in_exam} />)
+      rate={rate} accent={accent} playKey={idx} autoPlay={mode === 'exam' && config.audio.autoplay_in_exam} slowRate={config.audio.slow_speed ?? 0.75} />)
     if (part === 1 && revealBlock && block.questions[0].scene_desc) {
       items.push(<p key="scene" className="rounded-lg bg-slate-100 p-2 text-sm italic dark:bg-slate-800">🖼 {block.questions[0].scene_desc}</p>)
     }
@@ -286,7 +287,7 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
       {block.questions.map((q) => (
         <QuestionItem key={q.id} q={q} part={part} mode={mode} labels={labels} engine={engine}
           picked={answers[q.id]} result={results[q.id]} reveal={revealQ(q)} hideRule={hideRule}
-          flagged={flags.has(q.id)} mark={mark} onPick={(k) => pick(q, k)} sourceText={texts.join('\n')} gloss={gloss} syn={synAsk} reflex={reflex} />
+          flagged={flags.has(q.id)} mark={mark} onPick={(k) => pick(q, k)} sourceText={texts.join('\n')} gloss={gloss} syn={synAsk} reflex={reflex} phonetics={phonetics} />
       ))}
       {mode === 'exam' && <p className="text-center text-xs text-slate-400">{labels.cbt_exam_locked}</p>}
       {mode === 'practice' && revealBlock && !last && (
@@ -359,7 +360,7 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
   )
 }
 
-function QuestionItem({ q, part, mode, labels, engine, picked, result, reveal, hideRule, flagged, mark, onPick, sourceText, gloss, syn, reflex }) {
+function QuestionItem({ q, part, mode, labels, engine, picked, result, reveal, hideRule, flagged, mark, onPick, sourceText, gloss, syn, reflex, phonetics }) {
   const hideOptions = !reveal && (hideRule === 'options' || hideRule === 'all')
   const hideStem = !reveal && hideRule === 'all'
   const xt = engine.xray_tokenizer
@@ -433,60 +434,41 @@ function QuestionItem({ q, part, mode, labels, engine, picked, result, reveal, h
         </div>
       )}
 
-      {reveal && <Feedback q={q} picked={picked} result={result} labels={labels} trapLabel={trapLabel} dmap={dmap} engine={engine} gloss={gloss} sourceText={sourceText} reflex={reflex} sfx={sfx} />}
+      {reveal && <Feedback q={q} picked={picked} result={result} labels={labels} trapLabel={trapLabel} dmap={dmap} engine={engine} gloss={gloss} reflex={reflex} phonetics={phonetics} />}
     </article>
   )
 }
 
-function Line({ icon, cls, label, text }) {
-  if (!text) return null
-  return (
-    <div className={`border-l-4 px-3 py-2 ${cls}`}>
-      <span className="text-xs font-bold uppercase opacity-80">{icon} [{label}]</span>
-      <p className="leading-snug">{text}</p>
-    </div>
-  )
-}
-
-function Feedback({ q, picked, result, labels, trapLabel, dmap, engine, gloss, sourceText, reflex, sfx }) {
-  const words = gloss ? gloss.words([q.question_text, ...Object.values(q.options ?? {}), sourceText]) : []
+// Lời giải gọn cho người mất gốc: kết quả ➔ 🇻🇳 dịch nghĩa ➔ 🔊 từ khoá bắt âm (phần Nghe) ➔ 2 dòng mẹo chữ to.
+function Feedback({ q, picked, result, labels, dmap, reflex, phonetics }) {
   const ok = picked === q.correct_answer
   const verdict = reflex ? result?.verdict ?? (picked && !ok ? 'trap' : null) : null // Phản Xạ TẮT ➔ không chấm nhanh / chậm
-  const tip = !ok && picked && dmap[picked] ? engine.trap_profiler?.settings?.tips?.[dmap[picked]] : null
+  const keys = LISTENING.includes(Number(q.part)) ? listenKeys(phonetics ?? [], q) : []
   return (
-    <div className="space-y-2 text-sm sm:text-base">
-      <p className={`font-bold ${ok ? 'text-emerald-600' : 'text-rose-600'}`}>
+    <div className="space-y-3 border-t-2 border-slate-200 pt-3 dark:border-slate-700">
+      <p className={`text-lg font-bold ${ok ? 'text-emerald-600' : 'text-rose-600'}`}>
         {ok ? labels.right : picked ? `✗ ${picked} ➔ ${q.correct_answer}` : `${labels.cbt_unanswered} ➔ ${q.correct_answer}`}
         {verdict && <span className="ml-2 text-xs font-semibold text-slate-600 dark:text-slate-300">{labels[`verdict_${verdict}`]}</span>}
         {reflex && result?.ms != null && <span className="ml-2 font-mono text-xs text-slate-500">{(result.ms / 1000).toFixed(1)}s{result.limitMs ? ` / ${result.limitMs / 1000}s` : ''}</span>}
       </p>
-      {!ok && picked && dmap[picked] && (
-        <p className="rounded-lg bg-rose-50 p-2 text-rose-800 dark:bg-rose-900/30 dark:text-rose-200">💥 <b>{trapLabel(dmap[picked])}</b>{tip ? ` – ${tip}` : ''}</p>
+      {q.translation_vi && (
+        <div>
+          <p className="text-xs font-bold uppercase text-slate-500">🇻🇳 {labels.translation_title}</p>
+          <p className="text-lg leading-snug">{q.translation_vi}</p>
+        </div>
       )}
-      {/* Sơ Đồ Mũi Tên Mặt Chữ: từ mỏ neo ➔ đáp án đúng (đuôi tô đậm) */}
-      <div className="flex flex-wrap items-center gap-1.5 rounded-xl bg-indigo-50 p-2 dark:bg-indigo-900/30">
-        <span className="text-xs font-bold uppercase text-indigo-700 dark:text-indigo-200">🧭 {labels.arrow_map}</span>
-        {(q.xray_keywords ?? []).slice(0, 3).map((w) => (
-          <span key={w} className="rounded-full bg-yellow-200 px-2 py-0.5 font-semibold text-slate-900 ring-2 ring-yellow-500">{w}</span>
-        ))}
-        <span className="text-lg font-black text-indigo-600">➔</span>
-        <span className="rounded-lg bg-emerald-100 px-2 py-0.5 text-slate-900 ring-2 ring-emerald-500 dark:bg-emerald-900/50 dark:text-emerald-50">
-          <b>{q.correct_answer}</b> <Ending text={q.options?.[q.correct_answer] ?? ''} suffixes={sfx} />
-        </span>
-      </div>
-      {/* Khung 3 dòng: Mắt nhìn / Tai nghe ➔ Tay khoanh ➔ Gạch bẫy */}
-      <div className="overflow-hidden rounded-xl border border-slate-200 dark:border-slate-700">
-        <Line icon="👁" cls="border-sky-500 bg-sky-50 dark:bg-sky-900/30" label={labels.feedback_signal}
-          text={q.signal_hint || ((q.xray_keywords ?? []).length ? fill(labels.feedback_signal_fallback, { words: q.xray_keywords.join(', ') }) : '')} />
-        <Line icon="✍" cls="border-emerald-500 bg-emerald-50 dark:bg-emerald-900/30" label={labels.feedback_tip} text={q.visual_rule} />
-        <Line icon="✂" cls="border-amber-500 bg-amber-50 dark:bg-amber-900/30" label={labels.feedback_trap} text={q.trap_warning} />
-      </div>
-      {!!words.length && (
-        <p className="rounded-xl bg-slate-50 p-2 text-sm leading-relaxed dark:bg-slate-800">
-          <b>{labels.feedback_words}:</b>{' '}
-          {words.map((w, i) => <span key={w.w}>{i ? ' · ' : ''}<b className="text-[#1d3b6e] dark:text-blue-300">{w.w}</b> = {w.vi}</span>)}
-        </p>
+      {!!keys.length && (
+        <div>
+          <p className="text-xs font-bold uppercase text-slate-500">🔊 {labels.listen_keys_title}</p>
+          <ul className="space-y-0.5 text-lg leading-snug">
+            {keys.map((k) => (
+              <li key={k.w}><b className="text-[#1d3b6e] dark:text-blue-300">{k.w}</b> <span className="text-amber-700 dark:text-amber-300">({k.say})</span> = {k.vi}</li>
+            ))}
+          </ul>
+        </div>
       )}
+      {q.visual_rule && <p className="text-lg leading-snug"><b className="text-emerald-600">✍ </b>{q.visual_rule}</p>}
+      {q.trap_warning && <p className="text-base leading-snug text-slate-700 dark:text-slate-300"><b className="text-rose-600">✂ </b>{q.trap_warning}</p>}
     </div>
   )
 }

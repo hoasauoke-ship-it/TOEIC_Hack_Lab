@@ -2,7 +2,7 @@
   "app": {
     "name": "TOEIC Hack Lab",
     "slogan": "TOEIC MƯU MẸO CẤP TỐC",
-    "version": "5.0.0",
+    "version": "5.1.0",
     "edition": "Grandmaster Edition",
     "language": "vi",
     "theme": {
@@ -23,7 +23,9 @@
       "tests_manifest": "data/tests/tests_manifest.json",
       "tests_folder": "data/tests/",
       "glossary": "data/survival_glossary.json",
-      "synonyms": "data/ets_synonyms.json"
+      "synonyms": "data/ets_synonyms.json",
+      "phonetics": "data/listen_phonetics.json",
+      "suffix_cards": "data/suffix_cards.json"
     },
     "auto_sync_on_start": true,
     "cache_hours": 12,
@@ -39,6 +41,40 @@
     { "part": 6, "name": "Điền vào đoạn văn",  "section": "reading",   "question_range": [131, 146], "count": 16, "options": ["A", "B", "C", "D"], "grouped": true,  "group_size": 4, "has_audio": false, "has_image": false },
     { "part": 7, "name": "Đọc hiểu",           "section": "reading",   "question_range": [147, 200], "count": 54, "options": ["A", "B", "C", "D"], "grouped": true,  "group_size": "2-5", "has_audio": false, "has_image": "optional" }
   ],
+
+  "home": {
+    "note": "Trang chủ gọn cho người mất gốc: đúng 3 khu vực theo lộ trình. open = tên màn hình (flashcards / endless / cbt_exam / rulebook / sniper / triage / xray_practice), request = tham số.",
+    "areas": [
+      {
+        "key": "words", "icon": "🃏", "open": "flashcards", "request": { "deck": "words" },
+        "label": "Nạp Từ Khóa & Đuôi Từ Sống Còn (Thẻ Lật Anh – Việt)",
+        "description": "Lật thẻ 350+ từ khoá TOEIC kèm cách đọc, các đuôi từ -tion, -ly, -ive... và 100 công thức mẹo.",
+        "links": [
+          { "label": "🔤 Từ khoá", "open": "flashcards", "request": { "deck": "words" } },
+          { "label": "✂ Đuôi từ", "open": "flashcards", "request": { "deck": "suffix" } },
+          { "label": "💡 100 mẹo", "open": "flashcards", "request": { "deck": "rules" } }
+        ]
+      },
+      {
+        "key": "drill", "icon": "🔥", "open": "endless",
+        "label": "Cày Liên Tục Theo Mẹo (Dễ Ăn Điểm Nhất)",
+        "description": "Câu hỏi nối tiếp không cần thoát ra. Khoanh xong có dịch nghĩa tiếng Việt + mẹo 2 dòng, tự bấm Next khi đọc xong.",
+        "links": [
+          { "label": "📒 Chọn từng mẹo", "open": "rulebook" },
+          { "label": "🎯 Bắn Tỉa Tử Huyệt", "open": "sniper" },
+          { "label": "🖼 Nhìn tranh (tắt âm)", "open": "endless", "request": { "parts": [1], "silent": true, "title": "Part 1" } }
+        ]
+      },
+      {
+        "key": "exam", "icon": "🖥", "open": "cbt_exam",
+        "label": "Phòng Thi Thử Chuẩn IIG/ETS",
+        "description": "Thi thử giao diện máy tính 200 câu, đồng hồ 120 phút, nộp bài xem điểm dự báo 990.",
+        "links": [
+          { "label": "⚡ Lộ trình nước rút", "open": "triage" }
+        ]
+      }
+    ]
+  },
 
   "modes": {
     "endless_drill": {
@@ -124,6 +160,7 @@
   },
 
   "audio": {
+    "slow_speed": 0.75,
     "use_audio_url_first": true,
     "tts_fallback": true,
     "tts_parts": [1, 2, 3, 4],
@@ -145,7 +182,7 @@
 
   "zero_grammar": {
     "enforce": true,
-    "apply_to_fields": ["signal_hint", "visual_rule", "trap_warning", "explanation", "rule_name", "rule_formula"],
+    "apply_to_fields": ["signal_hint", "translation_vi", "visual_rule", "trap_warning", "explanation", "rule_name", "rule_formula"],
     "allowed_tools": ["mặt chữ cụ thể", "đuôi từ (-tion, -ly, -ive, -ed, -ing...)", "mũi tên ➔", "vị trí đứng trước/sau một từ cụ thể"],
     "blacklist": [
       "danh từ", "động từ", "tính từ", "trạng từ", "giới từ", "liên từ", "đại từ",
@@ -522,6 +559,14 @@
     "xray_legend_key": "Từ khoá chốt",
     "xray_legend_signal": "Dấu hiệu mặt chữ / đuôi từ",
     "xray_legend_trap": "Chữ bẫy",
+    "translation_title": "Dịch nghĩa câu hỏi & đáp án đúng",
+    "listen_keys_title": "Từ khóa bắt âm",
+    "cbt_slow": "Nghe chậm {r}x",
+    "dash_more": "Xem tiến độ & dự báo điểm",
+    "flash_deck_words": "🔤 Từ khoá",
+    "flash_deck_suffix": "✂ Đuôi từ",
+    "flash_deck_rules": "💡 100 mẹo",
+    "flash_tap_word": "Đoán nghĩa trong 1 giây rồi chạm để lật",
     "feedback_signal": "Mắt nhìn / Tai nghe",
     "feedback_tip": "Tay khoanh",
     "feedback_trap": "Gạch bẫy",
@@ -539,7 +584,7 @@
     "sniper_title": "🎯 Bắn Tỉa Tử Huyệt",
     "sniper_stats": "🎯 {n}/{goal}",
     "sniper_win": "🎉 Hạ gục {code}! Chuyển sang tử huyệt {next}",
-    "flash_title": "Thẻ Lật Phản Xạ 1 Giây",
+    "flash_title": "Thẻ Lật Anh – Việt",
     "flash_all": "Tất cả",
     "flash_shuffle": "Xáo thẻ",
     "flash_hide_known": "Ẩn thẻ đã thuộc",

@@ -39,7 +39,8 @@
         "D": "outside_inference"
       },
       "audio_url": null,
-      "image_url": "images/part1/P1_PICTURE_SET_01_Q001.svg"
+      "image_url": "images/part1/P1_PICTURE_SET_01_Q001.svg",
+      "translation_vi": "Họ đang ngồi quanh một cái bàn."
     },
     {
       "id": "P1_PICTURE_SET_01_Q002",
@@ -74,7 +75,8 @@
         "D": "repeat_sound"
       },
       "audio_url": null,
-      "image_url": "images/part1/P1_PICTURE_SET_01_Q002.svg"
+      "image_url": "images/part1/P1_PICTURE_SET_01_Q002.svg",
+      "translation_vi": "Cô ấy đang đeo kính."
     },
     {
       "id": "P1_PICTURE_SET_01_Q003",
@@ -109,7 +111,8 @@
         "D": "time_shift"
       },
       "audio_url": null,
-      "image_url": "images/part1/P1_PICTURE_SET_01_Q003.svg"
+      "image_url": "images/part1/P1_PICTURE_SET_01_Q003.svg",
+      "translation_vi": "Vài thùng hàng đã được chồng sát tường."
     }
   ]
 }

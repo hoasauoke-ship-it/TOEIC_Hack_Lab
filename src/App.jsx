@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { getConfig, getRules, getManifest, getTest, getGlossary, getSynonyms, syncFromGitHub } from './core/dataLoader.js'
+import { getConfig, getRules, getManifest, getTest, getGlossary, getSynonyms, getPhonetics, getSuffixCards, syncFromGitHub } from './core/dataLoader.js'
 import { loadAttempts, clearAttempts } from './core/progressStore.js'
 import { loadPlugins } from './plugins/registry.js'
 import { loadEngine } from './engine/index.js'
@@ -50,7 +50,9 @@ export default function App() {
     const sg = engine.survival_glossary
     const glossary = sg ? sg.buildIndex((await getGlossary(loaded.opts).catch(() => null))?.words ?? []) : null
     const synonyms = engine.synonym_lens ? ((await getSynonyms(loaded.opts).catch(() => null))?.pairs ?? []) : null
-    setState({ config, rules, manifest, plugins, engine, pool, drillPool, glossary, synonyms })
+    const phonetics = (await getPhonetics(loaded.opts).catch(() => null))?.words ?? []
+    const suffixCards = (await getSuffixCards(loaded.opts).catch(() => null))?.cards ?? []
+    setState({ config, rules, manifest, plugins, engine, pool, drillPool, glossary, synonyms, phonetics, suffixCards })
   }, [])
 
   useEffect(() => {
@@ -70,11 +72,11 @@ export default function App() {
   }
 
   if (!state) return <p className="p-6 pt-[calc(1.5rem+env(safe-area-inset-top))]">Đang tải...</p>
-  const { config, rules, engine, pool, drillPool, glossary, synonyms } = state
+  const { config, rules, engine, pool, drillPool, glossary, synonyms, phonetics, suffixCards } = state
   const labels = config.labels ?? {}
   const home = () => { setAttempts(loadAttempts()); setView({ name: 'home' }) }
   const open = (name, request = null) => setView({ name, request, key: Date.now() })
-  const common = { config, engine, rules, pool, drillPool, glossary, synonyms, labels }
+  const common = { config, engine, rules, pool, drillPool, glossary, synonyms, phonetics, labels }
 
   return (
     <main className="mx-auto min-h-dvh px-3 text-slate-900 sm:px-6 dark:text-slate-100">
@@ -83,7 +85,7 @@ export default function App() {
       {view.name === 'rulebook' && <RuleBook {...common} attempts={attempts} onExit={home} onTrain={(code) => open('endless', { codes: [code], title: code })} />}
       {view.name === 'endless' && <EndlessDrill key={view.key} {...common} request={view.request ?? {}} onExit={home} />}
       {view.name === 'sniper' && <SniperDrill key={view.key} {...common} attempts={attempts} onExit={home} />}
-      {view.name === 'flashcards' && <FlashCards {...common} onExit={home} onTrain={(code) => open('endless', { codes: [code], title: code })} />}
+      {view.name === 'flashcards' && <FlashCards key={view.key} {...common} suffixCards={suffixCards} request={view.request ?? {}} onExit={home} onTrain={(code) => open('endless', { codes: [code], title: code })} />}
       {view.name === 'triage' && <TriagePlan {...common} attempts={attempts} onExit={home} onDrill={(req) => open('endless', req)} />}
       {view.name === 'home' && (
         <Dashboard {...common} attempts={attempts} onOpen={open} onSync={sync} syncMsg={msg}

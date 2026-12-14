@@ -4,7 +4,7 @@ import CbtRoom from './cbt/CbtRoom.jsx'
 import { Bar, Card } from './common.jsx'
 import { recordExam } from '../core/session.js'
 
-export default function ExamFlow({ config, engine, rules, pool, glossary, synonyms, labels, onExit }) {
+export default function ExamFlow({ config, engine, rules, pool, glossary, synonyms, phonetics, labels, onExit }) {
   const fa = engine.full_test_assembler
   const mode = config.modes.cbt_exam
   const assembled = useMemo(() => fa?.assembleFullTest(config, pool, fa.settings), [fa, config, pool])
@@ -19,7 +19,7 @@ export default function ExamFlow({ config, engine, rules, pool, glossary, synony
 
   if (phase === 'exam' || phase === 'review') {
     return (
-      <CbtRoom key={`${phase}-${round}`} mode={phase} blocks={blocks} config={config} engine={engine} labels={labels} glossary={glossary} synonyms={synonyms}
+      <CbtRoom key={`${phase}-${round}`} mode={phase} blocks={blocks} config={config} engine={engine} labels={labels} glossary={glossary} synonyms={synonyms} phonetics={phonetics}
         title={mode.label} timeLimitSec={phase === 'exam' ? minutes * 60 : null} initialAnswers={phase === 'review' ? answers : {}}
         onExit={() => (phase === 'review' ? setPhase('result') : onExit())}
         onSubmit={(ans, msById) => { setAnswers(ans); setRows(recordExam(engine, blocks, ans, msById)); setPhase('result') }} />

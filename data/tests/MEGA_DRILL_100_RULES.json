@@ -606,7 +606,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q001.svg",
-      "transcript": "(A) He's typing on a keyboard. (B) He's drinking from a mug. (C) He's tying his shoes. (D) He's opening a window."
+      "transcript": "(A) He's typing on a keyboard. (B) He's drinking from a mug. (C) He's tying his shoes. (D) He's opening a window.",
+      "translation_vi": "Anh ấy đang gõ bàn phím."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q002",
@@ -636,7 +637,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q002.svg",
-      "transcript": "(A) She's planting a tree. (B) She's watering some plants. (C) She's sweeping the floor. (D) She's carrying a box."
+      "transcript": "(A) She's planting a tree. (B) She's watering some plants. (C) She's sweeping the floor. (D) She's carrying a box.",
+      "translation_vi": "Cô ấy đang tưới cây."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q003",
@@ -666,7 +668,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q003.svg",
-      "transcript": "(A) One of the men is writing on a whiteboard. (B) They're putting on jackets. (C) They're seated around a table. (D) They're standing in a line."
+      "transcript": "(A) One of the men is writing on a whiteboard. (B) They're putting on jackets. (C) They're seated around a table. (D) They're standing in a line.",
+      "translation_vi": "Họ đang ngồi quanh một cái bàn."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q004",
@@ -696,7 +699,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q004.svg",
-      "transcript": "(A) They're working in a garden. (B) They're waiting at a bus stop. (C) They're riding bicycles. (D) They're walking side by side."
+      "transcript": "(A) They're working in a garden. (B) They're waiting at a bus stop. (C) They're riding bicycles. (D) They're walking side by side.",
+      "translation_vi": "Họ đang đi bộ cạnh nhau."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q005",
@@ -726,7 +730,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q005.svg",
-      "transcript": "(A) Some chairs are lined up against a wall. (B) People are sitting in a waiting area. (C) A woman is watering a plant. (D) Chairs are being arranged."
+      "transcript": "(A) Some chairs are lined up against a wall. (B) People are sitting in a waiting area. (C) A woman is watering a plant. (D) Chairs are being arranged.",
+      "translation_vi": "Vài cái ghế được xếp thành hàng sát tường."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q006",
@@ -756,7 +761,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q006.svg",
-      "transcript": "(A) Some people are boarding a boat. (B) Some boats are tied to a dock. (C) Passengers are waiting on a dock. (D) A boat is being repaired."
+      "transcript": "(A) Some people are boarding a boat. (B) Some boats are tied to a dock. (C) Passengers are waiting on a dock. (D) A boat is being repaired.",
+      "translation_vi": "Vài chiếc thuyền được buộc vào bến."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q007",
@@ -786,7 +792,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q007.svg",
-      "transcript": "(A) She's washing a pot. (B) She's making a copy. (C) She's pouring some coffee. (D) She's cleaning a counter."
+      "transcript": "(A) She's washing a pot. (B) She's making a copy. (C) She's pouring some coffee. (D) She's cleaning a counter.",
+      "translation_vi": "Cô ấy đang rót cà phê."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q008",
@@ -816,7 +823,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q008.svg",
-      "transcript": "(A) He's reading a book. (B) He's closing a door. (C) He's getting on a boat. (D) He's writing on a board."
+      "transcript": "(A) He's reading a book. (B) He's closing a door. (C) He's getting on a boat. (D) He's writing on a board.",
+      "translation_vi": "Anh ấy đang viết lên bảng."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q009",
@@ -846,7 +854,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q009.svg",
-      "transcript": "(A) She's wearing glasses. (B) She's cleaning her glasses. (C) She's putting on glasses. (D) She's turning off a lamp."
+      "transcript": "(A) She's wearing glasses. (B) She's cleaning her glasses. (C) She's putting on glasses. (D) She's turning off a lamp.",
+      "translation_vi": "Cô ấy đang đeo kính."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q010",
@@ -876,7 +885,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q010.svg",
-      "transcript": "(A) He's hanging a jacket on a hook. (B) He's putting on a jacket. (C) He's wearing a hat. (D) He's opening a door."
+      "transcript": "(A) He's hanging a jacket on a hook. (B) He's putting on a jacket. (C) He's wearing a hat. (D) He's opening a door.",
+      "translation_vi": "Anh ấy đang mặc áo khoác vào (động tác đang mặc)."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q011",
@@ -906,7 +916,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q011.svg",
-      "transcript": "(A) Books are being placed on a shelf. (B) Some books are under a table. (C) Some books are stacked on a table. (D) A lamp is on the floor."
+      "transcript": "(A) Books are being placed on a shelf. (B) Some books are under a table. (C) Some books are stacked on a table. (D) A lamp is on the floor.",
+      "translation_vi": "Vài cuốn sách được chồng lên nhau trên bàn."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q012",
@@ -936,7 +947,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q012.svg",
-      "transcript": "(A) A sofa is being moved. (B) A picture is lying on the floor. (C) Some cushions are under a table. (D) A picture is hanging above a sofa."
+      "transcript": "(A) A sofa is being moved. (B) A picture is lying on the floor. (C) Some cushions are under a table. (D) A picture is hanging above a sofa.",
+      "translation_vi": "Một bức tranh đang treo phía trên ghế sofa."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q013",
@@ -966,7 +978,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q013.svg",
-      "transcript": "(A) She's looking at a monitor. (B) She's reading a book. (C) She's talking on the phone. (D) She's plugging in a cable."
+      "transcript": "(A) She's looking at a monitor. (B) She's reading a book. (C) She's talking on the phone. (D) She's plugging in a cable.",
+      "translation_vi": "Cô ấy đang nhìn vào màn hình."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q014",
@@ -996,7 +1009,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q014.svg",
-      "transcript": "(A) He's folding a map. (B) He's studying a map. (C) He's hanging a clock. (D) He's looking out a window."
+      "transcript": "(A) He's folding a map. (B) He's studying a map. (C) He's hanging a clock. (D) He's looking out a window.",
+      "translation_vi": "Anh ấy đang xem kỹ một tấm bản đồ."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q015",
@@ -1026,7 +1040,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q015.svg",
-      "transcript": "(A) Some diners are eating. (B) Plates are stacked in a cabinet. (C) A table has been set for a meal. (D) A table is being set."
+      "transcript": "(A) Some diners are eating. (B) Plates are stacked in a cabinet. (C) A table has been set for a meal. (D) A table is being set.",
+      "translation_vi": "Bàn đã được bày sẵn cho bữa ăn."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q016",
@@ -1056,7 +1071,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q016.svg",
-      "transcript": "(A) Some chairs are stacked in a corner. (B) Chairs are being set up. (C) An audience is watching a presentation. (D) Chairs have been arranged in rows."
+      "transcript": "(A) Some chairs are stacked in a corner. (B) Chairs are being set up. (C) An audience is watching a presentation. (D) Chairs have been arranged in rows.",
+      "translation_vi": "Ghế đã được xếp thành từng hàng."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q017",
@@ -1086,7 +1102,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q017.svg",
-      "transcript": "(A) Some bicycles are parked along a fence. (B) Some bicycles are being ridden. (C) A fence is being painted. (D) People are repairing bicycles."
+      "transcript": "(A) Some bicycles are parked along a fence. (B) Some bicycles are being ridden. (C) A fence is being painted. (D) People are repairing bicycles.",
+      "translation_vi": "Vài chiếc xe đạp được đỗ dọc hàng rào."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q018",
@@ -1116,7 +1133,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q018.svg",
-      "transcript": "(A) Workers are painting lines. (B) Some vehicles are parked in a row. (C) Cars are being washed. (D) A car is being driven onto a road."
+      "transcript": "(A) Workers are painting lines. (B) Some vehicles are parked in a row. (C) Cars are being washed. (D) A car is being driven onto a road.",
+      "translation_vi": "Vài chiếc xe được đỗ thành một hàng."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q019",
@@ -1146,7 +1164,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q019.svg",
-      "transcript": "(A) Shoppers are paying at a register. (B) A vendor is weighing some fruit. (C) Some merchandise is on display. (D) Some boxes are being unloaded."
+      "transcript": "(A) Shoppers are paying at a register. (B) A vendor is weighing some fruit. (C) Some merchandise is on display. (D) Some boxes are being unloaded.",
+      "translation_vi": "Hàng hoá đang được bày bán."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q020",
@@ -1176,7 +1195,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q020.svg",
-      "transcript": "(A) A man is using a hammer. (B) Tools are being packed into a box. (C) A workbench is being assembled. (D) Some equipment has been left on a workbench."
+      "transcript": "(A) A man is using a hammer. (B) Tools are being packed into a box. (C) A workbench is being assembled. (D) Some equipment has been left on a workbench.",
+      "translation_vi": "Vài dụng cụ được để trên bàn làm việc."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q021",
@@ -1206,7 +1226,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q021.svg",
-      "transcript": "(A) Some people are seated at a table. (B) All the chairs are occupied. (C) Everyone is standing at a counter. (D) A table is being cleared."
+      "transcript": "(A) Some people are seated at a table. (B) All the chairs are occupied. (C) Everyone is standing at a counter. (D) A table is being cleared.",
+      "translation_vi": "Vài người đang ngồi ở bàn."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q022",
@@ -1236,7 +1257,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q022.svg",
-      "transcript": "(A) A worker is stocking shelves. (B) Some items are displayed on shelves. (C) Boxes are being opened. (D) Every shelf is full of boxes."
+      "transcript": "(A) A worker is stocking shelves. (B) Some items are displayed on shelves. (C) Boxes are being opened. (D) Every shelf is full of boxes.",
+      "translation_vi": "Vài món hàng được bày trên kệ."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q023",
@@ -1266,7 +1288,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q023.svg",
-      "transcript": "(A) A ladder is being carried. (B) Some paint cans have been loaded into a truck. (C) A wall is being painted. (D) The man is hanging a picture."
+      "transcript": "(A) A ladder is being carried. (B) Some paint cans have been loaded into a truck. (C) A wall is being painted. (D) The man is hanging a picture.",
+      "translation_vi": "Bức tường đang được sơn."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q024",
@@ -1296,7 +1319,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q024.svg",
-      "transcript": "(A) Some boxes are being opened. (B) A cart has been left in a hallway. (C) She's lifting a box onto a shelf. (D) A cart is being pushed."
+      "transcript": "(A) Some boxes are being opened. (B) A cart has been left in a hallway. (C) She's lifting a box onto a shelf. (D) A cart is being pushed.",
+      "translation_vi": "Chiếc xe đẩy đang được đẩy đi."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q025",
@@ -1326,7 +1350,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q025.svg",
-      "transcript": "(A) A bench is unoccupied. (B) Some people are walking a dog. (C) A man is painting a bench. (D) All the benches are taken."
+      "transcript": "(A) A bench is unoccupied. (B) Some people are walking a dog. (C) A man is painting a bench. (D) All the benches are taken.",
+      "translation_vi": "Một chiếc ghế dài đang bỏ trống."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q026",
@@ -1356,7 +1381,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q026.svg",
-      "transcript": "(A) A woman is getting up from her seat. (B) Some seats are vacant. (C) Chairs are being moved. (D) The waiting room is crowded."
+      "transcript": "(A) A woman is getting up from her seat. (B) Some seats are vacant. (C) Chairs are being moved. (D) The waiting room is crowded.",
+      "translation_vi": "Vài ghế ngồi đang trống."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q027",
@@ -1386,7 +1412,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q027.svg",
-      "transcript": "(A) She's washing a cup. (B) She's holding a newspaper. (C) She's holding a cup. (D) She's pouring some tea."
+      "transcript": "(A) She's washing a cup. (B) She's holding a newspaper. (C) She's holding a cup. (D) She's pouring some tea.",
+      "translation_vi": "Cô ấy đang cầm một cái cốc."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q028",
@@ -1416,7 +1443,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q028.svg",
-      "transcript": "(A) He's opening a box. (B) He's stacking some boxes. (C) He's carrying a chair. (D) He's carrying a box."
+      "transcript": "(A) He's opening a box. (B) He's stacking some boxes. (C) He's carrying a chair. (D) He's carrying a box.",
+      "translation_vi": "Anh ấy đang bê một cái thùng."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q029",
@@ -1445,7 +1473,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": null,
-      "transcript": "Who's leading the training session on Friday? (A) Mr. Patel from Human Resources. (B) In the main conference room. (C) Yes, it's on Friday."
+      "transcript": "Who's leading the training session on Friday? (A) Mr. Patel from Human Resources. (B) In the main conference room. (C) Yes, it's on Friday.",
+      "translation_vi": "Hỏi: Ai dẫn buổi đào tạo hôm Friday? ➔ Đáp: Mr. Patel bên phòng Nhân sự."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q030",
@@ -1474,7 +1503,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": null,
-      "transcript": "Where can I find the new price list? (A) Sure, I can find it. (B) It's posted next to the printer. (C) Yes, prices went up."
+      "transcript": "Where can I find the new price list? (A) Sure, I can find it. (B) It's posted next to the printer. (C) Yes, prices went up.",
+      "translation_vi": "Hỏi: Tôi tìm bảng giá mới ở đâu? ➔ Đáp: Nó được dán cạnh máy in."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q031",
@@ -1503,7 +1533,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": null,
-      "transcript": "Did you review the contract draft? (A) He's a contract worker. (B) There's a cold draft in this room. (C) I'll finish it this afternoon."
+      "transcript": "Did you review the contract draft? (A) He's a contract worker. (B) There's a cold draft in this room. (C) I'll finish it this afternoon.",
+      "translation_vi": "Hỏi: Bạn xem bản nháp hợp đồng chưa? ➔ Đáp: Chiều nay tôi sẽ xem xong."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q032",
@@ -1532,7 +1563,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": null,
-      "transcript": "When will the new copier be installed? (A) Sometime next Tuesday. (B) Let's have some coffee. (C) Make ten copies, please."
+      "transcript": "When will the new copier be installed? (A) Sometime next Tuesday. (B) Let's have some coffee. (C) Make ten copies, please.",
+      "translation_vi": "Hỏi: Khi nào máy photo mới được lắp? ➔ Đáp: Khoảng Tuesday tuần sau."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q033",
@@ -1561,7 +1593,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": null,
-      "transcript": "Who should I send the invoice to? (A) I sent it by mail. (B) The accounting manager, Ms. Diaz. (C) Before the end of the month."
+      "transcript": "Who should I send the invoice to? (A) I sent it by mail. (B) The accounting manager, Ms. Diaz. (C) Before the end of the month.",
+      "translation_vi": "Hỏi: Tôi nên gửi hoá đơn cho ai? ➔ Đáp: Cho trưởng phòng kế toán, Ms. Diaz."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q034",
@@ -1590,7 +1623,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": null,
-      "transcript": "Who's going to pick up the clients at the airport? (A) At terminal two. (B) They picked a nice hotel. (C) I will, after lunch."
+      "transcript": "Who's going to pick up the clients at the airport? (A) At terminal two. (B) They picked a nice hotel. (C) I will, after lunch.",
+      "translation_vi": "Hỏi: Ai sẽ ra sân bay đón khách? ➔ Đáp: Tôi đi, sau bữa trưa."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q035",
@@ -1619,7 +1653,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": null,
-      "transcript": "Where is the staff meeting being held? (A) In the room down the hall. (B) Yes, everyone's invited. (C) At three o'clock."
+      "transcript": "Where is the staff meeting being held? (A) In the room down the hall. (B) Yes, everyone's invited. (C) At three o'clock.",
+      "translation_vi": "Hỏi: Cuộc họp nhân viên tổ chức ở đâu? ➔ Đáp: Ở phòng cuối hành lang."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q036",
@@ -1648,7 +1683,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": null,
-      "transcript": "Where did you put the extra chairs? (A) Please take a seat. (B) They're in the storage room. (C) About twenty chairs."
+      "transcript": "Where did you put the extra chairs? (A) Please take a seat. (B) They're in the storage room. (C) About twenty chairs.",
+      "translation_vi": "Hỏi: Bạn để mấy cái ghế thừa ở đâu? ➔ Đáp: Chúng ở trong kho."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q037",
@@ -1677,7 +1713,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": null,
-      "transcript": "When does the store open on weekends? (A) It opened last year. (B) On Main Street. (C) At ten in the morning."
+      "transcript": "When does the store open on weekends? (A) It opened last year. (B) On Main Street. (C) At ten in the morning.",
+      "translation_vi": "Hỏi: Cửa hàng mở cửa lúc mấy giờ cuối tuần? ➔ Đáp: Lúc 10 giờ sáng."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q038",
@@ -1706,7 +1743,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": null,
-      "transcript": "When are you moving to the new office? (A) Not until next month. (B) It's a large office. (C) The movers were very fast."
+      "transcript": "When are you moving to the new office? (A) Not until next month. (B) It's a large office. (C) The movers were very fast.",
+      "translation_vi": "Hỏi: Khi nào bạn chuyển sang văn phòng mới? ➔ Đáp: Phải tới tháng sau."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q039",
@@ -1735,7 +1773,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": null,
-      "transcript": "Why was the shipment delayed? (A) Yes, a little late. (B) Because of a problem at the warehouse. (C) It was shipped to Chicago."
+      "transcript": "Why was the shipment delayed? (A) Yes, a little late. (B) Because of a problem at the warehouse. (C) It was shipped to Chicago.",
+      "translation_vi": "Hỏi: Vì sao lô hàng bị chậm? ➔ Đáp: Vì có trục trặc ở kho."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q040",
@@ -1764,7 +1803,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": null,
-      "transcript": "Why don't we take a short break? (A) Because it was broken. (B) It took two hours. (C) That's a good idea."
+      "transcript": "Why don't we take a short break? (A) Because it was broken. (B) It took two hours. (C) That's a good idea.",
+      "translation_vi": "Hỏi: Sao mình không nghỉ giải lao một chút nhỉ? ➔ Đáp: Ý hay đấy."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q041",
@@ -1793,7 +1833,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": null,
-      "transcript": "Would you like to meet on Monday or Tuesday? (A) Tuesday works better for me. (B) Yes, I'd like that. (C) We met last week."
+      "transcript": "Would you like to meet on Monday or Tuesday? (A) Tuesday works better for me. (B) Yes, I'd like that. (C) We met last week.",
+      "translation_vi": "Hỏi: Bạn muốn gặp vào Monday hay Tuesday? ➔ Đáp: Tuesday thì tiện cho tôi hơn."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q042",
@@ -1822,7 +1863,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": null,
-      "transcript": "Should we print the brochures or send them by e-mail? (A) Yes, send them. (B) Either is fine with me. (C) The printer is out of paper."
+      "transcript": "Should we print the brochures or send them by e-mail? (A) Yes, send them. (B) Either is fine with me. (C) The printer is out of paper.",
+      "translation_vi": "Hỏi: Mình nên in tờ giới thiệu hay gửi qua email? ➔ Đáp: Cách nào tôi cũng được."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q043",
@@ -1850,7 +1892,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": null,
-      "transcript": "What time does the client's flight arrive? (A) It was a long flight. (B) Yes, the client is here. (C) I haven't checked the schedule yet."
+      "transcript": "What time does the client's flight arrive? (A) It was a long flight. (B) Yes, the client is here. (C) I haven't checked the schedule yet.",
+      "translation_vi": "Hỏi: Chuyến bay của khách tới lúc mấy giờ? ➔ Đáp: Tôi chưa xem lịch."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q044",
@@ -1878,7 +1921,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": null,
-      "transcript": "Who will replace Mr. Kim as the team leader? (A) It hasn't been decided. (B) On the team's website. (C) He placed an order."
+      "transcript": "Who will replace Mr. Kim as the team leader? (A) It hasn't been decided. (B) On the team's website. (C) He placed an order.",
+      "translation_vi": "Hỏi: Ai sẽ thay Mr. Kim làm trưởng nhóm? ➔ Đáp: Chuyện đó chưa được quyết."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q045",
@@ -1907,7 +1951,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": null,
-      "transcript": "How much does it cost to ship this package? (A) Every Thursday. (B) About fifteen dollars. (C) It's a big package."
+      "transcript": "How much does it cost to ship this package? (A) Every Thursday. (B) About fifteen dollars. (C) It's a big package.",
+      "translation_vi": "Hỏi: Gửi gói hàng này tốn bao nhiêu? ➔ Đáp: Khoảng 15 đô."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q046",
@@ -1936,7 +1981,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": null,
-      "transcript": "How often do you check your e-mail? (A) At the post office. (B) For about an hour. (C) A few times a day."
+      "transcript": "How often do you check your e-mail? (A) At the post office. (B) For about an hour. (C) A few times a day.",
+      "translation_vi": "Hỏi: Bạn kiểm tra email bao lâu một lần? ➔ Đáp: Vài lần một ngày."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q047",
@@ -1965,7 +2011,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": null,
-      "transcript": "Could you help me move these boxes? (A) Sure, where do they go? (B) We moved in May. (C) Those boxes are heavy."
+      "transcript": "Could you help me move these boxes? (A) Sure, where do they go? (B) We moved in May. (C) Those boxes are heavy.",
+      "translation_vi": "Hỏi: Bạn giúp tôi chuyển mấy thùng này được không? ➔ Đáp: Được chứ, để chúng ở đâu?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q048",
@@ -1994,7 +2041,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": null,
-      "transcript": "Would you like some more coffee? (A) I'll make a copy. (B) No, thanks, I've had enough. (C) It's a coffee shop."
+      "transcript": "Would you like some more coffee? (A) I'll make a copy. (B) No, thanks, I've had enough. (C) It's a coffee shop.",
+      "translation_vi": "Hỏi: Bạn uống thêm cà phê không? ➔ Đáp: Thôi cảm ơn, tôi uống đủ rồi."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q049",
@@ -2022,7 +2070,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": null,
-      "transcript": "Can you send me the sales figures by noon? (A) The sales were great. (B) It was sent by courier. (C) Which report do you need?"
+      "transcript": "Can you send me the sales figures by noon? (A) The sales were great. (B) It was sent by courier. (C) Which report do you need?",
+      "translation_vi": "Hỏi: Bạn gửi tôi số liệu doanh số trước trưa được không? ➔ Đáp: Bạn cần báo cáo nào?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q050",
@@ -2050,7 +2099,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": null,
-      "transcript": "Where should I set up the projector? (A) Which room is the meeting in? (B) It projects very clearly. (C) Yes, set it up."
+      "transcript": "Where should I set up the projector? (A) Which room is the meeting in? (B) It projects very clearly. (C) Yes, set it up.",
+      "translation_vi": "Hỏi: Tôi nên đặt máy chiếu ở đâu? ➔ Đáp: Cuộc họp ở phòng nào?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q051",
@@ -2079,7 +2129,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": null,
-      "transcript": "The new menu starts on Monday, doesn't it? (A) It starts with soup. (B) Yes, that's what I heard. (C) A menu for lunch."
+      "transcript": "The new menu starts on Monday, doesn't it? (A) It starts with soup. (B) Yes, that's what I heard. (C) A menu for lunch.",
+      "translation_vi": "Hỏi: Thực đơn mới bắt đầu từ Monday, phải không? ➔ Đáp: Đúng, tôi nghe nói vậy."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q052",
@@ -2108,7 +2159,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": null,
-      "transcript": "You've met our new director, haven't you? (A) Yes, I have a meeting. (B) The meeting was directed well. (C) Not yet, but I'll see her at lunch."
+      "transcript": "You've met our new director, haven't you? (A) Yes, I have a meeting. (B) The meeting was directed well. (C) Not yet, but I'll see her at lunch.",
+      "translation_vi": "Hỏi: Bạn gặp giám đốc mới rồi, phải không? ➔ Đáp: Chưa, nhưng trưa nay tôi sẽ gặp cô ấy."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q053",
@@ -2137,7 +2189,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": null,
-      "transcript": "The printer on this floor is jammed again. (A) I'll call the technician. (B) Print fifty copies, please. (C) It's on the second floor."
+      "transcript": "The printer on this floor is jammed again. (A) I'll call the technician. (B) Print fifty copies, please. (C) It's on the second floor.",
+      "translation_vi": "Hỏi (báo sự cố): Máy in ở tầng này lại bị kẹt giấy. ➔ Đáp: Tôi sẽ gọi thợ kỹ thuật."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q054",
@@ -2166,7 +2219,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": null,
-      "transcript": "The air conditioner in the lobby isn't working. (A) It works at the front desk. (B) Let me report it to maintenance. (C) The lobby is very large."
+      "transcript": "The air conditioner in the lobby isn't working. (A) It works at the front desk. (B) Let me report it to maintenance. (C) The lobby is very large.",
+      "translation_vi": "Hỏi (báo sự cố): Máy lạnh ở sảnh không chạy. ➔ Đáp: Để tôi báo bộ phận bảo trì."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q055",
@@ -2195,7 +2249,8 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": null,
-      "transcript": "Did you send the invoice to the client? (A) The invoice is fifty dollars. (B) Yes, a new client. (C) I e-mailed it this morning."
+      "transcript": "Did you send the invoice to the client? (A) The invoice is fifty dollars. (B) Yes, a new client. (C) I e-mailed it this morning.",
+      "translation_vi": "Hỏi: Bạn gửi hoá đơn cho khách chưa? ➔ Đáp: Sáng nay tôi đã email rồi."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q056",
@@ -2224,7 +2279,8 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": null,
-      "transcript": "Is there a pharmacy near here? (A) There's one across the street. (B) Yes, I'm near. (C) Here's your prescription."
+      "transcript": "Is there a pharmacy near here? (A) There's one across the street. (B) Yes, I'm near. (C) Here's your prescription.",
+      "translation_vi": "Hỏi: Gần đây có hiệu thuốc không? ➔ Đáp: Có một cái bên kia đường."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q057",
@@ -2253,7 +2309,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Người đàn ông có lẽ làm ở đâu? ➔ Đáp: Ở cửa hàng đồ dùng văn phòng."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q058",
@@ -2283,7 +2340,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Người đàn ông nhắc tới vấn đề gì? ➔ Đáp: Xe giao hàng đang không dùng được."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q059",
@@ -2312,7 +2370,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Người đàn ông sẽ gửi cho người phụ nữ cái gì? ➔ Đáp: Một phiếu giảm giá."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q060",
@@ -2341,7 +2400,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Người đàn ông có lẽ là ai? ➔ Đáp: Người cung cấp đồ ăn (dịch vụ tiệc)."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q061",
@@ -2370,7 +2430,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Người phụ nữ nói gì về buổi hội thảo? ➔ Đáp: Sẽ có nhiều người dự hơn."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q062",
@@ -2399,7 +2460,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Ngày mai người đàn ông sẽ gửi gì? ➔ Đáp: Hoá đơn đã sửa lại."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q063",
@@ -2428,7 +2490,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Hai người chủ yếu bàn về gì? ➔ Đáp: Quy định đỗ xe mới."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q064",
@@ -2457,7 +2520,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Câu \"Lisa ở phòng bảo vệ có mẫu giấy\" ý nói gì? ➔ Đáp: Người phụ nữ có thể lấy mẫu đơn theo cách khác."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q065",
@@ -2486,7 +2550,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Sau bữa trưa người phụ nữ sẽ làm gì? ➔ Đáp: Ghé phòng bảo vệ."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q066",
@@ -2514,7 +2579,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Người đàn ông làm ở phòng nào? ➔ Đáp: Phòng Marketing."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q067",
@@ -2543,7 +2609,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Nhìn bảng. Người đàn ông sẽ dùng phòng nào? ➔ Đáp: Phòng C."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q068",
@@ -2572,7 +2639,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Người đàn ông nhờ người phụ nữ làm gì? ➔ Đáp: Lắp máy chiếu."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q069",
@@ -2601,7 +2669,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Hai người đang chuẩn bị cho việc gì? ➔ Đáp: Buổi gặp khách hàng."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q070",
@@ -2630,7 +2699,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Người đàn ông nhắc tới vấn đề gì? ➔ Đáp: Một mẫu hàng bị vỡ."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q071",
@@ -2659,7 +2729,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Câu \"Chắc đó là cách tốt nhất mình làm được\" ý nói gì? ➔ Đáp: Cô ấy đồng ý với gợi ý của người đàn ông."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q072",
@@ -2689,7 +2760,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Nhìn bảng. Người đàn ông có lẽ trả bao nhiêu? ➔ Đáp: 60 đô."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q073",
@@ -2718,7 +2790,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Vì sao người đàn ông đổi đơn hàng? ➔ Đáp: Không đủ chỗ."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q074",
@@ -2746,7 +2819,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Khi nào người đàn ông cần hàng? ➔ Đáp: Trước cuối tuần."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q075",
@@ -2775,7 +2849,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Cuộc nói chuyện có lẽ diễn ra ở đâu? ➔ Đáp: Ở khách sạn."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q076",
@@ -2804,7 +2879,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Mỗi đêm người phụ nữ trả thêm bao nhiêu? ➔ Đáp: 20 đô."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q077",
@@ -2833,7 +2909,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Người đàn ông gợi ý gì? ➔ Đáp: Thử nhà hàng gần đó."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q078",
@@ -2862,7 +2939,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Vì sao người đàn ông gọi điện? ➔ Đáp: Để dời lịch hẹn."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q079",
@@ -2890,7 +2968,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Người phụ nữ làm ở đâu? ➔ Đáp: Ở phòng khám nha khoa."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q080",
@@ -2918,7 +2997,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Người phụ nữ đề nghị làm gì? ➔ Đáp: Gửi giấy tờ qua email."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q081",
@@ -2947,7 +3027,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Người đàn ông muốn làm gì? ➔ Đáp: Mua máy tính cho nhân viên mới."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q082",
@@ -2975,7 +3056,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Hai người sẽ đặt mấy máy tính xách tay? ➔ Đáp: Năm cái."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q083",
@@ -3003,7 +3085,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Chiều nay người phụ nữ sẽ làm gì? ➔ Đáp: Đặt hàng."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q084",
@@ -3032,7 +3115,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Vì sao người nói gọi điện? ➔ Đáp: Để bàn về một đơn hàng."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q085",
@@ -3061,7 +3145,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Người nói nhắc tới vấn đề gì? ➔ Đáp: Một món hàng hết màu khách chọn."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q086",
@@ -3089,7 +3174,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Người nghe được nhờ làm gì? ➔ Đáp: Gọi lại điện thoại."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q087",
@@ -3118,7 +3204,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Người nghe có lẽ đang ở đâu? ➔ Đáp: Ở bảo tàng."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q088",
@@ -3147,7 +3234,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Người nghe được dặn gì về tầng 3? ➔ Đáp: Không được chụp ảnh."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q089",
@@ -3176,7 +3264,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Người nói khuyến khích người nghe làm gì? ➔ Đáp: Ghé cửa hàng quà lưu niệm."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q090",
@@ -3205,7 +3294,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Thông báo này phát ở đâu? ➔ Đáp: Ở sân bay."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q091",
@@ -3235,7 +3325,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Chuyến bay cất cánh lúc mấy giờ? ➔ Đáp: Lúc 3 giờ 40."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q092",
@@ -3264,7 +3355,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Chuyến bay khởi hành ở cổng nào? ➔ Đáp: Cổng 18."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q093",
@@ -3293,7 +3385,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Mục đích chính của thông báo là gì? ➔ Đáp: Báo đổi lịch."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q094",
@@ -3322,7 +3415,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Nhìn bảng. Buổi nào sẽ bắt đầu lúc 11 giờ? ➔ Đáp: Buổi Chăm sóc khách hàng."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q095",
@@ -3351,7 +3445,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Người nghe được nhờ làm gì? ➔ Đáp: Điền một mẫu phiếu."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q096",
@@ -3380,7 +3475,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Thông báo chủ yếu nói về gì? ➔ Đáp: Một đợt giảm giá đặc biệt."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q097",
@@ -3409,7 +3505,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Nhìn bảng. Tầng nào đang giảm giá? ➔ Đáp: Tầng 3."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q098",
@@ -3438,7 +3535,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Vì sao người nói bảo \"khu ăn uống mở tới 10 giờ tối nay\"? ➔ Đáp: Để báo khách có thể ăn muộn hơn."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q099",
@@ -3467,7 +3565,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Khi nào nhóm bắt đầu dùng cơ sở dữ liệu? ➔ Đáp: Monday tuần sau."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q100",
@@ -3496,7 +3595,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Vì sao người nói bảo \"Nó chỉ dài 10 phút thôi\"? ➔ Đáp: Để trấn an rằng tài liệu hướng dẫn dễ làm xong."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q101",
@@ -3525,7 +3625,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Người nói nói gì về công ty phần mềm? ➔ Đáp: Công ty làm xong việc sớm."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q102",
@@ -3554,7 +3655,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Cái gì đang được quảng cáo? ➔ Đáp: Văn phòng làm việc chung."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q103",
@@ -3582,7 +3684,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Người nói nói gì về Hub Space? ➔ Đáp: Nó mới mở gần đây."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q104",
@@ -3610,7 +3713,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Người nghe được khuyến khích làm gì? ➔ Đáp: Đặt lịch tham quan trên mạng."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q105",
@@ -3639,7 +3743,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Người nói khuyên tài xế làm gì? ➔ Đáp: Đi đường Harbor Road."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q106",
@@ -3667,7 +3772,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Người nói gợi ý người nghe mang theo gì? ➔ Đáp: Một cây dù."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q107",
@@ -3696,7 +3802,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Tiếp theo người nghe sẽ nghe gì? ➔ Đáp: Tin thể thao."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q108",
@@ -3725,7 +3832,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Dr. Brooks là ai? ➔ Đáp: Người sáng lập một công ty."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q109",
@@ -3753,7 +3861,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: GreenPath đã giúp các doanh nghiệp làm gì? ➔ Đáp: Giảm chi phí năng lượng."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q110",
@@ -3782,7 +3891,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Chuyện gì xảy ra sau bài nói của Dr. Brooks? ➔ Đáp: Một giải thưởng sẽ được trao."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q111",
@@ -3810,7 +3920,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Ms. Tanaka đã xem xét ngân sách thật kỹ trước cuộc họp."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q112",
@@ -3839,7 +3950,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Phần mềm mới đã được cài thành công trên mọi máy tính văn phòng."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q113",
@@ -3868,7 +3980,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Vui lòng nộp đơn ứng tuyển vị trí marketing trước Friday."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q114",
@@ -3897,7 +4010,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Việc xây cây cầu mới sẽ mất khoảng hai năm."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q115",
@@ -3925,7 +4039,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Chính sách chăm sóc khách hàng mới rất hiệu quả."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q116",
@@ -3953,7 +4068,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Mọi nhân viên vẫn kiên nhẫn suốt buổi kiểm tra dài."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q117",
@@ -3981,7 +4097,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Người nộp đơn phải có cả bằng tài chính và ba năm kinh nghiệm."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q118",
@@ -4009,7 +4126,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Khách có thể trả bằng thẻ tín dụng hoặc chuyển khoản."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q119",
@@ -4038,7 +4156,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Dù mưa to, buổi hoà nhạc ngoài trời vẫn diễn ra như dự kiến."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q120",
@@ -4066,7 +4185,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Vui lòng không dùng điện thoại trong khi đang thuyết trình."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q121",
@@ -4094,7 +4214,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hôm qua Mr. Lopez đã gửi báo cáo doanh số cho giám đốc."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q122",
@@ -4122,7 +4243,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Công ty đã mở ba chi nhánh mới từ tháng Một năm ngoái tới giờ."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q123",
@@ -4150,7 +4272,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Nhân viên nên để đồ cá nhân của họ trong tủ khoá."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q124",
@@ -4178,7 +4301,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Ms. Harper đã tự mình thiết kế toàn bộ trang web."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q125",
@@ -4206,7 +4330,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Mr. Cho phụ trách đào tạo mọi nhân viên mới."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q126",
@@ -4234,7 +4359,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Mọi khách tham quan phải tuân theo quy định an toàn trong nhà máy."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q127",
@@ -4262,7 +4388,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Tuần sau quản lý sẽ công bố quyết định cuối cùng."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q128",
@@ -4290,7 +4417,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Nhớ xuất trình thẻ nhân viên ở quầy lễ tân."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q129",
@@ -4319,7 +4447,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Ms. Park đã có một bài thuyết trình nhiều thông tin về dòng sản phẩm mới."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q130",
@@ -4348,7 +4477,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Khách sạn có xe đưa đón ra sân bay rất tiện."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q131",
@@ -4377,7 +4507,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Báo cáo năm đã được nhóm tài chính chuẩn bị vào tuần trước."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q132",
@@ -4406,7 +4537,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Mọi đơn hàng trực tuyến được gửi đi trong vòng hai ngày làm việc."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q133",
@@ -4434,7 +4566,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Giám đốc đã duyệt kế hoạch ngân sách mới rồi."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q134",
@@ -4462,7 +4595,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Nhóm chúng tôi đã chọn một nhà cung cấp giấy văn phòng mới."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q135",
@@ -4490,7 +4624,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Khách hàng rất hài lòng với dịch vụ nhanh."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q136",
@@ -4518,7 +4653,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Kết quả khảo sát khá bất ngờ."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q137",
@@ -4546,7 +4682,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Nhân viên nào đoạt giải sẽ được thưởng."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q138",
@@ -4575,7 +4712,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Chúng tôi gặp một khách hàng mà công ty của họ sản xuất tấm pin mặt trời."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q139",
@@ -4603,7 +4741,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Mỗi vị khách phải ký sổ khách ở lối vào."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q140",
@@ -4631,7 +4770,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Vài ứng viên đã nộp đơn cho vị trí quản lý."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q141",
@@ -4659,7 +4799,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Cả nhóm làm muộn để kịp hạn chót dự án."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q142",
@@ -4687,7 +4828,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hội đồng sẽ ra quyết định về văn phòng mới vào Monday."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q143",
@@ -4715,7 +4857,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Vui lòng điền xong mẫu đơn đính kèm trước Friday."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q144",
@@ -4743,7 +4886,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Vui lòng liên hệ Ms. Rossi nếu bạn cần thẻ đỗ xe."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q145",
@@ -4771,7 +4915,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Chúng tôi mong được gặp bạn ở lễ khai trương."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q146",
@@ -4799,7 +4944,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Trước khi vào toà nhà, mọi khách phải đăng ký."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q147",
@@ -4827,7 +4973,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Cửa hàng mở từ 9 giờ sáng tới 8 giờ tối mỗi ngày."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q148",
@@ -4855,7 +5002,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hội thảo sẽ diễn ra từ ngày 3 tới ngày 5 tháng 5."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q149",
@@ -4883,7 +5031,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Mẫu mới nhẹ hơn mẫu cũ nhiều."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q150",
@@ -4911,7 +5060,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Giờ cao điểm, tuyến đường này nhanh gọn hơn đường cao tốc."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q151",
@@ -4940,7 +5090,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Ms. Garcia là nhân viên bán hàng thành công nhất công ty chúng tôi."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q152",
@@ -4969,7 +5120,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Đây là giá thấp nhất chúng tôi từng đưa ra."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q153",
@@ -4998,7 +5150,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Vui lòng trả lời càng sớm càng tốt."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q154",
@@ -5027,7 +5180,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Máy in mới chạy nhanh bằng máy cũ."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q155",
@@ -5056,7 +5210,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Vì vậy, nhân viên nên đi thang bộ hoặc thang máy chở hàng."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q156",
@@ -5085,7 +5240,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Chúng tôi hiểu việc này có thể gây ra chút chậm trễ."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q157",
@@ -5114,7 +5270,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Chúng tôi xin lỗi vì sự chậm trễ và cảm ơn sự kiên nhẫn của bạn."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q158",
@@ -5143,7 +5300,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Vui lòng gọi số nội bộ 220 nếu bạn có câu hỏi."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q159",
@@ -5171,7 +5329,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hơn 300 khách đã ghé gian hàng của chúng tôi trong sự kiện."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q160",
@@ -5199,7 +5358,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Chúng tôi đã xem kỹ các góp ý đó."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q161",
@@ -5227,7 +5387,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Khảo sát chỉ mất 5 phút và hoàn toàn giấu tên."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q162",
@@ -5256,7 +5417,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Nếu không, chúng tôi sẽ không thể đưa ý kiến của bạn vào kế hoạch năm sau."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q163",
@@ -5284,7 +5446,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Từ tháng sau, thư viện sẽ kéo dài giờ mở cửa cuối tuần."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q164",
@@ -5312,7 +5475,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Ngoài ra, một phòng học mới sẽ có ở tầng hai."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q165",
@@ -5340,7 +5504,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Thành viên có thể đặt phòng đó trên mạng trước tối đa một tuần."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q166",
@@ -5368,7 +5533,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Chúng tôi mong những thay đổi này làm thư viện hữu ích hơn cho mọi người."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q167",
@@ -5397,7 +5563,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Đơn hàng của bạn đã được xử lý thành công."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q168",
@@ -5426,7 +5593,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Ghế đã được gửi đi sáng nay và sẽ tới vào Friday."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q169",
@@ -5455,7 +5623,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Nếu không, chúng tôi không thể đổi hàng mới miễn phí."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q170",
@@ -5484,7 +5653,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Chúng tôi mong được phục vụ bạn lần nữa."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q171",
@@ -5513,7 +5683,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Chúng tôi viết thư này để báo rằng đường ống nước sẽ được sửa tuần sau."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q172",
@@ -5542,7 +5713,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Chúng tôi mong bạn hợp tác trong thời gian này."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q173",
@@ -5570,7 +5742,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Tuy nhiên, việc sửa có thể lâu hơn nếu thời tiết xấu."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q174",
@@ -5599,7 +5772,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Nếu có câu hỏi về việc sửa chữa này, vui lòng gọi văn phòng quản lý số 555-0192."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q175",
@@ -5628,7 +5802,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Cảm ơn bạn đã tham gia chương trình thành viên của Greenleaf Books."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q176",
@@ -5656,7 +5831,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Là thành viên, bạn sẽ được giảm 10% mọi món mua từ hôm nay."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q177",
@@ -5685,7 +5861,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Nếu không, sẽ không được giảm giá."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q178",
@@ -5714,7 +5891,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Nếu thẻ có vấn đề, vui lòng gọi nhóm hỗ trợ số 555-0110."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q179",
@@ -5742,7 +5920,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Mục đích của thông báo là gì? ➔ Đáp: Báo một cơ sở mở cửa lại."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q180",
@@ -5771,7 +5950,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Tháng 7 thành viên được gì? ➔ Đáp: Dịch vụ khăn tắm miễn phí."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q181",
@@ -5800,7 +5980,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Thành viên cần làm gì để dùng một làn bơi? ➔ Đáp: Đặt chỗ trước."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q182",
@@ -5829,7 +6010,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Khi nào Ms. Shah dẫn buổi đào tạo? ➔ Đáp: Ngày 14 tháng 10."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q183",
@@ -5860,7 +6042,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Khoản nào KHÔNG được công ty trả? ➔ Đáp: Tiền giải trí."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q184",
@@ -5889,7 +6072,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Có thể đoán gì về Mr. Lim? ➔ Đáp: Anh ấy làm ở văn phòng Singapore."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q185",
@@ -5917,7 +6101,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Lúc 9:07, Mr. Kowalski viết \"Sáng nay phòng 6 trống\" ý là gì? ➔ Đáp: Ms. Torres có thể dùng phòng khác."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q186",
@@ -5946,7 +6131,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Lúc 9:08, Ms. Torres viết \"Được thôi\" ý là gì? ➔ Đáp: Cô ấy đồng ý đổi phòng."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q187",
@@ -5975,7 +6161,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Bài báo chủ yếu nói về gì? ➔ Đáp: Một doanh nghiệp mở thêm cửa hàng mới."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q188",
@@ -6003,7 +6190,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Chữ \"cover\" trong bài gần nghĩa nhất với chữ nào? ➔ Đáp: handle (lo liệu, đảm nhận)."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q189",
@@ -6032,7 +6220,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Câu \"Những nhân viên này sẽ do chính Ms. Diaz đào tạo\" hợp nhất ở vị trí nào? ➔ Đáp: Vị trí [4]."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q190",
@@ -6061,7 +6250,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Câu \"Thay đổi này sẽ tiết kiệm thời gian cho cả nhân viên và quản lý\" hợp nhất ở vị trí nào? ➔ Đáp: Vị trí [2]."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q191",
@@ -6089,7 +6279,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Chữ \"respond\" trong bản ghi nhớ gần nghĩa nhất với chữ nào? ➔ Đáp: answer (trả lời)."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q192",
@@ -6118,7 +6309,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Khi nào Mr. Cole cần hàng? ➔ Đáp: Ngày 5 tháng 6."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q193",
@@ -6146,7 +6338,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Mr. Cole muốn làm gì? ➔ Đáp: Mua đồ in ấn."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q194",
@@ -6175,7 +6368,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Mr. Cole đặt món gì? ➔ Đáp: Tờ rơi."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q195",
@@ -6205,7 +6399,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Mr. Cole có lẽ trả bao nhiêu tiền in? ➔ Đáp: 85 đô."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q196",
@@ -6236,7 +6431,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Điều nào KHÔNG nằm trong yêu cầu công việc? ➔ Đáp: Bằng lái xe."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q197",
@@ -6265,7 +6461,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Người ứng tuyển nộp đơn bằng cách nào? ➔ Đáp: Gửi sơ yếu lý lịch qua email."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q198",
@@ -6295,7 +6492,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Có thể đoán gì về Ms. Park? ➔ Đáp: Cô ấy đáp ứng yêu cầu công việc."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q199",
@@ -6323,7 +6521,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Bài nói gì về buổi họp an toàn? ➔ Đáp: Một số nhân viên bắt buộc phải dự."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q200",
@@ -6352,7 +6551,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Nhân viên phải dọn đồ khỏi tủ lạnh trước ngày nào? ➔ Đáp: Ngày 12 tháng 6."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q201",
@@ -6381,7 +6581,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Mr. Ortiz có lẽ là ai? ➔ Đáp: Người phụ trách toà nhà."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q202",
@@ -6410,7 +6611,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Một hộp mực giá bao nhiêu? ➔ Đáp: 25 đô."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q203",
@@ -6439,7 +6641,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Vì sao được giao hàng miễn phí? ➔ Đáp: Đơn hàng trên 150 đô."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q204",
@@ -6467,7 +6670,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Có thể nói gì về đơn hàng? ➔ Đáp: Đơn có đồ chiếu sáng (đèn)."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q205",
@@ -6495,7 +6699,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Bài nói gì về cuộc chạy từ thiện? ➔ Đáp: Nó đã được dời lịch."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q206",
@@ -6524,7 +6729,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Tình nguyện viên nên tới lúc nào? ➔ Đáp: Trước 7 giờ sáng ngày 7 tháng 9."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q207",
@@ -6552,7 +6758,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Bài nói gì về bữa trưa? ➔ Đáp: Miễn phí cho tình nguyện viên."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q208",
@@ -6582,7 +6789,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Ai có lẽ sẽ liên lạc với Mr. Hill? ➔ Đáp: Ella Wong."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q209",
@@ -6611,7 +6819,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Lúc đầu Mr. Hill đăng ký lớp nào? ➔ Đáp: Lớp làm gốm."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q210",
@@ -6640,7 +6849,8 @@
       "scene_desc": null,
       "speaker_gender": null,
       "audio_url": null,
-      "image_url": null
+      "image_url": null,
+      "translation_vi": "Hỏi: Ms. Moss có lẽ là ai? ➔ Đáp: Quản lý văn phòng ở trung tâm cộng đồng."
     }
   ]
 }
