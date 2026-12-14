@@ -86,6 +86,15 @@
         "scene_desc":      { "type": ["string", "null"], "description": "Mô tả tranh (Part 1) hoặc bối cảnh. null nếu không cần." },
         "transcript":      { "type": ["string", "null"], "description": "Lời đọc Part 1–2 (câu hỏi + đáp án) để đọc giọng máy khi chưa có audio", "default": null },
         "speaker_gender":  { "type": ["string", "null"], "enum": ["man", "woman", "narrator", null], "default": null },
+        "accent":          { "type": ["string", "null"], "enum": ["US", "UK", "AU", "CA", null], "default": null, "description": "Vùng giọng đọc (V3.0 neuralVoiceEngine). null = tự trộn 4 vùng." },
+        "trap_types":      {
+          "type": "object",
+          "description": "V3.0 trapProfiler: nhãn loại bẫy cho từng đáp án sai. Thiếu ➔ app tự đoán bằng mặt chữ.",
+          "additionalProperties": false,
+          "patternProperties": { "^[A-D]$": { "type": "string", "enum": ["repeat_sound", "homophone", "wrong_ending", "time_shift", "outside_inference"] } }
+        },
+        "irt_a":           { "type": "number", "description": "V3.0 MIRT: độ phân biệt riêng của câu (mặc định trong config)" },
+        "irt_b":           { "type": "number", "description": "V3.0 MIRT: độ khó riêng của câu, thang −3..3 (mặc định theo level)" },
         "audio_url":       { "$ref": "#/$defs/nullable_url" },
         "image_url":       { "$ref": "#/$defs/nullable_url" }
       },

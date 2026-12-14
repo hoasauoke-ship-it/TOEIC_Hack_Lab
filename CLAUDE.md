@@ -14,10 +14,12 @@ tự kiểm tra, rồi đẩy thẳng lên web mà **không hỏi lại**. Mọi
 | `data/schema.json` | Khuôn bắt buộc cho mọi file đề (JSON Schema 2020-12). Đọc file này trước khi soạn đề. |
 | `data/tests/*.json` | Mỗi file = 1 bộ đề (`type: "full_test"` hoặc `"rule_drill"`). |
 | `data/tests/tests_manifest.json` | Danh sách đề cho nút "Đồng bộ đề từ GitHub". **Không sửa tay** – do `npm run register` sinh ra. |
-| `src/engine/` | 4 thuật toán lõi: `xrayHighlighter`, `reflexTimer` (Speed-Gate), `adaptiveScheduler` (Weakness Radar), `fullTestAssembler` (ghép đề 200 câu + quy đổi điểm). Bật/tắt và chỉnh số trong `config.engine`. |
-| `src/plugins/` | Module cắm thêm (`spaced_repetition`, `speech_reader`, `xray_engine`, `zero_grammar_guard`), khai báo trong `config.plugins`. |
+| `src/engine/` | **V3.0: 7 thuật toán cấp cao** (xem mục 6) + 4 thuật toán lõi cũ: `xrayHighlighter`, `reflexTimer`, `adaptiveScheduler` (radar mẹo), `fullTestAssembler` (ghép đề 200 câu + quy đổi điểm). Đăng ký ở `src/engine/index.js`, bật/tắt và chỉnh số trong `config.engine`. |
+| `src/plugins/` | Module cắm thêm, khai báo trong `config.plugins`. V3.0: `spaced_repetition` và `speech_reader` đã tắt (thay bằng FSRS và neuralVoiceEngine), `zero_grammar_guard` vẫn bật. |
 | `src/core/dataLoader.js` | Lớp đọc dữ liệu duy nhất (GitHub Raw ➔ cache ➔ bản đóng gói). UI không đọc JSON trực tiếp. |
-| `src/ui/` | Giao diện: `DrillMode` (Cày Cụm Mẹo), `FullTestMode` (Thi Full 200 câu), `QuestionCard`, `Layout` (khung điện thoại: thanh trên cố định, khung đọc + khung đáp án cuộn riêng, hướng dẫn cài app). |
+| `src/core/progressStore.js` | Nhật ký làm bài chung (localStorage `thl_attempts_v3`) – nguồn dữ liệu cho FSRS, MIRT, DVP, Bayesian. |
+| `src/core/session.js` | Ghép câu thành màn hình CBT (`blocksFor`, nhóm Part 3/4/6/7 không bị cắt) + ghi kết quả luyện / thi. |
+| `src/ui/` | V3.0: `Dashboard` (Executive Dashboard), `ExamFlow` (Phòng Thi CBT + bảng điểm), `PracticeHub` (Luyện Phản Xạ X-Ray), `RuleBook` (Sổ Tay 42 mẹo), `cbt/CbtRoom` (phòng thi dùng chung 3 chế độ exam / practice / review), `cbt/AudioBar`, `common.jsx`, `Layout` (hướng dẫn cài app). |
 | `public/` | `manifest.webmanifest`, `sw.js`, `icons/` (PWA). Icon vẽ lại bằng `npm run icons`. |
 | `scripts/` | `register_tests.mjs`, `validate_data.mjs`, `check_zero_grammar.mjs`, `make_icons.mjs`. |
 | `.github/workflows/deploy-pages.yml` | Cổng kiểm tra + deploy (xem mục 4). |
@@ -42,6 +44,7 @@ tự kiểm tra, rồi đẩy thẳng lên web mà **không hỏi lại**. Mọi
    - Vẽ khớp `scene_desc`: đáp án đúng phải đúng với tranh, đáp án bẫy phải sai thấy rõ (đồ vật có mặt nhưng không ai dùng, tư thế khác, không có người…). Không viết chữ lộ đáp án vào tranh.
    - Giao diện tự giấu chữ đáp án Part 1 tới khi chọn xong / hết giờ (Cày Cụm) hoặc tới khi nộp bài (Thi Full); người học nghe từng đáp án bằng nút 🔊 A/B/C/D. Bật/tắt bằng `config.audio.hide_option_text_parts` và `per_option_play_parts`.
 7. Giao diện ưu tiên điện thoại dọc (khung 390×844): nút bấm cao ≥ 48px, không cuộn ngang. Kiểm tra ở khung này trước khi đẩy thay đổi giao diện.
+8. Chữ trong `src/` cũng bị `check:grammar` quét (kể cả tên class Tailwind trong chuỗi): tránh chuỗi chứa từ cấm như `object-contain` ➔ dùng `style={{ objectFit: 'contain' }}`.
 
 ## 3. Quy trình khi chủ dự án dán dữ liệu mới (làm luôn, không hỏi lại)
 
@@ -87,3 +90,32 @@ npm run icons          # vẽ lại icon app
 ```
 
 Máy Windows của chủ dự án không cài sẵn git/node: bản di động nằm ở `.tools\git\cmd` và `.tools\node` (đã gitignore) – thêm vào PATH trước khi chạy lệnh.
+
+## 6. Kiến trúc V3.0 Pro Edition
+
+### 6.1 Bảy thuật toán cấp cao (`src/engine/`, cấu hình ở `config.engine.<tên>`)
+
+| Tên trong config | File | Việc làm | Số chỉnh trong config |
+|---|---|---|---|
+| `fsrs_reflex_scheduler` | `fsrsReflexScheduler.js` | FSRS-4.5 (S, D, R) + Speed-Gating theo mili-giây ➔ 3 trạng thái: `lightning` Phản xạ thần tốc (đúng + dưới chuẩn) · `slow` Đúng nhưng còn chậm (quay lại sau `speed_retry_minutes`) · `trap` Sập bẫy (học lại sau `relearn_minutes`) | `standard_seconds` theo Part, `easy_ratio`, `desired_retention`, `w` (17 trọng số) |
+| `mirt_adaptive_engine` | `mirtAdaptiveEngine.js` | MIRT 3PL bù trừ 4 chiều (`sound` P1–2, `gist` P3–4, `form` P5–6, `scan` P7), θ ước lượng EAP có tương quan ρ; chọn câu có thông tin Fisher cao nhất (vùng ranh giới năng lực) | `dimensions`, `level_difficulty`, `discrimination`, `correlation`; câu có thể ghi `irt_a` / `irt_b` |
+| `trap_profiler` | `trapProfiler.js` | DVP: gắn 5 loại bẫy `repeat_sound`, `homophone`, `wrong_ending`, `time_shift`, `outside_inference` cho từng đáp án sai (ưu tiên `trap_types` trong dữ liệu, thiếu thì tự đoán) ➔ hồ sơ tỷ lệ sập ➔ chế độ "Luyện Kháng Thể Bẫy" | `labels`, `tips`, `near_sound_pairs`, `min_exposure` |
+| `xray_tokenizer` | `xrayTokenizer.js` | Tô 3 màu: `key` XANH (từ khoá chốt + chữ đáp án đúng), `signal` VÀNG (chữ sát `-------`, từ neo, đuôi -tion/-ment/-ly/-ive/-ous/-ed/-ing), `trap` ĐỎ gạch chéo (chữ của đáp án sai xuất hiện trong bài) | `suffixes`, `context_words`, `signal_window` |
+| `dynamic_pacing_controller` | `dynamicPacingController.js` | Ngân sách 75 phút Reading, Time-Decay co thời gian cho phép khi đang chậm, báo `warn` / `skip` + nút "Cắm cờ & đi tiếp" (chỉ ở chế độ thi) | `target_seconds`, `warn_ratio`, `skip_ratio`, `min_factor` |
+| `neural_voice_engine` | `neuralVoiceEngine.js` | Giọng đọc 4 vùng US / UK / AU / CA, tách Man / Woman, đọc hội thoại `M:` / `W:` từng lượt, 3 tốc độ (`config.audio.speed_options` = 0.85 / 1.0 / 1.15) | `accents`, `default_accent` (`mix` = trộn); câu có thể ghi `accent` |
+| `bayesian_score_predictor` | `bayesianScorePredictor.js` | Beta-Binomial theo Part ➔ khoảng điểm 10–990 (Listening / Reading tách riêng, tin cậy 80%) + "Nút thắt cổ chai" 3 mã mẹo cộng nhiều điểm nhất | `prior_accuracy`, `prior_strength`, `half_life_days`, `target_accuracy` |
+
+Thuật toán chỉ là hàm thuần (không React). UI lấy qua `engine.<tên>` sau `loadEngine(config)`; tắt 1 thuật toán ➔ UI tự bỏ phần đó.
+
+### 6.2 Chuẩn giao diện CBT IIG/ETS (`src/ui/cbt/CbtRoom.jsx`)
+
+- **Thanh trên cùng**: nhãn PART, "Question x / 200", đồng hồ (thi: đếm ngược 120 phút; luyện: giây phản xạ / giây chuẩn), 🚩 Cắm cờ, ▦ Bảng câu (Question Palette), 🔊 tốc độ, 🌐 vùng giọng, ◀ Back / Next ▶ (Back/Next luôn nằm yên bên phải trên điện thoại).
+- **Chia đôi màn hình**: máy tính (≥1024px) trái = đề (tranh / âm thanh / bài đọc), phải = câu hỏi; điện thoại trên / dưới, mỗi khung cuộn riêng, nút "Đổi cỡ khung".
+- **Luật giấu chữ khi làm bài** (`config.audio.hide_text_in_exam`): Part 1 giấu chữ 4 đáp án (chỉ tranh + âm thanh + 4 ô tròn); Part 2 giấu cả câu hỏi và 3 đáp án; Part 3–4 hiện cả nhóm 3 câu, giấu transcript; Part 6–7 bài đọc 1 khung + cả nhóm câu 1 khung. Máy không có giọng đọc và câu không có `audio_url` ➔ không giấu (tránh câu "câm").
+- **3 chế độ**: `exam` khoá gợi ý tới khi Nộp bài ➔ `ExamFlow` ra bảng điểm Bayesian + điểm quy đổi + bẫy đã sập + Xem lại; `practice` chọn là khoá câu, mở transcript + X-Ray 3 màu + loại bẫy + trạng thái phản xạ ngay; `review` mở hết.
+- **Part 1 bắt buộc có tranh SVG** trong `public/images/part1/` (mục 2.6). Hiện có 6 câu Part 1 đủ cho 1 đề 200 câu.
+
+### 6.3 Dữ liệu tuỳ chọn mới trong `schema.json`
+
+`trap_types` (`{ "A": "repeat_sound", ... }`), `accent` (`US`/`UK`/`AU`/`CA`), `irt_a`, `irt_b`. Không bắt buộc – thiếu thì thuật toán tự đoán / dùng số mặc định.
+

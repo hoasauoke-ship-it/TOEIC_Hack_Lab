@@ -65,6 +65,7 @@
       "scene_desc": "Một người đàn ông đứng trên sân khấu cạnh bục phát biểu, một tay chỉnh micro. Bên cạnh có bàn nhỏ đặt ly nước.",
       "transcript": "(A) He's pouring water into a glass. (B) He's adjusting a microphone. (C) He's sitting at a desk. (D) He's reading a newspaper.",
       "speaker_gender": "woman",
+      "trap_types": {"A": "repeat_sound", "C": "outside_inference", "D": "outside_inference"},
       "audio_url": null, "image_url": "images/part1/DRILL_ALL_PARTS_01_Q001.svg"
     },
     {
@@ -79,6 +80,7 @@
       "scene_desc": "Một hàng xe đạp đậu sát hàng rào bên đường, không có người nào trong tranh.",
       "transcript": "(A) A worker is repairing a bicycle. (B) Some bicycles are being loaded onto a truck. (C) Some bicycles are parked in a row. (D) People are riding along a path.",
       "speaker_gender": "man",
+      "trap_types": {"A": "outside_inference", "B": "repeat_sound", "D": "outside_inference"},
       "audio_url": null, "image_url": "images/part1/DRILL_ALL_PARTS_01_Q002.svg"
     },
     {

@@ -61,6 +61,7 @@
       "scene_desc": "Một người phụ nữ ngồi ở bàn làm việc, hai tay đặt trên bàn phím máy tính, cạnh đó có ly cà phê.",
       "transcript": "(A) She's opening a window. (B) She's typing on a keyboard. (C) She's drinking some coffee. (D) She's hanging up a picture.",
       "speaker_gender": "man",
+      "trap_types": {"A": "outside_inference", "C": "repeat_sound", "D": "outside_inference"},
       "audio_url": null, "image_url": "images/part1/PRACTICE_SAMPLE_Q001.svg"
     },
     {

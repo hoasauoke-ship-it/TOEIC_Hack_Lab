@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Woman at a desk">
+  <!-- Văn phòng: người phụ nữ ĐANG ĐEO KÍNH sẵn, ngồi gõ máy tính; áo khoác ĐÃ treo sẵn trên giá (không ai cầm, không ai mặc vào); không đi lại. -->
+  <rect width="640" height="360" fill="#f1ece4"/>
+  <rect y="296" width="640" height="64" fill="#b79b78"/>
+  <rect y="292" width="640" height="6" fill="#977c5a"/>
+  <!-- Giá treo áo + áo khoác đã treo -->
+  <rect x="64" y="70" width="8" height="226" fill="#5a4330"/>
+  <ellipse cx="68" cy="296" rx="34" ry="6" fill="#5a4330"/>
+  <path d="M50 76 h36" stroke="#5a4330" stroke-width="6" stroke-linecap="round"/>
+  <path d="M60 80 q-26 10 -24 60 l6 70 h52 l6 -70 q2 -50 -24 -60 z" fill="#2f5d8a"/>
+  <path d="M68 84 v120" stroke="#244a6e" stroke-width="3"/>
+  <!-- Cửa ra vào phía xa -->
+  <rect x="540" y="60" width="74" height="232" fill="#c8b08a" stroke="#8d7552" stroke-width="5"/>
+  <circle cx="556" cy="180" r="5" fill="#6b5536"/>
+  <!-- Bàn làm việc -->
+  <rect x="190" y="214" width="300" height="12" rx="2" fill="#7b5236"/>
+  <rect x="200" y="226" width="10" height="70" fill="#5f3f29"/>
+  <rect x="470" y="226" width="10" height="70" fill="#5f3f29"/>
+  <!-- Màn hình + bàn phím -->
+  <rect x="226" y="130" width="100" height="68" rx="4" fill="#2f3a48"/>
+  <rect x="232" y="136" width="88" height="56" fill="#9fd0ef"/>
+  <path d="M240 148 h52 M240 160 h66 M240 172 h40" stroke="#fff" stroke-width="4" opacity=".8"/>
+  <rect x="270" y="198" width="12" height="12" fill="#2f3a48"/>
+  <rect x="300" y="204" width="80" height="9" rx="2" fill="#4a5361"/>
+  <!-- Người phụ nữ ngồi, hai tay trên bàn phím -->
+  <rect x="404" y="166" width="48" height="88" rx="16" fill="#8e44ad"/>
+  <path d="M410 182 l-30 24 l-12 0" stroke="#8e44ad" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path d="M368 206 h-6" stroke="#e7b48a" stroke-width="10" stroke-linecap="round"/>
+  <path d="M440 186 l-40 22 l-18 -2" stroke="#7d3c98" stroke-width="12" stroke-linecap="round" fill="none"/>
+  <path d="M382 206 h-6" stroke="#e7b48a" stroke-width="10" stroke-linecap="round"/>
+  <rect x="420" y="154" width="12" height="14" fill="#e7b48a"/>
+  <circle cx="424" cy="136" r="21" fill="#e7b48a"/>
+  <!-- Kính đang đeo -->
+  <circle cx="413" cy="134" r="7" fill="#dff1ff" fill-opacity=".6" stroke="#1d1d1d" stroke-width="2.5"/>
+  <path d="M420 134 h10" stroke="#1d1d1d" stroke-width="2.5"/>
+  <path d="M403 156 q4 2 8 0" stroke="#b5654a" stroke-width="2" fill="none"/>
+  <path d="M404 128 q2 -26 24 -24 q22 4 18 30 l-2 26 q-8 -4 -6 -20 q-2 -14 -10 -16 q-12 4 -24 4z" fill="#4a2c1b"/>
+  <!-- Ghế + chân -->
+  <path d="M450 252 h-56 v12 h56z" fill="#3d4652"/>
+  <rect x="440" y="170" width="12" height="90" rx="5" fill="#3d4652"/>
+  <path d="M404 254 l-6 40" stroke="#2c3e50" stroke-width="14" stroke-linecap="round"/>
+  <path d="M388 296 h20" stroke="#1f2a36" stroke-width="7" stroke-linecap="round"/>
+</svg>

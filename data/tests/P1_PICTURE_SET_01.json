@@ -1,0 +1,115 @@
+{
+  "test_id": "P1_PICTURE_SET_01",
+  "title": "Bộ tranh Part 1 – Bộ 01 (tranh vector SVG)",
+  "type": "rule_drill",
+  "source": "Tự soạn theo phong cách ETS (câu gốc, tranh tự vẽ)",
+  "version": "3.0.0",
+  "groups": [],
+  "questions": [
+    {
+      "id": "P1_PICTURE_SET_01_Q001",
+      "test_id": "P1_PICTURE_SET_01",
+      "question_number": null,
+      "part": 1,
+      "rule_code": "P1-02",
+      "group_id": null,
+      "level": "easy",
+      "source": "Tự soạn",
+      "question_text": "",
+      "options": {
+        "A": "They're sitting around a table.",
+        "B": "They're setting a table for dinner.",
+        "C": "One of the women is opening a window.",
+        "D": "Some people are leaving the room."
+      },
+      "correct_answer": "A",
+      "visual_rule": "Tranh nhiều người cùng ngồi quanh bàn ➔ bắt cụm chung 'sitting around' ➔ A.",
+      "trap_warning": "B 'setting' nghe gần 'sitting' ➔ bẫy gần âm. C có cửa sổ trong tranh nhưng đang đóng, không ai chạm ➔ bẫy vật có mặt. D không ai đứng dậy rời phòng.",
+      "xray_keywords": [
+        "sitting around",
+        "table"
+      ],
+      "scene_desc": "Bốn người ngồi quanh bàn họp, có laptop và giấy tờ. Cửa sổ phía sau đang đóng. Bảng trắng trên tường.",
+      "transcript": "(A) They're sitting around a table. (B) They're setting a table for dinner. (C) One of the women is opening a window. (D) Some people are leaving the room.",
+      "speaker_gender": "woman",
+      "accent": null,
+      "trap_types": {
+        "B": "homophone",
+        "C": "outside_inference",
+        "D": "outside_inference"
+      },
+      "audio_url": null,
+      "image_url": "images/part1/P1_PICTURE_SET_01_Q001.svg"
+    },
+    {
+      "id": "P1_PICTURE_SET_01_Q002",
+      "test_id": "P1_PICTURE_SET_01",
+      "question_number": null,
+      "part": 1,
+      "rule_code": "P1-05",
+      "group_id": null,
+      "level": "medium",
+      "source": "Tự soạn",
+      "question_text": "",
+      "options": {
+        "A": "She's putting on a coat.",
+        "B": "She's wearing glasses.",
+        "C": "She's walking toward a door.",
+        "D": "She's hanging up a jacket."
+      },
+      "correct_answer": "B",
+      "visual_rule": "Đồ đã nằm sẵn trên người ➔ bắt 'wearing' ➔ kính đang đeo ➔ B.",
+      "trap_warning": "A 'putting on' = đang xỏ vào, áo khoác đang treo trên giá ➔ sai động tác. C 'walking' gần âm 'working', người đang ngồi. D áo đã treo sẵn, không ai đang treo.",
+      "xray_keywords": [
+        "wearing",
+        "glasses"
+      ],
+      "scene_desc": "Người phụ nữ đeo kính, ngồi gõ máy tính. Áo khoác đã treo sẵn trên giá bên trái. Cửa ra vào ở xa phía phải.",
+      "transcript": "(A) She's putting on a coat. (B) She's wearing glasses. (C) She's walking toward a door. (D) She's hanging up a jacket.",
+      "speaker_gender": "man",
+      "accent": null,
+      "trap_types": {
+        "A": "repeat_sound",
+        "C": "homophone",
+        "D": "repeat_sound"
+      },
+      "audio_url": null,
+      "image_url": "images/part1/P1_PICTURE_SET_01_Q002.svg"
+    },
+    {
+      "id": "P1_PICTURE_SET_01_Q003",
+      "test_id": "P1_PICTURE_SET_01",
+      "question_number": null,
+      "part": 1,
+      "rule_code": "P1-06",
+      "group_id": null,
+      "level": "medium",
+      "source": "Tự soạn",
+      "question_text": "",
+      "options": {
+        "A": "A worker is loading boxes onto a cart.",
+        "B": "Some boxes have been stacked against a wall.",
+        "C": "Some boxes are being opened.",
+        "D": "The boxes will be shipped tomorrow."
+      },
+      "correct_answer": "B",
+      "visual_rule": "Tranh 0 người ➔ gạch mọi câu có người (worker) và 'is being / are being'. Còn lại 'have been stacked' ➔ thùng xếp chồng sẵn ➔ B.",
+      "trap_warning": "A có 'worker' trong tranh không bóng người. C 'are being opened' = đang có người mở ➔ sai. D 'tomorrow' nói chuyện ngày mai, tranh không chứng minh được ➔ bẫy đổi thời gian.",
+      "xray_keywords": [
+        "have been stacked",
+        "against a wall"
+      ],
+      "scene_desc": "Nhà kho không có người: các thùng carton xếp chồng sát tường, xe đẩy trống đứng yên bên cạnh, kệ trống phía xa.",
+      "transcript": "(A) A worker is loading boxes onto a cart. (B) Some boxes have been stacked against a wall. (C) Some boxes are being opened. (D) The boxes will be shipped tomorrow.",
+      "speaker_gender": "woman",
+      "accent": null,
+      "trap_types": {
+        "A": "outside_inference",
+        "C": "outside_inference",
+        "D": "time_shift"
+      },
+      "audio_url": null,
+      "image_url": "images/part1/P1_PICTURE_SET_01_Q003.svg"
+    }
+  ]
+}

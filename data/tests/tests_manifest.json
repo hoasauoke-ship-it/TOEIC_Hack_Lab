@@ -1,8 +1,9 @@
 {
   "note": "Danh sách file đề trong thư mục này. Nút 'Đồng bộ đề từ GitHub' đọc file này để biết có đề mới. Thêm đề = thả file JSON vào đây + thêm 1 dòng.",
-  "updated_at": "2026-12-13",
+  "updated_at": "2026-12-14",
   "tests": [
     { "test_id": "PRACTICE_SAMPLE", "file": "practice_sample.json", "type": "rule_drill", "title": "Bộ mẫu – 1 câu mỗi Part", "total_questions": 7 },
-    { "test_id": "DRILL_ALL_PARTS_01", "file": "DRILL_ALL_PARTS_01.json", "type": "rule_drill", "title": "Drill thực chiến 7 Part – Bộ 01", "total_questions": 28 }
+    { "test_id": "DRILL_ALL_PARTS_01", "file": "DRILL_ALL_PARTS_01.json", "type": "rule_drill", "title": "Drill thực chiến 7 Part – Bộ 01", "total_questions": 28 },
+    { "test_id": "P1_PICTURE_SET_01", "file": "P1_PICTURE_SET_01.json", "type": "rule_drill", "title": "Bộ tranh Part 1 – Bộ 01 (tranh vector SVG)", "total_questions": 3 }
   ]
 }

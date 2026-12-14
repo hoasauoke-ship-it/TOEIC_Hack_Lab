@@ -34,6 +34,10 @@ TOEIC_Hack_Lab/
 ├── src/
 │   ├── main.jsx, App.jsx, index.css
 │   ├── core/dataLoader.js     # Lớp đọc dữ liệu: GitHub Raw ➔ cache ➔ bản trong repo
+│   ├── core/progressStore.js  # Nhật ký làm bài dùng chung cho các thuật toán V3.0
+│   ├── core/session.js        # Ghép câu thành màn hình CBT + ghi kết quả
+│   ├── engine/                # 7 thuật toán V3.0 + 4 thuật toán lõi
+│   ├── ui/                    # Dashboard, ExamFlow, PracticeHub, RuleBook, cbt/CbtRoom, cbt/AudioBar
 │   └── plugins/               # Module độc lập, bật/tắt trong config.plugins
 │       ├── registry.js
 │       ├── xray_engine.js         # Tô sáng xray_keywords
@@ -46,12 +50,27 @@ TOEIC_Hack_Lab/
 └── README.md
 ```
 
-## 🎯 Hai chế độ
+## 🎯 V3.0 Pro Edition – 3 khu vực chính
 
-| Chế độ | Cách chạy |
+| Khu vực | Cách chạy |
 |---|---|
-| **Cày Cụm Mẹo** | Chọn 1 `rule_code` ➔ làm liên tục các câu cùng mẹo, hiện mẹo + bẫy ngay sau mỗi câu |
-| **Thi Full Đề 200 Câu** | Câu 1 ➔ 200 theo `question_number`; Part 3, 4, 6, 7 gom theo `group_id` (1 đoạn văn / hội thoại cho nhiều câu); chấm điểm cuối bài |
+| **🖥 Phòng Thi Chuẩn Máy Tính IIG/ETS** | Ghép đề 200 câu (Question 1 ➔ 200), đồng hồ 120 phút, Cắm cờ, Bảng câu (Question Palette), Back / Next. Khoá mọi gợi ý tới khi **Nộp bài** ➔ bảng điểm Bayesian 990 + phân tích bẫy + Xem lại X-Ray. |
+| **⚡ Luyện Phản Xạ X-Ray Theo Mẹo** | Cùng giao diện phòng thi. Chọn xong là mở transcript + tô X-Ray 3 màu (xanh / vàng / đỏ gạch) + soi bẫy + chấm phản xạ (thần tốc / còn chậm / sập bẫy). FSRS + MIRT tự chọn câu. |
+| **📒 Sổ Tay Tra Cứu 42 Mưu Mẹo** | Tra công thức mặt chữ + bẫy từng mã, xem mức thành thạo, bấm 1 chạm để luyện riêng mã đó. |
+
+Quy tắc phòng thi (giống đề thật): Part 1 chỉ hiện tranh + âm thanh + 4 ô tròn A–D; Part 2 giấu cả câu hỏi lẫn đáp án; Part 3–4 hiện cả nhóm 3 câu, giấu transcript; Part 6–7 bài đọc 1 khung, nhóm câu hỏi 1 khung. Máy tính chia trái/phải, điện thoại chia trên/dưới, mỗi khung cuộn riêng.
+
+## 🧠 7 thuật toán cấp cao V3.0 (`src/engine/`)
+
+| File | Việc làm |
+|---|---|
+| `fsrsReflexScheduler.js` | FSRS-4.5 + Speed-Gating: lịch ôn từng câu, chấm theo mili-giây ➔ Phản xạ thần tốc / Đúng nhưng còn chậm / Sập bẫy |
+| `mirtAdaptiveEngine.js` | MIRT 4 chiều kỹ năng (âm đuôi P1–2, ý chính P3–4, mặt chữ P5–6, quét từ khoá P7), chọn câu vừa sức |
+| `trapProfiler.js` | Bóc 5 loại bẫy (lặp âm, đồng âm, sai đuôi từ, đổi thời gian, suy diễn ngoài bài) ➔ Luyện Kháng Thể Bẫy |
+| `xrayTokenizer.js` | Tô 3 màu: xanh từ khoá chốt, vàng dấu hiệu mặt chữ / đuôi từ, đỏ gạch chữ bẫy |
+| `dynamicPacingController.js` | Ngân sách 75 phút Reading, co thời gian khi chậm, nhắc Cắm cờ & đi tiếp |
+| `neuralVoiceEngine.js` | Giọng US / UK / AU / CA, Nam / Nữ, tốc độ 0.85x · 1.0x · 1.15x |
+| `bayesianScorePredictor.js` | Khoảng điểm 10–990 (Listening / Reading) + 3 mã mẹo "nút thắt cổ chai" |
 
 ## ➕ Thêm đề mới (không cần sửa code)
 
@@ -72,7 +91,7 @@ npm run build
 - **GitHub Pages:** Settings ➔ Pages ➔ Source: *GitHub Actions*. Mỗi lần đẩy lên `main` sẽ tự build và đăng.
 - Đổi repo / tài khoản GitHub ➔ sửa `data_source.github_raw_base` trong `config/app_config.json`.
 
-## Bộ 4 thuật toán lõi (`src/engine/`)
+## Bộ 4 thuật toán lõi (`src/engine/`, từ V2 – vẫn dùng)
 
 Bật/tắt và chỉnh mọi thông số trong `config/app_config.json` ➔ mục `engine`.
 

@@ -1,0 +1,407 @@
+// Phòng thi chuẩn máy tính IIG/ETS (CBT) – dùng chung cho 3 chế độ:
+//   exam     : thi thử, khoá gợi ý, đổi đáp án thoải mái, Nộp bài mới chấm.
+//   practice : Luyện Phản Xạ X-Ray – chọn xong là khoá câu, mở transcript + tô 3 màu + soi bẫy ngay.
+//   review   : xem lại sau khi nộp – mở hết, không khoanh được nữa.
+// Bố cục: thanh công cụ trên cùng + chia đôi màn hình (máy tính: trái/phải; điện thoại: trên/dưới, mỗi khung cuộn riêng).
+import { useEffect, useMemo, useRef, useState } from 'react'
+import AudioBar, { canListen } from './AudioBar.jsx'
+import { Picture, XrayText, XrayLegend } from '../common.jsx'
+import { recordPractice } from '../../core/session.js'
+
+const LISTENING = [1, 2, 3, 4]
+const fmt = (sec) => `${Math.floor(sec / 60)}:${String(Math.max(0, sec % 60)).padStart(2, '0')}`
+const passageOf = (g) => (g?.passages?.length ? g.passages : g?.passage ? [g.passage] : [])
+
+export default function CbtRoom({ mode, blocks, config, engine, labels, title, timeLimitSec, initialAnswers, onExit, onSubmit, onFinish }) {
+  const total = blocks.reduce((s, b) => s + b.questions.length, 0)
+  const [idx, setIdx] = useState(0)
+  const [answers, setAnswers] = useState(() => initialAnswers ?? {})
+  const [results, setResults] = useState({}) // practice: qid ➔ kết quả chấm
+  const [flags, setFlags] = useState(() => new Set())
+  const [palette, setPalette] = useState(false)
+  const [confirm, setConfirm] = useState(false)
+  const speeds = config.audio.speed_options ?? [0.85, 1, 1.15]
+  const [rate, setRate] = useState(config.audio.default_speed ?? 1)
+  const ve = engine.neural_voice_engine
+  const accentKeys = ['mix', ...Object.keys(ve?.settings?.accents ?? {})]
+  const [accent, setAccent] = useState(ve?.settings?.default_accent ?? 'mix')
+  const [now, setNow] = useState(Date.now())
+  const [size, setSize] = useState(1)
+  const startRef = useRef(Date.now())
+  const blockStart = useRef(Date.now())
+  const lastPick = useRef(Date.now())
+  const dwell = useRef(engine.dynamic_pacing_controller?.createDwellClock?.() ?? null)
+  const msById = useRef({})
+  const topRef = useRef(null)
+  const bottomRef = useRef(null)
+
+  const block = blocks[idx]
+  const part = block?.part
+  const isListening = LISTENING.includes(part)
+
+  // Đồng hồ
+  useEffect(() => {
+    const t = setInterval(() => setNow(Date.now()), mode === 'exam' ? 1000 : 250)
+    return () => clearInterval(t)
+  }, [mode])
+
+  // Vào màn mới: đặt lại giờ, cuộn về đầu
+  useEffect(() => {
+    blockStart.current = Date.now()
+    lastPick.current = Date.now()
+    dwell.current?.enter(idx)
+    topRef.current?.scrollTo(0, 0)
+    bottomRef.current?.scrollTo(0, 0)
+    setConfirm(false)
+  }, [idx])
+
+  const leftSec = timeLimitSec ? Math.max(0, Math.round(timeLimitSec - (now - startRef.current) / 1000)) : null
+  const submit = () => {
+    dwell.current?.pause()
+    // chia thời gian dừng ở mỗi màn cho các câu trong màn đó
+    const snap = dwell.current?.snapshot?.() ?? new Map()
+    blocks.forEach((b, i) => b.questions.forEach((q) => { msById.current[q.id] = (snap.get(i) ?? 0) / b.questions.length }))
+    onSubmit?.(answers, msById.current)
+  }
+  useEffect(() => {
+    if (mode === 'exam' && leftSec === 0) submit()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [leftSec, mode])
+
+  // Nhịp độ Reading (chỉ khi thi)
+  const pacing = useMemo(() => {
+    const pc = engine.dynamic_pacing_controller
+    if (mode !== 'exam' || !pc || !(pc.settings.apply_parts ?? []).includes(part)) return null
+    const readingIdx = blocks.map((b, i) => [b, i]).filter(([b]) => (pc.settings.apply_parts ?? []).includes(b.part))
+    const spent = readingIdx.reduce((s, [, i]) => s + (dwell.current?.dwellMs(i, now) ?? 0), 0) / 1000
+    const sectionLeftSec = (pc.settings.section_minutes?.reading ?? 75) * 60 - spent
+    const remaining = readingIdx.filter(([, i]) => i >= idx).flatMap(([b]) => b.questions.filter((q) => !answers[q.id] || b === block))
+    const res = pc.assess(pc.settings, { block: block.questions, dwellSec: (dwell.current?.dwellMs(idx, now) ?? 0) / 1000, sectionLeftSec, remaining })
+    return { ...res, text: pc.message(labels, res) }
+  }, [engine, mode, part, blocks, idx, now, answers, block, labels])
+
+  if (!block) return null
+
+  const revealQ = (q) => mode === 'review' || (mode === 'practice' && answers[q.id] != null)
+  const revealBlock = mode === 'review' || (mode === 'practice' && block.questions.every((q) => answers[q.id] != null))
+  const listenOk = canListen(engine, block.questions, block.group)
+  const hideCfg = config.audio.hide_text_in_exam ?? { 1: 'options', 2: 'all', 3: 'transcript', 4: 'transcript' }
+  const hideRule = listenOk ? hideCfg[String(part)] : null // không nghe được ➔ không giấu chữ (tránh câu "câm")
+
+  // X-Ray
+  const xt = engine.xray_tokenizer
+  const xo = xt ? xt.defaults(xt.settings) : null
+  const lex = xt ? xt.lexicon(block.questions) : null
+  const mark = (text, on) => (on && xt ? xt.tokenize(text, lex, xo) : null)
+
+  const pick = (q, k) => {
+    if (mode === 'review') return
+    if (mode === 'practice') {
+      if (answers[q.id] != null) return
+      const ms = Date.now() - lastPick.current
+      lastPick.current = Date.now()
+      setResults((r) => ({ ...r, [q.id]: recordPractice(engine, q, block.group, k, ms) }))
+    }
+    setAnswers((a) => ({ ...a, [q.id]: k }))
+  }
+
+  const toggleFlag = () => setFlags((f) => {
+    const n = new Set(f)
+    const ids = block.questions.map((q) => q.id)
+    const all = ids.every((id) => n.has(id))
+    ids.forEach((id) => (all ? n.delete(id) : n.add(id)))
+    return n
+  })
+  const flagged = block.questions.every((q) => flags.has(q.id))
+  const last = idx === blocks.length - 1
+  const go = (i) => { setIdx(Math.max(0, Math.min(blocks.length - 1, i))); setPalette(false) }
+
+  const firstNo = block.questions[0].number
+  const lastNo = block.questions.at(-1).number
+  const qLabel = `${labels.cbt_question} ${firstNo}${lastNo !== firstNo ? `–${lastNo}` : ''} / ${mode === 'practice' ? total : (config.modes.full_test?.total_questions ?? 200)}`
+
+  // Đồng hồ: thi ➔ đếm ngược tổng; luyện ➔ đếm giây phản xạ màn hiện tại so với chuẩn.
+  const fs = engine.fsrs_reflex_scheduler
+  const stdSec = fs ? block.questions.reduce((s, q) => s + fs.standardMs(fs.settings, q.part) / 1000, 0) : null
+  const elapsedBlock = (now - blockStart.current) / 1000
+  const clock = mode === 'exam'
+    ? <span className={`font-mono text-base font-bold tabular-nums ${leftSec < 300 ? 'text-rose-300' : ''}`}>⏱ {fmt(leftSec)}</span>
+    : mode === 'practice'
+      ? <span className={`font-mono text-sm font-bold tabular-nums ${!revealBlock && stdSec && elapsedBlock > stdSec ? 'text-amber-300' : ''}`}>⏱ {revealBlock ? '✓' : `${elapsedBlock.toFixed(1)}s`}{stdSec ? ` / ${Math.round(stdSec)}s` : ''}</span>
+      : <span className="text-xs">{labels.review}</span>
+
+  const btn = 'min-h-12 shrink-0 rounded-lg px-3 text-sm font-semibold active:scale-95 disabled:opacity-40'
+  // Điện thoại: nhóm công cụ bên trái cuộn ngang được, nút Back / Next luôn nằm yên bên phải (không bao giờ bị đẩy khuất).
+  const toolbar = (
+    <div className="flex items-center gap-1.5 px-2 pb-2 lg:pb-0">
+      <div className="flex min-w-0 flex-1 items-center gap-1.5 overflow-x-auto [scrollbar-width:none]">
+      <button type="button" onClick={toggleFlag} disabled={mode === 'review'} aria-label={labels.cbt_flag}
+        className={`${btn} ${flagged ? 'bg-amber-400 text-slate-900' : 'bg-white/10 text-white'}`}>🚩<span className="hidden sm:inline"> {flagged ? labels.cbt_flagged : labels.cbt_flag}</span></button>
+      <button type="button" onClick={() => setPalette(true)} aria-label={labels.cbt_palette} className={`${btn} bg-white/10 text-white`}>▦<span className="hidden sm:inline"> {labels.cbt_palette}</span></button>
+      {isListening && (
+        <button type="button" onClick={() => setRate(speeds[(speeds.indexOf(rate) + 1) % speeds.length] ?? speeds[0])}
+          className={`${btn} bg-white/10 text-white`}>🔊 {rate}x</button>
+      )}
+      {isListening && ve && (
+        <button type="button" onClick={() => setAccent(accentKeys[(accentKeys.indexOf(accent) + 1) % accentKeys.length])}
+          className={`${btn} bg-white/10 text-white`}>{accent === 'mix' ? <>🌐<span className="hidden sm:inline"> {labels.accent_mix}</span></> : `${ve.settings.accents[accent]?.flag ?? ''} ${accent}`}</button>
+      )}
+      </div>
+      <button type="button" onClick={() => go(idx - 1)} disabled={idx === 0} className={`${btn} bg-white/10 text-white`}>◀ {labels.cbt_back}</button>
+      {!last && <button type="button" onClick={() => go(idx + 1)} className={`${btn} bg-white text-[#13284b]`}>{labels.cbt_next} ▶</button>}
+      {last && mode === 'exam' && (
+        <button type="button" onClick={() => (confirm ? submit() : setConfirm(true))} className={`${btn} bg-rose-500 text-white`}>
+          {confirm ? labels.cbt_submit_confirm : labels.cbt_submit}
+        </button>
+      )}
+      {last && mode !== 'exam' && (
+        <button type="button" onClick={() => (mode === 'practice' ? onFinish?.(results) : onExit())} className={`${btn} bg-emerald-500 text-white`}>{labels.cbt_done}</button>
+      )}
+    </div>
+  )
+
+  // ----- Khung đề (stimulus) -----
+  const texts = passageOf(block.group)
+  const transcriptHidden = (hideRule === 'transcript') && !revealBlock
+  const stimulus = (() => {
+    const items = []
+    if (part === 1) items.push(<Picture key="pic" src={block.questions[0].image_url} alt={labels.picture_alt} />)
+    if (block.group?.image_url) items.push(<Picture key="gpic" src={block.group.image_url} />)
+    if (isListening) items.push(<AudioBar key={`audio-${idx}`} questions={block.questions} group={block.group} engine={engine} labels={labels}
+      rate={rate} accent={accent} playKey={idx} autoPlay={mode === 'exam' && config.audio.autoplay_in_exam} />)
+    if (part === 1 && revealBlock && block.questions[0].scene_desc) {
+      items.push(<p key="scene" className="rounded-lg bg-slate-100 p-2 text-sm italic dark:bg-slate-800">🖼 {block.questions[0].scene_desc}</p>)
+    }
+    if (texts.length) {
+      if (LISTENING.includes(part) && transcriptHidden) {
+        items.push(<p key="hid" className="rounded-lg border border-dashed border-slate-300 p-3 text-center text-sm text-slate-500 dark:border-slate-600">🔒 {labels.cbt_hidden_transcript}</p>)
+      } else {
+        const showMarks = revealBlock || (mode === 'practice' && !LISTENING.includes(part) && block.questions.some((q) => answers[q.id]))
+        items.push(
+          <div key="txt" className="space-y-3">
+            {LISTENING.includes(part) && <p className="text-xs font-bold uppercase text-slate-500">{labels.cbt_transcript}</p>}
+            {block.group?.title && <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">{block.group.title}</p>}
+            {texts.map((t, i) => (
+              <div key={i} className="overflow-x-auto whitespace-pre-wrap rounded-lg border border-slate-200 bg-white p-3 font-serif text-[15px] leading-relaxed text-slate-900 sm:text-base dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
+                {texts.length > 1 && <p className="mb-1 font-sans text-xs font-bold text-indigo-600">{`Text ${i + 1} / ${texts.length}`}</p>}
+                <XrayText segments={mark(t, showMarks)} text={t} />
+              </div>
+            ))}
+            {showMarks && xt && <XrayLegend labels={labels} />}
+          </div>,
+        )
+      }
+    }
+    return items
+  })()
+  const split = part !== 2 && part !== 5 && stimulus.length > 0
+
+  // ----- Khung câu hỏi -----
+  const questionsPane = (
+    <div className="space-y-5">
+      {!split && stimulus}
+      {block.questions.map((q) => (
+        <QuestionItem key={q.id} q={q} part={part} mode={mode} labels={labels} engine={engine}
+          picked={answers[q.id]} result={results[q.id]} reveal={revealQ(q)} hideRule={hideRule}
+          flagged={flags.has(q.id)} mark={mark} onPick={(k) => pick(q, k)} sourceText={texts.join('\n')} />
+      ))}
+      {mode === 'exam' && <p className="text-center text-xs text-slate-400">{labels.cbt_exam_locked}</p>}
+    </div>
+  )
+
+  const basis = ['34%', '48%', '64%'][size]
+  return (
+    <div className="fixed inset-0 z-10 flex flex-col bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      {/* Thanh công cụ ETS */}
+      <header className="flex-none bg-[#13284b] pt-[env(safe-area-inset-top)] text-white shadow-md">
+        <div className="flex items-center gap-2 px-2 py-1.5 lg:gap-4">
+          <button type="button" onClick={onExit} className="min-h-10 shrink-0 rounded-lg px-2 text-lg" aria-label={labels.cbt_exit}>✕</button>
+          <span className="shrink-0 rounded bg-white/15 px-2 py-0.5 text-xs font-bold">PART {part}</span>
+          <span className="min-w-0 flex-1 truncate text-sm font-semibold">{qLabel}</span>
+          <span className="hidden truncate text-xs text-white/60 lg:inline">{title}</span>
+          {clock}
+          <div className="hidden lg:block">{toolbar}</div>
+        </div>
+        <div className="lg:hidden">{toolbar}</div>
+        {pacing?.text && (
+          <div className={`flex items-center gap-2 px-3 py-1.5 text-xs font-semibold ${pacing.level === 'skip' ? 'bg-rose-600' : 'bg-amber-500 text-slate-900'}`}>
+            <span className="flex-1">{pacing.text}</span>
+            {pacing.level === 'skip' && !last && (
+              <button type="button" onClick={() => { if (!flagged) toggleFlag(); go(idx + 1) }} className="min-h-9 shrink-0 rounded bg-white px-2 text-rose-700">{labels.pacing_skip_button}</button>
+            )}
+          </div>
+        )}
+      </header>
+
+      {split ? (
+        <div className="flex min-h-0 flex-1 flex-col gap-2 p-2 lg:grid lg:grid-cols-2 lg:gap-3 lg:p-3" style={{ '--b': basis }}>
+          <div className="flex min-h-0 flex-none basis-(--b) flex-col overflow-hidden rounded-xl border border-slate-300 bg-white dark:border-slate-700 dark:bg-slate-900 lg:basis-auto">
+            <div ref={topRef} className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-3">{stimulus}</div>
+            <button type="button" onClick={() => setSize((s) => (s + 1) % 3)}
+              className="min-h-9 flex-none border-t border-slate-200 text-xs font-semibold text-slate-500 dark:border-slate-700 lg:hidden">{labels.cbt_resize}</button>
+          </div>
+          <div ref={bottomRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-xl border border-slate-300 bg-white p-3 pb-[calc(1rem+env(safe-area-inset-bottom))] dark:border-slate-700 dark:bg-slate-900">
+            {questionsPane}
+          </div>
+        </div>
+      ) : (
+        <div ref={bottomRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-2 lg:p-3">
+          <div className="mx-auto max-w-3xl rounded-xl border border-slate-300 bg-white p-3 pb-[calc(1rem+env(safe-area-inset-bottom))] dark:border-slate-700 dark:bg-slate-900 sm:p-5">
+            {questionsPane}
+          </div>
+        </div>
+      )}
+
+      {palette && (
+        <Palette blocks={blocks} idx={idx} answers={answers} flags={flags} results={results} mode={mode} labels={labels}
+          onGo={go} onClose={() => setPalette(false)} onSubmit={mode === 'exam' ? submit : null} />
+      )}
+    </div>
+  )
+}
+
+function QuestionItem({ q, part, mode, labels, engine, picked, result, reveal, hideRule, flagged, mark, onPick, sourceText }) {
+  const hideOptions = !reveal && (hideRule === 'options' || hideRule === 'all')
+  const hideStem = !reveal && hideRule === 'all'
+  const xt = engine.xray_tokenizer
+  const optSegs = reveal && xt ? xt.tokenizeOptions(q, `${q.question_text ?? ''}\n${sourceText}`) : null
+  const tp = engine.trap_profiler
+  const dmap = reveal && tp ? (result?.dmap ?? tp.distractorMap(q, null, tp.settings)) : {}
+  const trapLabel = (t) => tp?.settings?.labels?.[t] ?? t
+  const correct = q.correct_answer
+  const locked = mode === 'review' || (mode === 'practice' && picked != null)
+
+  const state = (k) => {
+    if (reveal) return k === correct ? 'correct' : k === picked ? 'wrong' : 'dim'
+    return picked === k ? 'picked' : 'normal'
+  }
+  const cls = {
+    correct: 'border-emerald-500 bg-emerald-50 dark:bg-emerald-900/40',
+    wrong: 'border-rose-500 bg-rose-50 dark:bg-rose-900/40',
+    picked: 'border-[#1d3b6e] bg-blue-50 dark:border-blue-400 dark:bg-blue-900/40',
+    dim: 'border-slate-200 opacity-70 dark:border-slate-700',
+    normal: 'border-slate-300 hover:border-blue-400 dark:border-slate-600',
+  }
+  const dot = {
+    correct: 'bg-emerald-600 text-white border-emerald-600',
+    wrong: 'bg-rose-600 text-white border-rose-600',
+    picked: 'bg-[#1d3b6e] text-white border-[#1d3b6e] dark:bg-blue-500 dark:border-blue-500',
+    dim: 'border-slate-300 text-slate-500',
+    normal: 'border-slate-400 text-slate-700 dark:text-slate-200',
+  }
+  const keys = Object.keys(q.options ?? {})
+
+  return (
+    <article className="space-y-3">
+      <p className="flex items-center gap-2 text-sm">
+        <span className="rounded bg-[#13284b] px-2 py-0.5 text-xs font-bold text-white">{q.number}</span>
+        {flagged && <span title={labels.cbt_flagged}>🚩</span>}
+        {reveal && <span className="text-xs text-slate-500">{q.rule_code}</span>}
+      </p>
+
+      {part === 2 && hideStem && <p className="text-base font-medium text-slate-600 dark:text-slate-300">{labels.cbt_mark_answer}</p>}
+      {part !== 1 && !hideStem && q.question_text && (
+        <p className="text-base font-medium leading-relaxed sm:text-lg"><XrayText segments={mark(q.question_text, reveal)} text={q.question_text} /></p>
+      )}
+
+      {hideOptions ? (
+        <div className="space-y-2">
+          <div className="flex justify-center gap-3 sm:justify-start">
+            {keys.map((k) => (
+              <button key={k} type="button" disabled={locked} onClick={() => onPick(k)}
+                className={`flex size-14 touch-manipulation items-center justify-center rounded-full border-2 text-lg font-bold shadow-sm transition active:scale-95 ${dot[state(k)]}`}>{k}</button>
+            ))}
+          </div>
+          {!picked && <p className="text-center text-xs text-slate-500 sm:text-left">{labels.cbt_pick_after_audio}</p>}
+        </div>
+      ) : (
+        <div className="grid gap-2">
+          {keys.map((k) => (
+            <button key={k} type="button" disabled={locked} onClick={() => onPick(k)}
+              className={`flex min-h-12 w-full touch-manipulation items-center gap-3 rounded-xl border-2 px-3 py-2.5 text-left text-base leading-snug transition ${cls[state(k)]} ${locked ? 'cursor-default' : 'active:scale-[0.99]'}`}>
+              <span className={`flex size-8 shrink-0 items-center justify-center rounded-full border-2 text-sm font-bold ${dot[state(k)]}`}>{k}</span>
+              <span className="min-w-0 flex-1 break-words">
+                {q.options[k] ? <XrayText segments={optSegs?.[k]} text={q.options[k]} /> : <span className="text-slate-400">({k})</span>}
+                {reveal && dmap[k] && <span className="ml-2 inline-block rounded bg-rose-100 px-1.5 text-[11px] font-semibold text-rose-700 dark:bg-rose-900/50 dark:text-rose-200">{trapLabel(dmap[k])}</span>}
+              </span>
+            </button>
+          ))}
+        </div>
+      )}
+
+      {reveal && <Feedback q={q} picked={picked} result={result} labels={labels} trapLabel={trapLabel} dmap={dmap} engine={engine} />}
+    </article>
+  )
+}
+
+function Feedback({ q, picked, result, labels, trapLabel, dmap, engine }) {
+  const ok = picked === q.correct_answer
+  const verdict = result?.verdict ?? (picked && !ok ? 'trap' : null)
+  const tip = !ok && picked && dmap[picked] ? engine.trap_profiler?.settings?.tips?.[dmap[picked]] : null
+  return (
+    <div className="space-y-2 text-sm sm:text-base">
+      <p className={`font-bold ${ok ? 'text-emerald-600' : 'text-rose-600'}`}>
+        {ok ? labels.right : picked ? `✗ ${picked} ➔ ${q.correct_answer}` : `${labels.cbt_unanswered} ➔ ${q.correct_answer}`}
+        {verdict && <span className="ml-2 text-xs font-semibold text-slate-600 dark:text-slate-300">{labels[`verdict_${verdict}`]}</span>}
+        {result?.ms != null && <span className="ml-2 font-mono text-xs text-slate-500">{(result.ms / 1000).toFixed(1)}s{result.limitMs ? ` / ${result.limitMs / 1000}s` : ''}</span>}
+      </p>
+      {!ok && picked && dmap[picked] && (
+        <p className="rounded-lg bg-rose-50 p-2 text-rose-800 dark:bg-rose-900/30 dark:text-rose-200">💥 <b>{trapLabel(dmap[picked])}</b>{tip ? ` – ${tip}` : ''}</p>
+      )}
+      {q.visual_rule && (
+        <div className="rounded-xl border-l-4 border-emerald-500 bg-emerald-50 p-3 dark:bg-emerald-900/30">
+          <p className="text-xs font-semibold uppercase text-emerald-700 dark:text-emerald-300">{labels.visual_rule}</p>
+          <p>{q.visual_rule}</p>
+        </div>
+      )}
+      {q.trap_warning && (
+        <div className="rounded-xl border-l-4 border-amber-500 bg-amber-50 p-3 dark:bg-amber-900/30">
+          <p className="text-xs font-semibold uppercase text-amber-700 dark:text-amber-300">{labels.trap_warning}</p>
+          <p>{q.trap_warning}</p>
+        </div>
+      )}
+    </div>
+  )
+}
+
+function Palette({ blocks, idx, answers, flags, results, mode, labels, onGo, onClose, onSubmit }) {
+  const all = blocks.flatMap((b, i) => b.questions.map((q) => ({ q, i })))
+  const done = all.filter(({ q }) => answers[q.id] != null).length
+  const color = (q) => {
+    if (mode !== 'exam' && answers[q.id] != null) {
+      const ok = answers[q.id] === q.correct_answer
+      return ok ? (results[q.id]?.verdict === 'slow' ? 'bg-amber-400 text-slate-900' : 'bg-emerald-600 text-white') : 'bg-rose-600 text-white'
+    }
+    return answers[q.id] != null ? 'bg-[#1d3b6e] text-white' : 'bg-white text-slate-700 dark:bg-slate-700 dark:text-slate-100'
+  }
+  return (
+    <div className="fixed inset-0 z-20 flex items-end justify-center bg-black/50 sm:items-center" onClick={onClose}>
+      <div className="max-h-[80dvh] w-full max-w-2xl overflow-y-auto rounded-t-2xl bg-slate-100 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:rounded-2xl dark:bg-slate-900" onClick={(e) => e.stopPropagation()}>
+        <div className="mb-2 flex items-center justify-between">
+          <h3 className="font-bold">▦ {labels.cbt_palette} · {done}/{all.length}</h3>
+          <button type="button" onClick={onClose} className="min-h-10 px-3 text-lg">✕</button>
+        </div>
+        <p className="mb-3 text-xs text-slate-500">{labels.cbt_legend}</p>
+        {[1, 2, 3, 4, 5, 6, 7].map((p) => {
+          const list = all.filter(({ q }) => Number(q.part) === p)
+          if (!list.length) return null
+          return (
+            <div key={p} className="mb-3">
+              <p className="mb-1 text-xs font-bold text-slate-500">PART {p}</p>
+              <div className="grid grid-cols-6 gap-1.5 sm:grid-cols-10">
+                {list.map(({ q, i }) => (
+                  <button key={q.id} type="button" onClick={() => onGo(i)}
+                    className={`relative h-11 rounded-lg border text-sm font-semibold ${color(q)} ${i === idx ? 'ring-2 ring-amber-400 ring-offset-1' : 'border-slate-300 dark:border-slate-600'}`}>
+                    {q.number}
+                    {flags.has(q.id) && <span className="absolute -right-1 -top-1 text-xs">🚩</span>}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )
+        })}
+        {onSubmit && <button type="button" onClick={onSubmit} className="mt-2 min-h-12 w-full rounded-xl bg-rose-600 font-semibold text-white">{labels.cbt_submit}</button>}
+      </div>
+    </div>
+  )
+}

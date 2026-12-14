@@ -2,7 +2,8 @@
   "app": {
     "name": "TOEIC Hack Lab",
     "slogan": "TOEIC MƯU MẸO CẤP TỐC",
-    "version": "0.1.0",
+    "version": "3.0.0",
+    "edition": "Pro Edition",
     "language": "vi",
     "theme": {
       "primary_color": "#2563eb",
@@ -38,9 +39,29 @@
   ],
 
   "modes": {
-    "rule_drill": {
+    "cbt_exam": {
       "enabled": true,
-      "label": "Cày Cụm Mẹo",
+      "label": "Phòng Thi Chuẩn Máy Tính IIG/ETS",
+      "icon": "🖥",
+      "description": "Thi thử giao diện máy tính: Question 1 ➔ 200, cắm cờ, bảng nhảy câu, đồng hồ 120 phút. Khoá gợi ý tới khi Nộp bài ➔ bảng điểm Bayesian 990.",
+      "time_limit_minutes": { "listening": 45, "reading": 75, "total": 120 }
+    },
+    "xray_practice": {
+      "enabled": true,
+      "label": "Luyện Phản Xạ X-Ray Theo Mẹo",
+      "icon": "⚡",
+      "description": "Cùng giao diện phòng thi, nhưng chọn xong là mở transcript + tô X-Ray 3 màu + soi bẫy ngay. FSRS + MIRT tự chọn câu vừa sức.",
+      "session_size": 12
+    },
+    "rulebook": {
+      "enabled": true,
+      "label": "Sổ Tay Tra Cứu 42 Mưu Mẹo",
+      "icon": "📒",
+      "description": "Tra nhanh công thức mặt chữ + bẫy của từng mã mẹo, xem mức thành thạo, bấm 1 chạm để luyện riêng mã đó."
+    },
+    "rule_drill": {
+      "enabled": false,
+      "label": "Cày Cụm Mẹo (bản cũ)",
       "description": "Chọn 1 mã mẹo (rule_code) ➔ luyện liên tục các câu cùng mẹo cho tới khi phản xạ.",
       "group_by": "rule_code",
       "show_answer": "immediately",
@@ -51,7 +72,7 @@
       "repeat_wrong_questions": true
     },
     "full_test": {
-      "enabled": true,
+      "enabled": false,
       "label": "Thi Full Đề 200 Câu",
       "description": "Làm đề từ Câu 1 ➔ Câu 200 như thi thật, chấm điểm cuối bài.",
       "total_questions": 200,
@@ -67,17 +88,19 @@
     "use_audio_url_first": true,
     "tts_fallback": true,
     "tts_parts": [1, 2, 3, 4],
-    "speed_options": [0.75, 0.95],
-    "default_speed": 0.95,
+    "speed_options": [0.85, 1.0, 1.15],
+    "default_speed": 1.0,
     "hide_option_text_parts": [1],
     "per_option_play_parts": [1],
-    "voices": { "man": "en-US-male", "woman": "en-US-female", "narrator": "en-US-male" }
+    "voices": { "man": "en-US-male", "woman": "en-US-female", "narrator": "en-US-male" },
+    "hide_text_in_exam": { "1": "options", "2": "all", "3": "transcript", "4": "transcript" },
+    "autoplay_in_exam": true
   },
 
   "plugins": {
     "xray_engine":       { "enabled": true,  "file": "src/plugins/xray_engine.js",       "note": "Làm sáng xray_keywords trong câu hỏi/đoạn văn" },
-    "spaced_repetition": { "enabled": true,  "file": "src/plugins/spaced_repetition.js", "note": "Đưa câu làm sai quay lại sau 1 ➔ 3 ➔ 7 ngày", "intervals_days": [1, 3, 7] },
-    "speech_reader":     { "enabled": true,  "file": "src/plugins/speech_reader.js",     "note": "Đọc Part 1–4 bằng giọng máy khi chưa có audio_url" },
+    "spaced_repetition": { "enabled": false, "file": "src/plugins/spaced_repetition.js", "note": "V3.0: đã thay bằng src/engine/fsrsReflexScheduler.js (FSRS-4.5). Giữ lại để tương thích.", "intervals_days": [1, 3, 7] },
+    "speech_reader":     { "enabled": false, "file": "src/plugins/speech_reader.js",     "note": "V3.0: đã thay bằng src/engine/neuralVoiceEngine.js (4 vùng giọng, Nam/Nữ, 3 tốc độ). Giữ lại để tương thích." },
     "zero_grammar_guard":{ "enabled": true,  "file": "src/plugins/zero_grammar_guard.js","note": "Chặn hiển thị lời giải có từ trong blacklist" }
   },
 
@@ -150,6 +173,99 @@
         "reading":   [5,15,20,25,30,35,40,45,50,55,60,65,70,75,80,85,90,95,100,105,110,115,120,125,130,135,140,145,150,155,160,165,170,175,180,185,190,195,200,205,210,215,220,225,230,235,240,245,250,255,260,265,270,275,280,285,290,295,300,305,310,315,320,325,330,335,340,345,350,355,360,365,370,375,380,385,390,395,400,405,410,415,420,425,430,435,440,445,450,455,460,465,470,475,480,485,490,495,495,495,495]
       },
       "top_weak_rules": 5
+    },
+
+    "fsrs_reflex_scheduler": {
+      "enabled": true,
+      "file": "src/engine/fsrsReflexScheduler.js",
+      "note": "FSRS-4.5 + Speed-Gating. Đúng + dưới standard_seconds ➔ Phản xạ thần tốc; đúng nhưng quá giờ ➔ Đúng nhưng còn chậm (quay lại sau speed_retry_minutes); sai ➔ Sập bẫy (học lại sau relearn_minutes).",
+      "storage_key": "thl_fsrs",
+      "desired_retention": 0.9,
+      "standard_seconds": { "1": 12, "2": 8, "3": 25, "4": 25, "5": 15, "6": 25, "7": 50 },
+      "easy_ratio": 0.5,
+      "speed_retry_minutes": 10,
+      "relearn_minutes": 1,
+      "speed_gate_requeue": true,
+      "requeue_gap": 3,
+      "w": [0.4872, 1.4003, 3.7145, 13.8206, 5.1618, 1.2298, 0.8975, 0.031, 1.6474, 0.1367, 1.0461, 2.1072, 0.0793, 0.3246, 1.587, 0.2272, 2.8755]
+    },
+    "mirt_adaptive_engine": {
+      "enabled": true,
+      "file": "src/engine/mirtAdaptiveEngine.js",
+      "dimensions": [
+        { "key": "sound", "label": "Bắt âm đuôi (P1–P2)", "parts": [1, 2] },
+        { "key": "gist",  "label": "Bắt ý chính / chuyển hướng (P3–P4)", "parts": [3, 4] },
+        { "key": "form",  "label": "Nhìn mặt chữ / đuôi từ (P5–P6)", "parts": [5, 6] },
+        { "key": "scan",  "label": "Quét từ khoá / ánh xạ (P7)", "parts": [7] }
+      ],
+      "discrimination": 1.3,
+      "level_difficulty": { "easy": -1, "medium": 0, "hard": 1 },
+      "correlation": 0.6,
+      "weak_dim_boost": 1.25,
+      "recent_window": 400
+    },
+    "trap_profiler": {
+      "enabled": true,
+      "file": "src/engine/trapProfiler.js",
+      "labels": {
+        "repeat_sound": "Bẫy lặp âm",
+        "homophone": "Bẫy đồng âm",
+        "wrong_ending": "Bẫy sai đuôi từ",
+        "time_shift": "Bẫy đổi thời gian",
+        "outside_inference": "Bẫy suy diễn ngoài bài"
+      },
+      "tips": {
+        "repeat_sound": "Nghe lại đúng chữ vừa nghe ➔ nghi ngờ ngay. Đáp án đúng thường đổi cách nói.",
+        "homophone": "Chữ nghe na ná (report ↔ reporter, walk ↔ work) ➔ gạch, bám nghĩa cả câu.",
+        "wrong_ending": "Cùng gốc chữ ➔ chỉ nhìn 2 chữ đứng sát chỗ trống rồi chọn đuôi khớp.",
+        "time_shift": "Soi mốc yesterday / tomorrow / last / next / will / -ed ➔ phải khớp mốc của câu hỏi.",
+        "outside_inference": "Chỉ chọn điều có chữ / hình chứng minh trong bài. Không đoán theo kinh nghiệm."
+      },
+      "near_sound_pairs": [["walk", "work"], ["copy", "coffee"], ["plant", "plan"], ["wear", "where"], ["file", "pile"], ["lunch", "launch"], ["right", "write"], ["meet", "meat"], ["sale", "sail"], ["fair", "fare"], ["contact", "contract"], ["sign", "sing"]],
+      "min_exposure": 3,
+      "recent_window": 500
+    },
+    "xray_tokenizer": {
+      "enabled": true,
+      "file": "src/engine/xrayTokenizer.js",
+      "blank_marker": "-------",
+      "context_words": 2,
+      "signal_window": 6,
+      "suffixes": ["tion", "sion", "ment", "ness", "ity", "ly", "ive", "ous", "ful", "able", "ible", "al", "ed", "ing", "er", "or", "ance", "ence", "ize", "ise"],
+      "colors": { "key": "Xanh = từ khoá chốt đáp án", "signal": "Vàng = dấu hiệu mặt chữ / đuôi từ", "trap": "Đỏ gạch = chữ bẫy của đáp án sai" }
+    },
+    "dynamic_pacing_controller": {
+      "enabled": true,
+      "file": "src/engine/dynamicPacingController.js",
+      "apply_parts": [5, 6, 7],
+      "section_minutes": { "reading": 75 },
+      "target_seconds": { "5": 22, "6": 35, "7": 55 },
+      "warn_ratio": 1.0,
+      "skip_ratio": 1.6,
+      "min_factor": 0.6
+    },
+    "neural_voice_engine": {
+      "enabled": true,
+      "file": "src/engine/neuralVoiceEngine.js",
+      "accents": {
+        "US": { "lang": "en-US", "flag": "🇺🇸", "label": "Mỹ" },
+        "UK": { "lang": "en-GB", "flag": "🇬🇧", "label": "Anh" },
+        "AU": { "lang": "en-AU", "flag": "🇦🇺", "label": "Úc" },
+        "CA": { "lang": "en-CA", "flag": "🇨🇦", "label": "Canada" }
+      },
+      "default_accent": "mix",
+      "narrator_gender": "man"
+    },
+    "bayesian_score_predictor": {
+      "enabled": true,
+      "file": "src/engine/bayesianScorePredictor.js",
+      "prior_accuracy": { "1": 0.6, "2": 0.5, "3": 0.5, "4": 0.5, "5": 0.5, "6": 0.5, "7": 0.45 },
+      "prior_strength": 6,
+      "half_life_days": 30,
+      "credible_level": 0.8,
+      "confident_after": 120,
+      "target_accuracy": 0.9,
+      "bottleneck_top": 3
     }
   },
 
@@ -188,7 +304,78 @@
     "review": "Xem lại từng câu",
     "time_left": "Còn lại",
     "answered": "Đã khoanh",
-    "reset_progress": "Xoá lịch sử luyện"
+    "reset_progress": "Xoá lịch sử luyện",
+
+    "dash_score_title": "Dự báo điểm TOEIC",
+    "dash_score_hint": "Khoảng tin cậy 80% · dựa trên {n} câu đã làm",
+    "dash_score_empty": "Chưa làm câu nào ➔ đang dùng mức xuất phát. Làm vài câu là khoảng điểm hẹp lại.",
+    "dash_parts_title": "Năng lực 7 Part",
+    "dash_skills_title": "4 kỹ năng vi mô (MIRT)",
+    "dash_trap_title": "Tử huyệt bẫy hay sập nhất",
+    "dash_trap_empty": "Chưa đủ dữ liệu bẫy. Làm thêm vài câu để lộ tử huyệt.",
+    "dash_trap_button": "💉 Luyện Kháng Thể Bẫy",
+    "dash_bottleneck_title": "Nút thắt cổ chai – sửa 3 mã này tăng điểm nhanh nhất",
+    "dash_due": "Câu tới hạn ôn (FSRS)",
+    "dash_reflex": "Phản xạ",
+    "confidence_low": "độ tin cậy thấp",
+    "confidence_medium": "độ tin cậy vừa",
+    "confidence_high": "độ tin cậy cao",
+
+    "verdict_lightning": "⚡ Phản xạ thần tốc",
+    "verdict_slow": "🐢 Đúng nhưng còn chậm ➔ sẽ quay lại luyện tốc độ",
+    "verdict_trap": "💥 Sập bẫy",
+
+    "cbt_question": "Question",
+    "cbt_flag": "Cắm cờ",
+    "cbt_flagged": "Đã cắm cờ",
+    "cbt_palette": "Bảng câu",
+    "cbt_back": "Back",
+    "cbt_next": "Next",
+    "cbt_submit": "Nộp bài",
+    "cbt_submit_confirm": "Bấm lần nữa để nộp",
+    "cbt_exit": "Thoát",
+    "cbt_done": "✓ Xong",
+    "cbt_play": "▶ Phát âm thanh",
+    "cbt_stop": "■ Dừng",
+    "cbt_replay": "↻ Nghe lại",
+    "cbt_mark_answer": "Mark your answer.",
+    "cbt_hidden_transcript": "Transcript được giấu trong lúc làm bài.",
+    "cbt_transcript": "Transcript",
+    "cbt_no_voice": "Máy không có giọng đọc ➔ đang hiện chữ thay âm thanh.",
+    "cbt_resize": "↕ Đổi cỡ khung",
+    "cbt_unanswered": "Chưa khoanh",
+    "cbt_legend": "Xanh = đã khoanh · Cờ = cắm cờ · Viền = câu đang xem",
+    "cbt_exam_locked": "Chế độ thi: gợi ý khoá tới khi Nộp bài.",
+    "cbt_pick_after_audio": "Nghe xong rồi chọn A / B / C / D",
+    "accent_mix": "Trộn 4 vùng",
+
+    "pacing_warn": "⏳ Đã {dwell}s ở màn này (mức cho phép {allow}s). Cân nhắc Cắm cờ & đi tiếp.",
+    "pacing_skip": "🚩 Quá lâu: {dwell}s / {allow}s ➔ Cắm cờ, bỏ qua để giữ điểm các câu sau.",
+    "pacing_skip_button": "🚩 Cắm cờ & đi tiếp",
+    "pacing_behind": "Đang chậm {pace}s so với kế hoạch 75 phút",
+    "pacing_ahead": "Dư {pace}s so với kế hoạch",
+
+    "practice_title": "Luyện Phản Xạ X-Ray",
+    "practice_auto": "⚡ Tự động: câu tới hạn FSRS + câu vừa sức MIRT",
+    "practice_by_part": "Luyện theo Part",
+    "practice_by_skill": "Luyện theo kỹ năng",
+    "practice_speed_lane": "🐢 Làn tốc độ: các câu đúng nhưng còn chậm",
+    "practice_empty": "Chưa có câu phù hợp trong kho.",
+    "practice_done": "Xong lượt! Xem tóm tắt bên dưới.",
+
+    "rulebook_title": "Sổ Tay 42 Mưu Mẹo",
+    "rulebook_search": "Tìm mã / tên mẹo...",
+    "rulebook_train": "Luyện mã này ➔",
+
+    "result_bayes": "Điểm dự báo Bayesian (thang 990)",
+    "result_raw": "Điểm quy đổi từ bài này",
+    "result_parts": "Đúng theo Part",
+    "result_traps": "Bẫy đã sập trong bài",
+    "result_review": "🔍 Xem lại bài với X-Ray",
+    "result_again": "Thi lại",
+    "xray_legend_key": "Từ khoá chốt",
+    "xray_legend_signal": "Dấu hiệu mặt chữ / đuôi từ",
+    "xray_legend_trap": "Chữ bẫy"
   },
 
   "test_sets": [
@@ -208,6 +395,15 @@
       "file": "data/tests/DRILL_ALL_PARTS_01.json",
       "total_questions": 28,
       "source": "Tự soạn theo phong cách ETS / Hacker (câu gốc, không chép sách)",
+      "status": "ready"
+    },
+    {
+      "test_id": "P1_PICTURE_SET_01",
+      "title": "Bộ tranh Part 1 – Bộ 01 (tranh vector SVG)",
+      "type": "rule_drill",
+      "file": "data/tests/P1_PICTURE_SET_01.json",
+      "total_questions": 3,
+      "source": "Tự soạn theo phong cách ETS (câu gốc, tranh tự vẽ)",
       "status": "ready"
     }
   ],

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Boxes in a storeroom">
+  <!-- Nhà kho KHÔNG CÓ NGƯỜI: thùng carton XẾP CHỒNG sát tường; xe đẩy đứng yên, trống; không thùng nào đang mở. -->
+  <rect width="640" height="360" fill="#d9d4cb"/>
+  <path d="M0 0 h640 v40 h-640z" fill="#bdb6aa"/>
+  <path d="M80 0 v40 M240 0 v40 M400 0 v40 M560 0 v40" stroke="#a39c90" stroke-width="4"/>
+  <rect y="286" width="640" height="74" fill="#8f8a82"/>
+  <rect y="282" width="640" height="6" fill="#77726a"/>
+  <!-- Kệ trống phía xa -->
+  <rect x="470" y="70" width="140" height="212" fill="none" stroke="#6d6558" stroke-width="6"/>
+  <path d="M470 140 h140 M470 210 h140" stroke="#6d6558" stroke-width="6"/>
+  <!-- Chồng thùng sát tường -->
+  <g stroke="#9a6b3a" stroke-width="3">
+    <rect x="70" y="200" width="100" height="82" fill="#c98f4f"/>
+    <rect x="170" y="200" width="100" height="82" fill="#d39b5c"/>
+    <rect x="270" y="200" width="96" height="82" fill="#c98f4f"/>
+    <rect x="96" y="122" width="96" height="78" fill="#d39b5c"/>
+    <rect x="192" y="122" width="96" height="78" fill="#c98f4f"/>
+    <rect x="140" y="50" width="92" height="72" fill="#d39b5c"/>
+  </g>
+  <g stroke="#e9c48f" stroke-width="8">
+    <path d="M120 200 v82 M220 200 v82 M318 200 v82 M144 122 v78 M240 122 v78 M186 50 v72"/>
+  </g>
+  <g fill="#fff" opacity=".85">
+    <rect x="84" y="250" width="26" height="16"/><rect x="284" y="250" width="26" height="16"/><rect x="206" y="166" width="26" height="16"/>
+  </g>
+  <!-- Xe đẩy trống, đứng yên -->
+  <rect x="398" y="248" width="60" height="10" rx="2" fill="#2e86c1"/>
+  <path d="M456 252 v-78 h14" stroke="#2e86c1" stroke-width="7" fill="none" stroke-linecap="round"/>
+  <circle cx="408" cy="272" r="10" fill="#2c3e50"/><circle cx="448" cy="272" r="10" fill="#2c3e50"/>
+  <circle cx="408" cy="272" r="4" fill="#bdc3c7"/><circle cx="448" cy="272" r="4" fill="#bdc3c7"/>
+  <!-- Bóng đèn -->
+  <path d="M320 40 v24" stroke="#555" stroke-width="3"/>
+  <path d="M304 64 h32 l-6 14 h-20z" fill="#444"/>
+  <polygon points="306,78 334,78 380,200 260,200" fill="#fff7d1" opacity=".18"/>
+</svg>

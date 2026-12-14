@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Meeting room">
+  <!-- Phòng họp: 4 người NGỒI quanh 1 bàn họp, có laptop + giấy tờ; cửa sổ ĐÓNG; không ai bày bàn ăn, không ai đứng dậy rời phòng. -->
+  <rect width="640" height="360" fill="#e7ecf2"/>
+  <rect y="292" width="640" height="68" fill="#9aa5b4"/>
+  <rect y="288" width="640" height="6" fill="#7d8796"/>
+  <!-- Cửa sổ đóng -->
+  <rect x="440" y="36" width="170" height="120" rx="4" fill="#7f8ea3"/>
+  <rect x="448" y="44" width="154" height="104" fill="#cde7f7"/>
+  <rect x="521" y="44" width="8" height="104" fill="#7f8ea3"/>
+  <path d="M460 120 l30 -40 l26 34 l20 -22 l24 28 z" fill="#9cc7a6" opacity=".8"/>
+  <!-- Bảng trắng -->
+  <rect x="40" y="40" width="190" height="104" rx="3" fill="#ffffff" stroke="#b8c1cc" stroke-width="4"/>
+  <path d="M60 70 h90 M60 90 h130 M60 110 h70" stroke="#5b8fd1" stroke-width="5" stroke-linecap="round"/>
+  <!-- Ghế + người phía sau bàn (3 người) -->
+  <g>
+    <rect x="152" y="150" width="56" height="70" rx="14" fill="#3e7cb1"/>
+    <circle cx="180" cy="134" r="18" fill="#e9b88f"/>
+    <path d="M162 130 q2 -20 20 -18 q16 2 16 18 q-8 -8 -36 0z" fill="#2d2118"/>
+    <rect x="292" y="148" width="56" height="72" rx="14" fill="#c0504d"/>
+    <circle cx="320" cy="132" r="18" fill="#f1c7a0"/>
+    <path d="M300 132 q-2 -24 22 -22 q20 2 18 26 l-4 10 q0 -18 -10 -22 q-12 2 -24 0 z" fill="#6b3f22"/>
+    <rect x="432" y="150" width="56" height="70" rx="14" fill="#4c9a6a"/>
+    <circle cx="460" cy="134" r="18" fill="#c98e62"/>
+    <path d="M442 128 q4 -18 20 -16 q14 2 16 16 q-10 -6 -36 0z" fill="#1d1d1d"/>
+  </g>
+  <!-- Bàn họp -->
+  <path d="M110 212 h420 l40 60 h-500 z" fill="#8b5e3c"/>
+  <path d="M70 272 h500 v10 h-500 z" fill="#6f4a2f"/>
+  <!-- Tay đặt trên bàn -->
+  <path d="M166 214 l-10 18 M196 214 l10 18" stroke="#e9b88f" stroke-width="8" stroke-linecap="round"/>
+  <path d="M306 214 l-8 18 M334 214 l8 18" stroke="#f1c7a0" stroke-width="8" stroke-linecap="round"/>
+  <path d="M446 214 l-8 18 M474 214 l8 18" stroke="#c98e62" stroke-width="8" stroke-linecap="round"/>
+  <!-- Laptop + giấy -->
+  <path d="M290 238 h60 l8 14 h-76 z" fill="#3a4452"/><rect x="296" y="224" width="48" height="16" fill="#7fb6e8"/>
+  <rect x="150" y="236" width="44" height="18" fill="#fff" transform="rotate(-6 172 245)"/>
+  <rect x="440" y="238" width="44" height="18" fill="#fff" transform="rotate(5 462 247)"/>
+  <!-- Người thứ 4 ngồi phía trước, quay lưng -->
+  <rect x="560" y="236" width="60" height="78" rx="16" fill="#6c5b7b"/>
+  <circle cx="590" cy="222" r="20" fill="#2a1d15"/>
+  <path d="M566 250 l-40 6" stroke="#6c5b7b" stroke-width="12" stroke-linecap="round"/>
+  <rect x="556" y="300" width="70" height="12" rx="4" fill="#3d4652"/>
+</svg>

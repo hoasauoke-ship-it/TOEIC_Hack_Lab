@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
 import { getConfig, getRules, getManifest, getTest, syncFromGitHub } from './core/dataLoader.js'
+import { loadAttempts, clearAttempts } from './core/progressStore.js'
 import { loadPlugins } from './plugins/registry.js'
 import { loadEngine } from './engine/index.js'
-import DrillMode from './ui/DrillMode.jsx'
-import FullTestMode from './ui/FullTestMode.jsx'
+import Dashboard from './ui/Dashboard.jsx'
+import ExamFlow from './ui/ExamFlow.jsx'
+import PracticeHub from './ui/PracticeHub.jsx'
+import RuleBook from './ui/RuleBook.jsx'
 import { InstallGuide } from './ui/Layout.jsx'
 
 // Gom mọi đề trong manifest ➔ 1 kho câu hỏi. Lời giải dính từ cấm Zero-Grammar ➔ ẩn trường đó.
@@ -25,8 +28,9 @@ async function loadPool(config, manifest, plugins, opts) {
 
 export default function App() {
   const [state, setState] = useState(null)
-  const [view, setView] = useState('home')
+  const [view, setView] = useState({ name: 'home' })
   const [msg, setMsg] = useState('')
+  const [attempts, setAttempts] = useState(() => loadAttempts())
 
   const boot = useCallback(async (loaded) => {
     const { config, rules, manifest } = loaded
@@ -56,44 +60,26 @@ export default function App() {
   }
 
   if (!state) return <p className="p-6 pt-[calc(1.5rem+env(safe-area-inset-top))]">Đang tải...</p>
-  const { config, manifest, pool } = state
+  const { config, rules, engine, pool } = state
   const labels = config.labels ?? {}
-  const common = { ...state, labels, onExit: () => setView('home') }
+  const home = () => { setAttempts(loadAttempts()); setView({ name: 'home' }) }
+  const open = (name, request = null) => setView({ name, request, key: Date.now() })
+  const common = { config, engine, rules, pool, labels }
 
   return (
-    <main className="mx-auto min-h-dvh max-w-3xl px-3 text-slate-900 sm:px-6 lg:max-w-6xl dark:bg-slate-900 dark:text-slate-100">
-      {view === 'rule_drill' && <DrillMode {...common} />}
-      {view === 'full_test' && <FullTestMode {...common} />}
-      {view === 'home' && (
-        <div className="mx-auto max-w-3xl space-y-6 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
-          <header>
-            <h1 className="text-2xl sm:text-3xl font-bold">{config.app.slogan}</h1>
-            <p className="text-sm text-slate-500">{config.app.name} v{config.app.version}</p>
-          </header>
-
-          <section className="grid gap-3 sm:grid-cols-2">
-            {Object.entries(config.modes).filter(([, m]) => m.enabled).map(([key, m]) => (
-              <button key={key} type="button" onClick={() => setView(key)}
-                className="min-h-20 rounded-2xl border-2 border-slate-200 p-4 text-left shadow-sm hover:border-blue-500 active:scale-[0.99] dark:border-slate-700">
-                <h2 className="font-semibold">{m.label} ➔</h2>
-                <p className="text-sm text-slate-600 dark:text-slate-400">{m.description}</p>
-              </button>
-            ))}
-          </section>
-
-          <section>
-            <button type="button" onClick={sync} className="min-h-12 w-full rounded-xl bg-blue-600 px-4 py-3 font-semibold text-white active:scale-95 sm:w-auto">
-              🔄 {config.ui.sync_button_label}
-            </button>
-            {msg && <p className="mt-2 text-sm">{msg}</p>}
-          </section>
-
-          <InstallGuide />
-
-          <section className="text-sm text-slate-600 dark:text-slate-400">
-            <p>Bộ đề: {manifest.tests.length} · Kho câu: {pool.questions.length} · Thuật toán đang bật: {Object.keys(state.engine).join(', ')}</p>
-          </section>
-        </div>
+    <main className="mx-auto min-h-dvh px-3 text-slate-900 sm:px-6 dark:text-slate-100">
+      {view.name === 'cbt_exam' && <ExamFlow {...common} onExit={home} />}
+      {view.name === 'xray_practice' && <PracticeHub key={view.key} {...common} request={view.request} onExit={home} />}
+      {view.name === 'rulebook' && <RuleBook {...common} attempts={attempts} onExit={home} onTrain={(code) => open('xray_practice', { kind: 'rule', code })} />}
+      {view.name === 'home' && (
+        <Dashboard {...common} attempts={attempts} onOpen={open} onSync={sync} syncMsg={msg}
+          extra={(
+            <div className="space-y-3">
+              <InstallGuide />
+              <button type="button" className="text-xs text-slate-500 underline"
+                onClick={() => { clearAttempts(); setAttempts([]) }}>{labels.reset_progress}</button>
+            </div>
+          )} />
       )}
     </main>
   )
