@@ -4,7 +4,7 @@ import CbtRoom from './cbt/CbtRoom.jsx'
 import { Bar, Card } from './common.jsx'
 import { recordExam } from '../core/session.js'
 
-export default function ExamFlow({ config, engine, rules, pool, glossary, synonyms, phonetics, vietSound, labels, onExit }) {
+export default function ExamFlow({ config, engine, rules, pool, glossary, synonyms, phonetics, vietSound, labels, onExit, embedded = false }) {
   const fa = engine.full_test_assembler
   const mode = config.modes.cbt_exam
   const assembled = useMemo(() => fa?.assembleFullTest(config, pool, fa.settings), [fa, config, pool])
@@ -14,6 +14,8 @@ export default function ExamFlow({ config, engine, rules, pool, glossary, synony
   const [round, setRound] = useState(0)
   const blocks = assembled?.blocks ?? []
   const minutes = mode?.time_limit_minutes?.total ?? 120
+  // Nằm trong Tab 📝 trang chủ: thoát phòng thi / bảng điểm ➔ quay về màn giới thiệu của Tab (không rời trang chủ).
+  const exit = embedded ? () => { setPhase('intro'); onExit?.() } : onExit
 
   if (!fa) return <p className="p-6">{labels.no_question}</p>
 
@@ -21,20 +23,21 @@ export default function ExamFlow({ config, engine, rules, pool, glossary, synony
     return (
       <CbtRoom key={`${phase}-${round}`} mode={phase} blocks={blocks} config={config} engine={engine} labels={labels} glossary={glossary} synonyms={synonyms} phonetics={phonetics} vietSound={vietSound}
         title={mode.label} timeLimitSec={phase === 'exam' ? minutes * 60 : null} initialAnswers={phase === 'review' ? answers : {}}
-        onExit={() => (phase === 'review' ? setPhase('result') : onExit())}
+        onExit={() => (phase === 'review' ? setPhase('result') : exit())}
         onSubmit={(ans, msById) => { setAnswers(ans); setRows(recordExam(engine, blocks, ans, msById)); setPhase('result') }} />
     )
   }
 
-  if (phase === 'result') return <ExamResult {...{ config, engine, rules, labels, assembled, answers, rows }} onReview={() => setPhase('review')} onAgain={() => { setAnswers({}); setRound((r) => r + 1); setPhase('intro') }} onExit={onExit} />
+  if (phase === 'result') return <ExamResult {...{ config, engine, rules, labels, assembled, answers, rows }} onReview={() => setPhase('review')} onAgain={() => { setAnswers({}); setRound((r) => r + 1); setPhase('intro') }} onExit={exit} />
 
   return (
-    <div className="mx-auto max-w-3xl space-y-4 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
+    <div className={`mx-auto max-w-3xl space-y-4 ${embedded ? '' : 'pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))]'}`}>
       <div className="flex items-center justify-between">
         <h2 className="text-xl font-extrabold">{mode.icon} {mode.label}</h2>
-        <button type="button" onClick={onExit} className="min-h-12 px-2 text-blue-600">⬅ {labels.home}</button>
+        {!embedded && <button type="button" onClick={onExit} className="min-h-12 px-2 text-blue-600">⬅ {labels.home}</button>}
       </div>
       <p className="text-sm text-slate-600 dark:text-slate-300">{mode.description}</p>
+      {embedded && labels.exam_tab_hint && <p className="rounded-xl bg-sky-50 p-3 text-sm dark:bg-sky-900/30">{labels.exam_tab_hint}</p>}
       {!assembled.complete && (
         <div className="rounded-xl border-l-4 border-amber-500 bg-amber-50 p-3 text-sm dark:bg-amber-900/30">
           <p className="font-semibold">{labels.shortfall_title}: {assembled.have}/{assembled.total}</p>

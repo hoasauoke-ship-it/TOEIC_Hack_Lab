@@ -39,6 +39,7 @@ try {
   for (const e of read('data/suffix_cards.json').cards ?? []) { report(`suffix_cards "${e.front}".back`, e.back); report(`suffix_cards "${e.front}".ex`, e.ex) }
   for (const e of read('data/ets_synonyms.json').pairs ?? []) report(`ets_synonyms "${e.a}".vi`, e.vi)
   for (const e of read('data/survival_sounds_100.json').words ?? []) report(`survival_sounds_100 "${e.w}".vi`, e.vi)
+  for (const p of read('data/confusable_pairs.json').pairs ?? []) { report(`confusable_pairs "${p.a.w}/${p.b.w}".tip`, p.tip); report(`confusable_pairs "${p.a.w}".vi`, p.a.vi); report(`confusable_pairs "${p.b.w}".vi`, p.b.vi) }
 } catch { /* chưa có file từ điển */ }
 
 // Nhãn giao diện trong config (labels, tên chế độ, tên Part).
@@ -52,6 +53,9 @@ for (const [i, m] of (cfg.engine?.anti_frustration?.messages ?? []).entries()) r
 report('config home.survival_sounds.title', cfg.home?.survival_sounds?.title)
 report('config home.survival_sounds.hint', cfg.home?.survival_sounds?.hint)
 report('config audio.lifebuoy.note', cfg.audio?.lifebuoy?.note)
+report('config audio.decoder.note', cfg.audio?.decoder?.note)
+for (const t of cfg.home?.tabs ?? []) { report(`config home.tabs.${t.key}`, t.title); report(`config home.tabs.${t.key}.short`, t.short) }
+for (const [k, b] of Object.entries(cfg.home?.start ?? {})) { report(`config home.start.${k}.label`, b.label); report(`config home.start.${k}.description`, b.description) }
 
 // Chữ hiển thị viết thẳng trong code giao diện: chuỗi '...' "..." `...` và chữ giữa thẻ JSX.
 const walk = (dir) => readdirSync(join(root, dir), { withFileTypes: true })

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { getConfig, getRules, getManifest, getTest, getGlossary, getSynonyms, getPhonetics, getSuffixCards, getVietSound, getSounds100, syncFromGitHub } from './core/dataLoader.js'
+import { getConfig, getRules, getManifest, getTest, getGlossary, getSynonyms, getPhonetics, getSuffixCards, getVietSound, getSounds100, getConfusablePairs, syncFromGitHub } from './core/dataLoader.js'
 import { loadAttempts, clearAttempts } from './core/progressStore.js'
 import { loadPlugins } from './plugins/registry.js'
 import { loadEngine } from './engine/index.js'
@@ -58,7 +58,8 @@ export default function App() {
     const vietSound = vs ? vs.buildIndex((await getVietSound(loaded.opts).catch(() => null))?.words ?? {},
       [sounds100, phonetics, glossary ? [...glossary.single.values(), ...glossary.phrases] : []]) : null
     if (vietSound) vietSound.sounds = sounds100
-    setState({ config, rules, manifest, plugins, engine, pool, drillPool, glossary, synonyms, phonetics, suffixCards, sounds100, vietSound })
+    const pairs = (await getConfusablePairs(loaded.opts).catch(() => null))?.pairs ?? []
+    setState({ config, rules, manifest, plugins, engine, pool, drillPool, glossary, synonyms, phonetics, suffixCards, sounds100, vietSound, pairs })
   }, [])
 
   useEffect(() => {
@@ -78,7 +79,7 @@ export default function App() {
   }
 
   if (!state) return <p className="p-6 pt-[calc(1.5rem+env(safe-area-inset-top))]">Đang tải...</p>
-  const { config, rules, engine, pool, drillPool, glossary, synonyms, phonetics, suffixCards, sounds100, vietSound } = state
+  const { config, rules, engine, pool, drillPool, glossary, synonyms, phonetics, suffixCards, sounds100, vietSound, pairs } = state
   const labels = config.labels ?? {}
   const home = () => { setAttempts(loadAttempts()); setView({ name: 'home' }) }
   const open = (name, request = null) => setView({ name, request, key: Date.now() })
@@ -94,7 +95,9 @@ export default function App() {
       {view.name === 'flashcards' && <FlashCards key={view.key} {...common} suffixCards={suffixCards} request={view.request ?? {}} onExit={home} onTrain={(code) => open('endless', { codes: [code], title: code })} />}
       {view.name === 'triage' && <TriagePlan {...common} attempts={attempts} onExit={home} onDrill={(req) => open('endless', req)} />}
       {view.name === 'home' && (
-        <Dashboard {...common} sounds100={sounds100} attempts={attempts} onOpen={open} onSync={sync} syncMsg={msg}
+        <Dashboard {...common} sounds100={sounds100} pairs={pairs} attempts={attempts}
+          rulesTab={<RuleBook {...common} attempts={attempts} embedded onTrain={(code) => open('endless', { codes: [code], title: code })} />}
+          examTab={<ExamFlow {...common} embedded onExit={home} />} onOpen={open} onSync={sync} syncMsg={msg}
           extra={(
             <div className="space-y-3">
               <InstallGuide />

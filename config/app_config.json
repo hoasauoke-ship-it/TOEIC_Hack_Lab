@@ -2,7 +2,7 @@
   "app": {
     "name": "TOEIC Hack Lab",
     "slogan": "TOEIC MƯU MẸO CẤP TỐC",
-    "version": "7.0.0",
+    "version": "7.1.0",
     "edition": "Zero-Base Survival Edition",
     "language": "vi",
     "theme": {
@@ -27,7 +27,8 @@
       "phonetics": "data/listen_phonetics.json",
       "suffix_cards": "data/suffix_cards.json",
       "viet_sound": "data/viet_sound.json",
-      "survival_sounds": "data/survival_sounds_100.json"
+      "survival_sounds": "data/survival_sounds_100.json",
+      "confusable_pairs": "data/confusable_pairs.json"
     },
     "auto_sync_on_start": true,
     "cache_hours": 12,
@@ -76,13 +77,30 @@
         ]
       }
     ],
+    "tabs": [
+      { "key": "start", "icon": "🏠", "short": "Bắt Đầu", "title": "Bắt Đầu" },
+      { "key": "ear", "icon": "👂", "short": "Luyện Tai", "title": "Luyện Tai & Âm Thanh" },
+      { "key": "rules", "icon": "📖", "short": "Sổ Tay", "title": "Sổ Tay 100 Mẹo" },
+      { "key": "exam", "icon": "📝", "short": "Phòng Thi", "title": "Phòng Thi 200 Câu" }
+    ],
+    "start": {
+      "drill": { "label": "🔥 CÀY LIÊN TỤC THEO MẸO (Dễ ➔ Khó)", "description": "Câu nối tiếp không cần thoát ra, đi từ Part 5 dễ nhất ➔ khó dần. Sai 2 câu liền ➔ app tự hạ độ khó.", "open": "endless" },
+      "picture": { "label": "🎯 Luyện Nhìn Tranh Part 1", "description": "Nhìn tranh + nghe 4 câu, có 🆘 gợi ý và 🛟 Phao Cứu Sinh.", "open": "endless", "request": { "parts": [1], "title": "Part 1" } }
+    },
+    "ear": {
+      "auto_rate": 0.75,
+      "auto_gap_ms": 900,
+      "pair_rate": 0.75,
+      "pair_gap_ms": 700,
+      "pair_rounds": 2
+    },
     "survival_sounds": {
       "enabled": true,
       "position": "top",
       "show_first": 12,
       "speak_rate": 0.75,
       "title": "🔊 100 Âm Thanh Sống Còn (Cho Người Điếc Tiếng Anh)",
-      "hint": "Chạm vào dòng nào ➔ máy đọc chữ đó ngay. Cột giữa = tai người Việt nghe ra thế nào."
+      "hint": "Chạm vào thẻ nào ➔ máy đọc chữ đó ngay. Dòng chữ cam = tai người Việt nghe ra thế nào. Bấm 🔊 Nghe Tự Động để máy đọc lần lượt từ trên xuống."
     }
   },
 
@@ -188,6 +206,14 @@
     "voices": { "man": "en-US-male", "woman": "en-US-female", "narrator": "en-US-male" },
     "hide_text_in_exam": { "1": "options", "2": "all", "3": "transcript", "4": "transcript" },
     "autoplay_in_exam": true,
+    "decoder": {
+      "enabled": true,
+      "modes": ["practice", "review"],
+      "rate": 0.65,
+      "gap_ms": 800,
+      "max_words": 6,
+      "note": "🐢 Nghe Tách Từng Từ Khóa (Zero-Ear Decoder): đọc chậm từng từ khoá, nghỉ gap_ms giữa 2 từ, thẻ đọc bồi chữ siêu to sáng lên đúng lúc từ đó vang lên. Chỉ khi luyện / xem lại."
+    },
     "lifebuoy": {
       "enabled": true,
       "modes": ["practice", "review"],
@@ -712,7 +738,21 @@
     "sounds_less": "Thu gọn ▴",
     "sounds_col_en": "Từ tiếng Anh",
     "sounds_col_say": "Nghe ra âm Việt",
-    "sounds_col_vi": "Nghĩa ngắn"
+    "sounds_col_vi": "Nghĩa ngắn",
+    "more_title": "⚙ Thêm",
+    "more_close": "Đóng",
+    "more_tools": "Công cụ khác",
+    "auto_play": "🔊 Nghe Tự Động Lần Lượt",
+    "auto_stop": "⏹ Dừng nghe",
+    "now_playing": "Đang đọc",
+    "pairs_title": "Cặp Từ Dễ Nghe Nhầm",
+    "pairs_hint": "Bấm từng chữ để nghe, hoặc bấm 🔁 để máy đọc luân phiên 2 chữ cạnh nhau.",
+    "pair_alternate": "🔁 Nghe luân phiên",
+    "decoder_button": "🐢 Nghe Tách Từng Từ Khóa",
+    "decoder_stop": "⏹ Dừng đọc",
+    "decoder_hint": "Máy đọc chậm từng từ khoá, nghỉ 0.8 giây giữa 2 từ. Thẻ chữ to sáng lên đúng lúc từ đó vang lên.",
+    "rules_all_parts": "Tất cả",
+    "exam_tab_hint": "Thi thử giao diện máy tính 200 câu như thật. Phòng thi không có gợi ý, không có Phao Cứu Sinh."
   },
 
   "test_sets": [

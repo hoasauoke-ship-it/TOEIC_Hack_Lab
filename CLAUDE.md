@@ -212,3 +212,15 @@ Nút 🔥 Cày Liên Tục · công tắc ⏱ Phản Xạ · ô 🎯 Bắn Tỉa
 - **🆘 Cứu tôi câu này** (`src/engine/rescueHint.js`, `config.modes.rescue_hint` + `config.engine.rescue_hint`, chỉ chế độ practice, trước khi khoanh): nấc 1 khoanh sáng đúng 1 từ mỏ neo (`xray_keywords` gần chỗ trống nhất; phần Nghe đáp án bị giấu ➔ "Dỏng tai bắt chữ" + đọc bồi), nấc 2 gạch đáp án sai (4 ➔ bỏ 2, Part 2 ➔ bỏ 1), nấc 3 nghĩa tiếng Việt + đọc bồi từ khoá.
 - **Chống Nản** (`src/engine/antiFrustrationEngine.js`, `config.engine.anti_frustration`, đang gắn vào 🔥 Cày Liên Tục): sai `wrong_streak` (2) câu liền ➔ chen ngay `easy_count` câu Part 5 siêu dễ (`easy_rules`, ưu tiên mức easy) sau màn hiện tại, hiện lời động viên (`messages`, bị check:grammar quét) và câu đó tự bật 🆘 nấc 1 (`auto_hint_level`).
 - Vẫn giữ: ⏱ Phản Xạ mặc định TẮT, không tự nhảy câu. `app.version` = 7.0.0 (cache dữ liệu cũ trên máy tự bỏ).
+
+### 11.1 V7.1 – Trang chủ 4 Tab + Bộ Giải Mã Âm Thanh (Zero-Ear Decoder)
+
+- **Trang chủ = 4 Tab lớn cố định ở đáy màn hình** (`config.home.tabs`, `Dashboard.jsx`, Tab đang mở nhớ ở localStorage `thl_home_tab`):
+  🏠 **Bắt Đầu** (chỉ: thanh 🎯 Mục tiêu 600+, nút to `config.home.start.drill` 🔥 Cày Liên Tục, nút `config.home.start.picture` 🎯 Nhìn Tranh Part 1) ·
+  👂 **Luyện Tai & Âm Thanh** (`src/ui/EarLab.jsx`: 100 Âm Thanh dạng thẻ lưới 2 cột + 🔊 Nghe Tự Động Lần Lượt + 🎧 30 Cặp Từ Dễ Nghe Nhầm) ·
+  📖 **Sổ Tay 100 Mẹo** (`RuleBook embedded`, hàng nút P1 ➔ P7, bấm Part nào chỉ hiện Part đó, nhớ ở `thl_rule_part`) ·
+  📝 **Phòng Thi 200 Câu** (`ExamFlow embedded`).
+  Công cụ phụ (Đồng bộ, ⏱ Phản Xạ, Thẻ Lật, Bắn Tỉa, Lộ Trình, mọi nút của `config.home.areas`, thống kê, cài app) nằm trong nút **⚙ Thêm** góc trên.
+- **🎧 30 Cặp Từ Dễ Nghe Nhầm**: `data/confusable_pairs.json` (`pairs[] { a: { w, say, vi }, b: {...}, tip }`), bấm từng chữ hoặc 🔁 nghe luân phiên (`config.home.ear.pair_rounds` lượt). `tip` / `vi` bị check:grammar quét, `say` bị check:data chặn ký hiệu phiên âm quốc tế.
+- **🐢 Nghe Tách Từng Từ Khóa** (`src/ui/cbt/KeywordDecoder.jsx`, `config.audio.decoder`, phần Nghe khi luyện / xem lại): đọc chậm (`rate` 0.65) từng từ khoá (`xray_keywords` các câu + từ bắt âm trong đáp án đúng, tối đa `max_words`), nghỉ `gap_ms` (800) giữa 2 từ; thẻ "CHỮ ➔ ĐỌC BỒI = nghĩa" chữ siêu to nhấp nháy đúng lúc từ vang lên.
+- Đọc lần lượt dùng chung `src/core/speakSeq.js` (`speakSequence` – có chặn treo khi trình duyệt quên báo đọc xong; máy không có giọng vẫn chạy thẻ chữ theo nhịp).

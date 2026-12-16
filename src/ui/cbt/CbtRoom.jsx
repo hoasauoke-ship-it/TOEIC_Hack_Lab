@@ -7,11 +7,12 @@
 // V4.0: endless (Cày Liên Tục) = practice không có câu cuối;
 //       Part 1 có nút "Nhìn tranh (tắt âm)"; chạm chữ tiếng Anh ➔ nghĩa (survivalGlossary); lời giải khung 3 dòng.
 // V7.0 Zero-Base Survival: 3 tốc độ 0.65x / 0.75x / 1.0x + 🔁 nghe lặp câu (AudioBar), 🛟 Phao Cứu Sinh (LifeBuoy, phần Nghe khi luyện),
-//       🆘 Cứu tôi câu này – gợi ý 3 nấc trước khi khoanh (rescue_hint), câu "cứu nguy" (q.auto_hint) tự bật sẵn nấc 1.
+//       🐢 Nghe Tách Từng Từ Khóa (KeywordDecoder), 🆘 Cứu tôi câu này – gợi ý 3 nấc trước khi khoanh (rescue_hint), câu "cứu nguy" (q.auto_hint) tự bật sẵn nấc 1.
 // Bố cục: thanh công cụ trên cùng + chia đôi màn hình (máy tính: trái/phải; điện thoại: trên/dưới, mỗi khung cuộn riêng).
 import { useEffect, useMemo, useRef, useState } from 'react'
 import AudioBar, { canListen } from './AudioBar.jsx'
 import LifeBuoy from './LifeBuoy.jsx'
+import KeywordDecoder from './KeywordDecoder.jsx'
 import { Picture, XrayText, XrayLegend, SynText, Ending, fill } from '../common.jsx'
 import { recordPractice } from '../../core/session.js'
 import { useReflexMode } from '../../core/reflexMode.js'
@@ -247,6 +248,11 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
     if (isListening) items.push(<AudioBar key={`audio-${idx}`} questions={block.questions} group={block.group} engine={engine} labels={labels}
       rate={rate} accent={accent} playKey={idx} autoPlay={mode === 'exam' && config.audio.autoplay_in_exam}
       speeds={speeds} speedLabels={config.audio.speed_labels} onRate={setRate} />)
+    const dec = config.audio.decoder
+    if (isListening && dec?.enabled !== false && (dec?.modes ?? ['practice', 'review']).includes(mode)) {
+      items.push(<KeywordDecoder key={`dec-${idx}`} questions={block.questions} engine={engine} labels={labels} vietSound={vietSound}
+        phonetics={phonetics} glossary={glossary} settings={dec ?? {}} accent={accent} onOpen={() => setSize(2)} />)
+    }
     const buoy = config.audio.lifebuoy
     if (isListening && buoy?.enabled !== false && (buoy?.modes ?? ['practice', 'review']).includes(mode)) {
       items.push(<LifeBuoy key={`buoy-${idx}`} questions={block.questions} group={block.group} engine={engine} labels={labels}

@@ -65,6 +65,13 @@ try {
   }
   for (const [w, say] of Object.entries(readJson('data/viet_sound.json').words ?? {}))
     if (IPA.test(say)) fail(`data/viet_sound.json "${w}": có ký hiệu phiên âm quốc tế`)
+  const pairs = readJson('data/confusable_pairs.json').pairs ?? []
+  for (const [i, p] of pairs.entries()) {
+    for (const e of [p.a, p.b]) {
+      if (!e?.w || !e?.say || !e?.vi) fail(`data/confusable_pairs.json [${i}]: mỗi chữ cần w / say / vi`)
+      else if (IPA.test(e.say)) fail(`data/confusable_pairs.json "${e.w}": say có ký hiệu phiên âm quốc tế`)
+    }
+  }
   for (const src of ['data/listen_phonetics.json', 'data/survival_glossary.json'])
     for (const e of readJson(src).words ?? []) if (e.say && IPA.test(e.say)) fail(`${src} "${e.w}": say có ký hiệu phiên âm quốc tế`)
 } catch (e) { fail(`Viet-Sound: ${e.message}`) }

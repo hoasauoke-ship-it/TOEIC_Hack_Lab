@@ -1,9 +1,14 @@
 // Sổ Tay Tra Cứu 100 Mưu Mẹo: tìm nhanh, xem công thức mặt chữ + bẫy, mức thành thạo, bấm 1 chạm để luyện.
+// V7.1: hàng nút Part 1 ➔ 7 – bấm Part nào chỉ hiện Part đó (nhớ ở localStorage thl_rule_part). embedded = nằm trong Tab 📖 trang chủ.
 import { useMemo, useState } from 'react'
 import { Bar, fill } from './common.jsx'
 
-export default function RuleBook({ rules, pool, drillPool, labels, attempts, onTrain, onExit }) {
+const PART_KEY = 'thl_rule_part'
+
+export default function RuleBook({ rules, pool, drillPool, labels, attempts, onTrain, onExit, embedded = false }) {
   const [q, setQ] = useState('')
+  const [part, setPartState] = useState(() => { try { return Number(localStorage.getItem(PART_KEY)) || 1 } catch { return 1 } })
+  const setPart = (p) => { setPartState(p); try { localStorage.setItem(PART_KEY, String(p)) } catch { /* bỏ qua */ } }
   const stat = useMemo(() => {
     const m = new Map()
     for (const a of attempts) {
@@ -25,19 +30,30 @@ export default function RuleBook({ rules, pool, drillPool, labels, attempts, onT
   const match = (r) => !needle || [r.rule_code, r.name, r.visual_rule, r.trap_warning].some((t) => String(t ?? '').toLowerCase().includes(needle))
 
   return (
-    <div className="mx-auto max-w-4xl space-y-4 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
-      <div className="flex items-center justify-between">
-        <h2 className="text-xl font-extrabold">📒 {labels.rulebook_title}</h2>
-        <button type="button" onClick={onExit} className="min-h-12 px-2 text-blue-600">⬅ {labels.home}</button>
+    <div className={`mx-auto max-w-4xl space-y-4 ${embedded ? '' : 'pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))]'}`}>
+      {!embedded && (
+        <div className="flex items-center justify-between">
+          <h2 className="text-xl font-extrabold">📒 {labels.rulebook_title}</h2>
+          <button type="button" onClick={onExit} className="min-h-12 px-2 text-blue-600">⬅ {labels.home}</button>
+        </div>
+      )}
+      <div className="grid grid-cols-7 gap-1.5">
+        {rules.parts.map((p) => (
+          <button key={p.part} type="button" onClick={() => { setPart(p.part); setQ('') }} aria-pressed={!needle && part === p.part}
+            className={`min-h-12 rounded-xl text-sm font-black active:scale-95 ${!needle && part === p.part ? 'bg-[#13284b] text-white' : 'bg-white text-slate-700 ring-1 ring-slate-300 dark:bg-slate-800 dark:text-slate-100 dark:ring-slate-600'}`}>
+            P{p.part}
+          </button>
+        ))}
       </div>
       <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={labels.rulebook_search}
         className="min-h-12 w-full rounded-xl border-2 border-slate-300 bg-white px-3 text-base dark:border-slate-600 dark:bg-slate-800" />
       {rules.parts.map((p) => {
+        if (!needle && p.part !== part) return null // bấm Part nào chỉ hiện Part đó; đang tìm ➔ hiện mọi Part có kết quả
         const list = p.rules.filter(match)
         if (!list.length) return null
         return (
-          <details key={p.part} open={!!needle || p.part === 1} className="rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
-            <summary className="min-h-10 cursor-pointer font-bold">{p.title}</summary>
+          <section key={p.part} className="rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
+            <h3 className="min-h-10 font-bold">{p.title} · {p.rules.length}</h3>
             <ul className="mt-2 grid gap-2 md:grid-cols-2">
               {list.map((r) => {
                 const s = stat.get(r.rule_code)
@@ -60,7 +76,7 @@ export default function RuleBook({ rules, pool, drillPool, labels, attempts, onT
                 )
               })}
             </ul>
-          </details>
+          </section>
         )
       })}
     </div>

@@ -1,17 +1,19 @@
 // Executive Dashboard: dự báo điểm 990 (Bayesian), năng lực 7 Part, 4 kỹ năng MIRT, tử huyệt bẫy (DVP),
 // nút thắt cổ chai, và các khu vực chính: Phòng Thi CBT · Luyện Phản Xạ X-Ray · Sổ Tay 100 Mưu Mẹo.
 // Bản sửa iPhone: trang chủ chỉ còn 3 khu vực (Thẻ Lật Anh – Việt · Cày Liên Tục · Phòng Thi), thống kê thu vào mục "Xem tiến độ".
-// V7.0: mục 🔊 100 Âm Thanh Sống Còn ngay dưới tiêu đề.
+// V7.1: chia 4 Tab lớn cố định (config.home.tabs): 🏠 Bắt Đầu · 👂 Luyện Tai & Âm Thanh · 📖 Sổ Tay 100 Mẹo · 📝 Phòng Thi 200 Câu.
+//       Các công cụ phụ (đồng bộ, ⏱ Phản Xạ, Thẻ Lật, Bắn Tỉa, Lộ Trình, thống kê) gom vào nút ⚙ Thêm.
 // Grandmaster: công tắc ⏱ Chế độ Phản Xạ (mặc định TẮT) + 🎯 Bắn Tỉa Tử Huyệt + 🃏 Thẻ Lật Phản Xạ.
 // V4.0: nút lớn đầu trang 🔥 Cày Liên Tục + ⚡ Lộ Trình Nước Rút + 🖼 Luyện Nhìn Tranh (tắt âm).
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Bar, Card, fill } from './common.jsx'
 import { useReflexMode } from '../core/reflexMode.js'
-import SurvivalSounds from './SurvivalSounds.jsx'
+import EarLab from './EarLab.jsx'
 
+const TAB_KEY = 'thl_home_tab'
 const AREA_STYLE = ['from-violet-500 to-fuchsia-600', 'from-orange-500 via-rose-500 to-red-600', 'from-[#13284b] to-[#1d3b6e]']
 
-export default function Dashboard({ config, engine, rules, pool, labels, attempts, onOpen, onSync, syncMsg, extra, sounds100 }) {
+export default function Dashboard({ config, engine, rules, pool, labels, attempts, onOpen, onSync, syncMsg, extra, sounds100, pairs, rulesTab, examTab }) {
   const bp = engine.bayesian_score_predictor
   const mi = engine.mirt_adaptive_engine
   const tp = engine.trap_profiler
@@ -29,21 +31,35 @@ export default function Dashboard({ config, engine, rules, pool, labels, attempt
   const goal = useMemo(() => (roi ? roi.target600(roi.settings, config,
     Object.fromEntries(Object.entries(pred?.parts ?? {}).filter(([, v]) => v?.n).map(([k, v]) => [k, v.mean]))) : null), [roi, config, pred])
   const go = (name, request) => onOpen(name, request ?? (name === 'endless' ? {} : null))
+  const tabs = config.home?.tabs ?? []
+  const [tab, setTabState] = useState(() => {
+    try { const t = localStorage.getItem(TAB_KEY); return tabs.some((x) => x.key === t) ? t : tabs[0]?.key ?? 'start' } catch { return tabs[0]?.key ?? 'start' }
+  })
+  const setTab = (k) => { setTabState(k); try { localStorage.setItem(TAB_KEY, k) } catch { /* bỏ qua */ } window.scrollTo?.(0, 0) }
+  const [more, setMore] = useState(false)
+  const start = config.home?.start ?? {}
+  // Lối tắt phụ trong ⚙ Thêm: mọi nút của config.home.areas (không trùng nhãn).
+  const tools = []
+  for (const ar of config.home?.areas ?? []) {
+    for (const l of [{ label: `${ar.icon} ${ar.label}`, open: ar.open, request: ar.request }, ...(ar.links ?? [])]) {
+      if (!tools.some((t) => t.label === l.label)) tools.push(l)
+    }
+  }
+  const cur = tabs.find((t) => t.key === tab)
 
   return (
-    <div className="mx-auto max-w-6xl space-y-4 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
-      <header className="flex flex-wrap items-end justify-between gap-2">
-        <div>
+    <div className="mx-auto max-w-6xl space-y-4 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
+      <header className="flex items-start justify-between gap-2">
+        <div className="min-w-0">
           <h1 className="text-2xl font-extrabold tracking-tight sm:text-3xl">{config.app.slogan}</h1>
-          <p className="text-sm text-slate-500">{config.app.name} · V{config.app.version} {config.app.edition ?? ''}</p>
+          <p className="text-sm text-slate-500">{cur ? `${cur.icon} ${cur.title}` : ''} · V{config.app.version}</p>
         </div>
-        <button type="button" onClick={onSync} className="min-h-12 rounded-xl bg-[#13284b] px-4 font-semibold text-white active:scale-95">🔄 {config.ui.sync_button_label}</button>
+        <button type="button" onClick={() => setMore(true)} className="min-h-12 shrink-0 rounded-xl bg-[#13284b] px-4 font-semibold text-white active:scale-95">{labels.more_title}</button>
       </header>
       {syncMsg && <p className="text-sm">{syncMsg}</p>}
 
-      {/* V7.0 🔊 100 Âm Thanh Sống Còn: bảng 3 cột, chạm dòng nào đọc chữ đó (config.home.survival_sounds) */}
-      <SurvivalSounds config={config} engine={engine} labels={labels} sounds={sounds100} />
-
+      {tab === 'start' && (
+        <>
       {/* 🎯 Mục tiêu 600+: còn thiếu bao nhiêu câu đúng ở mỗi Part (roi600_priority) */}
       {goal && (
         <section className="rounded-2xl border-2 border-emerald-500 bg-white p-3 shadow-sm dark:bg-slate-800">
@@ -66,26 +82,38 @@ export default function Dashboard({ config, engine, rules, pool, labels, attempt
         </section>
       )}
 
-      {/* Trang chủ gọn: đúng 3 khu vực theo lộ trình người mất gốc (config.home.areas) */}
-      <section className="space-y-3">
-        {(config.home?.areas ?? []).map((ar, i) => (
-          <div key={ar.key} className={`overflow-hidden rounded-3xl bg-gradient-to-r p-4 text-white shadow-lg ${AREA_STYLE[i % AREA_STYLE.length]}`}>
-            <button type="button" onClick={() => go(ar.open, ar.request)} className="block w-full text-left active:scale-[0.99]">
-              <p className="text-xl font-black leading-tight sm:text-2xl">{ar.icon} {i + 1}. {ar.label}</p>
-              <p className="mt-1 text-sm opacity-90">{ar.description}</p>
-            </button>
-            {!!ar.links?.length && (
-              <div className="mt-3 flex flex-wrap gap-2">
-                {ar.links.map((l) => (
-                  <button key={l.label} type="button" onClick={() => go(l.open, l.request)}
-                    className="min-h-12 rounded-xl bg-white/20 px-3 text-sm font-semibold active:scale-95">{l.label}</button>
-                ))}
-              </div>
-            )}
-          </div>
-        ))}
-      </section>
 
+          {start.drill && (
+            <button type="button" onClick={() => go(start.drill.open, start.drill.request)}
+              className="block w-full rounded-3xl bg-gradient-to-r from-orange-500 via-rose-500 to-red-600 p-5 text-left text-white shadow-lg active:scale-[0.99]">
+              <span className="block text-2xl font-black leading-tight sm:text-3xl">{start.drill.label}</span>
+              {start.drill.description && <span className="mt-1 block text-sm opacity-90">{start.drill.description}</span>}
+            </button>
+          )}
+          {start.picture && (
+            <button type="button" onClick={() => go(start.picture.open, start.picture.request)}
+              className="block w-full rounded-3xl bg-gradient-to-r from-violet-500 to-fuchsia-600 p-5 text-left text-white shadow-lg active:scale-[0.99]">
+              <span className="block text-xl font-black leading-tight sm:text-2xl">{start.picture.label}</span>
+              {start.picture.description && <span className="mt-1 block text-sm opacity-90">{start.picture.description}</span>}
+            </button>
+          )}
+        </>
+      )}
+
+      {tab === 'ear' && <EarLab config={config} engine={engine} labels={labels} sounds={sounds100} pairs={pairs} />}
+      {tab === 'rules' && rulesTab}
+      {tab === 'exam' && examTab}
+
+      {/* ⚙ Thêm: công cụ phụ + thống kê (không chiếm chỗ trên 4 Tab) */}
+      {more && (
+        <div className="fixed inset-0 z-20 flex items-end justify-center bg-black/50 sm:items-center" onClick={() => setMore(false)}>
+          <div className="max-h-[88dvh] w-full max-w-3xl space-y-3 overflow-y-auto rounded-t-3xl bg-slate-100 p-4 pb-[calc(1rem+env(safe-area-inset-bottom))] sm:rounded-3xl dark:bg-slate-900" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between">
+              <h2 className="text-lg font-black">{labels.more_title}</h2>
+              <button type="button" onClick={() => setMore(false)} className="min-h-12 rounded-xl px-4 font-bold">✕ {labels.more_close}</button>
+            </div>
+            <button type="button" onClick={onSync} className="min-h-12 w-full rounded-xl bg-[#13284b] px-4 font-semibold text-white active:scale-95">🔄 {config.ui.sync_button_label}</button>
+            {syncMsg && <p className="text-sm">{syncMsg}</p>}
       {/* Công tắc ⏱ Chế độ Phản Xạ (Ép giờ) – mặc định TẮT để học chậm rãi */}
       {modes.reflex_mode?.enabled !== false && (
         <button type="button" onClick={() => setReflex(!reflex)} aria-pressed={reflex}
@@ -102,6 +130,14 @@ export default function Dashboard({ config, engine, rules, pool, labels, attempt
         </button>
       )}
 
+
+            <p className="text-sm font-bold text-slate-500">{labels.more_tools}</p>
+            <div className="grid grid-cols-2 gap-2">
+              {tools.map((t) => (
+                <button key={t.label} type="button" onClick={() => { setMore(false); go(t.open, t.request) }}
+                  className="min-h-14 rounded-xl bg-white px-3 text-left text-sm font-semibold shadow-sm active:scale-95 dark:bg-slate-800">{t.label}</button>
+              ))}
+            </div>
       <details className="rounded-2xl border border-slate-200 bg-white p-3 dark:border-slate-700 dark:bg-slate-800">
         <summary className="min-h-10 cursor-pointer font-bold">📊 {labels.dash_more}</summary>
         <div className="mt-3 space-y-4">
@@ -218,7 +254,24 @@ export default function Dashboard({ config, engine, rules, pool, labels, attempt
         </div>
       </details>
 
-      {extra}
+
+            {extra}
+          </div>
+        </div>
+      )}
+
+      {/* Thanh 4 Tab lớn cố định dưới đáy màn hình */}
+      <nav className="fixed inset-x-0 bottom-0 z-[5] border-t border-slate-200 bg-white/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(0,0,0,0.08)] backdrop-blur dark:border-slate-700 dark:bg-slate-900/95">
+        <div className="mx-auto grid max-w-3xl grid-cols-4">
+          {tabs.map((t) => (
+            <button key={t.key} type="button" onClick={() => setTab(t.key)} aria-pressed={tab === t.key}
+              className={`flex min-h-16 flex-col items-center justify-center gap-0.5 px-1 text-xs font-bold active:scale-95 sm:text-sm ${tab === t.key ? 'text-[#13284b] dark:text-blue-300' : 'text-slate-500'}`}>
+              <span className={`text-2xl leading-none ${tab === t.key ? '' : 'opacity-70'}`}>{t.icon}</span>
+              <span className={tab === t.key ? 'rounded-full bg-amber-300 px-2 text-slate-900' : ''}>{t.short}</span>
+            </button>
+          ))}
+        </div>
+      </nav>
     </div>
   )
 }

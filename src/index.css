@@ -31,3 +31,8 @@ mark { color: inherit; background: none; }
 @media (prefers-color-scheme: dark) { .anchor-ring { background: #facc15; color: #0f172a; } }
 /* V7.0 🛟 Phao Cứu Sinh: chữ dễ nghe nhất tô vàng đậm */
 .buoy-hot { background: #fde047; color: #0f172a; font-weight: 900; border-radius: 0.25rem; padding: 0 0.15rem; }
+/* V7.1 🐢 Nghe Tách Từng Từ Khóa: thẻ nhấp nháy sáng khi từ vang lên */
+@keyframes decoder-flash { 0% { background: #fde047; transform: scale(1.04); } 60% { background: #fef9c3; } 100% { transform: scale(1); } }
+.decoder-flash { animation: decoder-flash 0.9s ease-out; }
+@keyframes ear-now { 0%, 100% { box-shadow: 0 0 0 3px #f59e0b; } 50% { box-shadow: 0 0 0 7px rgba(245, 158, 11, 0.35); } }
+.ear-now { animation: ear-now 1s ease-in-out infinite; }

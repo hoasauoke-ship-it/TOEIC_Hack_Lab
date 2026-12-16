@@ -8,6 +8,7 @@ import localSynonyms from '../../data/ets_synonyms.json'
 import localPhonetics from '../../data/listen_phonetics.json'
 import localVietSound from '../../data/viet_sound.json'
 import localSounds100 from '../../data/survival_sounds_100.json'
+import localPairs from '../../data/confusable_pairs.json'
 import localSuffix from '../../data/suffix_cards.json'
 
 const localTests = import.meta.glob(['../../data/tests/*.json', '!../../data/tests/tests_manifest.json'])
@@ -111,6 +112,10 @@ export const getVietSound = (opts) =>
 // 🔊 100 Âm Thanh Sống Còn (trang chủ).
 export const getSounds100 = (opts) =>
   load(localConfig.data_source.paths.survival_sounds ?? 'data/survival_sounds_100.json', 'sounds100', localSounds100, opts)
+
+// 🎧 30 Cặp Từ Dễ Nghe Nhầm (Tab Luyện Tai).
+export const getConfusablePairs = (opts) =>
+  load(localConfig.data_source.paths.confusable_pairs ?? 'data/confusable_pairs.json', 'pairs', localPairs, opts)
 
 // Thẻ lật đuôi từ sống còn.
 export const getSuffixCards = (opts) =>
