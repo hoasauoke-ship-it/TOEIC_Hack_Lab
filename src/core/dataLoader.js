@@ -6,6 +6,8 @@ import localManifest from '../../data/tests/tests_manifest.json'
 import localGlossary from '../../data/survival_glossary.json'
 import localSynonyms from '../../data/ets_synonyms.json'
 import localPhonetics from '../../data/listen_phonetics.json'
+import localVietSound from '../../data/viet_sound.json'
+import localSounds100 from '../../data/survival_sounds_100.json'
 import localSuffix from '../../data/suffix_cards.json'
 
 const localTests = import.meta.glob(['../../data/tests/*.json', '!../../data/tests/tests_manifest.json'])
@@ -101,6 +103,14 @@ export const getSynonyms = (opts) =>
 // Từ khoá bắt âm phần Nghe (chữ ➔ phiên âm kiểu Việt ➔ nghĩa).
 export const getPhonetics = (opts) =>
   load(localConfig.data_source.paths.phonetics ?? 'data/listen_phonetics.json', 'phonetics', localPhonetics, opts)
+
+// Viet-Sound: từ điển đọc bồi kiểu Việt cho mọi chữ phần Nghe.
+export const getVietSound = (opts) =>
+  load(localConfig.data_source.paths.viet_sound ?? 'data/viet_sound.json', 'viet_sound', localVietSound, opts)
+
+// 🔊 100 Âm Thanh Sống Còn (trang chủ).
+export const getSounds100 = (opts) =>
+  load(localConfig.data_source.paths.survival_sounds ?? 'data/survival_sounds_100.json', 'sounds100', localSounds100, opts)
 
 // Thẻ lật đuôi từ sống còn.
 export const getSuffixCards = (opts) =>

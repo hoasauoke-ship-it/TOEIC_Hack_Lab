@@ -24,3 +24,10 @@ mark { color: inherit; background: none; }
 /* Từ điển chạm dịch (survivalGlossary): chữ có nghĩa gạch chấm, chạm để xem nghĩa */
 .gl-word { cursor: pointer; text-decoration: underline dotted #64748b; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
 .gl-word:active { background: #dbeafe; border-radius: 0.2rem; }
+
+/* V7.0 🆘 Cứu tôi: khoanh sáng từ mỏ neo (viền vàng đậm, nền vàng) */
+.anchor-ring { background: #fde047; color: #1e293b; font-weight: 800; border-radius: 9999px; padding: 0 0.35rem; box-shadow: 0 0 0 3px #f59e0b; animation: anchor-pulse 1.4s ease-in-out 2; }
+@keyframes anchor-pulse { 50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.45); } }
+@media (prefers-color-scheme: dark) { .anchor-ring { background: #facc15; color: #0f172a; } }
+/* V7.0 🛟 Phao Cứu Sinh: chữ dễ nghe nhất tô vàng đậm */
+.buoy-hot { background: #fde047; color: #0f172a; font-weight: 900; border-radius: 0.25rem; padding: 0 0.15rem; }

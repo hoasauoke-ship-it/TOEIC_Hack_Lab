@@ -98,6 +98,13 @@ function applyToQuestion(q, { perm, words, k, gid }) {
     translation_vi: q.translation_vi ? sw(q.translation_vi) : q.translation_vi,
   }
   for (const f of TEXT_FIELDS) if (q[f]) out[f] = remapLetters(sw(q[f]), perm)
+  // V7.0: dịch nghĩa từng đáp án (Phao Cứu Sinh) đi theo chữ cái mới; câu hỏi dịch đổi tên / thứ như câu gốc.
+  if (q.options_vi) {
+    const ov = {}
+    for (const key of keys) if (q.options_vi[key]) ov[perm[key]] = sw(q.options_vi[key])
+    out.options_vi = Object.fromEntries(LETTERS.filter((L) => L in ov).map((L) => [L, ov[L]]))
+  }
+  if (q.question_vi) out.question_vi = sw(q.question_vi)
   if (q.trap_types) out.trap_types = Object.fromEntries(Object.entries(q.trap_types).map(([key, v]) => [perm[key], v]))
   if (q.transcript && (q.part === 1 || q.part === 2)) {
     const spoken = Object.entries(ordered).map(([L, t]) => '(' + L + ') ' + t).join(' ')

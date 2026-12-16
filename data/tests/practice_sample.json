@@ -19,6 +19,24 @@
       "image_url": null,
       "question_ids": [
         "PRACTICE_SAMPLE_Q003"
+      ],
+      "lines_vi": [
+        {
+          "en": "W: Hi, I'd like to pick up the brochures I ordered last week.",
+          "vi": "Nữ: Chào anh, tôi muốn lấy tờ giới thiệu đã đặt tuần trước."
+        },
+        {
+          "en": "M: Sure. Unfortunately, the printer broke this morning, so they won't be ready until Friday.",
+          "vi": "Nam: Vâng. Không may sáng nay máy in hỏng, nên phải tới Friday mới xong."
+        },
+        {
+          "en": "W: That's fine. Could you send me a text message when they're done?",
+          "vi": "Nữ: Không sao. Xong rồi anh nhắn tin cho tôi nhé?"
+        },
+        {
+          "en": "M: Of course. Let me write down your number.",
+          "vi": "Nam: Tất nhiên. Để tôi ghi số điện thoại của chị."
+        }
       ]
     },
     {
@@ -34,6 +52,24 @@
       "image_url": null,
       "question_ids": [
         "PRACTICE_SAMPLE_Q004"
+      ],
+      "lines_vi": [
+        {
+          "en": "Attention, all passengers.",
+          "vi": "Xin chú ý, toàn thể hành khách."
+        },
+        {
+          "en": "Flight 208 to Singapore was scheduled to depart at 3 P.M.",
+          "vi": "Chuyến bay 208 đi Singapore dự kiến cất cánh lúc 3 giờ chiều."
+        },
+        {
+          "en": "However, due to heavy rain, the departure has been moved to 5 P.M.",
+          "vi": "Tuy nhiên, do mưa to, giờ cất cánh đã dời sang 5 giờ chiều."
+        },
+        {
+          "en": "Please remain near Gate 12 and listen for further updates.",
+          "vi": "Vui lòng ở gần cửa 12 và chú ý nghe thông báo tiếp theo."
+        }
       ]
     },
     {
@@ -95,7 +131,13 @@
       },
       "audio_url": null,
       "image_url": "images/part1/PRACTICE_SAMPLE_Q001.svg",
-      "translation_vi": "Cô ấy đang gõ bàn phím."
+      "translation_vi": "Cô ấy đang gõ bàn phím.",
+      "options_vi": {
+        "A": "Cô ấy đang mở cửa sổ.",
+        "B": "Cô ấy đang gõ bàn phím.",
+        "C": "Cô ấy đang uống cà phê.",
+        "D": "Cô ấy đang treo tranh lên."
+      }
     },
     {
       "id": "PRACTICE_SAMPLE_Q002",
@@ -124,7 +166,13 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": null,
-      "translation_vi": "Hỏi: Khi nào quản lý mới bắt đầu làm? ➔ Đáp: Chuyện đó vẫn chưa được quyết."
+      "translation_vi": "Hỏi: Khi nào quản lý mới bắt đầu làm? ➔ Đáp: Chuyện đó vẫn chưa được quyết.",
+      "options_vi": {
+        "A": "Vâng, anh ấy rất có kinh nghiệm.",
+        "B": "Vẫn chưa quyết định.",
+        "C": "Ở văn phòng chính."
+      },
+      "question_vi": "Khi nào quản lý mới bắt đầu làm?"
     },
     {
       "id": "PRACTICE_SAMPLE_Q003",

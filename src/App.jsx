@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { getConfig, getRules, getManifest, getTest, getGlossary, getSynonyms, getPhonetics, getSuffixCards, syncFromGitHub } from './core/dataLoader.js'
+import { getConfig, getRules, getManifest, getTest, getGlossary, getSynonyms, getPhonetics, getSuffixCards, getVietSound, getSounds100, syncFromGitHub } from './core/dataLoader.js'
 import { loadAttempts, clearAttempts } from './core/progressStore.js'
 import { loadPlugins } from './plugins/registry.js'
 import { loadEngine } from './engine/index.js'
@@ -52,7 +52,13 @@ export default function App() {
     const synonyms = engine.synonym_lens ? ((await getSynonyms(loaded.opts).catch(() => null))?.pairs ?? []) : null
     const phonetics = (await getPhonetics(loaded.opts).catch(() => null))?.words ?? []
     const suffixCards = (await getSuffixCards(loaded.opts).catch(() => null))?.cards ?? []
-    setState({ config, rules, manifest, plugins, engine, pool, drillPool, glossary, synonyms, phonetics, suffixCards })
+    // V7.0 Viet-Sound: bảng đọc bồi (100 Âm Thanh ➔ từ khoá bắt âm ➔ từ điển sống sót ➔ từ điển tự sinh).
+    const sounds100 = (await getSounds100(loaded.opts).catch(() => null))?.words ?? []
+    const vs = engine.viet_sound
+    const vietSound = vs ? vs.buildIndex((await getVietSound(loaded.opts).catch(() => null))?.words ?? {},
+      [sounds100, phonetics, glossary ? [...glossary.single.values(), ...glossary.phrases] : []]) : null
+    if (vietSound) vietSound.sounds = sounds100
+    setState({ config, rules, manifest, plugins, engine, pool, drillPool, glossary, synonyms, phonetics, suffixCards, sounds100, vietSound })
   }, [])
 
   useEffect(() => {
@@ -72,11 +78,11 @@ export default function App() {
   }
 
   if (!state) return <p className="p-6 pt-[calc(1.5rem+env(safe-area-inset-top))]">Đang tải...</p>
-  const { config, rules, engine, pool, drillPool, glossary, synonyms, phonetics, suffixCards } = state
+  const { config, rules, engine, pool, drillPool, glossary, synonyms, phonetics, suffixCards, sounds100, vietSound } = state
   const labels = config.labels ?? {}
   const home = () => { setAttempts(loadAttempts()); setView({ name: 'home' }) }
   const open = (name, request = null) => setView({ name, request, key: Date.now() })
-  const common = { config, engine, rules, pool, drillPool, glossary, synonyms, phonetics, labels }
+  const common = { config, engine, rules, pool, drillPool, glossary, synonyms, phonetics, vietSound, labels }
 
   return (
     <main className="mx-auto min-h-dvh px-3 text-slate-900 sm:px-6 dark:text-slate-100">
@@ -88,7 +94,7 @@ export default function App() {
       {view.name === 'flashcards' && <FlashCards key={view.key} {...common} suffixCards={suffixCards} request={view.request ?? {}} onExit={home} onTrain={(code) => open('endless', { codes: [code], title: code })} />}
       {view.name === 'triage' && <TriagePlan {...common} attempts={attempts} onExit={home} onDrill={(req) => open('endless', req)} />}
       {view.name === 'home' && (
-        <Dashboard {...common} attempts={attempts} onOpen={open} onSync={sync} syncMsg={msg}
+        <Dashboard {...common} sounds100={sounds100} attempts={attempts} onOpen={open} onSync={sync} syncMsg={msg}
           extra={(
             <div className="space-y-3">
               <InstallGuide />

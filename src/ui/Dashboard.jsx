@@ -1,15 +1,17 @@
 // Executive Dashboard: dự báo điểm 990 (Bayesian), năng lực 7 Part, 4 kỹ năng MIRT, tử huyệt bẫy (DVP),
 // nút thắt cổ chai, và các khu vực chính: Phòng Thi CBT · Luyện Phản Xạ X-Ray · Sổ Tay 100 Mưu Mẹo.
 // Bản sửa iPhone: trang chủ chỉ còn 3 khu vực (Thẻ Lật Anh – Việt · Cày Liên Tục · Phòng Thi), thống kê thu vào mục "Xem tiến độ".
+// V7.0: mục 🔊 100 Âm Thanh Sống Còn ngay dưới tiêu đề.
 // Grandmaster: công tắc ⏱ Chế độ Phản Xạ (mặc định TẮT) + 🎯 Bắn Tỉa Tử Huyệt + 🃏 Thẻ Lật Phản Xạ.
 // V4.0: nút lớn đầu trang 🔥 Cày Liên Tục + ⚡ Lộ Trình Nước Rút + 🖼 Luyện Nhìn Tranh (tắt âm).
 import { useMemo } from 'react'
 import { Bar, Card, fill } from './common.jsx'
 import { useReflexMode } from '../core/reflexMode.js'
+import SurvivalSounds from './SurvivalSounds.jsx'
 
 const AREA_STYLE = ['from-violet-500 to-fuchsia-600', 'from-orange-500 via-rose-500 to-red-600', 'from-[#13284b] to-[#1d3b6e]']
 
-export default function Dashboard({ config, engine, rules, pool, labels, attempts, onOpen, onSync, syncMsg, extra }) {
+export default function Dashboard({ config, engine, rules, pool, labels, attempts, onOpen, onSync, syncMsg, extra, sounds100 }) {
   const bp = engine.bayesian_score_predictor
   const mi = engine.mirt_adaptive_engine
   const tp = engine.trap_profiler
@@ -38,6 +40,9 @@ export default function Dashboard({ config, engine, rules, pool, labels, attempt
         <button type="button" onClick={onSync} className="min-h-12 rounded-xl bg-[#13284b] px-4 font-semibold text-white active:scale-95">🔄 {config.ui.sync_button_label}</button>
       </header>
       {syncMsg && <p className="text-sm">{syncMsg}</p>}
+
+      {/* V7.0 🔊 100 Âm Thanh Sống Còn: bảng 3 cột, chạm dòng nào đọc chữ đó (config.home.survival_sounds) */}
+      <SurvivalSounds config={config} engine={engine} labels={labels} sounds={sounds100} />
 
       {/* 🎯 Mục tiêu 600+: còn thiếu bao nhiêu câu đúng ở mỗi Part (roi600_priority) */}
       {goal && (

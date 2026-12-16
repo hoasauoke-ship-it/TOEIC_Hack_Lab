@@ -3,7 +3,9 @@
 // 2) Mọi file đề trong data/tests/ khớp khuôn data/schema.json
 // 3) rule_code có trong data/rules_index.json, group_id trỏ đúng nhóm, đáp án đúng nằm trong options, id không trùng
 //    Part 1: image_url bắt buộc, file tranh phải có trong public/
-// 4) Mọi file đề đã được đăng ký ở manifest + config (gọi register --check)
+// 4) V7.0 Viet-Sound: 100 Âm Thanh đủ 100 chữ, mọi cách đọc bồi KHÔNG chứa ký hiệu phiên âm quốc tế;
+//    options_vi khớp chữ cái đáp án; lines_vi ghép lại đúng passage (Part 3/4)
+// 5) Mọi file đề đã được đăng ký ở manifest + config (gọi register --check)
 import Ajv2020 from 'ajv/dist/2020.js'
 import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
@@ -50,7 +52,37 @@ for (const file of listTestFiles()) {
   }
 }
 
-// 4) Đăng ký đề
+// 4) Viet-Sound + dịch nghĩa Phao Cứu Sinh
+const IPA = /[əɪʊɔɑæʌɛʃʒθðŋˈˌːɜɒɐɹɾʔ]/
+try {
+  const s100 = readJson('data/survival_sounds_100.json').words ?? []
+  if (s100.length !== 100) fail(`data/survival_sounds_100.json: cần đúng 100 chữ, đang có ${s100.length}`)
+  const dup = s100.map((e) => e.w.toLowerCase()).filter((w, i, a) => a.indexOf(w) !== i)
+  if (dup.length) fail(`data/survival_sounds_100.json: chữ bị trùng ➔ ${dup.join(', ')}`)
+  for (const e of s100) {
+    if (!e.w || !e.say || !e.vi) fail(`data/survival_sounds_100.json "${e.w}": thiếu w / say / vi`)
+    if (IPA.test(e.say ?? '')) fail(`data/survival_sounds_100.json "${e.w}": say có ký hiệu phiên âm quốc tế ➔ chỉ viết bằng chữ Việt`)
+  }
+  for (const [w, say] of Object.entries(readJson('data/viet_sound.json').words ?? {}))
+    if (IPA.test(say)) fail(`data/viet_sound.json "${w}": có ký hiệu phiên âm quốc tế`)
+  for (const src of ['data/listen_phonetics.json', 'data/survival_glossary.json'])
+    for (const e of readJson(src).words ?? []) if (e.say && IPA.test(e.say)) fail(`${src} "${e.w}": say có ký hiệu phiên âm quốc tế`)
+} catch (e) { fail(`Viet-Sound: ${e.message}`) }
+const norm = (t = '') => t.split(/\s+/).join(' ').trim()
+for (const file of listTestFiles()) {
+  let t
+  try { t = readJson(`${TESTS_DIR}/${file}`) } catch { continue }
+  for (const q of t.questions ?? []) {
+    for (const k of Object.keys(q.options_vi ?? {})) if (!(k in (q.options ?? {}))) fail(`${file} ${q.id}: options_vi có "${k}" nhưng options không có`)
+  }
+  for (const g of t.groups ?? []) {
+    if (!g.lines_vi?.length) continue
+    const whole = norm(g.passages?.join(' ') ?? g.passage ?? '')
+    if (norm(g.lines_vi.map((l) => l.en).join(' ')) !== whole) fail(`${file} ${g.group_id}: lines_vi[].en ghép lại không khớp passage (sửa lời thoại thì sửa cả lines_vi)`)
+  }
+}
+
+// 5) Đăng ký đề
 try {
   execFileSync(process.execPath, [join(root, 'scripts/register_tests.mjs'), '--check'], { stdio: 'inherit' })
 } catch { bad++ }

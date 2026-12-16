@@ -40,7 +40,13 @@
       },
       "audio_url": null,
       "image_url": "images/part1/P1_PICTURE_SET_01_Q001.svg",
-      "translation_vi": "Họ đang ngồi quanh một cái bàn."
+      "translation_vi": "Họ đang ngồi quanh một cái bàn.",
+      "options_vi": {
+        "A": "Họ đang ngồi quanh một cái bàn.",
+        "B": "Họ đang bày bàn cho bữa tối.",
+        "C": "Một người phụ nữ đang mở cửa sổ.",
+        "D": "Vài người đang rời khỏi phòng."
+      }
     },
     {
       "id": "P1_PICTURE_SET_01_Q002",
@@ -76,7 +82,13 @@
       },
       "audio_url": null,
       "image_url": "images/part1/P1_PICTURE_SET_01_Q002.svg",
-      "translation_vi": "Cô ấy đang đeo kính."
+      "translation_vi": "Cô ấy đang đeo kính.",
+      "options_vi": {
+        "A": "Cô ấy đang mặc áo khoác vào (động tác).",
+        "B": "Cô ấy đang đeo kính.",
+        "C": "Cô ấy đang đi về phía cửa.",
+        "D": "Cô ấy đang treo áo khoác lên."
+      }
     },
     {
       "id": "P1_PICTURE_SET_01_Q003",
@@ -112,7 +124,13 @@
       },
       "audio_url": null,
       "image_url": "images/part1/P1_PICTURE_SET_01_Q003.svg",
-      "translation_vi": "Vài thùng hàng đã được chồng sát tường."
+      "translation_vi": "Vài thùng hàng đã được chồng sát tường.",
+      "options_vi": {
+        "A": "Một công nhân đang chất hộp lên xe đẩy.",
+        "B": "Vài cái hộp đã được chồng sát tường.",
+        "C": "Vài cái hộp đang được (ai đó) mở.",
+        "D": "Các hộp sẽ được gửi đi ngày mai."
+      }
     }
   ]
 }

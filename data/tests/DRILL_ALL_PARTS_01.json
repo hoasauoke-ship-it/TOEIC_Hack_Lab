@@ -21,6 +21,32 @@
         "DRILL_ALL_PARTS_01_Q007",
         "DRILL_ALL_PARTS_01_Q008",
         "DRILL_ALL_PARTS_01_Q009"
+      ],
+      "lines_vi": [
+        {
+          "en": "W: Good morning, Harbor View Hotel front desk. How can I help you?",
+          "vi": "Nữ: Chào buổi sáng, quầy lễ tân khách sạn Harbor View đây. Tôi giúp gì được ạ?"
+        },
+        {
+          "en": "M: Hi, I'm calling about the conference room I reserved for Thursday. I'd like to add ten more chairs.",
+          "vi": "Nam: Chào chị, tôi gọi về phòng hội nghị tôi đã đặt cho Thursday. Tôi muốn thêm 10 cái ghế."
+        },
+        {
+          "en": "W: No problem. But that room only holds thirty people. If you'll have more guests than that, I can move you to our larger hall on the second floor.",
+          "vi": "Nữ: Không sao. Nhưng phòng đó chỉ chứa 30 người. Nếu anh có nhiều khách hơn, tôi có thể chuyển anh sang hội trường lớn ở tầng 2."
+        },
+        {
+          "en": "M: The larger hall sounds better.",
+          "vi": "Nam: Hội trường lớn nghe ổn hơn."
+        },
+        {
+          "en": "W: Great. If you'd like, you can come and see the hall this afternoon.",
+          "vi": "Nữ: Tốt quá. Nếu muốn, chiều nay anh có thể qua xem hội trường."
+        },
+        {
+          "en": "M: I don't have time today. But I'll e-mail you the updated guest list right after this call.",
+          "vi": "Nam: Hôm nay tôi không rảnh. Nhưng tôi sẽ e-mail danh sách khách mới cho chị ngay sau cuộc gọi này."
+        }
       ]
     },
     {
@@ -38,6 +64,36 @@
         "DRILL_ALL_PARTS_01_Q010",
         "DRILL_ALL_PARTS_01_Q011",
         "DRILL_ALL_PARTS_01_Q012"
+      ],
+      "lines_vi": [
+        {
+          "en": "Hello, Ms. Garcia.",
+          "vi": "Chào Ms. Garcia."
+        },
+        {
+          "en": "This is Daniel from Brightline Office Supplies.",
+          "vi": "Tôi là Daniel bên cửa hàng văn phòng phẩm Brightline."
+        },
+        {
+          "en": "I'm calling about your order of forty printer cartridges.",
+          "vi": "Tôi gọi về đơn hàng 40 hộp mực in của chị."
+        },
+        {
+          "en": "We had planned to deliver all of them this Friday.",
+          "vi": "Chúng tôi định giao hết vào Friday này."
+        },
+        {
+          "en": "Unfortunately, our warehouse has run out of the blue cartridges, so the full order won't arrive until next Tuesday.",
+          "vi": "Không may, kho đã hết mực xanh, nên phải tới Tuesday tuần sau mới giao đủ đơn."
+        },
+        {
+          "en": "However, we can still send the black cartridges on Friday as planned.",
+          "vi": "Tuy vậy, chúng tôi vẫn gửi được mực đen vào Friday như kế hoạch."
+        },
+        {
+          "en": "Please call me back at 555-0192 and let me know which option you prefer.",
+          "vi": "Vui lòng gọi lại số 555-0192 và cho tôi biết chị chọn cách nào."
+        }
       ]
     },
     {
@@ -109,7 +165,13 @@
       },
       "audio_url": null,
       "image_url": "images/part1/DRILL_ALL_PARTS_01_Q001.svg",
-      "translation_vi": "Anh ấy đang chỉnh micro."
+      "translation_vi": "Anh ấy đang chỉnh micro.",
+      "options_vi": {
+        "A": "Anh ấy đang rót nước vào ly.",
+        "B": "Anh ấy đang chỉnh micro.",
+        "C": "Anh ấy đang ngồi ở bàn làm việc.",
+        "D": "Anh ấy đang đọc báo."
+      }
     },
     {
       "id": "DRILL_ALL_PARTS_01_Q002",
@@ -146,7 +208,13 @@
       },
       "audio_url": null,
       "image_url": "images/part1/DRILL_ALL_PARTS_01_Q002.svg",
-      "translation_vi": "Vài chiếc xe đạp được đỗ thành một hàng."
+      "translation_vi": "Vài chiếc xe đạp được đỗ thành một hàng.",
+      "options_vi": {
+        "A": "Một công nhân đang sửa xe đạp.",
+        "B": "Vài chiếc xe đạp đang được chất lên xe tải.",
+        "C": "Vài chiếc xe đạp được đỗ thành một hàng.",
+        "D": "Mọi người đang đạp xe dọc con đường nhỏ."
+      }
     },
     {
       "id": "DRILL_ALL_PARTS_01_Q003",
@@ -175,7 +243,13 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": null,
-      "translation_vi": "Hỏi: Tôi nên để các hợp đồng đã ký ở đâu? ➔ Đáp: Để trên bàn của Ms. Lee nhé."
+      "translation_vi": "Hỏi: Tôi nên để các hợp đồng đã ký ở đâu? ➔ Đáp: Để trên bàn của Ms. Lee nhé.",
+      "options_vi": {
+        "A": "Vâng, tôi đã ký chúng hôm qua.",
+        "B": "Trên bàn của Ms. Lee nhé.",
+        "C": "Trước 3 giờ."
+      },
+      "question_vi": "Tôi nên để các hợp đồng đã ký ở đâu?"
     },
     {
       "id": "DRILL_ALL_PARTS_01_Q004",
@@ -205,7 +279,13 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": null,
-      "translation_vi": "Hỏi: Bạn đã xem qua báo cáo ngân sách chưa? ➔ Đáp: Tôi sắp xem xong rồi."
+      "translation_vi": "Hỏi: Bạn đã xem qua báo cáo ngân sách chưa? ➔ Đáp: Tôi sắp xem xong rồi.",
+      "options_vi": {
+        "A": "Một phóng viên của tờ báo địa phương.",
+        "B": "Tôi sắp xem xong rồi.",
+        "C": "Đó là khách sạn giá rẻ."
+      },
+      "question_vi": "Bạn xem qua báo cáo ngân sách chưa?"
     },
     {
       "id": "DRILL_ALL_PARTS_01_Q005",
@@ -234,7 +314,13 @@
       "speaker_gender": "man",
       "audio_url": null,
       "image_url": null,
-      "translation_vi": "Hỏi: Bạn muốn gặp vào Tuesday hay Wednesday? ➔ Đáp: Wednesday thì tiện cho tôi hơn."
+      "translation_vi": "Hỏi: Bạn muốn gặp vào Tuesday hay Wednesday? ➔ Đáp: Wednesday thì tiện cho tôi hơn.",
+      "options_vi": {
+        "A": "Vâng, tôi thích vậy.",
+        "B": "Wednesday tiện hơn cho tôi.",
+        "C": "Ở phòng họp."
+      },
+      "question_vi": "Bạn muốn gặp vào Tuesday hay Wednesday?"
     },
     {
       "id": "DRILL_ALL_PARTS_01_Q006",
@@ -263,7 +349,13 @@
       "speaker_gender": "woman",
       "audio_url": null,
       "image_url": null,
-      "translation_vi": "Hỏi: Ai sẽ dẫn buổi đào tạo tuần sau? ➔ Đáp: Để tôi xem lịch đã."
+      "translation_vi": "Hỏi: Ai sẽ dẫn buổi đào tạo tuần sau? ➔ Đáp: Để tôi xem lịch đã.",
+      "options_vi": {
+        "A": "Để tôi xem lịch đã.",
+        "B": "Một buổi dài 2 tiếng.",
+        "C": "Vâng, tuần sau."
+      },
+      "question_vi": "Ai sẽ dẫn buổi đào tạo tuần sau?"
     },
     {
       "id": "DRILL_ALL_PARTS_01_Q007",

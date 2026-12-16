@@ -147,6 +147,16 @@
         "image_url": {
           "$ref": "#/$defs/nullable_url"
         },
+        "lines_vi": {
+          "type": "array",
+          "description": "V7.0 Phao Cứu Sinh (Part 3/4): từng lượt thoại / câu nói kèm dịch nghĩa. en phải ghép lại đúng bằng passage.",
+          "items": {
+            "type": "object",
+            "required": ["en", "vi"],
+            "additionalProperties": false,
+            "properties": { "en": { "type": "string" }, "vi": { "type": "string" } }
+          }
+        },
         "question_ids": {
           "type": "array",
           "minItems": 1,
@@ -342,6 +352,16 @@
             "null"
           ],
           "description": "Dịch nghĩa tiếng Việt câu hỏi + đáp án đúng (hiện sau khi khoanh)."
+        },
+        "options_vi": {
+          "type": "object",
+          "description": "V7.0 Phao Cứu Sinh (Part 1/2): dịch nghĩa từng đáp án A/B/C/D. Tên người / thứ / thành phố giữ chữ tiếng Anh.",
+          "additionalProperties": false,
+          "properties": { "A": { "type": "string" }, "B": { "type": "string" }, "C": { "type": "string" }, "D": { "type": "string" } }
+        },
+        "question_vi": {
+          "type": "string",
+          "description": "V7.0 Phao Cứu Sinh (Part 2): dịch nghĩa câu hỏi người nói đầu."
         },
         "photo_url": {
           "type": [

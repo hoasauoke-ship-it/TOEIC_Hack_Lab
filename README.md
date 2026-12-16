@@ -74,6 +74,15 @@ Quy tắc phòng thi (giống đề thật): Part 1 chỉ hiện tranh + âm tha
 | `neuralVoiceEngine.js` | Giọng US / UK / AU / CA, Nam / Nữ, tốc độ 0.85x · 1.0x · 1.15x |
 | `bayesianScorePredictor.js` | Khoảng điểm 10–990 (Listening / Reading) + 3 mã mẹo "nút thắt cổ chai" |
 
+## 🛟 V7.0 Zero-Base Survival Mode (cho người mất gốc 100%)
+
+- **🔊 100 Âm Thanh Sống Còn** ngay trên Trang chủ: bảng [Từ tiếng Anh | Nghe ra âm Việt | Nghĩa ngắn], chạm dòng nào máy đọc chữ đó.
+- **Đọc bồi kiểu Việt** (Viet-Sound, không dùng ký hiệu phiên âm quốc tế) cho mọi chữ phần Nghe: `data/viet_sound.json`.
+- **Phần Nghe**: tốc độ 🐌 0.65x / 🐢 0.75x / 1.0x, 🔁 nghe lặp lại câu này, 🛟 Phao Cứu Sinh (tiếng Anh + đọc bồi + dịch nghĩa, tô vàng từ dễ nghe).
+- **🆘 Cứu tôi câu này**: 3 nấc gợi ý (khoanh từ mỏ neo ➔ gạch còn 50/50 ➔ nghĩa từ khoá).
+- **Chống Nản**: sai 2 câu liền ➔ tự chen 1 câu Part 5 siêu dễ, có lời động viên + gợi ý bật sẵn.
+- Chi tiết kỹ thuật: `CLAUDE.md` mục 11.
+
 ## ➕ Thêm đề mới (không cần sửa code)
 
 1. Tạo file `data/tests/<TEST_ID>.json` đúng khuôn `data/schema.json`.

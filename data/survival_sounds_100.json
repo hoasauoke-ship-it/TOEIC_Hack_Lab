@@ -1,0 +1,507 @@
+{
+ "version": "1.0.0",
+ "title": "🔊 100 Âm Thanh Sống Còn (Cho Người Điếc Tiếng Anh)",
+ "note": "100 chữ hay nghe nhất ở Part 1–4. Mỗi chữ: w (tiếng Anh), say (nghe ra âm tiếng Việt – đọc bồi, không dùng ký hiệu phiên âm quốc tế), vi (nghĩa ngắn). Trang chủ chạm dòng nào ➔ máy đọc chữ đó.",
+ "words": [
+  {
+   "w": "schedule",
+   "say": "s-ke-đuồ",
+   "vi": "lịch trình"
+  },
+  {
+   "w": "available",
+   "say": "ơ-vây-lơ-bồ",
+   "vi": "còn trống, có sẵn"
+  },
+  {
+   "w": "typing",
+   "say": "thai-ping",
+   "vi": "đang gõ phím"
+  },
+  {
+   "w": "document",
+   "say": "đóc-kiu-mần",
+   "vi": "tài liệu"
+  },
+  {
+   "w": "meeting",
+   "say": "mi-ting",
+   "vi": "cuộc họp"
+  },
+  {
+   "w": "conference",
+   "say": "con-phơ-rần-s",
+   "vi": "hội nghị"
+  },
+  {
+   "w": "presentation",
+   "say": "p-re-dần-tây-sần",
+   "vi": "bài thuyết trình"
+  },
+  {
+   "w": "manager",
+   "say": "me-nơ-chơ",
+   "vi": "quản lý"
+  },
+  {
+   "w": "customer",
+   "say": "cát-s-tơ-mơ",
+   "vi": "khách hàng"
+  },
+  {
+   "w": "client",
+   "say": "clai-ần",
+   "vi": "khách hàng"
+  },
+  {
+   "w": "office",
+   "say": "o-phít-s",
+   "vi": "văn phòng"
+  },
+  {
+   "w": "report",
+   "say": "ri-po-t",
+   "vi": "báo cáo"
+  },
+  {
+   "w": "budget",
+   "say": "bắt-chịt",
+   "vi": "ngân sách"
+  },
+  {
+   "w": "order",
+   "say": "o-đơ",
+   "vi": "đơn hàng / đặt hàng"
+  },
+  {
+   "w": "deliver",
+   "say": "đi-li-vơ",
+   "vi": "giao hàng"
+  },
+  {
+   "w": "delivery",
+   "say": "đi-li-vơ-ri",
+   "vi": "việc giao hàng"
+  },
+  {
+   "w": "shipment",
+   "say": "síp-mần",
+   "vi": "lô hàng"
+  },
+  {
+   "w": "package",
+   "say": "péc-cậch",
+   "vi": "gói hàng"
+  },
+  {
+   "w": "invoice",
+   "say": "in-voi-s",
+   "vi": "hoá đơn"
+  },
+  {
+   "w": "receipt",
+   "say": "ri-xít",
+   "vi": "biên lai"
+  },
+  {
+   "w": "price",
+   "say": "p-rai-s",
+   "vi": "giá"
+  },
+  {
+   "w": "discount",
+   "say": "đít-s-cao-n",
+   "vi": "giảm giá"
+  },
+  {
+   "w": "coupon",
+   "say": "cu-pon",
+   "vi": "phiếu giảm giá"
+  },
+  {
+   "w": "reservation",
+   "say": "re-dơ-vây-sần",
+   "vi": "đặt chỗ"
+  },
+  {
+   "w": "appointment",
+   "say": "ơ-poin-mần",
+   "vi": "lịch hẹn"
+  },
+  {
+   "w": "department",
+   "say": "đi-pát-mần",
+   "vi": "phòng ban"
+  },
+  {
+   "w": "employee",
+   "say": "em-ploi-i",
+   "vi": "nhân viên"
+  },
+  {
+   "w": "staff",
+   "say": "s-táp",
+   "vi": "nhân viên"
+  },
+  {
+   "w": "director",
+   "say": "đơ-réc-tơ",
+   "vi": "giám đốc"
+  },
+  {
+   "w": "colleague",
+   "say": "co-li-g",
+   "vi": "đồng nghiệp"
+  },
+  {
+   "w": "interview",
+   "say": "in-tơ-viu",
+   "vi": "phỏng vấn"
+  },
+  {
+   "w": "training",
+   "say": "trây-ning",
+   "vi": "đào tạo"
+  },
+  {
+   "w": "workshop",
+   "say": "uơ-k-sóp",
+   "vi": "hội thảo"
+  },
+  {
+   "w": "deadline",
+   "say": "đét-lai-n",
+   "vi": "hạn chót"
+  },
+  {
+   "w": "project",
+   "say": "p-ro-chéc",
+   "vi": "dự án"
+  },
+  {
+   "w": "contract",
+   "say": "con-tréc",
+   "vi": "hợp đồng"
+  },
+  {
+   "w": "proposal",
+   "say": "p-rơ-pâu-dồ",
+   "vi": "đề xuất"
+  },
+  {
+   "w": "copy",
+   "say": "cóp-pi",
+   "vi": "bản sao / photo"
+  },
+  {
+   "w": "copier",
+   "say": "cóp-pi-ơ",
+   "vi": "máy photo"
+  },
+  {
+   "w": "printer",
+   "say": "p-rin-tơ",
+   "vi": "máy in"
+  },
+  {
+   "w": "computer",
+   "say": "câm-piu-tơ",
+   "vi": "máy tính"
+  },
+  {
+   "w": "keyboard",
+   "say": "ki-bo-đ",
+   "vi": "bàn phím"
+  },
+  {
+   "w": "monitor",
+   "say": "mon-ni-tơ",
+   "vi": "màn hình"
+  },
+  {
+   "w": "projector",
+   "say": "p-rơ-chéc-tơ",
+   "vi": "máy chiếu"
+  },
+  {
+   "w": "microphone",
+   "say": "mai-crơ-phôn",
+   "vi": "micro"
+  },
+  {
+   "w": "desk",
+   "say": "đét-xk",
+   "vi": "bàn làm việc"
+  },
+  {
+   "w": "chair",
+   "say": "che-ơ",
+   "vi": "ghế"
+  },
+  {
+   "w": "table",
+   "say": "thây-bồ",
+   "vi": "bàn"
+  },
+  {
+   "w": "shelf",
+   "say": "seo-ph",
+   "vi": "kệ"
+  },
+  {
+   "w": "cabinet",
+   "say": "ké-bi-nịt",
+   "vi": "tủ"
+  },
+  {
+   "w": "box",
+   "say": "bóc-x",
+   "vi": "hộp"
+  },
+  {
+   "w": "ladder",
+   "say": "lét-đơ",
+   "vi": "cái thang"
+  },
+  {
+   "w": "window",
+   "say": "uyn-đâu",
+   "vi": "cửa sổ"
+  },
+  {
+   "w": "door",
+   "say": "đo",
+   "vi": "cửa"
+  },
+  {
+   "w": "floor",
+   "say": "flo",
+   "vi": "sàn / tầng"
+  },
+  {
+   "w": "wall",
+   "say": "uôn",
+   "vi": "tường"
+  },
+  {
+   "w": "stairs",
+   "say": "s-te-ơ-z",
+   "vi": "cầu thang"
+  },
+  {
+   "w": "hallway",
+   "say": "hôn-uây",
+   "vi": "hành lang"
+  },
+  {
+   "w": "lobby",
+   "say": "láp-bi",
+   "vi": "sảnh"
+  },
+  {
+   "w": "plant",
+   "say": "p-len-t",
+   "vi": "cây cảnh"
+  },
+  {
+   "w": "bicycle",
+   "say": "bai-xi-cồ",
+   "vi": "xe đạp"
+  },
+  {
+   "w": "vehicle",
+   "say": "vi-hi-cồ",
+   "vi": "xe cộ"
+  },
+  {
+   "w": "truck",
+   "say": "trắc",
+   "vi": "xe tải"
+  },
+  {
+   "w": "boat",
+   "say": "bâu-t",
+   "vi": "thuyền"
+  },
+  {
+   "w": "dock",
+   "say": "đóc",
+   "vi": "bến tàu"
+  },
+  {
+   "w": "airport",
+   "say": "e-pọt",
+   "vi": "sân bay"
+  },
+  {
+   "w": "flight",
+   "say": "phlai-t",
+   "vi": "chuyến bay"
+  },
+  {
+   "w": "passenger",
+   "say": "pét-xân-chơ",
+   "vi": "hành khách"
+  },
+  {
+   "w": "ticket",
+   "say": "thí-kịt",
+   "vi": "vé"
+  },
+  {
+   "w": "gate",
+   "say": "ghết",
+   "vi": "cổng"
+  },
+  {
+   "w": "restaurant",
+   "say": "rét-s-tơ-rân",
+   "vi": "nhà hàng"
+  },
+  {
+   "w": "menu",
+   "say": "me-niu",
+   "vi": "thực đơn"
+  },
+  {
+   "w": "lunch",
+   "say": "lân-ch",
+   "vi": "bữa trưa"
+  },
+  {
+   "w": "dinner",
+   "say": "đin-nơ",
+   "vi": "bữa tối"
+  },
+  {
+   "w": "coffee",
+   "say": "cò-phi",
+   "vi": "cà phê"
+  },
+  {
+   "w": "weather",
+   "say": "ue-đơ",
+   "vi": "thời tiết"
+  },
+  {
+   "w": "umbrella",
+   "say": "âm-b-re-lơ",
+   "vi": "cái ô"
+  },
+  {
+   "w": "pouring",
+   "say": "po-ring",
+   "vi": "đang rót"
+  },
+  {
+   "w": "carrying",
+   "say": "ke-ri-ing",
+   "vi": "đang mang, bê"
+  },
+  {
+   "w": "holding",
+   "say": "hâu-đing",
+   "vi": "đang cầm"
+  },
+  {
+   "w": "wearing",
+   "say": "ue-ring",
+   "vi": "đang mặc, đeo"
+  },
+  {
+   "w": "putting on",
+   "say": "pất-ting on",
+   "vi": "đang mặc vào (động tác)"
+  },
+  {
+   "w": "looking at",
+   "say": "lúc-king ét",
+   "vi": "đang nhìn"
+  },
+  {
+   "w": "stacked",
+   "say": "s-téc-t",
+   "vi": "được chồng lên"
+  },
+  {
+   "w": "arranged",
+   "say": "ơ-rên-ch-đ",
+   "vi": "được sắp xếp"
+  },
+  {
+   "w": "parked",
+   "say": "pác-t",
+   "vi": "được đỗ"
+  },
+  {
+   "w": "hanging",
+   "say": "heng-ing",
+   "vi": "đang treo"
+  },
+  {
+   "w": "repairing",
+   "say": "ri-pe-ring",
+   "vi": "đang sửa"
+  },
+  {
+   "w": "cleaning",
+   "say": "c-li-ning",
+   "vi": "đang lau dọn"
+  },
+  {
+   "w": "sweeping",
+   "say": "s-uy-ping",
+   "vi": "đang quét"
+  },
+  {
+   "w": "loading",
+   "say": "lâu-đing",
+   "vi": "đang chất hàng"
+  },
+  {
+   "w": "walking",
+   "say": "uo-king",
+   "vi": "đang đi bộ"
+  },
+  {
+   "w": "sitting",
+   "say": "xít-ting",
+   "vi": "đang ngồi"
+  },
+  {
+   "w": "standing",
+   "say": "s-ten-đing",
+   "vi": "đang đứng"
+  },
+  {
+   "w": "reading",
+   "say": "ri-đing",
+   "vi": "đang đọc"
+  },
+  {
+   "w": "writing",
+   "say": "rai-ting",
+   "vi": "đang viết"
+  },
+  {
+   "w": "watering",
+   "say": "uo-tơ-ring",
+   "vi": "đang tưới"
+  },
+  {
+   "w": "installed",
+   "say": "in-s-tôn-đ",
+   "vi": "được lắp đặt"
+  },
+  {
+   "w": "postponed",
+   "say": "pâu-s-pâu-n-đ",
+   "vi": "bị hoãn"
+  },
+  {
+   "w": "delayed",
+   "say": "đi-lây-đ",
+   "vi": "bị trễ"
+  }
+ ]
+}

@@ -21,6 +21,24 @@
         "MEGA_DRILL_100_RULES_Q057",
         "MEGA_DRILL_100_RULES_Q058",
         "MEGA_DRILL_100_RULES_Q059"
+      ],
+      "lines_vi": [
+        {
+          "en": "W: Hi, I'm calling from Brightway Dental. I'd like to order more printer paper and ink for our front office.",
+          "vi": "Nữ: Chào anh, tôi gọi từ nha khoa Brightway. Tôi muốn đặt thêm giấy in và mực cho quầy lễ tân."
+        },
+        {
+          "en": "M: Thanks for calling Office Express. We usually deliver within two days. Unfortunately, our delivery truck is being repaired this week, so orders may take up to five days.",
+          "vi": "Nam: Cảm ơn chị đã gọi Office Express. Bình thường chúng tôi giao trong 2 ngày. Không may, tuần này xe giao hàng đang sửa, nên đơn có thể mất tới 5 ngày."
+        },
+        {
+          "en": "W: Hmm, we're almost out of paper.",
+          "vi": "Nữ: Ừm, chúng tôi sắp hết giấy rồi."
+        },
+        {
+          "en": "M: In that case, you could pick up the items at our store on Grant Avenue. I'll e-mail you a coupon for ten percent off right now.",
+          "vi": "Nam: Vậy thì chị có thể ghé lấy hàng ở cửa hàng trên đường Grant. Tôi sẽ e-mail cho chị phiếu giảm 10% ngay bây giờ."
+        }
       ]
     },
     {
@@ -39,6 +57,28 @@
         "MEGA_DRILL_100_RULES_Q060",
         "MEGA_DRILL_100_RULES_Q061",
         "MEGA_DRILL_100_RULES_Q062"
+      ],
+      "lines_vi": [
+        {
+          "en": "M: Hello, Ms. Rivera? This is Daniel from Green Leaf Catering. I'm calling to confirm the lunch order for your company's workshop next Wednesday.",
+          "vi": "Nam: Alô, Ms. Rivera phải không? Tôi là Daniel bên dịch vụ nấu ăn Green Leaf. Tôi gọi để xác nhận suất trưa cho buổi hội thảo của công ty chị vào Wednesday tới."
+        },
+        {
+          "en": "W: Yes, thanks for calling. Actually, we'll have about forty people instead of thirty, so we need ten more meals.",
+          "vi": "Nữ: Vâng, cảm ơn anh. Thật ra sẽ có khoảng 40 người chứ không phải 30, nên cần thêm 10 suất."
+        },
+        {
+          "en": "M: No problem. Would you also like us to bring some vegetarian dishes?",
+          "vi": "Nam: Không sao. Chị có muốn chúng tôi mang thêm vài món chay không?"
+        },
+        {
+          "en": "W: Yes, please. Several of our staff don't eat meat.",
+          "vi": "Nữ: Có, làm ơn. Vài nhân viên của chúng tôi không ăn thịt."
+        },
+        {
+          "en": "M: Great. I'll update the order and send you a revised bill by tomorrow.",
+          "vi": "Nam: Tốt. Tôi sẽ cập nhật đơn và gửi chị hoá đơn mới trước ngày mai."
+        }
       ]
     },
     {
@@ -57,6 +97,28 @@
         "MEGA_DRILL_100_RULES_Q063",
         "MEGA_DRILL_100_RULES_Q064",
         "MEGA_DRILL_100_RULES_Q065"
+      ],
+      "lines_vi": [
+        {
+          "en": "W: Kevin, have you seen the e-mail about the new parking rules? Starting Monday, employees need a permit to park in the main lot.",
+          "vi": "Nữ: Kevin, anh xem e-mail về quy định đỗ xe mới chưa? Từ Monday, nhân viên cần thẻ phép mới được đỗ ở bãi chính."
+        },
+        {
+          "en": "M: I saw it. The application form is on the company website, right?",
+          "vi": "Nam: Tôi xem rồi. Mẫu đơn có trên trang web công ty, đúng không?"
+        },
+        {
+          "en": "W: It is, but the website has been down all morning.",
+          "vi": "Nữ: Đúng, nhưng trang web bị sập cả buổi sáng."
+        },
+        {
+          "en": "M: Well, Lisa in the security office has paper forms.",
+          "vi": "Nam: À, Lisa ở phòng bảo vệ có mẫu đơn giấy."
+        },
+        {
+          "en": "W: Oh, good. I'll stop by her office after lunch.",
+          "vi": "Nữ: Ồ, tốt quá. Sau bữa trưa tôi sẽ ghé phòng cô ấy."
+        }
       ]
     },
     {
@@ -75,6 +137,28 @@
         "MEGA_DRILL_100_RULES_Q066",
         "MEGA_DRILL_100_RULES_Q067",
         "MEGA_DRILL_100_RULES_Q068"
+      ],
+      "lines_vi": [
+        {
+          "en": "M: Hi, I'm Tom from the marketing team. I need to book a room for our presentation on Thursday afternoon.",
+          "vi": "Nam: Chào chị, tôi là Tom bên nhóm marketing. Tôi cần đặt phòng cho buổi thuyết trình chiều Thursday."
+        },
+        {
+          "en": "W: Sure. How many people are attending?",
+          "vi": "Nữ: Được ạ. Bao nhiêu người tham dự?"
+        },
+        {
+          "en": "M: We expect about thirty-five, so we'll need space for at least that many.",
+          "vi": "Nam: Dự kiến khoảng 35 người, nên cần chỗ ít nhất cho chừng đó."
+        },
+        {
+          "en": "W: OK. The room for forty people is free all afternoon. I'll reserve it for you.",
+          "vi": "Nữ: OK. Phòng 40 người trống cả buổi chiều. Tôi sẽ giữ phòng đó cho anh."
+        },
+        {
+          "en": "M: Thanks. Could you also have a projector set up there?",
+          "vi": "Nam: Cảm ơn. Chị cho lắp sẵn máy chiếu ở đó được không?"
+        }
       ]
     },
     {
@@ -93,6 +177,28 @@
         "MEGA_DRILL_100_RULES_Q069",
         "MEGA_DRILL_100_RULES_Q070",
         "MEGA_DRILL_100_RULES_Q071"
+      ],
+      "lines_vi": [
+        {
+          "en": "W: Hi, Raj. Are the new product samples ready for tomorrow's client visit?",
+          "vi": "Nữ: Chào Raj. Hàng mẫu mới đã sẵn sàng cho buổi khách hàng ghé thăm ngày mai chưa?"
+        },
+        {
+          "en": "M: Most of them are. However, the blue model was damaged during shipping, so we can't show it.",
+          "vi": "Nam: Phần lớn đã xong. Nhưng mẫu màu xanh bị hỏng lúc vận chuyển, nên không đem ra cho xem được."
+        },
+        {
+          "en": "W: That's a shame. That's the one the client was most interested in.",
+          "vi": "Nữ: Tiếc quá. Đó lại là mẫu khách hàng thích nhất."
+        },
+        {
+          "en": "M: I know. Instead, I could show them a video of the blue model on my tablet.",
+          "vi": "Nam: Tôi biết. Thay vào đó, tôi có thể cho họ xem video mẫu xanh trên máy tính bảng."
+        },
+        {
+          "en": "W: Hmm, I guess that's the best we can do.",
+          "vi": "Nữ: Ừm, chắc đó là cách tốt nhất rồi."
+        }
       ]
     },
     {
@@ -111,6 +217,28 @@
         "MEGA_DRILL_100_RULES_Q072",
         "MEGA_DRILL_100_RULES_Q073",
         "MEGA_DRILL_100_RULES_Q074"
+      ],
+      "lines_vi": [
+        {
+          "en": "M: Hello, I'd like to order some printed materials for our café's grand opening.",
+          "vi": "Nam: Chào chị, tôi muốn đặt in vài thứ cho buổi khai trương quán cà phê."
+        },
+        {
+          "en": "W: Sure. What do you need?",
+          "vi": "Nữ: Được ạ. Anh cần gì?"
+        },
+        {
+          "en": "M: I was going to order a large banner. But actually, we don't have space for it. Instead, we'd like some posters for the windows.",
+          "vi": "Nam: Tôi định đặt một băng rôn lớn. Nhưng thật ra không có chỗ treo. Thay vào đó, tôi muốn vài tấm áp phích dán cửa kính."
+        },
+        {
+          "en": "W: No problem. When do you need them by?",
+          "vi": "Nữ: Không sao. Anh cần trước lúc nào?"
+        },
+        {
+          "en": "M: By Friday morning, if possible.",
+          "vi": "Nam: Trước sáng Friday, nếu được."
+        }
       ]
     },
     {
@@ -129,6 +257,28 @@
         "MEGA_DRILL_100_RULES_Q075",
         "MEGA_DRILL_100_RULES_Q076",
         "MEGA_DRILL_100_RULES_Q077"
+      ],
+      "lines_vi": [
+        {
+          "en": "M: Good evening, welcome to the Lakeview Hotel. Are you checking in?",
+          "vi": "Nam: Chào buổi tối, chào mừng tới khách sạn Lakeview. Chị nhận phòng phải không?"
+        },
+        {
+          "en": "W: Yes, I have a reservation under the name Lopez. I'd like a room with a view of the lake, if possible.",
+          "vi": "Nữ: Vâng, tôi đặt phòng tên Lopez. Nếu được tôi muốn phòng nhìn ra hồ."
+        },
+        {
+          "en": "M: Let me check. We have a lake-view room available, but it's forty dollars more per night. Actually, since you're a member of our rewards program, it's only twenty dollars more.",
+          "vi": "Nam: Để tôi xem. Còn phòng nhìn ra hồ, nhưng đắt hơn 40 đô mỗi đêm. À, vì chị là thành viên chương trình tích điểm, nên chỉ thêm 20 đô."
+        },
+        {
+          "en": "W: That's fine. Also, could you recommend a place for dinner nearby?",
+          "vi": "Nữ: Được. Anh gợi ý giúp chỗ ăn tối gần đây nhé?"
+        },
+        {
+          "en": "M: Why don't you try the Italian restaurant across the street? It's very popular.",
+          "vi": "Nam: Chị thử nhà hàng Ý bên kia đường xem? Chỗ đó rất đông khách."
+        }
       ]
     },
     {
@@ -147,6 +297,28 @@
         "MEGA_DRILL_100_RULES_Q078",
         "MEGA_DRILL_100_RULES_Q079",
         "MEGA_DRILL_100_RULES_Q080"
+      ],
+      "lines_vi": [
+        {
+          "en": "W: Hello, this is Greenwood Dental Clinic. How can I help you?",
+          "vi": "Nữ: Alô, phòng khám nha khoa Greenwood đây. Tôi giúp gì được ạ?"
+        },
+        {
+          "en": "M: Hi, I'm calling to move my appointment. It's tomorrow at ten, but I have to attend a meeting then.",
+          "vi": "Nam: Chào chị, tôi gọi để dời lịch hẹn. Lịch là 10 giờ mai, nhưng giờ đó tôi phải đi họp."
+        },
+        {
+          "en": "W: OK. We have an opening on Thursday at two P.M.",
+          "vi": "Nữ: OK. Bên tôi còn trống lúc 2 giờ chiều Thursday."
+        },
+        {
+          "en": "M: Thursday works. Oh, and I need a copy of my last bill for my insurance company.",
+          "vi": "Nam: Thursday được. À, tôi cần bản sao hoá đơn lần trước để gửi công ty bảo hiểm."
+        },
+        {
+          "en": "W: I can e-mail it to you right now.",
+          "vi": "Nữ: Tôi e-mail cho anh ngay bây giờ."
+        }
       ]
     },
     {
@@ -165,6 +337,24 @@
         "MEGA_DRILL_100_RULES_Q081",
         "MEGA_DRILL_100_RULES_Q082",
         "MEGA_DRILL_100_RULES_Q083"
+      ],
+      "lines_vi": [
+        {
+          "en": "M: Hi, Sarah. I need to order new laptops for the three interns starting next week.",
+          "vi": "Nam: Chào Sarah. Tôi cần đặt laptop mới cho 3 thực tập sinh bắt đầu làm tuần sau."
+        },
+        {
+          "en": "W: The supplier's price went up to nine hundred dollars each. But actually, they're offering a discount if we order five or more.",
+          "vi": "Nữ: Nhà cung cấp đã tăng giá lên 900 đô mỗi cái. Nhưng thật ra họ giảm giá nếu mình đặt từ 5 cái trở lên."
+        },
+        {
+          "en": "M: Then let's order five. We'll need two more for the sales team next month anyway.",
+          "vi": "Nam: Vậy đặt 5 cái đi. Đằng nào tháng sau nhóm bán hàng cũng cần thêm 2 cái."
+        },
+        {
+          "en": "W: Good idea. I'll place the order this afternoon.",
+          "vi": "Nữ: Ý hay. Chiều nay tôi sẽ đặt hàng."
+        }
       ]
     },
     {
@@ -182,6 +372,28 @@
         "MEGA_DRILL_100_RULES_Q084",
         "MEGA_DRILL_100_RULES_Q085",
         "MEGA_DRILL_100_RULES_Q086"
+      ],
+      "lines_vi": [
+        {
+          "en": "Hi, this is Monica Hale from Westside Furniture.",
+          "vi": "Chào anh/chị, tôi là Monica Hale bên cửa hàng nội thất Westside."
+        },
+        {
+          "en": "I'm calling about the sofa you ordered last week.",
+          "vi": "Tôi gọi về chiếc sofa anh/chị đặt tuần trước."
+        },
+        {
+          "en": "Unfortunately, the color you chose is out of stock until next month.",
+          "vi": "Không may, màu anh/chị chọn đã hết hàng tới tháng sau."
+        },
+        {
+          "en": "However, we have the same sofa in dark gray, and we can deliver it this Saturday.",
+          "vi": "Tuy vậy, chúng tôi có cùng mẫu sofa màu xám đậm, và có thể giao vào Saturday này."
+        },
+        {
+          "en": "Please call me back at 555-0148 by Thursday to let me know which you prefer.",
+          "vi": "Vui lòng gọi lại số 555-0148 trước Thursday để báo tôi biết anh/chị chọn cái nào."
+        }
       ]
     },
     {
@@ -199,6 +411,28 @@
         "MEGA_DRILL_100_RULES_Q087",
         "MEGA_DRILL_100_RULES_Q088",
         "MEGA_DRILL_100_RULES_Q089"
+      ],
+      "lines_vi": [
+        {
+          "en": "Welcome to the Riverside Art Museum.",
+          "vi": "Chào mừng tới bảo tàng nghệ thuật Riverside."
+        },
+        {
+          "en": "I'm Helen, and I'll be your tour guide today.",
+          "vi": "Tôi là Helen, hướng dẫn viên của các bạn hôm nay."
+        },
+        {
+          "en": "We'll start on the first floor with our collection of modern paintings.",
+          "vi": "Chúng ta sẽ bắt đầu ở tầng 1 với bộ sưu tập tranh hiện đại."
+        },
+        {
+          "en": "Please note that photography is not allowed in the special exhibit on the third floor.",
+          "vi": "Xin lưu ý không được chụp ảnh ở khu triển lãm đặc biệt tầng 3."
+        },
+        {
+          "en": "At the end of the tour, be sure to stop by the gift shop, where you'll get ten percent off with your ticket.",
+          "vi": "Cuối chuyến tham quan, nhớ ghé cửa hàng quà lưu niệm, đưa vé ra sẽ được giảm 10%."
+        }
       ]
     },
     {
@@ -216,6 +450,32 @@
         "MEGA_DRILL_100_RULES_Q090",
         "MEGA_DRILL_100_RULES_Q091",
         "MEGA_DRILL_100_RULES_Q092"
+      ],
+      "lines_vi": [
+        {
+          "en": "Attention, passengers on Flight 307 to Denver.",
+          "vi": "Xin chú ý, hành khách chuyến bay 307 đi Denver."
+        },
+        {
+          "en": "This flight was originally scheduled to depart at 2:15.",
+          "vi": "Chuyến bay này ban đầu dự kiến cất cánh lúc 2 giờ 15."
+        },
+        {
+          "en": "Due to a mechanical check, the departure time has been changed to 3:40.",
+          "vi": "Do kiểm tra kỹ thuật, giờ cất cánh đã đổi thành 3 giờ 40."
+        },
+        {
+          "en": "The gate has also been moved from Gate 12 to Gate 18.",
+          "vi": "Cửa ra máy bay cũng đổi từ cửa 12 sang cửa 18."
+        },
+        {
+          "en": "We apologize for the delay.",
+          "vi": "Chúng tôi xin lỗi vì sự chậm trễ."
+        },
+        {
+          "en": "Passengers may pick up a free snack voucher at the service desk.",
+          "vi": "Hành khách có thể nhận phiếu đồ ăn nhẹ miễn phí ở quầy dịch vụ."
+        }
       ]
     },
     {
@@ -233,6 +493,32 @@
         "MEGA_DRILL_100_RULES_Q093",
         "MEGA_DRILL_100_RULES_Q094",
         "MEGA_DRILL_100_RULES_Q095"
+      ],
+      "lines_vi": [
+        {
+          "en": "Good morning, everyone, and welcome to our annual small business workshop.",
+          "vi": "Chào buổi sáng mọi người, chào mừng tới hội thảo doanh nghiệp nhỏ hằng năm."
+        },
+        {
+          "en": "Before we begin, I have one update.",
+          "vi": "Trước khi bắt đầu, tôi có một thông báo mới."
+        },
+        {
+          "en": "Our speaker for the social media session, Ms. Chen, is stuck in traffic.",
+          "vi": "Diễn giả phần mạng xã hội, Ms. Chen, đang bị kẹt xe."
+        },
+        {
+          "en": "So she'll give her talk in the 1:00 time slot instead, and the customer service session will move to 11:00.",
+          "vi": "Nên cô ấy sẽ nói vào khung 1 giờ, còn phần chăm sóc khách hàng chuyển lên 11 giờ."
+        },
+        {
+          "en": "Lunch will be served in the lobby at noon.",
+          "vi": "Bữa trưa sẽ được phục vụ ở sảnh lúc 12 giờ trưa."
+        },
+        {
+          "en": "Please remember to fill out the feedback form before you leave.",
+          "vi": "Nhớ điền phiếu góp ý trước khi về nhé."
+        }
       ]
     },
     {
@@ -250,6 +536,24 @@
         "MEGA_DRILL_100_RULES_Q096",
         "MEGA_DRILL_100_RULES_Q097",
         "MEGA_DRILL_100_RULES_Q098"
+      ],
+      "lines_vi": [
+        {
+          "en": "Attention, Hampton Mall shoppers.",
+          "vi": "Xin chú ý, quý khách đang mua sắm ở trung tâm Hampton."
+        },
+        {
+          "en": "This weekend only, all stores selling kitchen items, furniture, and other home goods are offering thirty percent off.",
+          "vi": "Chỉ cuối tuần này, mọi cửa hàng bán đồ bếp, nội thất và đồ gia dụng đều giảm 30%."
+        },
+        {
+          "en": "Also, the food court will stay open until 10 P.M. tonight.",
+          "vi": "Ngoài ra, khu ăn uống tối nay mở cửa tới 10 giờ tối."
+        },
+        {
+          "en": "Don't forget to download our mall app to get even more coupons.",
+          "vi": "Đừng quên tải ứng dụng của trung tâm để nhận thêm phiếu giảm giá."
+        }
       ]
     },
     {
@@ -267,6 +571,40 @@
         "MEGA_DRILL_100_RULES_Q099",
         "MEGA_DRILL_100_RULES_Q100",
         "MEGA_DRILL_100_RULES_Q101"
+      ],
+      "lines_vi": [
+        {
+          "en": "OK, team, before we finish, a quick update on the new customer database.",
+          "vi": "OK cả nhóm, trước khi kết thúc, cập nhật nhanh về hệ thống dữ liệu khách hàng mới."
+        },
+        {
+          "en": "Last month, we planned to switch to it in June.",
+          "vi": "Tháng trước, mình định chuyển sang dùng nó vào tháng 6."
+        },
+        {
+          "en": "Actually, the software company has finished early, so we'll start using it next Monday.",
+          "vi": "Thật ra công ty phần mềm đã làm xong sớm, nên Monday tới mình bắt đầu dùng."
+        },
+        {
+          "en": "I know that's sooner than expected.",
+          "vi": "Tôi biết như vậy là sớm hơn dự kiến."
+        },
+        {
+          "en": "But don't worry.",
+          "vi": "Nhưng đừng lo."
+        },
+        {
+          "en": "Ravi has prepared a short video guide.",
+          "vi": "Ravi đã làm sẵn một video hướng dẫn ngắn."
+        },
+        {
+          "en": "It's only ten minutes long.",
+          "vi": "Chỉ dài 10 phút thôi."
+        },
+        {
+          "en": "Please watch it before Monday.",
+          "vi": "Mọi người xem trước Monday nhé."
+        }
       ]
     },
     {
@@ -284,6 +622,28 @@
         "MEGA_DRILL_100_RULES_Q102",
         "MEGA_DRILL_100_RULES_Q103",
         "MEGA_DRILL_100_RULES_Q104"
+      ],
+      "lines_vi": [
+        {
+          "en": "Are you looking for a comfortable place to work outside your home?",
+          "vi": "Bạn đang tìm một chỗ làm việc thoải mái ngoài nhà?"
+        },
+        {
+          "en": "Then come to Hub Space, the newest shared office in downtown Riverton.",
+          "vi": "Vậy hãy đến Hub Space, văn phòng dùng chung mới nhất ở trung tâm Riverton."
+        },
+        {
+          "en": "We offer fast Internet, private meeting rooms, and free coffee all day.",
+          "vi": "Chúng tôi có Internet nhanh, phòng họp riêng và cà phê miễn phí cả ngày."
+        },
+        {
+          "en": "This month only, new members get their first week free.",
+          "vi": "Chỉ trong tháng này, thành viên mới được miễn phí tuần đầu."
+        },
+        {
+          "en": "Visit our Web site to book a tour today.",
+          "vi": "Vào trang web của chúng tôi để đặt lịch tham quan ngay hôm nay."
+        }
       ]
     },
     {
@@ -301,6 +661,28 @@
         "MEGA_DRILL_100_RULES_Q105",
         "MEGA_DRILL_100_RULES_Q106",
         "MEGA_DRILL_100_RULES_Q107"
+      ],
+      "lines_vi": [
+        {
+          "en": "Good morning, this is Kevin Ross with your WRDX traffic update.",
+          "vi": "Chào buổi sáng, tôi là Kevin Ross với bản tin giao thông WRDX."
+        },
+        {
+          "en": "Main Street is closed between First and Fifth Avenues because of road construction.",
+          "vi": "Đường Main bị chặn từ đại lộ First tới Fifth vì đang làm đường."
+        },
+        {
+          "en": "If you're driving downtown, you should take Harbor Road instead.",
+          "vi": "Nếu bạn lái xe vào trung tâm, nên đi đường Harbor thay thế."
+        },
+        {
+          "en": "Also, heavy rain is expected this afternoon, so be sure to bring an umbrella.",
+          "vi": "Ngoài ra, chiều nay dự báo mưa to, nhớ mang ô."
+        },
+        {
+          "en": "Up next, we'll hear the latest sports news.",
+          "vi": "Tiếp theo là tin thể thao mới nhất."
+        }
       ]
     },
     {
@@ -318,6 +700,32 @@
         "MEGA_DRILL_100_RULES_Q108",
         "MEGA_DRILL_100_RULES_Q109",
         "MEGA_DRILL_100_RULES_Q110"
+      ],
+      "lines_vi": [
+        {
+          "en": "Good evening, everyone, and thank you for coming to the Westfield Business Awards.",
+          "vi": "Chào buổi tối mọi người, cảm ơn đã đến lễ trao giải doanh nghiệp Westfield."
+        },
+        {
+          "en": "I'm Laura Kim, the host for tonight.",
+          "vi": "Tôi là Laura Kim, người dẫn chương trình tối nay."
+        },
+        {
+          "en": "It's my pleasure to introduce our first speaker, Dr. Alan Brooks.",
+          "vi": "Tôi rất vui được giới thiệu diễn giả đầu tiên, Dr. Alan Brooks."
+        },
+        {
+          "en": "Dr. Brooks founded GreenPath, a company that has helped over two hundred local businesses reduce their energy costs.",
+          "vi": "Dr. Brooks đã lập ra GreenPath, công ty giúp hơn 200 doanh nghiệp địa phương giảm chi phí điện năng."
+        },
+        {
+          "en": "After his talk, we'll present the award for Small Business of the Year.",
+          "vi": "Sau bài nói của ông, chúng ta sẽ trao giải Doanh nghiệp nhỏ của năm."
+        },
+        {
+          "en": "Please welcome Dr. Brooks.",
+          "vi": "Xin chào đón Dr. Brooks."
+        }
       ]
     },
     {
@@ -592,6 +1000,28 @@
         "MEGA_DRILL_100_RULES_Q211",
         "MEGA_DRILL_100_RULES_Q212",
         "MEGA_DRILL_100_RULES_Q213"
+      ],
+      "lines_vi": [
+        {
+          "en": "W: Hi, I'm calling from Lakeside Bakery. Our oven stopped heating this morning, and we have a big order for a wedding tomorrow.",
+          "vi": "Nữ: Chào anh, tôi gọi từ tiệm bánh Lakeside. Sáng nay lò nướng không nóng nữa, mà mai chúng tôi có đơn lớn cho đám cưới."
+        },
+        {
+          "en": "M: I'm sorry to hear that. Our technicians are fully booked today. Unfortunately, the earliest opening is Thursday.",
+          "vi": "Nam: Rất tiếc. Hôm nay thợ của chúng tôi kín lịch. Không may, lịch trống sớm nhất là Thursday."
+        },
+        {
+          "en": "W: Thursday? That's too late for us.",
+          "vi": "Nữ: Thursday á? Vậy thì quá trễ."
+        },
+        {
+          "en": "M: In that case, I can send our manager, Tom, this afternoon. He usually doesn't do repairs, but he's very experienced.",
+          "vi": "Nam: Vậy thì chiều nay tôi cử quản lý Tom qua. Anh ấy thường không đi sửa, nhưng rất có kinh nghiệm."
+        },
+        {
+          "en": "W: That would be great. I'll be at the bakery until six.",
+          "vi": "Nữ: Thế thì tốt quá. Tôi ở tiệm tới 6 giờ."
+        }
       ]
     },
     {
@@ -610,6 +1040,24 @@
         "MEGA_DRILL_100_RULES_Q214",
         "MEGA_DRILL_100_RULES_Q215",
         "MEGA_DRILL_100_RULES_Q216"
+      ],
+      "lines_vi": [
+        {
+          "en": "M: Hello, I'd like to rent a car for the weekend. Something small, just for me.",
+          "vi": "Nam: Chào chị, tôi muốn thuê xe cuối tuần. Xe nhỏ thôi, chỉ mình tôi đi."
+        },
+        {
+          "en": "W: Sure. A compact car is forty-five dollars a day. But actually, this weekend we have a special on our midsize cars, so they're the same price as compact cars.",
+          "vi": "Nữ: Được ạ. Xe nhỏ giá 45 đô một ngày. Nhưng cuối tuần này xe cỡ vừa đang khuyến mãi, nên giá bằng xe nhỏ."
+        },
+        {
+          "en": "M: Oh, then I'll take a midsize car. Do I need to return it with a full tank?",
+          "vi": "Nam: Ồ, vậy tôi lấy xe cỡ vừa. Tôi có phải đổ đầy bình khi trả xe không?"
+        },
+        {
+          "en": "W: Yes, please. And you can pick it up at our airport office.",
+          "vi": "Nữ: Vâng, làm ơn. Và anh có thể lấy xe ở văn phòng sân bay."
+        }
       ]
     },
     {
@@ -629,6 +1077,28 @@
         "MEGA_DRILL_100_RULES_Q217",
         "MEGA_DRILL_100_RULES_Q218",
         "MEGA_DRILL_100_RULES_Q219"
+      ],
+      "lines_vi": [
+        {
+          "en": "W1: Kevin, Maria, thanks for coming. We need to choose a date for the staff picnic.",
+          "vi": "Nữ 1: Kevin, Maria, cảm ơn đã đến. Mình cần chọn ngày đi dã ngoại cho nhân viên."
+        },
+        {
+          "en": "M: How about Saturday, June 10? The park is free that day.",
+          "vi": "Nam: Saturday ngày 10 tháng 6 thì sao? Hôm đó công viên còn trống."
+        },
+        {
+          "en": "W2: Actually, many people will be at the trade show that weekend. What about June 17?",
+          "vi": "Nữ 2: Thật ra cuối tuần đó nhiều người đi hội chợ thương mại. Ngày 17 tháng 6 thì sao?"
+        },
+        {
+          "en": "W1: Good point. June 17 it is. Kevin, could you book the park?",
+          "vi": "Nữ 1: Đúng đấy. Chốt ngày 17 tháng 6. Kevin, anh đặt công viên giúp nhé?"
+        },
+        {
+          "en": "M: Sure. I'll call them right after this meeting.",
+          "vi": "Nam: Được. Họp xong tôi gọi họ ngay."
+        }
       ]
     },
     {
@@ -743,7 +1213,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q001.svg",
       "transcript": "(A) He's typing on a keyboard. (B) He's drinking from a mug. (C) He's tying his shoes. (D) He's opening a window.",
-      "translation_vi": "Anh ấy đang gõ bàn phím."
+      "translation_vi": "Anh ấy đang gõ bàn phím.",
+      "options_vi": {
+        "A": "Anh ấy đang gõ bàn phím.",
+        "B": "Anh ấy đang uống từ cốc.",
+        "C": "Anh ấy đang buộc dây giày.",
+        "D": "Anh ấy đang mở cửa sổ."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q002",
@@ -774,7 +1250,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q002.svg",
       "transcript": "(A) She's planting a tree. (B) She's watering some plants. (C) She's sweeping the floor. (D) She's carrying a box.",
-      "translation_vi": "Cô ấy đang tưới cây."
+      "translation_vi": "Cô ấy đang tưới cây.",
+      "options_vi": {
+        "A": "Cô ấy đang trồng cây.",
+        "B": "Cô ấy đang tưới cây.",
+        "C": "Cô ấy đang quét sàn.",
+        "D": "Cô ấy đang bê một cái hộp."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q003",
@@ -805,7 +1287,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q003.svg",
       "transcript": "(A) One of the men is writing on a whiteboard. (B) They're putting on jackets. (C) They're seated around a table. (D) They're standing in a line.",
-      "translation_vi": "Họ đang ngồi quanh một cái bàn."
+      "translation_vi": "Họ đang ngồi quanh một cái bàn.",
+      "options_vi": {
+        "A": "Một người đàn ông đang viết lên bảng trắng.",
+        "B": "Họ đang mặc áo khoác vào.",
+        "C": "Họ đang ngồi quanh một cái bàn.",
+        "D": "Họ đang đứng xếp hàng."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q004",
@@ -836,7 +1324,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q004.svg",
       "transcript": "(A) They're working in a garden. (B) They're waiting at a bus stop. (C) They're riding bicycles. (D) They're walking side by side.",
-      "translation_vi": "Họ đang đi bộ cạnh nhau."
+      "translation_vi": "Họ đang đi bộ cạnh nhau.",
+      "options_vi": {
+        "A": "Họ đang làm vườn.",
+        "B": "Họ đang đợi ở trạm xe buýt.",
+        "C": "Họ đang đạp xe.",
+        "D": "Họ đang đi bộ cạnh nhau."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q005",
@@ -867,7 +1361,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q005.svg",
       "transcript": "(A) Some chairs are lined up against a wall. (B) People are sitting in a waiting area. (C) A woman is watering a plant. (D) Chairs are being arranged.",
-      "translation_vi": "Vài cái ghế được xếp thành hàng sát tường."
+      "translation_vi": "Vài cái ghế được xếp thành hàng sát tường.",
+      "options_vi": {
+        "A": "Vài cái ghế được xếp thành hàng sát tường.",
+        "B": "Mọi người đang ngồi ở khu chờ.",
+        "C": "Một người phụ nữ đang tưới cây.",
+        "D": "Ghế đang được (ai đó) sắp xếp."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q006",
@@ -898,7 +1398,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q006.svg",
       "transcript": "(A) Some people are boarding a boat. (B) Some boats are tied to a dock. (C) Passengers are waiting on a dock. (D) A boat is being repaired.",
-      "translation_vi": "Vài chiếc thuyền được buộc vào bến."
+      "translation_vi": "Vài chiếc thuyền được buộc vào bến.",
+      "options_vi": {
+        "A": "Vài người đang lên thuyền.",
+        "B": "Vài chiếc thuyền được buộc vào bến.",
+        "C": "Hành khách đang đợi trên bến.",
+        "D": "Một chiếc thuyền đang được (ai đó) sửa."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q007",
@@ -929,7 +1435,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q007.svg",
       "transcript": "(A) She's washing a pot. (B) She's making a copy. (C) She's pouring some coffee. (D) She's cleaning a counter.",
-      "translation_vi": "Cô ấy đang rót cà phê."
+      "translation_vi": "Cô ấy đang rót cà phê.",
+      "options_vi": {
+        "A": "Cô ấy đang rửa nồi.",
+        "B": "Cô ấy đang photo tài liệu.",
+        "C": "Cô ấy đang rót cà phê.",
+        "D": "Cô ấy đang lau quầy."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q008",
@@ -960,7 +1472,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q008.svg",
       "transcript": "(A) He's reading a book. (B) He's closing a door. (C) He's getting on a boat. (D) He's writing on a board.",
-      "translation_vi": "Anh ấy đang viết lên bảng."
+      "translation_vi": "Anh ấy đang viết lên bảng.",
+      "options_vi": {
+        "A": "Anh ấy đang đọc sách.",
+        "B": "Anh ấy đang đóng cửa.",
+        "C": "Anh ấy đang bước lên thuyền.",
+        "D": "Anh ấy đang viết lên bảng."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q009",
@@ -991,7 +1509,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q009.svg",
       "transcript": "(A) She's wearing glasses. (B) She's cleaning her glasses. (C) She's putting on glasses. (D) She's turning off a lamp.",
-      "translation_vi": "Cô ấy đang đeo kính."
+      "translation_vi": "Cô ấy đang đeo kính.",
+      "options_vi": {
+        "A": "Cô ấy đang đeo kính.",
+        "B": "Cô ấy đang lau kính.",
+        "C": "Cô ấy đang đeo kính vào (động tác).",
+        "D": "Cô ấy đang tắt đèn."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q010",
@@ -1022,7 +1546,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q010.svg",
       "transcript": "(A) He's hanging a jacket on a hook. (B) He's putting on a jacket. (C) He's wearing a hat. (D) He's opening a door.",
-      "translation_vi": "Anh ấy đang mặc áo khoác vào (động tác đang mặc)."
+      "translation_vi": "Anh ấy đang mặc áo khoác vào (động tác đang mặc).",
+      "options_vi": {
+        "A": "Anh ấy đang treo áo khoác lên móc.",
+        "B": "Anh ấy đang mặc áo khoác vào (động tác).",
+        "C": "Anh ấy đang đội mũ.",
+        "D": "Anh ấy đang mở cửa."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q011",
@@ -1053,7 +1583,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q011.svg",
       "transcript": "(A) Books are being placed on a shelf. (B) Some books are under a table. (C) Some books are stacked on a table. (D) A lamp is on the floor.",
-      "translation_vi": "Vài cuốn sách được chồng lên nhau trên bàn."
+      "translation_vi": "Vài cuốn sách được chồng lên nhau trên bàn.",
+      "options_vi": {
+        "A": "Sách đang được (ai đó) đặt lên kệ.",
+        "B": "Vài cuốn sách ở dưới gầm bàn.",
+        "C": "Vài cuốn sách được chồng lên trên bàn.",
+        "D": "Một cái đèn ở trên sàn."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q012",
@@ -1084,7 +1620,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q012.svg",
       "transcript": "(A) A sofa is being moved. (B) A picture is lying on the floor. (C) Some cushions are under a table. (D) A picture is hanging above a sofa.",
-      "translation_vi": "Một bức tranh đang treo phía trên ghế sofa."
+      "translation_vi": "Một bức tranh đang treo phía trên ghế sofa.",
+      "options_vi": {
+        "A": "Ghế sofa đang được (ai đó) di chuyển.",
+        "B": "Một bức tranh nằm trên sàn.",
+        "C": "Vài cái gối tựa ở dưới gầm bàn.",
+        "D": "Một bức tranh treo phía trên ghế sofa."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q013",
@@ -1115,7 +1657,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q013.svg",
       "transcript": "(A) She's looking at a monitor. (B) She's reading a book. (C) She's talking on the phone. (D) She's plugging in a cable.",
-      "translation_vi": "Cô ấy đang nhìn vào màn hình."
+      "translation_vi": "Cô ấy đang nhìn vào màn hình.",
+      "options_vi": {
+        "A": "Cô ấy đang nhìn màn hình.",
+        "B": "Cô ấy đang đọc sách.",
+        "C": "Cô ấy đang nói chuyện điện thoại.",
+        "D": "Cô ấy đang cắm dây cáp."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q014",
@@ -1146,7 +1694,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q014.svg",
       "transcript": "(A) He's folding a map. (B) He's studying a map. (C) He's hanging a clock. (D) He's looking out a window.",
-      "translation_vi": "Anh ấy đang xem kỹ một tấm bản đồ."
+      "translation_vi": "Anh ấy đang xem kỹ một tấm bản đồ.",
+      "options_vi": {
+        "A": "Anh ấy đang gấp bản đồ.",
+        "B": "Anh ấy đang xem kỹ bản đồ.",
+        "C": "Anh ấy đang treo đồng hồ.",
+        "D": "Anh ấy đang nhìn ra cửa sổ."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q015",
@@ -1177,7 +1731,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q015.svg",
       "transcript": "(A) Some diners are eating. (B) Plates are stacked in a cabinet. (C) A table has been set for a meal. (D) A table is being set.",
-      "translation_vi": "Bàn đã được bày sẵn cho bữa ăn."
+      "translation_vi": "Bàn đã được bày sẵn cho bữa ăn.",
+      "options_vi": {
+        "A": "Vài thực khách đang ăn.",
+        "B": "Đĩa được chồng trong tủ.",
+        "C": "Bàn đã được bày sẵn cho bữa ăn.",
+        "D": "Bàn đang được (ai đó) bày."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q016",
@@ -1208,7 +1768,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q016.svg",
       "transcript": "(A) Some chairs are stacked in a corner. (B) Chairs are being set up. (C) An audience is watching a presentation. (D) Chairs have been arranged in rows.",
-      "translation_vi": "Ghế đã được xếp thành từng hàng."
+      "translation_vi": "Ghế đã được xếp thành từng hàng.",
+      "options_vi": {
+        "A": "Vài cái ghế được chồng ở góc phòng.",
+        "B": "Ghế đang được (ai đó) kê.",
+        "C": "Khán giả đang xem bài thuyết trình.",
+        "D": "Ghế đã được xếp thành hàng."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q017",
@@ -1239,7 +1805,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q017.svg",
       "transcript": "(A) Some bicycles are parked along a fence. (B) Some bicycles are being ridden. (C) A fence is being painted. (D) People are repairing bicycles.",
-      "translation_vi": "Vài chiếc xe đạp được đỗ dọc hàng rào."
+      "translation_vi": "Vài chiếc xe đạp được đỗ dọc hàng rào.",
+      "options_vi": {
+        "A": "Vài chiếc xe đạp được đỗ dọc hàng rào.",
+        "B": "Vài chiếc xe đạp đang được (ai đó) đạp.",
+        "C": "Hàng rào đang được (ai đó) sơn.",
+        "D": "Mọi người đang sửa xe đạp."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q018",
@@ -1270,7 +1842,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q018.svg",
       "transcript": "(A) Workers are painting lines. (B) Some vehicles are parked in a row. (C) Cars are being washed. (D) A car is being driven onto a road.",
-      "translation_vi": "Vài chiếc xe được đỗ thành một hàng."
+      "translation_vi": "Vài chiếc xe được đỗ thành một hàng.",
+      "options_vi": {
+        "A": "Công nhân đang sơn vạch kẻ.",
+        "B": "Vài chiếc xe được đỗ thành một hàng.",
+        "C": "Ô tô đang được (ai đó) rửa.",
+        "D": "Một chiếc ô tô đang được lái ra đường."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q019",
@@ -1301,7 +1879,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q019.svg",
       "transcript": "(A) Shoppers are paying at a register. (B) A vendor is weighing some fruit. (C) Some merchandise is on display. (D) Some boxes are being unloaded.",
-      "translation_vi": "Hàng hoá đang được bày bán."
+      "translation_vi": "Hàng hoá đang được bày bán.",
+      "options_vi": {
+        "A": "Người mua đang trả tiền ở quầy thu ngân.",
+        "B": "Người bán đang cân trái cây.",
+        "C": "Vài món hàng đang được bày ra.",
+        "D": "Vài cái hộp đang được (ai đó) dỡ xuống."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q020",
@@ -1332,7 +1916,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q020.svg",
       "transcript": "(A) A man is using a hammer. (B) Tools are being packed into a box. (C) A workbench is being assembled. (D) Some equipment has been left on a workbench.",
-      "translation_vi": "Vài dụng cụ được để trên bàn làm việc."
+      "translation_vi": "Vài dụng cụ được để trên bàn làm việc.",
+      "options_vi": {
+        "A": "Một người đàn ông đang dùng búa.",
+        "B": "Dụng cụ đang được (ai đó) xếp vào hộp.",
+        "C": "Bàn thợ đang được (ai đó) lắp ráp.",
+        "D": "Vài dụng cụ đã được để lại trên bàn thợ."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q021",
@@ -1363,7 +1953,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q021.svg",
       "transcript": "(A) Some people are seated at a table. (B) All the chairs are occupied. (C) Everyone is standing at a counter. (D) A table is being cleared.",
-      "translation_vi": "Vài người đang ngồi ở bàn."
+      "translation_vi": "Vài người đang ngồi ở bàn.",
+      "options_vi": {
+        "A": "Vài người đang ngồi ở bàn.",
+        "B": "Tất cả ghế đều có người ngồi.",
+        "C": "Mọi người đều đang đứng ở quầy.",
+        "D": "Bàn đang được (ai đó) dọn."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q022",
@@ -1394,7 +1990,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q022.svg",
       "transcript": "(A) A worker is stocking shelves. (B) Some items are displayed on shelves. (C) Boxes are being opened. (D) Every shelf is full of boxes.",
-      "translation_vi": "Vài món hàng được bày trên kệ."
+      "translation_vi": "Vài món hàng được bày trên kệ.",
+      "options_vi": {
+        "A": "Một nhân viên đang xếp hàng lên kệ.",
+        "B": "Vài món hàng được bày trên kệ.",
+        "C": "Hộp đang được (ai đó) mở.",
+        "D": "Kệ nào cũng đầy hộp."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q023",
@@ -1425,7 +2027,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q023.svg",
       "transcript": "(A) A ladder is being carried. (B) Some paint cans have been loaded into a truck. (C) A wall is being painted. (D) The man is hanging a picture.",
-      "translation_vi": "Bức tường đang được sơn."
+      "translation_vi": "Bức tường đang được sơn.",
+      "options_vi": {
+        "A": "Cái thang đang được (ai đó) khiêng.",
+        "B": "Vài thùng sơn đã được chất lên xe tải.",
+        "C": "Bức tường đang được (ai đó) sơn.",
+        "D": "Người đàn ông đang treo tranh."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q024",
@@ -1456,7 +2064,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q024.svg",
       "transcript": "(A) Some boxes are being opened. (B) A cart has been left in a hallway. (C) She's lifting a box onto a shelf. (D) A cart is being pushed.",
-      "translation_vi": "Chiếc xe đẩy đang được đẩy đi."
+      "translation_vi": "Chiếc xe đẩy đang được đẩy đi.",
+      "options_vi": {
+        "A": "Vài cái hộp đang được (ai đó) mở.",
+        "B": "Một xe đẩy đã được để lại ở hành lang.",
+        "C": "Cô ấy đang nhấc hộp lên kệ.",
+        "D": "Xe đẩy đang được (ai đó) đẩy."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q025",
@@ -1487,7 +2101,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q025.svg",
       "transcript": "(A) A bench is unoccupied. (B) Some people are walking a dog. (C) A man is painting a bench. (D) All the benches are taken.",
-      "translation_vi": "Một chiếc ghế dài đang bỏ trống."
+      "translation_vi": "Một chiếc ghế dài đang bỏ trống.",
+      "options_vi": {
+        "A": "Một băng ghế đang trống.",
+        "B": "Vài người đang dắt chó đi dạo.",
+        "C": "Một người đàn ông đang sơn băng ghế.",
+        "D": "Tất cả băng ghế đều có người ngồi."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q026",
@@ -1518,7 +2138,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q026.svg",
       "transcript": "(A) A woman is getting up from her seat. (B) Some seats are vacant. (C) Chairs are being moved. (D) The waiting room is crowded.",
-      "translation_vi": "Vài ghế ngồi đang trống."
+      "translation_vi": "Vài ghế ngồi đang trống.",
+      "options_vi": {
+        "A": "Một người phụ nữ đang đứng dậy khỏi ghế.",
+        "B": "Vài chỗ ngồi đang trống.",
+        "C": "Ghế đang được (ai đó) di chuyển.",
+        "D": "Phòng chờ đông người."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q027",
@@ -1549,7 +2175,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q027.svg",
       "transcript": "(A) She's washing a cup. (B) She's holding a newspaper. (C) She's holding a cup. (D) She's pouring some tea.",
-      "translation_vi": "Cô ấy đang cầm một cái cốc."
+      "translation_vi": "Cô ấy đang cầm một cái cốc.",
+      "options_vi": {
+        "A": "Cô ấy đang rửa cốc.",
+        "B": "Cô ấy đang cầm tờ báo.",
+        "C": "Cô ấy đang cầm cốc.",
+        "D": "Cô ấy đang rót trà."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q028",
@@ -1580,7 +2212,13 @@
       "audio_url": null,
       "image_url": "images/part1/MEGA_DRILL_100_RULES_Q028.svg",
       "transcript": "(A) He's opening a box. (B) He's stacking some boxes. (C) He's carrying a chair. (D) He's carrying a box.",
-      "translation_vi": "Anh ấy đang bê một cái thùng."
+      "translation_vi": "Anh ấy đang bê một cái thùng.",
+      "options_vi": {
+        "A": "Anh ấy đang mở hộp.",
+        "B": "Anh ấy đang chồng mấy cái hộp.",
+        "C": "Anh ấy đang bê ghế.",
+        "D": "Anh ấy đang bê hộp."
+      }
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q029",
@@ -1610,7 +2248,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "Who's leading the training session on Friday? (A) Mr. Patel from Human Resources. (B) In the main conference room. (C) Yes, it's on Friday.",
-      "translation_vi": "Hỏi: Ai dẫn buổi đào tạo hôm Friday? ➔ Đáp: Mr. Patel bên phòng Nhân sự."
+      "translation_vi": "Hỏi: Ai dẫn buổi đào tạo hôm Friday? ➔ Đáp: Mr. Patel bên phòng Nhân sự.",
+      "options_vi": {
+        "A": "Mr. Patel bên phòng Nhân sự.",
+        "B": "Ở phòng hội nghị chính.",
+        "C": "Vâng, vào Friday."
+      },
+      "question_vi": "Ai dẫn buổi đào tạo hôm Friday?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q030",
@@ -1640,7 +2284,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "Where can I find the new price list? (A) Sure, I can find it. (B) It's posted next to the printer. (C) Yes, prices went up.",
-      "translation_vi": "Hỏi: Tôi tìm bảng giá mới ở đâu? ➔ Đáp: Nó được dán cạnh máy in."
+      "translation_vi": "Hỏi: Tôi tìm bảng giá mới ở đâu? ➔ Đáp: Nó được dán cạnh máy in.",
+      "options_vi": {
+        "A": "Được, tôi tìm được.",
+        "B": "Nó được dán cạnh máy in.",
+        "C": "Vâng, giá đã tăng."
+      },
+      "question_vi": "Tôi tìm bảng giá mới ở đâu?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q031",
@@ -1670,7 +2320,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "Did you review the contract draft? (A) He's a contract worker. (B) There's a cold draft in this room. (C) I'll finish it this afternoon.",
-      "translation_vi": "Hỏi: Bạn xem bản nháp hợp đồng chưa? ➔ Đáp: Chiều nay tôi sẽ xem xong."
+      "translation_vi": "Hỏi: Bạn xem bản nháp hợp đồng chưa? ➔ Đáp: Chiều nay tôi sẽ xem xong.",
+      "options_vi": {
+        "A": "Anh ấy là nhân viên hợp đồng.",
+        "B": "Phòng này có gió lùa lạnh.",
+        "C": "Chiều nay tôi sẽ làm xong."
+      },
+      "question_vi": "Bạn xem lại bản nháp hợp đồng chưa?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q032",
@@ -1700,7 +2356,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "When will the new copier be installed? (A) Sometime next Tuesday. (B) Let's have some coffee. (C) Make ten copies, please.",
-      "translation_vi": "Hỏi: Khi nào máy photo mới được lắp? ➔ Đáp: Khoảng Tuesday tuần sau."
+      "translation_vi": "Hỏi: Khi nào máy photo mới được lắp? ➔ Đáp: Khoảng Tuesday tuần sau.",
+      "options_vi": {
+        "A": "Khoảng Tuesday tuần sau.",
+        "B": "Uống chút cà phê đi.",
+        "C": "Photo giúp 10 bản nhé."
+      },
+      "question_vi": "Khi nào máy photo mới được lắp?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q033",
@@ -1730,7 +2392,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "Who should I send the invoice to? (A) I sent it by mail. (B) The accounting manager, Ms. Diaz. (C) Before the end of the month.",
-      "translation_vi": "Hỏi: Tôi nên gửi hoá đơn cho ai? ➔ Đáp: Cho trưởng phòng kế toán, Ms. Diaz."
+      "translation_vi": "Hỏi: Tôi nên gửi hoá đơn cho ai? ➔ Đáp: Cho trưởng phòng kế toán, Ms. Diaz.",
+      "options_vi": {
+        "A": "Tôi gửi nó qua bưu điện rồi.",
+        "B": "Trưởng phòng kế toán, Ms. Diaz.",
+        "C": "Trước cuối tháng."
+      },
+      "question_vi": "Tôi nên gửi hoá đơn cho ai?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q034",
@@ -1760,7 +2428,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "Who's going to pick up the clients at the airport? (A) At terminal two. (B) They picked a nice hotel. (C) I will, after lunch.",
-      "translation_vi": "Hỏi: Ai sẽ ra sân bay đón khách? ➔ Đáp: Tôi đi, sau bữa trưa."
+      "translation_vi": "Hỏi: Ai sẽ ra sân bay đón khách? ➔ Đáp: Tôi đi, sau bữa trưa.",
+      "options_vi": {
+        "A": "Ở nhà ga số 2.",
+        "B": "Họ đã chọn một khách sạn đẹp.",
+        "C": "Tôi sẽ đón, sau bữa trưa."
+      },
+      "question_vi": "Ai sẽ đón khách hàng ở sân bay?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q035",
@@ -1790,7 +2464,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "Where is the staff meeting being held? (A) In the room down the hall. (B) Yes, everyone's invited. (C) At three o'clock.",
-      "translation_vi": "Hỏi: Cuộc họp nhân viên tổ chức ở đâu? ➔ Đáp: Ở phòng cuối hành lang."
+      "translation_vi": "Hỏi: Cuộc họp nhân viên tổ chức ở đâu? ➔ Đáp: Ở phòng cuối hành lang.",
+      "options_vi": {
+        "A": "Ở phòng cuối hành lang.",
+        "B": "Vâng, mọi người đều được mời.",
+        "C": "Lúc 3 giờ."
+      },
+      "question_vi": "Cuộc họp nhân viên tổ chức ở đâu?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q036",
@@ -1820,7 +2500,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "Where did you put the extra chairs? (A) Please take a seat. (B) They're in the storage room. (C) About twenty chairs.",
-      "translation_vi": "Hỏi: Bạn để mấy cái ghế thừa ở đâu? ➔ Đáp: Chúng ở trong kho."
+      "translation_vi": "Hỏi: Bạn để mấy cái ghế thừa ở đâu? ➔ Đáp: Chúng ở trong kho.",
+      "options_vi": {
+        "A": "Mời ngồi.",
+        "B": "Chúng ở trong phòng kho.",
+        "C": "Khoảng 20 cái ghế."
+      },
+      "question_vi": "Bạn để ghế dư ở đâu?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q037",
@@ -1850,7 +2536,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "When does the store open on weekends? (A) It opened last year. (B) On Main Street. (C) At ten in the morning.",
-      "translation_vi": "Hỏi: Cửa hàng mở cửa lúc mấy giờ cuối tuần? ➔ Đáp: Lúc 10 giờ sáng."
+      "translation_vi": "Hỏi: Cửa hàng mở cửa lúc mấy giờ cuối tuần? ➔ Đáp: Lúc 10 giờ sáng.",
+      "options_vi": {
+        "A": "Nó khai trương năm ngoái.",
+        "B": "Trên đường Main.",
+        "C": "Lúc 10 giờ sáng."
+      },
+      "question_vi": "Cuối tuần cửa hàng mở cửa lúc nào?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q038",
@@ -1880,7 +2572,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "When are you moving to the new office? (A) Not until next month. (B) It's a large office. (C) The movers were very fast.",
-      "translation_vi": "Hỏi: Khi nào bạn chuyển sang văn phòng mới? ➔ Đáp: Phải tới tháng sau."
+      "translation_vi": "Hỏi: Khi nào bạn chuyển sang văn phòng mới? ➔ Đáp: Phải tới tháng sau.",
+      "options_vi": {
+        "A": "Phải tới tháng sau.",
+        "B": "Đó là văn phòng lớn.",
+        "C": "Đội chuyển nhà làm rất nhanh."
+      },
+      "question_vi": "Khi nào bạn chuyển sang văn phòng mới?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q039",
@@ -1910,7 +2608,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "Why was the shipment delayed? (A) Yes, a little late. (B) Because of a problem at the warehouse. (C) It was shipped to Chicago.",
-      "translation_vi": "Hỏi: Vì sao lô hàng bị chậm? ➔ Đáp: Vì có trục trặc ở kho."
+      "translation_vi": "Hỏi: Vì sao lô hàng bị chậm? ➔ Đáp: Vì có trục trặc ở kho.",
+      "options_vi": {
+        "A": "Vâng, hơi trễ một chút.",
+        "B": "Vì có trục trặc ở nhà kho.",
+        "C": "Nó đã được gửi tới Chicago."
+      },
+      "question_vi": "Vì sao lô hàng bị trễ?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q040",
@@ -1940,7 +2644,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "Why don't we take a short break? (A) Because it was broken. (B) It took two hours. (C) That's a good idea.",
-      "translation_vi": "Hỏi: Sao mình không nghỉ giải lao một chút nhỉ? ➔ Đáp: Ý hay đấy."
+      "translation_vi": "Hỏi: Sao mình không nghỉ giải lao một chút nhỉ? ➔ Đáp: Ý hay đấy.",
+      "options_vi": {
+        "A": "Vì nó bị hỏng.",
+        "B": "Mất 2 tiếng.",
+        "C": "Ý hay đấy."
+      },
+      "question_vi": "Sao mình không nghỉ một chút nhỉ?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q041",
@@ -1970,7 +2680,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "Would you like to meet on Monday or Tuesday? (A) Tuesday works better for me. (B) Yes, I'd like that. (C) We met last week.",
-      "translation_vi": "Hỏi: Bạn muốn gặp vào Monday hay Tuesday? ➔ Đáp: Tuesday thì tiện cho tôi hơn."
+      "translation_vi": "Hỏi: Bạn muốn gặp vào Monday hay Tuesday? ➔ Đáp: Tuesday thì tiện cho tôi hơn.",
+      "options_vi": {
+        "A": "Tuesday tiện hơn cho tôi.",
+        "B": "Vâng, tôi thích vậy.",
+        "C": "Tuần trước mình gặp rồi."
+      },
+      "question_vi": "Bạn muốn gặp vào Monday hay Tuesday?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q042",
@@ -2000,7 +2716,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "Should we print the brochures or send them by e-mail? (A) Yes, send them. (B) Either is fine with me. (C) The printer is out of paper.",
-      "translation_vi": "Hỏi: Mình nên in tờ giới thiệu hay gửi qua email? ➔ Đáp: Cách nào tôi cũng được."
+      "translation_vi": "Hỏi: Mình nên in tờ giới thiệu hay gửi qua email? ➔ Đáp: Cách nào tôi cũng được.",
+      "options_vi": {
+        "A": "Vâng, gửi đi.",
+        "B": "Cách nào tôi cũng được.",
+        "C": "Máy in hết giấy rồi."
+      },
+      "question_vi": "Mình nên in tờ giới thiệu hay gửi qua e-mail?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q043",
@@ -2029,7 +2751,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "What time does the client's flight arrive? (A) It was a long flight. (B) Yes, the client is here. (C) I haven't checked the schedule yet.",
-      "translation_vi": "Hỏi: Chuyến bay của khách tới lúc mấy giờ? ➔ Đáp: Tôi chưa xem lịch."
+      "translation_vi": "Hỏi: Chuyến bay của khách tới lúc mấy giờ? ➔ Đáp: Tôi chưa xem lịch.",
+      "options_vi": {
+        "A": "Đó là chuyến bay dài.",
+        "B": "Vâng, khách hàng đến rồi.",
+        "C": "Tôi chưa xem lịch."
+      },
+      "question_vi": "Chuyến bay của khách hàng đến lúc mấy giờ?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q044",
@@ -2058,7 +2786,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "Who will replace Mr. Kim as the team leader? (A) It hasn't been decided. (B) On the team's website. (C) He placed an order.",
-      "translation_vi": "Hỏi: Ai sẽ thay Mr. Kim làm trưởng nhóm? ➔ Đáp: Chuyện đó chưa được quyết."
+      "translation_vi": "Hỏi: Ai sẽ thay Mr. Kim làm trưởng nhóm? ➔ Đáp: Chuyện đó chưa được quyết.",
+      "options_vi": {
+        "A": "Chưa quyết định.",
+        "B": "Trên trang web của nhóm.",
+        "C": "Anh ấy đã đặt hàng."
+      },
+      "question_vi": "Ai sẽ thay Mr. Kim làm trưởng nhóm?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q045",
@@ -2088,7 +2822,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "How much does it cost to ship this package? (A) Every Thursday. (B) About fifteen dollars. (C) It's a big package.",
-      "translation_vi": "Hỏi: Gửi gói hàng này tốn bao nhiêu? ➔ Đáp: Khoảng 15 đô."
+      "translation_vi": "Hỏi: Gửi gói hàng này tốn bao nhiêu? ➔ Đáp: Khoảng 15 đô.",
+      "options_vi": {
+        "A": "Mỗi Thursday.",
+        "B": "Khoảng 15 đô.",
+        "C": "Gói hàng to đấy."
+      },
+      "question_vi": "Gửi gói hàng này tốn bao nhiêu?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q046",
@@ -2118,7 +2858,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "How often do you check your e-mail? (A) At the post office. (B) For about an hour. (C) A few times a day.",
-      "translation_vi": "Hỏi: Bạn kiểm tra email bao lâu một lần? ➔ Đáp: Vài lần một ngày."
+      "translation_vi": "Hỏi: Bạn kiểm tra email bao lâu một lần? ➔ Đáp: Vài lần một ngày.",
+      "options_vi": {
+        "A": "Ở bưu điện.",
+        "B": "Khoảng một tiếng.",
+        "C": "Vài lần một ngày."
+      },
+      "question_vi": "Bạn kiểm tra e-mail bao lâu một lần?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q047",
@@ -2148,7 +2894,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "Could you help me move these boxes? (A) Sure, where do they go? (B) We moved in May. (C) Those boxes are heavy.",
-      "translation_vi": "Hỏi: Bạn giúp tôi chuyển mấy thùng này được không? ➔ Đáp: Được chứ, để chúng ở đâu?"
+      "translation_vi": "Hỏi: Bạn giúp tôi chuyển mấy thùng này được không? ➔ Đáp: Được chứ, để chúng ở đâu?",
+      "options_vi": {
+        "A": "Được, để chúng ở đâu?",
+        "B": "Chúng tôi chuyển nhà hồi tháng 5.",
+        "C": "Mấy cái hộp đó nặng."
+      },
+      "question_vi": "Bạn giúp tôi chuyển mấy cái hộp này được không?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q048",
@@ -2178,7 +2930,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "Would you like some more coffee? (A) I'll make a copy. (B) No, thanks, I've had enough. (C) It's a coffee shop.",
-      "translation_vi": "Hỏi: Bạn uống thêm cà phê không? ➔ Đáp: Thôi cảm ơn, tôi uống đủ rồi."
+      "translation_vi": "Hỏi: Bạn uống thêm cà phê không? ➔ Đáp: Thôi cảm ơn, tôi uống đủ rồi.",
+      "options_vi": {
+        "A": "Tôi sẽ photo một bản.",
+        "B": "Không, cảm ơn, tôi uống đủ rồi.",
+        "C": "Đó là quán cà phê."
+      },
+      "question_vi": "Bạn dùng thêm cà phê không?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q049",
@@ -2207,7 +2965,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "Can you send me the sales figures by noon? (A) The sales were great. (B) It was sent by courier. (C) Which report do you need?",
-      "translation_vi": "Hỏi: Bạn gửi tôi số liệu doanh số trước trưa được không? ➔ Đáp: Bạn cần báo cáo nào?"
+      "translation_vi": "Hỏi: Bạn gửi tôi số liệu doanh số trước trưa được không? ➔ Đáp: Bạn cần báo cáo nào?",
+      "options_vi": {
+        "A": "Doanh số rất tốt.",
+        "B": "Nó được gửi qua người chuyển phát.",
+        "C": "Bạn cần báo cáo nào?"
+      },
+      "question_vi": "Bạn gửi tôi số liệu bán hàng trước trưa được không?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q050",
@@ -2236,7 +3000,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "Where should I set up the projector? (A) Which room is the meeting in? (B) It projects very clearly. (C) Yes, set it up.",
-      "translation_vi": "Hỏi: Tôi nên đặt máy chiếu ở đâu? ➔ Đáp: Cuộc họp ở phòng nào?"
+      "translation_vi": "Hỏi: Tôi nên đặt máy chiếu ở đâu? ➔ Đáp: Cuộc họp ở phòng nào?",
+      "options_vi": {
+        "A": "Cuộc họp ở phòng nào?",
+        "B": "Nó chiếu rất rõ.",
+        "C": "Vâng, lắp nó đi."
+      },
+      "question_vi": "Tôi nên đặt máy chiếu ở đâu?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q051",
@@ -2266,7 +3036,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "The new menu starts on Monday, doesn't it? (A) It starts with soup. (B) Yes, that's what I heard. (C) A menu for lunch.",
-      "translation_vi": "Hỏi: Thực đơn mới bắt đầu từ Monday, phải không? ➔ Đáp: Đúng, tôi nghe nói vậy."
+      "translation_vi": "Hỏi: Thực đơn mới bắt đầu từ Monday, phải không? ➔ Đáp: Đúng, tôi nghe nói vậy.",
+      "options_vi": {
+        "A": "Nó bắt đầu bằng món súp.",
+        "B": "Vâng, tôi nghe nói vậy.",
+        "C": "Thực đơn cho bữa trưa."
+      },
+      "question_vi": "Thực đơn mới bắt đầu từ Monday, phải không?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q052",
@@ -2296,7 +3072,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "You've met our new director, haven't you? (A) Yes, I have a meeting. (B) The meeting was directed well. (C) Not yet, but I'll see her at lunch.",
-      "translation_vi": "Hỏi: Bạn gặp giám đốc mới rồi, phải không? ➔ Đáp: Chưa, nhưng trưa nay tôi sẽ gặp cô ấy."
+      "translation_vi": "Hỏi: Bạn gặp giám đốc mới rồi, phải không? ➔ Đáp: Chưa, nhưng trưa nay tôi sẽ gặp cô ấy.",
+      "options_vi": {
+        "A": "Vâng, tôi có cuộc họp.",
+        "B": "Cuộc họp được điều hành tốt.",
+        "C": "Chưa, nhưng tôi sẽ gặp cô ấy lúc ăn trưa."
+      },
+      "question_vi": "Bạn gặp giám đốc mới của mình rồi, phải không?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q053",
@@ -2326,7 +3108,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "The printer on this floor is jammed again. (A) I'll call the technician. (B) Print fifty copies, please. (C) It's on the second floor.",
-      "translation_vi": "Hỏi (báo sự cố): Máy in ở tầng này lại bị kẹt giấy. ➔ Đáp: Tôi sẽ gọi thợ kỹ thuật."
+      "translation_vi": "Hỏi (báo sự cố): Máy in ở tầng này lại bị kẹt giấy. ➔ Đáp: Tôi sẽ gọi thợ kỹ thuật.",
+      "options_vi": {
+        "A": "Tôi sẽ gọi thợ kỹ thuật.",
+        "B": "In giúp 50 bản nhé.",
+        "C": "Nó ở tầng 2."
+      },
+      "question_vi": "Máy in tầng này lại kẹt giấy rồi."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q054",
@@ -2356,7 +3144,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "The air conditioner in the lobby isn't working. (A) It works at the front desk. (B) Let me report it to maintenance. (C) The lobby is very large.",
-      "translation_vi": "Hỏi (báo sự cố): Máy lạnh ở sảnh không chạy. ➔ Đáp: Để tôi báo bộ phận bảo trì."
+      "translation_vi": "Hỏi (báo sự cố): Máy lạnh ở sảnh không chạy. ➔ Đáp: Để tôi báo bộ phận bảo trì.",
+      "options_vi": {
+        "A": "Nó làm ở quầy lễ tân.",
+        "B": "Để tôi báo bộ phận bảo trì.",
+        "C": "Sảnh rất rộng."
+      },
+      "question_vi": "Máy lạnh ở sảnh không chạy."
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q055",
@@ -2386,7 +3180,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "Did you send the invoice to the client? (A) The invoice is fifty dollars. (B) Yes, a new client. (C) I e-mailed it this morning.",
-      "translation_vi": "Hỏi: Bạn gửi hoá đơn cho khách chưa? ➔ Đáp: Sáng nay tôi đã email rồi."
+      "translation_vi": "Hỏi: Bạn gửi hoá đơn cho khách chưa? ➔ Đáp: Sáng nay tôi đã email rồi.",
+      "options_vi": {
+        "A": "Hoá đơn là 50 đô.",
+        "B": "Vâng, một khách hàng mới.",
+        "C": "Sáng nay tôi gửi e-mail rồi."
+      },
+      "question_vi": "Bạn gửi hoá đơn cho khách hàng chưa?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q056",
@@ -2416,7 +3216,13 @@
       "audio_url": null,
       "image_url": null,
       "transcript": "Is there a pharmacy near here? (A) There's one across the street. (B) Yes, I'm near. (C) Here's your prescription.",
-      "translation_vi": "Hỏi: Gần đây có hiệu thuốc không? ➔ Đáp: Có một cái bên kia đường."
+      "translation_vi": "Hỏi: Gần đây có hiệu thuốc không? ➔ Đáp: Có một cái bên kia đường.",
+      "options_vi": {
+        "A": "Có một cái bên kia đường.",
+        "B": "Vâng, tôi ở gần.",
+        "C": "Đơn thuốc của bạn đây."
+      },
+      "question_vi": "Gần đây có nhà thuốc không?"
     },
     {
       "id": "MEGA_DRILL_100_RULES_Q057",

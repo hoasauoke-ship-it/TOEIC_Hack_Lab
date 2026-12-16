@@ -2,8 +2,8 @@
   "app": {
     "name": "TOEIC Hack Lab",
     "slogan": "TOEIC MƯU MẸO CẤP TỐC",
-    "version": "6.0.0",
-    "edition": "600+ ETS/Hacker Sprint Edition",
+    "version": "7.0.0",
+    "edition": "Zero-Base Survival Edition",
     "language": "vi",
     "theme": {
       "primary_color": "#2563eb",
@@ -25,7 +25,9 @@
       "glossary": "data/survival_glossary.json",
       "synonyms": "data/ets_synonyms.json",
       "phonetics": "data/listen_phonetics.json",
-      "suffix_cards": "data/suffix_cards.json"
+      "suffix_cards": "data/suffix_cards.json",
+      "viet_sound": "data/viet_sound.json",
+      "survival_sounds": "data/survival_sounds_100.json"
     },
     "auto_sync_on_start": true,
     "cache_hours": 12,
@@ -73,10 +75,24 @@
           { "label": "⚡ Lộ trình nước rút", "open": "triage" }
         ]
       }
-    ]
+    ],
+    "survival_sounds": {
+      "enabled": true,
+      "position": "top",
+      "show_first": 12,
+      "speak_rate": 0.75,
+      "title": "🔊 100 Âm Thanh Sống Còn (Cho Người Điếc Tiếng Anh)",
+      "hint": "Chạm vào dòng nào ➔ máy đọc chữ đó ngay. Cột giữa = tai người Việt nghe ra thế nào."
+    }
   },
 
   "modes": {
+    "rescue_hint": {
+      "enabled": true,
+      "label": "🆘 Cứu tôi câu này (Gợi ý)",
+      "description": "Bấm lần 1: khoanh sáng 1 từ mỏ neo. Lần 2: gạch giúp đáp án sai (còn 50/50). Lần 3: hiện nghĩa tiếng Việt các từ khoá. Chỉ có khi luyện, phòng thi không có.",
+      "modes": ["practice"]
+    },
     "endless_drill": {
       "enabled": true,
       "label": "🔥 CÀY LIÊN TỤC KHÔNG NGỪNG NGHỈ (Cấp tốc mất gốc)",
@@ -160,17 +176,25 @@
   },
 
   "audio": {
-    "slow_speed": 0.75,
+    "slow_speed": 0.65,
     "use_audio_url_first": true,
     "tts_fallback": true,
     "tts_parts": [1, 2, 3, 4],
-    "speed_options": [0.85, 1.0, 1.15],
+    "speed_options": [0.65, 0.75, 1.0],
+    "speed_labels": { "0.65": "🐌 0.65x", "0.75": "🐢 0.75x", "1": "1.0x" },
     "default_speed": 1.0,
     "hide_option_text_parts": [1],
     "per_option_play_parts": [1],
     "voices": { "man": "en-US-male", "woman": "en-US-female", "narrator": "en-US-male" },
     "hide_text_in_exam": { "1": "options", "2": "all", "3": "transcript", "4": "transcript" },
-    "autoplay_in_exam": true
+    "autoplay_in_exam": true,
+    "lifebuoy": {
+      "enabled": true,
+      "modes": ["practice", "review"],
+      "highlight_max": 2,
+      "line_speed": 0.75,
+      "note": "🛟 Phao Cứu Sinh: chỉ có khi luyện (phòng thi không có). Hiện song song câu tiếng Anh + đọc bồi kiểu Việt + dịch nghĩa, tô vàng 1–2 từ khoá dễ nghe nhất, mỗi câu có nút 🔊 nghe lại chậm."
+    }
   },
 
   "plugins": {
@@ -472,6 +496,32 @@
         { "key": "p1", "label": "Part 1 – Nhìn tranh khoanh nhanh", "icon": "🖼", "codes": ["P1-03", "P1-01", "P1-05", "P1-08", "P1-04", "P1-06", "P1-07", "P1-02", "P1-09", "P1-10", "P1-11", "P1-12", "P1-13", "P1-14"] },
         { "key": "p6", "label": "Part 6 – Từ nối & mốc email", "icon": "✉", "codes": ["P6-01", "P6-02", "P6-05", "P6-04", "P6-06", "P6-08", "P6-03", "P6-07", "P6-09", "P6-10"] }
       ]
+    },
+    "viet_sound": {
+      "enabled": true,
+      "note": "Đọc bồi kiểu Việt (không dùng ký hiệu phiên âm quốc tế). Dữ liệu: data/viet_sound.json + trường say trong 100 Âm Thanh / từ khoá bắt âm / từ điển sống sót. Nạp đề Nghe mới ➔ chạy scripts/tools/build_viet_sound.py."
+    },
+    "rescue_hint": {
+      "enabled": true,
+      "remove_four": 2,
+      "remove_three": 1,
+      "max_words": 6
+    },
+    "anti_frustration": {
+      "enabled": true,
+      "wrong_streak": 2,
+      "easy_count": 1,
+      "easy_parts": [5],
+      "easy_rules": ["P5-02", "P5-01", "P5-03", "P5-17", "P5-09", "P5-15", "P5-19", "P5-04"],
+      "auto_hint_level": 1,
+      "pool_top": 24,
+      "toast_seconds": 7,
+      "messages": [
+        "Không sao cả! Sai là để nhớ lâu. Câu tiếp theo dễ hơn, mình đã khoanh sẵn từ mỏ neo cho bạn 💪",
+        "Bình tĩnh nhé! Làm 1 câu siêu dễ lấy lại tay. Nhìn chữ được khoanh vàng ➔ khoanh theo đuôi chữ.",
+        "Ai mới học cũng sai thế này. Câu sau chỉ cần nhìn đuôi chữ, có gợi ý sẵn rồi 👍",
+        "Nghỉ tay 1 giây ✋ Câu tiếp theo cực dễ, cứ nhìn từ mỏ neo là ra."
+      ]
     }
   },
 
@@ -641,7 +691,28 @@
     "triage_plan": "Lộ trình từng ngày",
     "triage_minutes": "~{m} phút",
     "triage_new": "mới",
-    "rulebook_count": "{n} câu luyện (gốc + biến thể)"
+    "rulebook_count": "{n} câu luyện (gốc + biến thể)",
+    "speed_title": "Tốc độ nghe",
+    "repeat_line": "🔁 Nghe lặp lại câu này",
+    "lifebuoy_open": "🛟 Mở Phao Cứu Sinh",
+    "lifebuoy_close": "🛟 Đóng Phao Cứu Sinh",
+    "lifebuoy_title": "Tiếng Anh ➔ Nghe ra âm Việt ➔ Nghĩa",
+    "lifebuoy_hint": "Chữ tô vàng = chữ dễ nghe nhất. Bấm 🔊 ở từng câu để nghe chậm, nhìn dòng đọc bồi để khớp tai.",
+    "lifebuoy_no_vi": "(câu này chưa có bản dịch)",
+    "rescue_button": "🆘 Cứu tôi câu này (Gợi ý)",
+    "rescue_next": "🆘 Gợi ý tiếp ({n}/3)",
+    "rescue_done": "🆘 Đã mở đủ 3 gợi ý",
+    "rescue_step1": "🔎 Nhìn từ mỏ neo:",
+    "rescue_step1_audio": "🔎 Dỏng tai bắt chữ:",
+    "rescue_step2": "✂ Đã gạch giúp đáp án sai ➔ còn 50/50.",
+    "rescue_step3": "📖 Nghĩa từ khoá:",
+    "rescue_auto": "🎁 Câu cứu nguy: đã bật sẵn gợi ý từ mỏ neo",
+    "cheer_title": "💛 App hiểu bạn",
+    "sounds_more": "Xem đủ 100 âm ▾",
+    "sounds_less": "Thu gọn ▴",
+    "sounds_col_en": "Từ tiếng Anh",
+    "sounds_col_say": "Nghe ra âm Việt",
+    "sounds_col_vi": "Nghĩa ngắn"
   },
 
   "test_sets": [
