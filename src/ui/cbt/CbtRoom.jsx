@@ -78,20 +78,24 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
     ? { tokenize: (t) => sg.tokenize(glossary, t), onWord: (e) => setGlossPick(e), words: (texts) => sg.wordsIn(glossary, texts, sg.settings.after_answer_max_words ?? 8) }
     : null
 
-  // Đồng hồ
+  // Đồng hồ: tắt hẳn bộ đếm 250ms khi đang học chậm (reflex TẮT) hoặc xem lại để iPhone không giật / nóng máy.
   useEffect(() => {
+    if (mode === 'review' || (mode === 'practice' && !reflex)) return undefined
+    setNow(Date.now())
     const t = setInterval(() => setNow(Date.now()), mode === 'exam' ? 1000 : 250)
     return () => clearInterval(t)
-  }, [mode])
+  }, [mode, reflex])
 
-  // Vào màn mới: đặt lại giờ, cuộn về đầu
+  // Vào màn mới: đặt lại giờ, tắt Soi Từ Đồng Nghĩa, cuộn về đầu
   useEffect(() => {
     blockStart.current = Date.now()
     lastPick.current = Date.now()
+    setNow(Date.now())
     dwell.current?.enter(idx)
     topRef.current?.scrollTo(0, 0)
     bottomRef.current?.scrollTo(0, 0)
     setConfirm(false)
+    setSynOn(false)
   }, [idx])
 
   const leftSec = timeLimitSec ? Math.max(0, Math.round(timeLimitSec - (now - startRef.current) / 1000)) : null
@@ -100,7 +104,7 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
     // chia thời gian dừng ở mỗi màn cho các câu trong màn đó
     const snap = dwell.current?.snapshot?.() ?? new Map()
     blocks.forEach((b, i) => b.questions.forEach((q) => { msById.current[q.id] = (snap.get(i) ?? 0) / b.questions.length }))
-    onSubmit?.(answers, msById.current)
+    onSubmit?.(answers, msById.current, reflex)
   }
   useEffect(() => {
     if (mode === 'exam' && leftSec === 0) submit()
@@ -199,10 +203,6 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
           {silent ? labels.silent_on : labels.silent_off}
         </button>
       )}
-      {isListening && (
-        <button type="button" onClick={() => setRate(speeds[(speeds.indexOf(rate) + 1) % speeds.length] ?? speeds[0])}
-          className={`${btn} bg-white/10 text-white`}>🔊 {rate}x</button>
-      )}
       {isListening && ve && (
         <button type="button" onClick={() => setAccent(accentKeys[(accentKeys.indexOf(accent) + 1) % accentKeys.length])}
           className={`${btn} bg-white/10 text-white`}>{accent === 'mix' ? <>🌐<span className="hidden sm:inline"> {labels.accent_mix}</span></> : `${ve.settings.accents[accent]?.flag ?? ''} ${accent}`}</button>
@@ -233,16 +233,6 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
   const synAsk = synActive ? (t) => sl.paint(t, synPairs.map((p) => ({ word: p.ask, color: p.color }))) : null
   const stimulus = (() => {
     const items = []
-    if (part === 1 && mode !== 'exam') {
-      items.push(
-        <button key="silent" type="button" onClick={() => setSilent(!silent)}
-          className={`flex min-h-12 w-full items-center gap-2 rounded-xl border-2 px-3 text-left text-sm font-semibold ${silent ? 'border-amber-400 bg-amber-50 text-amber-900 dark:bg-amber-900/30 dark:text-amber-100' : 'border-slate-300 dark:border-slate-600'}`}>
-          <span className="text-lg">{silent ? '🔇' : '🔊'}</span>
-          <span className="flex-1">{config.modes.picture_sprint?.label ?? labels.silent_on}</span>
-          <span className={`rounded-full px-2 py-0.5 text-xs ${silent ? 'bg-amber-400 text-slate-900' : 'bg-slate-200 dark:bg-slate-700'}`}>{silent ? 'ON' : 'OFF'}</span>
-        </button>,
-      )
-    }
     if (part === 1) items.push(<Picture key="pic" src={block.questions[0].image_url} photo={block.questions[0].photo_url} alt={labels.picture_alt} desc={block.questions[0].scene_desc} filter={config.ui?.part1_picture_filter} />)
     if (block.group?.image_url) items.push(<Picture key="gpic" src={block.group.image_url} />)
     if (isListening) items.push(<AudioBar key={`audio-${idx}`} questions={block.questions} group={block.group} engine={engine} labels={labels}
@@ -251,10 +241,10 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
     const dec = config.audio.decoder
     if (isListening && dec?.enabled !== false && (dec?.modes ?? ['practice', 'review']).includes(mode)) {
       items.push(<KeywordDecoder key={`dec-${idx}`} questions={block.questions} engine={engine} labels={labels} vietSound={vietSound}
-        phonetics={phonetics} glossary={glossary} settings={dec ?? {}} accent={accent} onOpen={() => setSize(2)} />)
+        phonetics={phonetics} glossary={glossary} settings={dec ?? {}} accent={accent} revealed={revealBlock} onOpen={() => setSize(2)} />)
     }
     const buoy = config.audio.lifebuoy
-    if (isListening && buoy?.enabled !== false && (buoy?.modes ?? ['practice', 'review']).includes(mode)) {
+    if (LISTENING.includes(part) && buoy?.enabled !== false && (buoy?.modes ?? ['practice', 'review']).includes(mode)) {
       items.push(<LifeBuoy key={`buoy-${idx}`} questions={block.questions} group={block.group} engine={engine} labels={labels}
         vietSound={vietSound} sounds={vietSound?.sounds ?? []} settings={buoy} accent={accent} onOpen={() => setSize(2)} />)
     }
@@ -272,7 +262,7 @@ export default function CbtRoom({ mode, blocks, config, engine, labels, title, t
             {block.group?.title && <p className="text-sm font-semibold text-slate-600 dark:text-slate-300">{block.group.title}</p>}
             {texts.map((t, i) => (
               <div key={i} className="overflow-x-auto whitespace-pre-wrap rounded-lg border border-slate-200 bg-white p-3 font-serif text-[15px] leading-relaxed text-slate-900 sm:text-base dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100">
-                {texts.length > 1 && <p className="mb-1 font-sans text-xs font-bold text-indigo-600">{`Text ${i + 1} / ${texts.length}`}</p>}
+                {texts.length > 1 && <p className="mb-1 font-sans text-xs font-bold text-indigo-600">{`Đoạn ${i + 1} / ${texts.length}`}</p>}
                 {synSeen ? <SynText parts={sl.paint(t, synSeen)} /> : passageAnchors.length && !showMarks ? <Anchored text={t} spots={passageAnchors} offset={texts.slice(0, i).reduce((n, x) => n + x.length + 1, 0)} gloss={gloss} /> : <XrayText segments={mark(t, showMarks)} text={t} gloss={gloss} />}
               </div>
             ))}

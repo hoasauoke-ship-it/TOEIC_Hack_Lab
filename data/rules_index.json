@@ -51,8 +51,8 @@
         },
         {
           "rule_code": "P1-08",
-          "name": "Đồ vật đã sắp sẵn: has been / have been + đuôi -ed (cột 3)",
-          "visual_rule": "Đồ vật nằm yên, không ai đụng ➔ bắt 'has been / have been + -ed (cột 3)' hoặc 'is / are + vị trí' ➔ Khoanh.",
+          "name": "Đồ vật đã sắp sẵn: has been / have been + đuôi -ed / -en",
+          "visual_rule": "Đồ vật nằm yên, không ai đụng ➔ bắt 'has been / have been + đuôi -ed / -en (placed, arranged, set, put)' hoặc 'is / are + vị trí' ➔ Khoanh.",
           "trap_warning": "'is being + -ed' = đang có người làm dở ➔ chỉ đúng khi tranh có người đang làm. Tranh vắng người ➔ gạch."
         },
         {
@@ -376,7 +376,7 @@
         {
           "rule_code": "P5-06",
           "name": "Mốc thời gian ➔ chốt đuôi từ hành động",
-          "visual_rule": "Thấy yesterday / ago / last + mốc ➔ Khoanh đuôi -ed (cột 2). Thấy since / for + khoảng / so far / recently ➔ Khoanh 'has / have + cột 3'. Thấy tomorrow / next / soon ➔ Khoanh 'will + từ gốc'.",
+          "visual_rule": "Thấy yesterday / ago / last + mốc ➔ Khoanh đuôi -ed hoặc dạng đã làm (sent, went, made). Thấy since / for + khoảng / so far / recently ➔ Khoanh 'has / have + đuôi -ed / -en (sent, written, taken)'. Thấy tomorrow / next / soon ➔ Khoanh 'will + từ gốc'.",
           "trap_warning": "Đáp án 'will' đi với 'yesterday', hoặc '-ed' đi với 'next week' ➔ lệch mốc ➔ gạch."
         },
         {
@@ -405,14 +405,14 @@
         },
         {
           "rule_code": "P5-11",
-          "name": "Công thức be + đuôi -ed / cột 3 (vật được ai làm)",
-          "visual_rule": "is / are / was / be / been + ___ và ngay sau là by, dấu chấm, hoặc từ nối ngắn (in, to, for) ➔ Khoanh đuôi -ed / cột 3. Ngay sau là 1 vật (the report) ➔ Khoanh -ing.",
+          "name": "Công thức be + đuôi -ed / -en (vật được ai làm)",
+          "visual_rule": "is / are / was / be / been + ___ và ngay sau là by, dấu chấm, hoặc từ nối ngắn (in, to, for) ➔ Khoanh đuôi -ed / -en (sent, written, taken). Ngay sau là 1 vật (the report) ➔ Khoanh -ing.",
           "trap_warning": "Đáp án -ing nghe 'đang làm' rất xuôi tai nhưng không có vật đi sau ➔ sai."
         },
         {
           "rule_code": "P5-12",
-          "name": "has / have / had + ___ ➔ Khoanh cột 3 (-ed / -en)",
-          "visual_rule": "Ngay trước chỗ trống là has, have, had (có thể kẹp already / just / recently) ➔ Khoanh cột 3: -ed, -en, written, chosen, taken.",
+          "name": "has / have / had + ___ ➔ Khoanh đuôi -ed / -en (written, chosen, taken)",
+          "visual_rule": "Ngay trước chỗ trống là has, have, had (có thể kẹp already / just / recently) ➔ Khoanh đuôi -ed / -en hoặc chữ hay gặp: written, chosen, taken, sent.",
           "trap_warning": "Đáp án từ gốc trơn hoặc -ing sau 'has' ➔ sai mặt chữ ➔ gạch."
         },
         {

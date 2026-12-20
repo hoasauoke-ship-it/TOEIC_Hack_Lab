@@ -5,6 +5,7 @@ import CbtRoom from './cbt/CbtRoom.jsx'
 import { Card } from './common.jsx'
 import { blocksFor, takeQuestions } from '../core/session.js'
 import { loadAttempts } from '../core/progressStore.js'
+import { useReflexMode } from '../core/reflexMode.js'
 
 const shuffle = (list) => list.map((x) => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map((x) => x[1])
 
@@ -41,6 +42,7 @@ export default function PracticeHub({ config, engine, pool, drillPool, glossary,
   const [req, setReq] = useState(request ?? null)
   const [summary, setSummary] = useState(null)
   const [round, setRound] = useState(0)
+  const [reflex] = useReflexMode(config)
   const blocks = useMemo(() => (req ? buildPractice(engine, config, pool, req, drillPool) : null), [req, round, engine, config, pool, drillPool]) // eslint-disable-line react-hooks/exhaustive-deps
   const tp = engine.trap_profiler
   const mi = engine.mirt_adaptive_engine
@@ -55,6 +57,8 @@ export default function PracticeHub({ config, engine, pool, drillPool, glossary,
   }
 
   const count = (v) => summary?.filter((r) => r.verdict === v).length ?? 0
+  const okCount = summary?.filter((r) => r.correct).length ?? 0
+  const badCount = summary?.filter((r) => !r.correct).length ?? 0
   return (
     <div className="mx-auto max-w-3xl space-y-4 pt-[calc(1rem+env(safe-area-inset-top))] pb-[calc(1.5rem+env(safe-area-inset-bottom))]">
       <div className="flex items-center justify-between">
@@ -64,11 +68,18 @@ export default function PracticeHub({ config, engine, pool, drillPool, glossary,
 
       {summary && (
         <Card title={labels.practice_done}>
-          <div className="grid grid-cols-3 gap-2 text-center">
-            <div><p className="text-3xl font-black text-emerald-600">{count('lightning')}</p><p className="text-xs">{labels.verdict_lightning}</p></div>
-            <div><p className="text-3xl font-black text-amber-600">{count('slow')}</p><p className="text-xs">{labels.verdict_slow.split('➔')[0]}</p></div>
-            <div><p className="text-3xl font-black text-rose-600">{count('trap')}</p><p className="text-xs">{labels.verdict_trap}</p></div>
-          </div>
+          {reflex ? (
+            <div className="grid grid-cols-3 gap-2 text-center">
+              <div><p className="text-3xl font-black text-emerald-600">{count('lightning')}</p><p className="text-xs">{labels.verdict_lightning}</p></div>
+              <div><p className="text-3xl font-black text-amber-600">{count('slow')}</p><p className="text-xs">{labels.verdict_slow.split('➔')[0]}</p></div>
+              <div><p className="text-3xl font-black text-rose-600">{count('trap')}</p><p className="text-xs">{labels.verdict_trap}</p></div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-2 gap-2 text-center">
+              <div><p className="text-3xl font-black text-emerald-600">{okCount}</p><p className="text-xs">{labels.right}</p></div>
+              <div><p className="text-3xl font-black text-rose-600">{badCount}</p><p className="text-xs">{labels.verdict_trap}</p></div>
+            </div>
+          )}
           <button type="button" onClick={() => { setSummary(null); setRound((r) => r + 1) }} className="mt-3 min-h-12 w-full rounded-xl bg-[#13284b] font-semibold text-white">↻ {labels.start}</button>
         </Card>
       )}

@@ -11,7 +11,6 @@ import { useReflexMode } from '../core/reflexMode.js'
 import EarLab from './EarLab.jsx'
 
 const TAB_KEY = 'thl_home_tab'
-const AREA_STYLE = ['from-violet-500 to-fuchsia-600', 'from-orange-500 via-rose-500 to-red-600', 'from-[#13284b] to-[#1d3b6e]']
 
 export default function Dashboard({ config, engine, rules, pool, labels, attempts, onOpen, onSync, syncMsg, extra, sounds100, pairs, rulesTab, examTab }) {
   const bp = engine.bayesian_score_predictor
@@ -150,7 +149,7 @@ export default function Dashboard({ config, engine, rules, pool, labels, attempt
               <p className="text-sm font-semibold text-slate-500">{pred.total.lo} – {pred.total.hi} / 990</p>
             </div>
             <div className="mt-3 grid grid-cols-2 gap-2 text-center">
-              {[['Listening', pred.listening, 'bg-sky-50 dark:bg-sky-900/30'], ['Reading', pred.reading, 'bg-violet-50 dark:bg-violet-900/30']].map(([n, s, bg]) => (
+              {[[labels.score_listening ?? 'Nghe', pred.listening, 'bg-sky-50 dark:bg-sky-900/30'], [labels.score_reading ?? 'Đọc', pred.reading, 'bg-violet-50 dark:bg-violet-900/30']].map(([n, s, bg]) => (
                 <div key={n} className={`rounded-xl p-2 ${bg}`}>
                   <p className="text-xs font-bold uppercase text-slate-500">{n}</p>
                   <p className="text-2xl font-extrabold tabular-nums">{s.mean}</p>

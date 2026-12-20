@@ -116,6 +116,13 @@ export function speakScript(lines = [], opts = {}) {
   const order = Object.keys(accents)
   const forced = opts.accent && opts.accent !== 'mix' ? opts.accent : null
   const map = assignAccents(opts.seed ?? lines[0].text, lines.map((l) => l.who), order, forced)
+  let ended = false
+  const finish = () => {
+    if (!ended && token === my) {
+      ended = true
+      opts.onEnd?.()
+    }
+  }
   lines.forEach((l, i) => {
     const gender = l.speaker === 'narrator' ? (opts.narrator ?? 'man') : l.speaker
     const pick = pickVoice(map[l.who] ?? 'US', gender, accents)
@@ -125,7 +132,8 @@ export function speakScript(lines = [], opts = {}) {
     u.rate = opts.rate ?? 1
     u.pitch = pick.pitch
     u.onstart = () => { if (token === my) opts.onLine?.(i, { accent: map[l.who], gender }) }
-    if (i === lines.length - 1) u.onend = () => { if (token === my) opts.onEnd?.() }
+    u.onerror = () => finish()
+    if (i === lines.length - 1) u.onend = () => finish()
     window.speechSynthesis.speak(u)
   })
   return stop

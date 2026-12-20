@@ -59,6 +59,7 @@ export function XrayLegend({ labels }) {
 export function Picture({ src, alt, desc, photo, filter }) {
   // V6: ảnh chụp thật (photo, đóng gói trong public/images/photos/) ưu tiên trước; lỗi ➔ quay về tranh SVG nhúng sẵn.
   const [photoFail, setPhotoFail] = useState(false)
+  useEffect(() => { setPhotoFail(false) }, [photo])
   if (photo && !photoFail) {
     return (
       <figure className="mx-auto w-full max-w-[min(42rem,71dvh)]">

@@ -31,9 +31,23 @@ export function replaceWords(text, map) {
   return text.replace(re, (_, pre, w) => pre + map[w])
 }
 
-/** Đổi chữ cái đáp án được nhắc trong lời giải theo hoán vị perm { cũ: mới }. */
-export const remapLetters = (text, perm) =>
-  (text ? text.replace(LETTER_REF, (m, pre, k) => pre + (perm[k] ?? k)) : text)
+const NON_OPT_PREFIX = /\b(?:Room|Hall|Gate|Lot|Building|Floor|Booth|Zone|Dock|Bay|Suite|Section|Wing|Track|Line|Bus|Route|Plan|Grade|Tier)\s+$/i
+
+/** Đổi chữ cái đáp án được nhắc trong lời giải theo hoán vị perm { cũ: mới }, né A.M., tên phòng/cổng và cụm 'A or B', 'A few', 'A couple'. */
+export const remapLetters = (text, perm) => {
+  if (!text) return text
+  return text.replace(LETTER_REF, (m, pre, k, offset) => {
+    const at = offset + pre.length
+    const before = text.slice(0, at)
+    const after = text.slice(at + 1)
+    if (/^\.M\b/i.test(after)) return m
+    if (NON_OPT_PREFIX.test(before)) return m
+    if (/['"‘“]$/.test(before) && /^\s+[a-z]/i.test(after)) return m
+    if (k === 'A' && /^\s+(?:or\s+B|few|couple)\b/i.test(after)) return m
+    if (k === 'B' && /\bA\s+or\s+$/i.test(before)) return m
+    return pre + (perm[k] ?? k)
+  })
+}
 
 // ---------- (2) hoán đổi từ khoá ----------
 

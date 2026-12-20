@@ -38,17 +38,27 @@ export default function SniperDrill({ config, engine, drillPool, rules, labels, 
     )
   }
 
-  const onAnswer = (q, res) => {
+  const onAnswer = (q, res, at) => {
     stream.current.feedback(q, res.correct)
     if (!res.correct) { setStreak(0); return }
     const n = streak + 1
     if (n < goal) { setStreak(n); return }
-    // Hạ gục tử huyệt ➔ đổi mục tiêu, các câu kế tiếp lấy từ mã yếu mới.
+    // Hạ gục tử huyệt ➔ đổi mục tiêu, cắt bỏ các câu đệm sẵn của mã cũ để câu kế tiếp là mã yếu mới ngay lập tức.
     cleared.current = [...cleared.current, q.rule_code]
     const next = pickTarget()
     setWin({ code: q.rule_code, next })
     setStreak(0)
-    if (next) { setTarget(next); stream.current = makeStream(next) }
+    if (next) {
+      setTarget(next)
+      const nextStream = makeStream(next)
+      stream.current = nextStream
+      setBlocks((b) => {
+        const keep = b.slice(0, (at ?? b.length - 1) + 1)
+        const add = nextStream ? stamp(nextStream.take(2)) : []
+        let num = 0
+        return [...keep, ...add].map((blk) => ({ ...blk, questions: blk.questions.map((x) => ({ ...x, number: ++num })) }))
+      })
+    }
   }
 
   const banner = (

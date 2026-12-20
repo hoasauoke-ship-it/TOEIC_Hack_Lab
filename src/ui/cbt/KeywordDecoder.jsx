@@ -24,12 +24,13 @@ export function decoderWords(questions, { phonetics = [], max = 6 } = {}) {
   return out.slice(0, max)
 }
 
-export default function KeywordDecoder({ questions, engine, labels, vietSound, phonetics = [], glossary, settings = {}, accent, onOpen }) {
+export default function KeywordDecoder({ questions, engine, labels, vietSound, phonetics = [], glossary, settings = {}, accent, onOpen, revealed = false }) {
   const vs = engine.viet_sound
   const sg = engine.survival_glossary
   const ve = engine.neural_voice_engine
   const [cur, setCur] = useState(-1)
   const [running, setRunning] = useState(false)
+  const [opened, setOpened] = useState(false)
   const [tick, setTick] = useState(0)
   const stopRef = useRef(null)
   useEffect(() => () => stopRef.current?.(), [])
@@ -51,6 +52,7 @@ export default function KeywordDecoder({ questions, engine, labels, vietSound, p
   const start = () => {
     stopRef.current?.()
     ve?.stop?.()
+    setOpened(true)
     setRunning(true)
     onOpen?.()
     stopRef.current = speakSequence(cards.map((c) => ({ text: c.w })), {
@@ -60,6 +62,7 @@ export default function KeywordDecoder({ questions, engine, labels, vietSound, p
     })
   }
   const now = cards[Math.max(0, cur)]
+  const showChips = revealed || opened || running || cur >= 0
 
   return (
     <div className="space-y-2 rounded-xl border-2 border-emerald-500 bg-emerald-50/60 p-2 dark:bg-emerald-900/20">
@@ -67,22 +70,25 @@ export default function KeywordDecoder({ questions, engine, labels, vietSound, p
         className={`min-h-12 w-full rounded-lg px-3 text-base font-black active:scale-95 ${running ? 'bg-rose-600 text-white' : 'bg-emerald-600 text-white'}`}>
         {running ? labels.decoder_stop : labels.decoder_button}
       </button>
-      {(running || cur >= 0) && now ? (
+      {(running || cur >= 0) && now && (
         <div key={tick} className="decoder-flash rounded-xl bg-white p-3 text-center shadow dark:bg-slate-900">
           <p className="break-words text-3xl font-black uppercase tracking-wide text-[#1d3b6e] sm:text-4xl dark:text-blue-300">{now.w}</p>
           <p className="break-words text-4xl font-black uppercase leading-tight text-amber-600 sm:text-5xl dark:text-amber-300">➔ {now.say}</p>
           {now.vi && <p className="mt-1 text-2xl font-bold text-emerald-700 dark:text-emerald-300">= {now.vi}</p>}
         </div>
-      ) : (
-        <p className="text-xs text-slate-600 dark:text-slate-300">{labels.decoder_hint}</p>
       )}
-      <div className="flex flex-wrap gap-1.5">
-        {cards.map((c, i) => (
-          <span key={c.w} className={`rounded-full px-2 py-1 text-sm font-bold ${i === cur && running ? 'bg-amber-400 text-slate-900' : 'bg-white text-slate-700 ring-1 ring-slate-300 dark:bg-slate-800 dark:text-slate-100 dark:ring-slate-600'}`}>
-            {c.w} <span className="text-amber-700 dark:text-amber-300">{c.say}</span>
-          </span>
-        ))}
-      </div>
+      {showChips && (
+        <>
+          {!(running || cur >= 0) && <p className="text-xs text-slate-600 dark:text-slate-300">{labels.decoder_hint}</p>}
+          <div className="flex flex-wrap gap-1.5">
+            {cards.map((c, i) => (
+              <span key={c.w} className={`rounded-full px-2 py-1 text-sm font-bold ${i === cur && running ? 'bg-amber-400 text-slate-900' : 'bg-white text-slate-700 ring-1 ring-slate-300 dark:bg-slate-800 dark:text-slate-100 dark:ring-slate-600'}`}>
+                {c.w} <span className="text-amber-700 dark:text-amber-300">{c.say}</span>
+              </span>
+            ))}
+          </div>
+        </>
+      )}
     </div>
   )
 }

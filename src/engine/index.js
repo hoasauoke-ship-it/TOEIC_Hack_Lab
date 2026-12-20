@@ -1,11 +1,10 @@
 // Đăng ký thuật toán. Bật/tắt bằng config.engine.<tên>.enabled – UI chỉ hỏi qua đây.
-// V3.0 Pro: 7 thuật toán cấp cao + 4 thuật toán lõi cũ (vẫn dùng: đồng hồ, radar mẹo, ghép đề 200 câu, quy đổi điểm).
+// V3.0 Pro: 7 thuật toán cấp cao + 2 thuật toán lõi còn dùng (radar mẹo, ghép đề 200 câu + quy đổi điểm).
+// (xrayHighlighter.js và reflexTimer.js đã ngừng dùng, thay bằng xrayTokenizer.js và fsrsReflexScheduler.js).
 // V6.0 600+ Sprint: + roi600_priority (thứ tự P5 ➔ P1 ➔ P2 ➔ P6 ➔ P3/4 ➔ P7, mục tiêu 600 từng Part).
 // V7.0 Zero-Base Survival: + viet_sound (đọc bồi kiểu Việt) + rescue_hint (🆘 Cứu tôi 3 nấc) + anti_frustration (Chống Nản).
 // Grandmaster (V5.0): + Soi Từ Đồng Nghĩa ETS (synonym_lens) + Bắn Tỉa Tử Huyệt (sniper_mode).
 // V4.0 Nước Rút: + 4 thuật toán cày liên tục (nhân bản biến thể, băng chuyền vô hạn, từ điển chạm dịch, lộ trình cứu điểm).
-import * as xray_highlighter from './xrayHighlighter.js'
-import * as reflex_timer from './reflexTimer.js'
 import * as adaptive_scheduler from './adaptiveScheduler.js'
 import * as full_test_assembler from './fullTestAssembler.js'
 import * as fsrs_reflex_scheduler from './fsrsReflexScheduler.js'
@@ -27,7 +26,7 @@ import * as rescue_hint from './rescueHint.js'
 import * as anti_frustration from './antiFrustrationEngine.js'
 
 const ALL = {
-  xray_highlighter, reflex_timer, adaptive_scheduler, full_test_assembler,
+  adaptive_scheduler, full_test_assembler,
   fsrs_reflex_scheduler, mirt_adaptive_engine, trap_profiler, xray_tokenizer,
   dynamic_pacing_controller, neural_voice_engine, bayesian_score_predictor,
   question_mutator, endless_drill_stream, survival_glossary, emergency_triage,

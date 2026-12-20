@@ -2,7 +2,7 @@
   "app": {
     "name": "TOEIC Hack Lab",
     "slogan": "TOEIC MƯU MẸO CẤP TỐC",
-    "version": "7.1.0",
+    "version": "7.1.1",
     "edition": "Zero-Base Survival Edition",
     "language": "vi",
     "theme": {
@@ -61,7 +61,7 @@
       {
         "key": "drill", "icon": "🔥", "open": "endless",
         "label": "Cày Liên Tục Theo Mẹo (Dễ Ăn Điểm Nhất)",
-        "description": "Câu hỏi nối tiếp không cần thoát ra. Khoanh xong có dịch nghĩa tiếng Việt + mẹo 2 dòng, tự bấm Next khi đọc xong.",
+        "description": "Câu hỏi nối tiếp không cần thoát ra. Khoanh xong có dịch nghĩa tiếng Việt + mẹo 2 dòng, tự bấm Tiếp khi đọc xong.",
         "links": [
           { "label": "📒 Chọn từng mẹo", "open": "rulebook" },
           { "label": "🎯 Bắn Tỉa Tử Huyệt", "open": "sniper" },
@@ -115,7 +115,7 @@
       "enabled": true,
       "label": "🔥 CÀY LIÊN TỤC KHÔNG NGỪNG NGHỈ (Cấp tốc mất gốc)",
       "icon": "🔥",
-      "description": "Câu hỏi tuôn ra liên tiếp từ 100 mã mẹo, không phải thoát ra menu. Khoanh xong màn hình đứng yên để đọc giải thích, tự bấm Next ▶. Câu sai quay lại dưới dạng biến thể mới.",
+      "description": "Câu hỏi tuôn ra liên tiếp từ 100 mã mẹo, không phải thoát ra menu. Khoanh xong màn hình đứng yên để đọc giải thích, tự bấm Tiếp ▶. Câu sai quay lại dưới dạng biến thể mới.",
       "auto_advance": false,
       "batch": 3
     },
@@ -152,14 +152,14 @@
       "enabled": true,
       "label": "Phòng Thi Chuẩn Máy Tính IIG/ETS",
       "icon": "🖥",
-      "description": "Thi thử giao diện máy tính: Question 1 ➔ 200, cắm cờ, bảng nhảy câu, đồng hồ 120 phút. Khoá gợi ý tới khi Nộp bài ➔ bảng điểm Bayesian 990.",
+      "description": "Thi thử giao diện máy tính: Câu 1 ➔ 200, cắm cờ, bảng nhảy câu, đồng hồ 120 phút. Khoá gợi ý tới khi Nộp bài ➔ bảng điểm dự báo 990.",
       "time_limit_minutes": { "listening": 45, "reading": 75, "total": 120 }
     },
     "xray_practice": {
       "enabled": true,
       "label": "Luyện Phản Xạ X-Ray Theo Mẹo",
       "icon": "⚡",
-      "description": "Cùng giao diện phòng thi, nhưng chọn xong là mở transcript + tô X-Ray 3 màu + soi bẫy ngay. FSRS + MIRT tự chọn câu vừa sức.",
+      "description": "Cùng giao diện phòng thi, nhưng chọn xong là mở lời thoại + tô X-Ray 3 màu + soi bẫy ngay. Hệ thống tự chọn câu vừa sức.",
       "session_size": 12
     },
     "rulebook": {
@@ -244,37 +244,13 @@
       "noun", "verb", "adjective", "adverb", "preposition", "conjunction", "pronoun",
       "clause", "passive", "gerund", "participle", "infinitive", "tense", "subject", "object",
       "trợ từ", "phó từ", "từ loại", "số ít", "số nhiều", "chia thì", "đảo ngữ", "sở hữu cách",
-      "ngôi thứ", "modal", "auxiliary", "plural", "singular", "determiner"
+      "ngôi thứ", "modal", "auxiliary", "plural", "singular", "determiner",
+      "cột 2", "cột 3", "đuôi so sánh"
     ],
     "on_violation": "block_and_log"
   },
 
   "engine": {
-    "xray_highlighter": {
-      "enabled": true,
-      "file": "src/engine/xrayHighlighter.js",
-      "default_on": false,
-      "auto_after_answer": true,
-      "blank_marker": "-------",
-      "context_words": 2,
-      "highlight_option_endings": true,
-      "min_shared_start": 3
-    },
-    "reflex_timer": {
-      "enabled": true,
-      "file": "src/engine/reflexTimer.js",
-      "apply_in_modes": ["rule_drill"],
-      "seconds_per_part": { "1": 20, "2": 5, "3": 35, "4": 35, "5": 12, "6": 20, "7": 35 },
-      "warn_at_seconds": 3,
-      "tick_ms": 100,
-      "trap_eliminator": {
-        "enabled": true,
-        "trigger_on": ["timeout", "wrong"],
-        "dim_opacity": 0.3,
-        "show_visual_rule": true,
-        "show_trap_warning": true
-      }
-    },
     "adaptive_scheduler": {
       "enabled": true,
       "file": "src/engine/adaptiveScheduler.js",
@@ -592,12 +568,12 @@
     "dash_score_hint": "Khoảng tin cậy 80% · dựa trên {n} câu đã làm",
     "dash_score_empty": "Chưa làm câu nào ➔ đang dùng mức xuất phát. Làm vài câu là khoảng điểm hẹp lại.",
     "dash_parts_title": "Năng lực 7 Part",
-    "dash_skills_title": "4 kỹ năng vi mô (MIRT)",
+    "dash_skills_title": "4 kỹ năng làm bài",
     "dash_trap_title": "Tử huyệt bẫy hay sập nhất",
     "dash_trap_empty": "Chưa đủ dữ liệu bẫy. Làm thêm vài câu để lộ tử huyệt.",
     "dash_trap_button": "💉 Luyện Kháng Thể Bẫy",
     "dash_bottleneck_title": "Nút thắt cổ chai – sửa 3 mã này tăng điểm nhanh nhất",
-    "dash_due": "Câu tới hạn ôn (FSRS)",
+    "dash_due": "Câu tới hạn ôn",
     "dash_reflex": "Phản xạ",
     "confidence_low": "độ tin cậy thấp",
     "confidence_medium": "độ tin cậy vừa",
@@ -607,22 +583,21 @@
     "verdict_slow": "🐢 Đúng nhưng còn chậm ➔ sẽ quay lại luyện tốc độ",
     "verdict_trap": "💥 Sập bẫy",
 
-    "cbt_question": "Question",
+    "cbt_question": "Câu",
     "cbt_flag": "Cắm cờ",
     "cbt_flagged": "Đã cắm cờ",
     "cbt_palette": "Bảng câu",
-    "cbt_back": "Back",
-    "cbt_next": "Next",
+    "cbt_back": "Trước",
+    "cbt_next": "Tiếp",
     "cbt_submit": "Nộp bài",
     "cbt_submit_confirm": "Bấm lần nữa để nộp",
     "cbt_exit": "Thoát",
     "cbt_done": "✓ Xong",
     "cbt_play": "▶ Phát âm thanh",
     "cbt_stop": "■ Dừng",
-    "cbt_replay": "↻ Nghe lại",
-    "cbt_mark_answer": "Mark your answer.",
-    "cbt_hidden_transcript": "Transcript được giấu trong lúc làm bài.",
-    "cbt_transcript": "Transcript",
+    "cbt_mark_answer": "Chọn đáp án đúng.",
+    "cbt_hidden_transcript": "Lời thoại được giấu trong lúc làm bài.",
+    "cbt_transcript": "Lời thoại",
     "cbt_no_voice": "Máy không có giọng đọc ➔ đang hiện chữ thay âm thanh.",
     "cbt_resize": "↕ Đổi cỡ khung",
     "cbt_unanswered": "Chưa khoanh",
@@ -638,7 +613,7 @@
     "pacing_ahead": "Dư {pace}s so với kế hoạch",
 
     "practice_title": "Luyện Phản Xạ X-Ray",
-    "practice_auto": "⚡ Tự động: câu tới hạn FSRS + câu vừa sức MIRT",
+    "practice_auto": "⚡ Tự động: câu tới hạn ôn + câu vừa sức",
     "practice_by_part": "Luyện theo Part",
     "practice_by_skill": "Luyện theo kỹ năng",
     "practice_speed_lane": "🐢 Làn tốc độ: các câu đúng nhưng còn chậm",
@@ -649,7 +624,7 @@
     "rulebook_search": "Tìm mã / tên mẹo...",
     "rulebook_train": "Luyện mã này ➔",
 
-    "result_bayes": "Điểm dự báo Bayesian (thang 990)",
+    "result_bayes": "Điểm dự báo (thang 990)",
     "result_raw": "Điểm quy đổi từ bài này",
     "result_parts": "Đúng theo Part",
     "result_traps": "Bẫy đã sập trong bài",
@@ -678,7 +653,7 @@
     "feedback_trap": "Gạch bẫy",
     "arrow_map": "Sơ đồ mũi tên",
     "trap_short_default": "Sai",
-    "next_when_ready": "Đọc kỹ giải thích xong ➔ tự bấm Next",
+    "next_when_ready": "Đọc kỹ giải thích xong ➔ tự bấm Tiếp",
     "reflex_title": "⏱ Chế độ Phản Xạ (Ép giờ)",
     "reflex_short": "Phản Xạ",
     "reflex_on": "BẬT",

@@ -5148,7 +5148,7 @@
       },
       "correct_answer": "C",
       "signal_hint": "Cuối câu có 'yesterday'.",
-      "visual_rule": "Thấy yesterday ➔ Khoanh cột 2: sent.",
+      "visual_rule": "Thấy yesterday ➔ Khoanh dạng đã làm (đuôi -ed hoặc chữ riêng như sent, went): sent.",
       "trap_warning": "will send đi với tomorrow ➔ lệch mốc.",
       "xray_keywords": [
         "yesterday"
@@ -5177,7 +5177,7 @@
       },
       "correct_answer": "D",
       "signal_hint": "Có 'since' + mốc.",
-      "visual_rule": "Thấy since ➔ Khoanh has + cột 3: has opened.",
+      "visual_rule": "Thấy since ➔ Khoanh 'has + đuôi -ed / -en': has opened.",
       "trap_warning": "will open ➔ lệch mốc; opening thiếu has.",
       "xray_keywords": [
         "since"
@@ -5500,7 +5500,7 @@
       },
       "correct_answer": "C",
       "signal_hint": "Trước là 'has already'.",
-      "visual_rule": "Thấy has (already) ___ ➔ Khoanh cột 3: approved.",
+      "visual_rule": "Thấy has (already) ___ ➔ Khoanh đuôi -ed / -en (như approved, written, taken): approved.",
       "trap_warning": "approve từ gốc trơn sau has ➔ sai.",
       "xray_keywords": [
         "has already"
@@ -5529,8 +5529,8 @@
       },
       "correct_answer": "D",
       "signal_hint": "Trước là 'has'.",
-      "visual_rule": "Thấy has ___ ➔ Khoanh cột 3: chosen.",
-      "trap_warning": "chose là cột 2 ➔ bẫy gần mặt chữ.",
+      "visual_rule": "Thấy has ___ ➔ Khoanh đuôi -en (chosen, written, taken): chosen.",
+      "trap_warning": "chose không có đuôi -en sau 'has' ➔ bẫy gần mặt chữ.",
       "xray_keywords": [
         "has"
       ],
@@ -5906,7 +5906,7 @@
         "D": "and"
       },
       "correct_answer": "A",
-      "signal_hint": "Phía trước có 'from 9 D.M.'.",
+      "signal_hint": "Phía trước có 'from 9 A.M.'.",
       "visual_rule": "Thấy from ➔ Khoanh to.",
       "trap_warning": "and đi với between ➔ sai cặp.",
       "xray_keywords": [
@@ -6114,7 +6114,7 @@
       "correct_answer": "D",
       "signal_hint": "Kẹp giữa 'works as ___ as'.",
       "visual_rule": "Thấy as ___ as sau 'works' ➔ Khoanh từ gốc đuôi -ly: quickly.",
-      "trap_warning": "quicker / quickest có đuôi so sánh ➔ sai.",
+      "trap_warning": "quicker / quickest có đuôi -er / -est ➔ sai.",
       "xray_keywords": [
         "works as",
         "as"
@@ -7661,8 +7661,8 @@
         "D": "On August 20"
       },
       "correct_answer": "B",
-      "signal_hint": "'Volunteers should arrive by 7 B.M.' + ngày mới September 7.",
-      "visual_rule": "Ghép by 7 B.M. + new date ➔ Khoanh B.",
+      "signal_hint": "'Volunteers should arrive by 7 A.M.' + ngày mới September 7.",
+      "visual_rule": "Ghép by 7 A.M. + new date ➔ Khoanh B.",
       "trap_warning": "A dùng ngày gửi thư August 20 ➔ bẫy ngày.",
       "xray_keywords": [
         "arrive by 7 A.M.",
@@ -8170,7 +8170,7 @@
         "D": "Weekday opening time"
       },
       "correct_answer": "D",
-      "signal_hint": "Bài: 'Starting July 1, the library will open at 8 D.M. instead of 10 D.M. on weekdays'.",
+      "signal_hint": "Bài: 'Starting July 1, the library will open at 8 A.M. instead of 10 A.M. on weekdays'.",
       "visual_rule": "Quét July 1 ➔ đọc câu đó ➔ giờ mở cửa ngày thường.",
       "trap_warning": "B ngược: 'Weekend hours will not change'.",
       "xray_keywords": [
@@ -8233,7 +8233,7 @@
       "correct_answer": "B",
       "signal_hint": "Bài: 'returned to the front desk 30 minutes before closing'.",
       "visual_rule": "Quét chữ returned ➔ Khoanh '30 minutes before closing'.",
-      "trap_warning": "D 8 B.M. là giờ mở cửa ➔ bẫy giờ.",
+      "trap_warning": "D 8 A.M. là giờ mở cửa ➔ bẫy giờ.",
       "xray_keywords": [
         "returned",
         "30 minutes before closing"

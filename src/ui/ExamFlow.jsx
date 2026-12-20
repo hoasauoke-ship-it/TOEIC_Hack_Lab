@@ -24,7 +24,7 @@ export default function ExamFlow({ config, engine, rules, pool, glossary, synony
       <CbtRoom key={`${phase}-${round}`} mode={phase} blocks={blocks} config={config} engine={engine} labels={labels} glossary={glossary} synonyms={synonyms} phonetics={phonetics} vietSound={vietSound}
         title={mode.label} timeLimitSec={phase === 'exam' ? minutes * 60 : null} initialAnswers={phase === 'review' ? answers : {}}
         onExit={() => (phase === 'review' ? setPhase('result') : exit())}
-        onSubmit={(ans, msById) => { setAnswers(ans); setRows(recordExam(engine, blocks, ans, msById)); setPhase('result') }} />
+        onSubmit={(ans, msById, timed) => { setAnswers(ans); setRows(recordExam(engine, blocks, ans, msById, timed)); setPhase('result') }} />
     )
   }
 
@@ -93,7 +93,7 @@ function ExamResult({ config, engine, rules, labels, assembled, answers, rows, o
       {pred && (
         <Card title={labels.result_bayes}>
           <div className="grid grid-cols-3 gap-2 text-center">
-            {[['Listening', pred.listening], ['Reading', pred.reading]].map(([n, s]) => (
+            {[[labels.score_listening ?? 'Nghe', pred.listening], [labels.score_reading ?? 'Đọc', pred.reading]].map(([n, s]) => (
               <div key={n} className="rounded-xl bg-slate-100 p-2 dark:bg-slate-900">
                 <p className="text-xs font-bold uppercase text-slate-500">{n}</p>
                 <p className="text-2xl font-black tabular-nums">{s.mean}</p>
@@ -101,7 +101,7 @@ function ExamResult({ config, engine, rules, labels, assembled, answers, rows, o
               </div>
             ))}
             <div className="rounded-xl bg-[#13284b] p-2 text-white">
-              <p className="text-xs font-bold uppercase opacity-80">Total</p>
+              <p className="text-xs font-bold uppercase opacity-80">Tổng</p>
               <p className="text-3xl font-black tabular-nums">{pred.total.mean}</p>
               <p className="text-xs opacity-80">{pred.total.lo}–{pred.total.hi}</p>
             </div>

@@ -125,6 +125,15 @@ export const getSuffixCards = (opts) =>
 export async function syncFromGitHub() {
   const opts = { force: true }
   const [config, rules, manifest] = await Promise.all([getConfig(opts), getRules(opts), getManifest(opts)])
-  await Promise.all([...manifest.tests.map((t) => getTest(t.file, opts)), getGlossary(opts).catch(() => null), getSynonyms(opts).catch(() => null), getPhonetics(opts).catch(() => null), getSuffixCards(opts).catch(() => null)])
+  await Promise.all([
+    ...manifest.tests.map((t) => getTest(t.file, opts)),
+    getGlossary(opts).catch(() => null),
+    getSynonyms(opts).catch(() => null),
+    getPhonetics(opts).catch(() => null),
+    getSuffixCards(opts).catch(() => null),
+    getVietSound(opts).catch(() => null),
+    getSounds100(opts).catch(() => null),
+    getConfusablePairs(opts).catch(() => null),
+  ])
   return { config, rules, manifest, syncedAt: new Date().toISOString() }
 }

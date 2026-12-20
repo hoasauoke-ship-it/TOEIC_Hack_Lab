@@ -4,7 +4,7 @@
 //   suffix : đuôi từ sống còn (data/suffix_cards.json) ➔ mặt sau = thấy đuôi này thì khoanh khi nào + ví dụ
 //   rules  : 100 công thức mẹo ➔ đúng 2 dòng: 👁 Mắt nhìn / Tai nghe (tên mẹo) ➔ ✍ Tay khoanh (visual_rule), nút "Luyện mã này"
 // "Thuộc rồi" lưu ở localStorage thl_flash_known (khoá = bộ:mặt trước).
-import { useEffect, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 
 const KEY = 'thl_flash_known'
 const AUTO_KEY = 'thl_flash_autoplay'
@@ -56,12 +56,15 @@ export default function FlashCards({ rules, glossary, phonetics, suffixCards, en
   const [flip, setFlip] = useState(false)
   const card = deck[Math.min(i, deck.length - 1)]
   const reset = () => { setI(0); setFlip(false) }
-  // Bật loa ➔ mở thẻ từ khoá mới là tự đọc 1 lần.
-  useEffect(() => {
-    if (auto && card?.speak) { const t = setTimeout(() => speak(card.front), 250); return () => clearTimeout(t) }
-    return undefined
-  }, [card?.id, auto]) // eslint-disable-line react-hooks/exhaustive-deps
-  const go = (d) => { setFlip(false); setI((x) => (deck.length ? (x + d + deck.length) % deck.length : 0)) }
+  // Bật loa ➔ phát đồng bộ trực tiếp trong sự kiện chạm nút để iOS Safari không chặn tiếng.
+  const go = (d) => {
+    setFlip(false)
+    if (!deck.length) { setI(0); return }
+    const nextIdx = (Math.min(i, deck.length - 1) + d + deck.length) % deck.length
+    setI(nextIdx)
+    const nextCard = deck[nextIdx]
+    if (auto && nextCard?.speak) speak(nextCard.front)
+  }
   const toggleKnown = () => {
     const n = new Set(known)
     if (n.has(card.id)) n.delete(card.id); else n.add(card.id)
@@ -80,7 +83,7 @@ export default function FlashCards({ rules, glossary, phonetics, suffixCards, en
       </div>
       <div className="grid grid-cols-3 gap-1.5">
         {['words', 'suffix', 'rules'].map((k) => (
-          <button key={k} type="button" onClick={() => { setDeckKey(k); setPart(0); reset() }} className={chip(deckKey === k)}>{labels[`flash_deck_${k}`]}</button>
+          <button key={k} type="button" onClick={() => { setDeckKey(k); setPart(0); reset(); if (k === 'words' && auto && decks.words?.[0]?.speak) speak(decks.words[0].front) }} className={chip(deckKey === k)}>{labels[`flash_deck_${k}`]}</button>
         ))}
       </div>
       {deckKey === 'rules' && (
@@ -94,8 +97,8 @@ export default function FlashCards({ rules, glossary, phonetics, suffixCards, en
         <button type="button" onClick={() => { setSeed(seed + 1); reset() }} className="min-h-12 rounded-lg bg-white px-3 font-semibold dark:bg-slate-800">🔀 {labels.flash_shuffle}</button>
         {deckKey === 'words' && canSpeak && (
           <>
-            <button type="button" onClick={() => { setAuto(!auto); savePref(AUTO_KEY, auto ? '0' : '1') }} className={`min-h-12 rounded-lg px-3 font-semibold ${auto ? 'bg-sky-600 text-white' : 'bg-white dark:bg-slate-800'}`}>{auto ? '🔊' : '🔇'} {labels.flash_auto}</button>
-            <button type="button" onClick={() => { const a = accent === 'US' ? 'UK' : 'US'; setAccent(a); savePref(ACC_KEY, a) }} className="min-h-12 rounded-lg bg-white px-3 font-semibold dark:bg-slate-800">{accent === 'US' ? '🇺🇸 US' : '🇬🇧 UK'}</button>
+            <button type="button" onClick={() => { const next = !auto; setAuto(next); savePref(AUTO_KEY, next ? '1' : '0'); if (next && card?.speak) speak(card.front) }} className={`min-h-12 rounded-lg px-3 font-semibold ${auto ? 'bg-sky-600 text-white' : 'bg-white dark:bg-slate-800'}`}>{auto ? '🔊' : '🔇'} {labels.flash_auto}</button>
+            <button type="button" onClick={() => { const a = accent === 'US' ? 'UK' : 'US'; setAccent(a); savePref(ACC_KEY, a) }} className="min-h-12 rounded-lg bg-white px-3 font-semibold dark:bg-slate-800">{accent === 'US' ? '🇺🇸 Mỹ' : '🇬🇧 Anh'}</button>
           </>
         )}
         <button type="button" onClick={() => { setHideKnown(!hideKnown); reset() }} className={`min-h-12 rounded-lg px-3 font-semibold ${hideKnown ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-slate-800'}`}>{labels.flash_hide_known}</button>

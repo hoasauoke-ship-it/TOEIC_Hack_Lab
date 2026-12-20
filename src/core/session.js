@@ -44,7 +44,7 @@ export function takeQuestions(pool, ordered, size) {
   return out
 }
 
-function entryFor(engine, q, group, picked, ms, mode, timed = true) {
+function entryFor(engine, q, group, picked, ms, mode, timed = false) {
   const correct = picked != null && picked === q.correct_answer
   const fs = engine.fsrs_reflex_scheduler
   const tp = engine.trap_profiler
@@ -60,8 +60,8 @@ function entryFor(engine, q, group, picked, ms, mode, timed = true) {
 }
 
 /** Ghi 1 câu luyện tập: FSRS + radar mẹo + nhật ký chung. Trả { correct, verdict, trap, dmap, ms, limitMs }. */
-export function recordPractice(engine, q, group, picked, ms, timed = true) {
-  const e = entryFor(engine, q, group, picked, ms, 'practice', timed)
+export function recordPractice(engine, q, group, picked, ms, timed = false) {
+  const e = entryFor(engine, q, group, picked, ms, 'practice', !!timed)
   const fs = engine.fsrs_reflex_scheduler
   if (fs) fs.recordReview(fs.settings, q.base_id ?? q.id, { correct: e.correct, ms: e.ms, limitMs: e.limitMs })
   const sched = engine.adaptive_scheduler
@@ -72,8 +72,8 @@ export function recordPractice(engine, q, group, picked, ms, timed = true) {
 }
 
 /** Nộp bài thi: ghi mọi câu (bỏ trống = sai) vào nhật ký, trả về danh sách dòng của bài thi này. */
-export function recordExam(engine, blocks, answers, msById = {}) {
-  const rows = blocks.flatMap((b) => b.questions.map((q) => entryFor(engine, q, b.group, answers[q.id], msById[q.id] ?? 0, 'exam')))
+export function recordExam(engine, blocks, answers, msById = {}, timed = false) {
+  const rows = blocks.flatMap((b) => b.questions.map((q) => entryFor(engine, q, b.group, answers[q.id], msById[q.id] ?? 0, 'exam', !!timed)))
   // Nhật ký học chỉ ghi câu đã khoanh (mở đề xem thử rồi nộp không làm sai lệch dự báo); bảng điểm bài thi vẫn tính câu bỏ trống là sai.
   logAttempts(rows.filter((r) => r.picked != null))
   return rows

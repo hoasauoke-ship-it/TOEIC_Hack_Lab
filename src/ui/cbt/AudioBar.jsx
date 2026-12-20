@@ -19,13 +19,14 @@ export default function AudioBar({ questions, group, engine, labels, rate, accen
   const [playing, setPlaying] = useState(false)
   const [line, setLine] = useState(-1)
   const lastLine = useRef(-1)
+  const finishedRef = useRef(false)
   const script = useMemo(() => (ve ? ve.buildScript(questions, group) : []), [ve, questions, group])
   const opts = useMemo(() => ({
     rate, accent, seed: questions[0]?.id, accents: ve?.settings?.accents, narrator: ve?.settings?.narrator_gender,
   }), [rate, accent, questions, ve])
   const people = useMemo(() => (ve ? ve.describe(script, opts) : []), [ve, script, opts])
 
-  // speed: tốc độ riêng cho lần phát này (vd nút 🐢 nghe chậm 0.75x), không đổi tốc độ chung.
+  // speed: tốc độ riêng cho lần phát này, gọi đồng bộ trong sự kiện bấm nút để iOS Safari không chặn tiếng.
   const play = (speed) => {
     const r = typeof speed === 'number' ? speed : rate
     if (url) {
@@ -37,21 +38,33 @@ export default function AudioBar({ questions, group, engine, labels, rate, accen
     ve.stop()
     setPlaying(true)
     lastLine.current = -1
-    ve.speakScript(script, { ...opts, rate: r, onLine: (i) => { setLine(i); lastLine.current = i }, onEnd: () => { setPlaying(false); setLine(-1) } })
+    finishedRef.current = false
+    ve.speakScript(script, {
+      ...opts,
+      rate: r,
+      onLine: (i) => { setLine(i); lastLine.current = i },
+      onEnd: () => { setPlaying(false); setLine(-1); finishedRef.current = true },
+    })
   }
-  // 🔁 đọc lại đúng câu vừa nghe (giữ đúng giọng / vùng của câu đó); chưa nghe câu nào ➔ đọc cả màn.
+  // 🔁 đọc lại đúng câu vừa nghe; riêng Part 1/2 khi đã đọc xong cả câu ➔ phát lại từ đầu thay vì chỉ đọc câu cuối (D/C).
   const repeatLine = () => {
     if (url) { play(); return }
     if (!ve) return
+    const part = Number(questions[0]?.part)
     const i = lastLine.current
-    if (i < 0 || !script[i]) { play(); return }
+    if (i < 0 || !script[i] || ((part === 1 || part === 2) && finishedRef.current)) { play(); return }
     ve.stop()
     setPlaying(true)
-    // đọc kèm các câu trước để giữ nguyên bảng giọng (vùng / giới), nhưng chỉ phát câu thứ i
+    finishedRef.current = false
     const map = ve.assignAccents(opts.seed ?? script[0].text, script.map((l) => l.who), Object.keys(opts.accents ?? ve.ACCENTS_DEFAULT ?? { US: 1 }), opts.accent && opts.accent !== 'mix' ? opts.accent : null)
-    ve.speakScript([script[i]], { ...opts, accent: map[script[i].who] ?? opts.accent, onLine: () => setLine(i), onEnd: () => { setPlaying(false); setLine(-1) } })
+    ve.speakScript([script[i]], {
+      ...opts,
+      accent: map[script[i].who] ?? opts.accent,
+      onLine: () => setLine(i),
+      onEnd: () => { setPlaying(false); setLine(-1) },
+    })
   }
-  const pickSpeed = (s) => { onRate?.(s); stop(); setTimeout(() => play(s), 80) }
+  const pickSpeed = (s) => { onRate?.(s); play(s) }
   const speedLabel = (s) => speedLabels[String(s)] ?? `${s}x`
   const speedRow = (
     <div className="flex flex-wrap items-center gap-1.5">
@@ -73,6 +86,8 @@ export default function AudioBar({ questions, group, engine, labels, rate, accen
 
   useEffect(() => { if (audioRef.current) audioRef.current.playbackRate = rate }, [rate, url])
   useEffect(() => {
+    lastLine.current = -1
+    finishedRef.current = false
     if (autoPlay) {
       const t = setTimeout(play, 350)
       return () => { clearTimeout(t); ve?.stop() }
@@ -96,12 +111,12 @@ export default function AudioBar({ questions, group, engine, labels, rate, accen
     <div className="flex flex-wrap items-center gap-2">
       <button type="button" onClick={() => (playing ? stop() : play())}
         className={`min-h-12 rounded-lg px-4 font-semibold text-white active:scale-95 ${playing ? 'bg-rose-600' : 'bg-[#1d3b6e]'}`}>
-        {playing ? labels.cbt_stop : line === -1 && !playing ? labels.cbt_play : labels.cbt_replay}
+        {playing ? labels.cbt_stop : labels.cbt_play}
       </button>
       <div className="flex min-w-0 flex-1 flex-wrap gap-1 text-xs">
         {people.map((p, i) => (
           <span key={i} className="rounded-full bg-white px-2 py-1 font-semibold text-slate-700 shadow-sm dark:bg-slate-700 dark:text-slate-100">
-            {acc[p.accent]?.flag ?? ''} {p.accent} · {p.gender === 'woman' ? 'Woman' : 'Man'}
+            {acc[p.accent]?.flag ?? ''} {p.accent} · {p.gender === 'woman' ? 'Nữ' : 'Nam'}
           </span>
         ))}
         <span className="rounded-full px-2 py-1 text-slate-500">{rate}x</span>
