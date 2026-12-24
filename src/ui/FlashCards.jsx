@@ -2,9 +2,10 @@
 //   words  : từ khoá TOEIC (từ điển chạm dịch) ➔ 🔊 loa đọc giọng Mỹ / Anh (tự đọc khi mở thẻ nếu bật loa),
 //            mặt sau = đọc bồi kiểu Việt (say) + nghĩa + 1 cụm hay gặp trong đề (ex)
 //   suffix : đuôi từ sống còn (data/suffix_cards.json) ➔ mặt sau = thấy đuôi này thì khoanh khi nào + ví dụ
-//   rules  : 100 công thức mẹo ➔ đúng 2 dòng: 👁 Mắt nhìn / Tai nghe (tên mẹo) ➔ ✍ Tay khoanh (visual_rule), nút "Luyện mã này"
+//   rules  : các chiêu tủ trong data/cheatsheet.json ➔ mặt trước 👀 THẤY / NGHE, mặt sau 🎯 KHOANH NGAY + ví dụ, nút luyện đúng chiêu
 // "Thuộc rồi" lưu ở localStorage thl_flash_known (khoá = bộ:mặt trước).
 import { useMemo, useState } from 'react'
+import { Ticks } from './common.jsx'
 
 const KEY = 'thl_flash_known'
 const AUTO_KEY = 'thl_flash_autoplay'
@@ -18,7 +19,7 @@ const shuffle = (list) => {
   return a
 }
 
-export default function FlashCards({ rules, glossary, phonetics, suffixCards, engine, labels, request = {}, onExit, onTrain }) {
+export default function FlashCards({ tricks, glossary, phonetics, suffixCards, engine, labels, request = {}, onExit, onTrain }) {
   const ve = engine?.neural_voice_engine
   const canSpeak = typeof window !== 'undefined' && 'speechSynthesis' in window
   const [auto, setAuto] = useState(() => readPref(AUTO_KEY, '1') === '1')
@@ -41,9 +42,9 @@ export default function FlashCards({ rules, glossary, phonetics, suffixCards, en
     return {
       words: words.map((e) => ({ id: 'w:' + e.w, front: e.w, say: e.say ?? say.get(String(e.w).toLowerCase()), back: e.vi, ex: e.ex, speak: true })),
       suffix: (suffixCards ?? []).map((c) => ({ id: 's:' + c.front, front: c.front, back: c.back, ex: c.ex })),
-      rules: (rules?.parts ?? []).flatMap((p) => p.rules.map((r) => ({ id: 'r:' + r.rule_code, code: r.rule_code, part: p.part, front: r.name, back: r.visual_rule }))),
+      rules: (tricks ?? []).map((t) => ({ id: 'c:' + t.id, trick: t, part: t.part, front: t.see, back: t.pick, ex: t.example })),
     }
-  }, [glossary, phonetics, suffixCards, rules])
+  }, [glossary, phonetics, suffixCards, tricks])
   const [part, setPart] = useState(0)
   const [seed, setSeed] = useState(0)
   const [known, setKnown] = useState(readKnown)
@@ -108,21 +109,23 @@ export default function FlashCards({ rules, glossary, phonetics, suffixCards, en
         <>
           <div role="button" tabIndex={0} onClick={() => setFlip(!flip)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') setFlip(!flip) }}
             className={`relative flex min-h-72 w-full cursor-pointer flex-col justify-center gap-3 rounded-3xl p-5 text-left shadow-lg transition active:scale-[0.99] ${flip ? 'bg-white dark:bg-slate-800' : 'bg-gradient-to-br from-[#13284b] to-indigo-600 text-white'}`}>
-            <p className="flex items-center gap-2 text-xs font-bold uppercase opacity-80">
-              <span>{card.code ?? ''}</span>{known.has(card.id) && <span>✓</span>}
+            <p className="flex items-center gap-2 text-sm font-bold opacity-80">
+              <span>{card.trick ? `P${card.part} · ${card.trick.title}` : ''}</span>{known.has(card.id) && <span>✓</span>}
               <span className="ml-auto tabular-nums">{Math.min(i, deck.length - 1) + 1}/{deck.length}</span>
             </p>
             {!flip ? (
               <>
-                <p className={`font-black leading-snug ${deckKey === 'rules' ? 'text-2xl' : 'text-4xl'}`}>{card.front}</p>
+                {card.trick && <p className="text-base font-black text-yellow-300">👀 {labels.cheat_see}</p>}
+                <p className={`whitespace-pre-line font-black leading-snug ${card.trick ? 'text-3xl' : 'text-4xl'}`}>{card.trick ? <Ticks text={card.front} /> : card.front}</p>
                 <p className="text-sm opacity-80">👆 {deckKey === 'rules' ? labels.flash_tap : labels.flash_tap_word}</p>
               </>
             ) : (
               <>
                 {deckKey === 'rules' ? (
                   <>
-                    <p className="text-lg font-bold leading-snug text-slate-700 dark:text-slate-200">👁 {card.front}</p>
-                    <p className="text-xl font-bold leading-snug text-emerald-700 dark:text-emerald-300">✍ {card.back}</p>
+                    <p className="text-base font-black text-emerald-700 dark:text-emerald-300">🎯 {labels.cheat_pick}</p>
+                    <p className="whitespace-pre-line text-2xl font-black leading-snug text-emerald-700 dark:text-emerald-300"><Ticks text={card.back} /></p>
+                    <p className="text-lg font-bold leading-snug text-slate-800 dark:text-slate-100">⚡ <Ticks text={card.ex} /></p>
                   </>
                 ) : (
                   <>
@@ -143,7 +146,7 @@ export default function FlashCards({ rules, glossary, phonetics, suffixCards, en
             <button type="button" onClick={toggleKnown} className={`min-h-12 rounded-xl font-semibold ${known.has(card.id) ? 'bg-emerald-600 text-white' : 'bg-white dark:bg-slate-800'}`}>{labels.flash_known}</button>
             <button type="button" onClick={() => go(1)} className="min-h-12 rounded-xl bg-[#13284b] font-semibold text-white">▶</button>
           </div>
-          {card.code && <button type="button" onClick={() => onTrain(card.code)} className="min-h-12 w-full rounded-xl bg-orange-500 font-semibold text-white">🔥 {labels.rulebook_train}</button>}
+          {card.trick && <button type="button" onClick={() => onTrain(card.trick)} className="min-h-12 w-full rounded-xl bg-orange-500 font-semibold text-white">🔥 {labels.cheat_train}</button>}
         </>
       )}
     </div>

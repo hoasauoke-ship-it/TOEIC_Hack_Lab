@@ -28,6 +28,7 @@ TOEIC_Hack_Lab/
 │   └── app_config.json        # Cấu hình chung: 7 Part, 2 chế độ, link GitHub, plugin, blacklist
 ├── data/
 │   ├── schema.json            # Khuôn mẫu bắt buộc cho file đề / câu hỏi
+│   ├── cheatsheet.json       # Phao Thi Bỏ Túi: 30 chiêu nhìn là khoanh, liên kết về rule_code
 │   ├── rules_index.json       # 100 mã mẹo rule_code phủ kín Part 1 ➔ 7
 │   ├── survival_glossary.json # Từ điển chạm dịch Top 300+ từ khoá TOEIC
 │   └── tests/
@@ -58,7 +59,7 @@ TOEIC_Hack_Lab/
 |---|---|
 | **🖥 Phòng Thi Chuẩn Máy Tính IIG/ETS** | Ghép đề 200 câu (Question 1 ➔ 200), đồng hồ 120 phút, Cắm cờ, Bảng câu (Question Palette), Back / Next. Khoá mọi gợi ý tới khi **Nộp bài** ➔ bảng điểm Bayesian 990 + phân tích bẫy + Xem lại X-Ray. |
 | **⚡ Luyện Phản Xạ X-Ray Theo Mẹo** | Cùng giao diện phòng thi. Chọn xong là mở transcript + tô X-Ray 3 màu (xanh / vàng / đỏ gạch) + soi bẫy + chấm phản xạ (thần tốc / còn chậm / sập bẫy). FSRS + MIRT tự chọn câu. |
-| **📒 Sổ Tay Tra Cứu 42 Mưu Mẹo** | Tra công thức mặt chữ + bẫy từng mã, xem mức thành thạo, bấm 1 chạm để luyện riêng mã đó. |
+| **⚡ Sổ Tay – Phao Thi Bỏ Túi** | 30 chiêu P1 ➔ P7: thấy gì ➔ khoanh gì, tỷ lệ trúng, bẫy cần gạch, bấm 1 chạm để luyện riêng chiêu đó. |
 
 Quy tắc phòng thi (giống đề thật): Part 1 chỉ hiện tranh + âm thanh + 4 ô tròn A–D; Part 2 giấu cả câu hỏi lẫn đáp án; Part 3–4 hiện cả nhóm 3 câu, giấu transcript; Part 6–7 bài đọc 1 khung, nhóm câu hỏi 1 khung. Máy tính chia trái/phải, điện thoại chia trên/dưới, mỗi khung cuộn riêng.
 

@@ -2,8 +2,8 @@
   "app": {
     "name": "TOEIC Hack Lab",
     "slogan": "TOEIC MƯU MẸO CẤP TỐC",
-    "version": "8.0.0",
-    "edition": "Tối Giản Cực Độ",
+    "version": "9.0.0",
+    "edition": "Phao Thi Bỏ Túi",
     "language": "vi",
     "theme": {
       "primary_color": "#2563eb",
@@ -28,7 +28,8 @@
       "suffix_cards": "data/suffix_cards.json",
       "viet_sound": "data/viet_sound.json",
       "survival_sounds": "data/survival_sounds_100.json",
-      "confusable_pairs": "data/confusable_pairs.json"
+      "confusable_pairs": "data/confusable_pairs.json",
+      "cheatsheet": "data/cheatsheet.json"
     },
     "auto_sync_on_start": true,
     "cache_hours": 12,
@@ -48,7 +49,7 @@
   "home": {
     "tabs": [
       { "key": "drill", "icon": "🔥", "short": "Luyện Mẹo", "title": "Luyện Mẹo 7 Part" },
-      { "key": "rules", "icon": "⚡", "short": "Sổ Tay",    "title": "Sổ Tay 7 Part" },
+      { "key": "rules", "icon": "⚡", "short": "Sổ Tay",    "title": "Phao Thi Bỏ Túi" },
       { "key": "ear",   "icon": "👂", "short": "Luyện Tai", "title": "Luyện Tai & Âm Thanh" },
       { "key": "exam",  "icon": "📝", "short": "Thi Thử",   "title": "Thi Thử 200 Câu" }
     ],
@@ -91,7 +92,7 @@
       "enabled": true,
       "label": "Thẻ Lật Từ Khóa & Đuôi Từ",
       "icon": "🃏",
-      "description": "Ôn nhanh từ khoá, đuôi từ và 100 mẹo dạng thẻ lật."
+      "description": "Ôn nhanh từ khoá, đuôi từ và 30 chiêu tủ dạng thẻ lật."
     },
     "cbt_exam": {
       "enabled": true,
@@ -157,6 +158,7 @@
       "tiền tố", "hậu tố", "cú pháp", "lượng từ", "từ chỉ định", "khẳng định", "phủ định",
       "nghi vấn", "mệnh lệnh", "v-ing", "v-ed", "v3", "v2", "v0"
     ],
+    "cheatsheet_blacklist": ["đứng sau", "đứng trước", "từ chỉ", "từ mô tả", "từ nối", "từ gốc", "vị trí của từ", "sau chỗ trống", "trước chỗ trống"],
     "on_violation": "block_and_log"
   },
 
@@ -380,10 +382,6 @@
     "cbt_pick_after_audio": "Nghe xong rồi chọn A / B / C / D",
     "accent_mix": "Trộn 4 vùng",
 
-    "rulebook_title": "Sổ Tay 7 Part",
-    "rulebook_search": "Tìm mã hoặc từ khoá mẹo...",
-    "rulebook_train": "Luyện mẹo này ▶",
-    "rulebook_count": "{n} câu",
 
     "result_raw": "Điểm thật bài thi này (thang 990)",
     "result_parts": "Số câu đúng theo từng Part",
@@ -411,7 +409,7 @@
     "flash_title": "Thẻ Lật Từ Khóa & Đuôi Từ",
     "flash_deck_words": "🔤 Từ khoá",
     "flash_deck_suffix": "✂ Đuôi từ",
-    "flash_deck_rules": "⚡ 100 mẹo",
+    "flash_deck_rules": "⚡ Mẹo",
     "flash_auto": "Tự đọc",
     "flash_speak": "Nghe đọc",
     "flash_tap_word": "Đoán nghĩa rồi chạm để lật",
@@ -423,7 +421,15 @@
     "flash_done": "Đã thuộc hết thẻ ở nhóm này 🎉",
 
     "drill_all": "Tổng hợp (Dễ → Khó)",
-    "drill_rule_tag": "Đang luyện riêng",
+    "drill_rule_tag": "Đang luyện chiêu",
+    "cheat_all": "Tất cả (Cấp tốc)",
+    "cheat_flash": "🃏 Thẻ lật",
+    "cheat_see": "THẤY / NGHE",
+    "cheat_pick": "KHOANH NGAY",
+    "cheat_avoid": "GẠCH NGAY",
+    "cheat_train": "Luyện ngay chiêu này ▶",
+    "cheat_measured": "đo {n} lượt",
+    "cheat_estimated": "ước lượng",
     "drill_back_all": "Quay về Tổng hợp",
     "endless_title": "Luyện Mẹo",
     "endless_stats": "✓ {ok} · ✗ {bad}",

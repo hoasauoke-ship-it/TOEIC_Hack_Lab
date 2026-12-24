@@ -1,0 +1,479 @@
+{
+  "version": "1.0.0",
+  "note": "Phao thi bỏ túi. basis \"do\" = đo trên 20 đề ghi nhãn ETS 2024/2026 (bản chép công khai, chỉ đếm số, không chép câu), sample = số lần chiêu xuất hiện. basis \"uoc_luong\" = chưa đủ câu để đo. Dấu ` ` bọc chữ tiếng Anh cần nhìn / nghe.",
+  "tricks": [
+    {
+      "id": "p1-tranh-vang-nguoi",
+      "part": 1,
+      "rate": "Gạch trúng ~88%",
+      "basis": "do",
+      "sample": 24,
+      "title": "Tranh 0 người",
+      "see": "Tranh KHÔNG có ai\n+ nghe `being`",
+      "pick": "GẠCH `being`\nChọn `has been` / `on, next to`",
+      "example": "Ghế xếp sẵn: being arranged ✗ ➔ have been arranged ✓",
+      "avoid": "Nghe `man / woman / people` mà tranh không có ai",
+      "rule_codes": [
+        "P1-03",
+        "P1-08",
+        "P1-06"
+      ]
+    },
+    {
+      "id": "p1-ban-tay",
+      "part": 1,
+      "rate": "Trúng ~80%",
+      "basis": "uoc_luong",
+      "title": "Tranh 1 người: soi BÀN TAY",
+      "see": "Tay đang CHẠM vật gì",
+      "pick": "`holding` / `typing`\n+ đúng tên vật đó",
+      "example": "Tay trên bàn phím ➔ typing on a keyboard",
+      "avoid": "Vật có trong tranh nhưng tay KHÔNG chạm",
+      "rule_codes": [
+        "P1-01",
+        "P1-14"
+      ]
+    },
+    {
+      "id": "p1-mat-nhin",
+      "part": 1,
+      "rate": "Trúng ~80%",
+      "basis": "uoc_luong",
+      "title": "Tranh 1 người: soi MẮT",
+      "see": "Mắt đang NHÌN vào vật gì",
+      "pick": "`looking at`\n+ đúng tên vật đó",
+      "example": "Mắt nhìn màn hình ➔ looking at a monitor",
+      "avoid": "Nhìn màn hình mà nghe `reading a book`",
+      "rule_codes": [
+        "P1-07"
+      ]
+    },
+    {
+      "id": "p1-do-mac-san",
+      "part": 1,
+      "rate": "Gạch trúng ~91%",
+      "basis": "do",
+      "sample": 11,
+      "title": "Đồ đã mặc sẵn",
+      "see": "Kính, mũ, áo\nđã nằm TRÊN NGƯỜI",
+      "pick": "`wearing`",
+      "example": "Đang đeo kính ➔ wearing glasses",
+      "avoid": "Nghe `putting on` / `trying on`",
+      "rule_codes": [
+        "P1-05"
+      ]
+    },
+    {
+      "id": "p2-chua-biet",
+      "part": 2,
+      "rate": "Trúng ~88%",
+      "basis": "do",
+      "sample": 8,
+      "title": "Câu né ➔ khoanh luôn",
+      "see": "Nghe `Not sure` / `I don't know` / `Let me check` / `Ask...` / `Hasn't been decided`",
+      "pick": "KHOANH LUÔN\nkhỏi nghe câu hỏi",
+      "example": "When will he start? ➔ It hasn't been decided yet.",
+      "avoid": "Nghe `check` nhưng nói chuyện khác: check the weather",
+      "rule_codes": [
+        "P2-08"
+      ]
+    },
+    {
+      "id": "p2-nhai-tieng",
+      "part": 2,
+      "rate": "Gạch trúng ~82%",
+      "basis": "do",
+      "sample": 149,
+      "title": "Nhại tiếng ➔ gạch",
+      "see": "Đáp án LẶP CHỮ hoặc NA NÁ câu hỏi",
+      "pick": "GẠCH THẲNG TAY\nchọn câu nghe lạ tai",
+      "example": "copier? ➔ coffee ✗ / copies ✗ ➔ next Tuesday ✓",
+      "avoid": "Câu hỏi có `or`: chiêu này NGƯỢC LẠI",
+      "rule_codes": [
+        "P2-02"
+      ]
+    },
+    {
+      "id": "p2-gach-yes-no",
+      "part": 2,
+      "rate": "Gạch trúng ~96%",
+      "basis": "do",
+      "sample": 85,
+      "title": "Gạch Yes / No",
+      "see": "Nghe `Who / When / Where / Why / How`\nhoặc có `or`",
+      "pick": "GẠCH `Yes / No / Sure`",
+      "example": "Who's leading? ➔ Yes, on Friday ✗ ➔ Mr. Patel ✓",
+      "avoid": "`Why don't we...` là lời rủ ➔ khoanh `Good idea`",
+      "rule_codes": [
+        "P2-01",
+        "P2-07"
+      ]
+    },
+    {
+      "id": "p2-co-or",
+      "part": 2,
+      "rate": "Trúng ~85%",
+      "basis": "do",
+      "sample": 20,
+      "title": "Có “or” ➔ khoanh câu nhại",
+      "see": "Giữa câu hỏi có `or`\n(A or B)",
+      "pick": "Đáp án NHẮC LẠI A hoặc B",
+      "example": "Monday or Tuesday? ➔ Tuesday works better",
+      "avoid": "Đáp án mở đầu `Yes / No`",
+      "rule_codes": [
+        "P2-07"
+      ]
+    },
+    {
+      "id": "p2-chu-dau",
+      "part": 2,
+      "rate": "Trúng ~68%",
+      "basis": "do",
+      "sample": 94,
+      "title": "Chỉ nghe 1 chữ đầu",
+      "see": "Chữ ĐẦU TIÊN của câu hỏi",
+      "pick": "`Who` ➔ Tên\n`When` ➔ Giờ / Thứ\n`Where` ➔ in / on / at\n`Why` ➔ Because / To\n`How much` ➔ Tiền $",
+      "example": "Where is it? ➔ On the desk",
+      "avoid": "`When` mà đáp án là nơi chốn: On Main Street",
+      "rule_codes": [
+        "P2-03",
+        "P2-04",
+        "P2-05",
+        "P2-06",
+        "P2-09"
+      ]
+    },
+    {
+      "id": "p3-cau-dau",
+      "part": 3,
+      "rate": "Đúng chỗ ~88%",
+      "basis": "do",
+      "sample": 254,
+      "title": "Câu 1 ➔ nghe ĐẦU băng",
+      "see": "Câu đầu của cụm:\n`about` / `Where` / `Who`",
+      "pick": "Đáp án nằm ở\n2–3 câu ĐẦU",
+      "example": "I'd like to check in ➔ At a hotel",
+      "avoid": "Chữ chỉ nghe được ở cuối băng",
+      "rule_codes": [
+        "P3-02",
+        "P3-09",
+        "P3-10"
+      ]
+    },
+    {
+      "id": "p3-cau-cuoi",
+      "part": 3,
+      "rate": "Đúng chỗ ~85%",
+      "basis": "do",
+      "sample": 254,
+      "title": "Câu 3 ➔ nghe CUỐI băng",
+      "see": "Câu cuối của cụm:\n`next` / `do` / `offer`",
+      "pick": "Đáp án nằm sau\n`I'll...` / `Let me...`",
+      "example": "I'll call the client ➔ Make a phone call",
+      "avoid": "Việc đã nói ở đầu băng",
+      "rule_codes": [
+        "P3-04",
+        "P3-11"
+      ]
+    },
+    {
+      "id": "p3-be-lai",
+      "part": 3,
+      "rate": "Đúng chỗ ~74%",
+      "basis": "do",
+      "sample": 255,
+      "title": "Chữ bẻ lái",
+      "see": "Nghe `But` / `However` / `Actually` / `Unfortunately`",
+      "pick": "Đáp án nằm\nNGAY SAU chữ đó",
+      "example": "Actually, it moved to Friday ➔ Friday",
+      "avoid": "Giờ / số nghe được TRƯỚC chữ đó",
+      "rule_codes": [
+        "P3-07",
+        "P3-12"
+      ]
+    },
+    {
+      "id": "p3-bang",
+      "part": 3,
+      "rate": "Trúng ~90%",
+      "basis": "uoc_luong",
+      "title": "Câu có bảng (Graphic)",
+      "see": "Có BẢNG + băng đọc 1 số / 1 tên",
+      "pick": "DÓNG NGANG\nsang cột bên cạnh",
+      "example": "Nghe Room 204 ➔ khoanh tên cùng hàng",
+      "avoid": "Đáp án bị băng đọc thẳng ra",
+      "rule_codes": [
+        "P3-05"
+      ]
+    },
+    {
+      "id": "p4-cau-dau",
+      "part": 4,
+      "rate": "Đúng chỗ ~95%",
+      "basis": "do",
+      "sample": 193,
+      "title": "Câu 1 ➔ nghe ĐẦU bài",
+      "see": "Nghe `I'm calling` / `Welcome to` / `Attention`",
+      "pick": "Đáp án là chữ\nNGAY SAU đó",
+      "example": "Welcome to City Museum ➔ At a museum",
+      "avoid": "Chi tiết ở giữa bài",
+      "rule_codes": [
+        "P4-02",
+        "P4-06",
+        "P4-09",
+        "P4-11"
+      ]
+    },
+    {
+      "id": "p4-cau-cuoi",
+      "part": 4,
+      "rate": "Đúng chỗ ~98%",
+      "basis": "do",
+      "sample": 193,
+      "title": "Câu 3 ➔ nghe CUỐI bài",
+      "see": "Nghe `Please` / `Don't forget` / `Next`",
+      "pick": "Đáp án là việc\nNGAY SAU đó",
+      "example": "Please sign the form ➔ Sign a form",
+      "avoid": "`I'll...` = người nói làm, không phải người nghe",
+      "rule_codes": [
+        "P4-04",
+        "P4-12"
+      ]
+    },
+    {
+      "id": "p4-be-lai",
+      "part": 4,
+      "rate": "Đúng chỗ ~74%",
+      "basis": "do",
+      "sample": 255,
+      "title": "Chữ bẻ lái",
+      "see": "Nghe `However` / `Unfortunately` / `But` / `Due to`",
+      "pick": "Đáp án nằm\nNGAY SAU chữ đó",
+      "example": "However, the pool is closed ➔ A pool is closed",
+      "avoid": "Số / giờ nghe ĐẦU TIÊN",
+      "rule_codes": [
+        "P4-03",
+        "P4-07"
+      ]
+    },
+    {
+      "id": "p4-bang",
+      "part": 4,
+      "rate": "Trúng ~90%",
+      "basis": "uoc_luong",
+      "title": "Câu có bảng (Graphic)",
+      "see": "Có BẢNG / BẢN ĐỒ + băng đọc 1 số / 1 tên",
+      "pick": "DÓNG NGANG\nsang cột bên cạnh",
+      "example": "Nghe 3 P.M. ➔ khoanh tên cùng hàng 3 P.M.",
+      "avoid": "Đáp án bị băng đọc thẳng ra",
+      "rule_codes": [
+        "P4-05"
+      ]
+    },
+    {
+      "id": "p5-ly",
+      "part": 5,
+      "rate": "Trúng ~89%",
+      "basis": "do",
+      "sample": 19,
+      "title": "Khoanh -ly",
+      "see": "`___ .`\n`has / is / will ___ -ed`",
+      "pick": "Chữ có `-ly`",
+      "example": "has ___ reduced ➔ significantly",
+      "avoid": "`very ___ .` ➔ khoanh `-ive / -ful`",
+      "rule_codes": [
+        "P5-01"
+      ]
+    },
+    {
+      "id": "p5-tion-ive",
+      "part": 5,
+      "rate": "Trúng ~94%",
+      "basis": "do",
+      "sample": 18,
+      "title": "-tion hay -ive?",
+      "see": "`___ of` · `the ___ .`\n`is / very ___` · `a ___ + chữ khác`",
+      "pick": "`___ of` ➔ `-tion / -ment / -ity`\n`very ___` ➔ `-ive / -ful / -able / -ous`",
+      "example": "The ___ of the bridge ➔ construction",
+      "avoid": "`is ___ -ed` ➔ quay về `-ly`",
+      "rule_codes": [
+        "P5-02",
+        "P5-03",
+        "P5-10"
+      ]
+    },
+    {
+      "id": "p5-chu-tron",
+      "part": 5,
+      "rate": "Trúng ~90%",
+      "basis": "uoc_luong",
+      "title": "Chữ trơn · -ed · -ing",
+      "see": "Chữ sát bên trái `___`",
+      "pick": "`will / can / must / should / Please / to` ➔ chữ trơn\n`has / have / had` ➔ `-ed / -en`\n`look forward to / prior to` ➔ `-ing`",
+      "example": "will ___ ➔ announce",
+      "avoid": "Thấy `to` vội khoanh chữ trơn: look forward to ➔ seeing",
+      "rule_codes": [
+        "P5-09",
+        "P5-17",
+        "P5-12",
+        "P5-18"
+      ]
+    },
+    {
+      "id": "p5-cap-khoa",
+      "part": 5,
+      "rate": "Trúng ~95%",
+      "basis": "uoc_luong",
+      "title": "Cặp khóa cứng",
+      "see": "`both` `between` `either` `neither` `from` `not only`",
+      "pick": "`both / between` ➔ `and`\n`either` ➔ `or`\n`neither` ➔ `nor`\n`from` ➔ `to`\n`not only` ➔ `but also`",
+      "example": "from 9 A.M. ___ 8 P.M. ➔ to",
+      "avoid": "`both ... or` ✗",
+      "rule_codes": [
+        "P5-04",
+        "P5-19"
+      ]
+    },
+    {
+      "id": "p5-moc-gio",
+      "part": 5,
+      "rate": "Trúng ~75%",
+      "basis": "do",
+      "sample": 8,
+      "title": "Mốc giờ + than / as / the",
+      "see": "`yesterday` `tomorrow` `than` `as` `the ___ in`",
+      "pick": "`yesterday / ago / last` ➔ `-ed`\n`tomorrow / next` ➔ `will`\n`than` ➔ `-er / more`\n`the ___ in / of` ➔ `-est / most`\n`as ___ as` ➔ chữ trơn",
+      "example": "much ___ than ➔ lighter",
+      "avoid": "`will` đi với `yesterday`",
+      "rule_codes": [
+        "P5-06",
+        "P5-20",
+        "P5-21",
+        "P5-22"
+      ]
+    },
+    {
+      "id": "p5-chu-dinh",
+      "part": 5,
+      "rate": "Trúng ~90%",
+      "basis": "uoc_luong",
+      "title": "Chữ dính liền",
+      "see": "`responsible` `interested` `comply` `access` `each` `many` `by`",
+      "pick": "`responsible` ➔ `for`\n`interested` ➔ `in`\n`comply` ➔ `with`\n`access` ➔ `to`\n`each / every` ➔ không `-s`\n`many / several` ➔ có `-s`\n`by ___ .` ➔ `-self`",
+      "example": "comply ___ the rules ➔ with",
+      "avoid": "`responsible with` ✗ (dịch ra tiếng Việt là sai)",
+      "rule_codes": [
+        "P5-08",
+        "P5-15",
+        "P5-07"
+      ]
+    },
+    {
+      "id": "p6-giong-dau",
+      "part": 6,
+      "rate": "Trúng ~85%",
+      "basis": "uoc_luong",
+      "title": "4 đáp án giống đầu",
+      "see": "4 đáp án GIỐNG ĐẦU, khác khúc cuối",
+      "pick": "Đọc 1 DÒNG\nlàm y như Part 5",
+      "example": "the ___ of ➔ -tion",
+      "avoid": "Đọc cả bài rồi mới khoanh",
+      "rule_codes": [
+        "P6-01"
+      ]
+    },
+    {
+      "id": "p6-chu-dau-cau",
+      "part": 6,
+      "rate": "Trúng ~60%",
+      "basis": "uoc_luong",
+      "title": "However hay Therefore?",
+      "see": "4 đáp án kiểu `However / Therefore`",
+      "pick": "Hai câu NGƯỢC nhau ➔ `However`\nVì vậy ➔ `Therefore`\nThêm nữa ➔ `In addition`\nNếu không thì ➔ `Otherwise`",
+      "example": "Please reply by Friday. ___ ➔ Otherwise",
+      "avoid": "Chỉ đọc 1 câu: phải liếc câu ngay trên",
+      "rule_codes": [
+        "P6-02",
+        "P6-05"
+      ]
+    },
+    {
+      "id": "p6-cau-dai",
+      "part": 6,
+      "rate": "Trúng ~60%",
+      "basis": "uoc_luong",
+      "title": "Điền câu dài",
+      "see": "4 đáp án đều là CÂU DÀI",
+      "pick": "Câu có CHỮ LẶP\nvới câu sát trên / dưới",
+      "example": "The chairs... ___ ➔ The chairs were shipped",
+      "avoid": "Câu không có chữ nào giống câu sát bên",
+      "rule_codes": [
+        "P6-03",
+        "P6-09",
+        "P6-10"
+      ]
+    },
+    {
+      "id": "p7-muc-dich",
+      "part": 7,
+      "rate": "Đúng chỗ ~81%",
+      "basis": "do",
+      "sample": 43,
+      "title": "Hỏi mục đích",
+      "see": "Câu hỏi có `purpose` / `main`",
+      "pick": "Chỉ đọc `Subject / Re:`\n+ 2 DÒNG ĐẦU",
+      "example": "Re: Water shutoff ➔ To announce a closure",
+      "avoid": "Chi tiết nằm giữa bài",
+      "rule_codes": [
+        "P7-02"
+      ]
+    },
+    {
+      "id": "p7-ten-so",
+      "part": 7,
+      "rate": "Trúng ~37%",
+      "basis": "do",
+      "sample": 40,
+      "title": "Hỏi tên / ngày / giờ / tiền",
+      "see": "Câu hỏi `Who / When / How much`",
+      "pick": "Quét CHỮ HOA + CON SỐ\nđọc đúng 1 câu chứa nó",
+      "example": "By what date? ➔ by June 5",
+      "avoid": "Ngày ở dòng `Date:` là ngày gửi thư",
+      "rule_codes": [
+        "P7-01",
+        "P7-13",
+        "P7-15"
+      ]
+    },
+    {
+      "id": "p7-not",
+      "part": 7,
+      "rate": "Trúng ~60%",
+      "basis": "do",
+      "sample": 20,
+      "title": "Câu có NOT",
+      "see": "Chữ `NOT` in hoa",
+      "pick": "Gạch 3 cái CÓ trong bài\nkhoanh cái KHÔNG THẤY",
+      "example": "Bài có hotel, taxi, meals ➔ khoanh Entertainment",
+      "avoid": "Khoanh cái vừa tìm thấy trong bài",
+      "rule_codes": [
+        "P7-03"
+      ]
+    },
+    {
+      "id": "p7-doi-vo",
+      "part": 7,
+      "rate": "Trúng ~85%",
+      "basis": "uoc_luong",
+      "title": "Đổi vỏ chữ",
+      "see": "Bài và đáp án dùng 2 chữ KHÁC nhau",
+      "pick": "`complimentary` = `free`\n`mandatory` = `required`\n`purchase` = `buy`\n`postpone` = `delay`\n`notify` = `inform`",
+      "example": "complimentary towels ➔ Free towel service",
+      "avoid": "Đáp án chép y chữ khó trong bài",
+      "rule_codes": [
+        "P7-04",
+        "P7-11"
+      ]
+    }
+  ]
+}

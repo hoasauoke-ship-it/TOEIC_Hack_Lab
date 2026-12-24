@@ -5,6 +5,7 @@
 //    Part 1: image_url bắt buộc, file tranh phải có trong public/
 // 4) V7.0 Viet-Sound: 100 Âm Thanh đủ 100 chữ, mọi cách đọc bồi KHÔNG chứa ký hiệu phiên âm quốc tế;
 //    options_vi khớp chữ cái đáp án; lines_vi ghép lại đúng passage (Part 3/4)
+// 4b) cheatsheet.json: đủ trường, rule_codes có thật và có câu luyện
 // 5) Mọi file đề đã được đăng ký ở manifest + config (gọi register --check)
 import Ajv2020 from 'ajv/dist/2020.js'
 import { execFileSync } from 'node:child_process'
@@ -88,6 +89,33 @@ for (const file of listTestFiles()) {
     if (norm(g.lines_vi.map((l) => l.en).join(' ')) !== whole) fail(`${file} ${g.group_id}: lines_vi[].en ghép lại không khớp passage (sửa lời thoại thì sửa cả lines_vi)`)
   }
 }
+
+// 4b) Phao Thi Bỏ Túi: đủ trường, đủ 7 Part (3–6 chiêu mỗi Part), rule_codes có thật, cùng Part và có câu để luyện
+const partOf = new Map(parts.flatMap((p) => (p.rules ?? []).map((r) => [r.rule_code, Number(p.part)])))
+const drillable = new Set(listTestFiles().flatMap((f) => { try { return (readJson(`${TESTS_DIR}/${f}`).questions ?? []).map((q) => q.rule_code) } catch { return [] } }))
+try {
+  const tricks = readJson('data/cheatsheet.json').tricks ?? []
+  const ids = new Set()
+  for (const t of tricks) {
+    const where = `data/cheatsheet.json ${t.id}`
+    if (ids.has(t.id)) fail(`${where}: id trùng`)
+    ids.add(t.id)
+    for (const k of ['id', 'rate', 'title', 'see', 'pick', 'example', 'avoid']) if (typeof t[k] !== 'string' || !t[k].trim()) fail(`${where}: thiếu ${k}`)
+    if (!['do', 'uoc_luong'].includes(t.basis)) fail(`${where}: basis phải là "do" hoặc "uoc_luong"`)
+    if (t.basis === 'do' && !(t.sample > 0)) fail(`${where}: số đo phải ghi sample (số lần đo)`)
+    if (!t.example?.includes('➔')) fail(`${where}: example thiếu mũi tên ➔`)
+    if (!Array.isArray(t.rule_codes) || !t.rule_codes.length) fail(`${where}: thiếu rule_codes`)
+    for (const c of t.rule_codes ?? []) {
+      if (!ruleCodes.has(c)) fail(`${where}: rule_code "${c}" không có trong rules_index.json`)
+      else if (partOf.get(c) !== t.part) fail(`${where}: rule_code "${c}" không thuộc Part ${t.part}`)
+      else if (!drillable.has(c)) fail(`${where}: rule_code "${c}" chưa có câu luyện`)
+    }
+  }
+  for (let p = 1; p <= 7; p++) {
+    const n = tricks.filter((t) => t.part === p).length
+    if (n < 3 || n > 6) fail(`data/cheatsheet.json: Part ${p} có ${n} chiêu (cần 3–6)`)
+  }
+} catch (e) { fail(`Phao Thi Bỏ Túi: ${e.message}`) }
 
 // 5) Đăng ký đề
 try {

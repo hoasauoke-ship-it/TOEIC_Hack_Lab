@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { getConfig, getRules, getManifest, getTest, getGlossary, getSynonyms, getPhonetics, getSuffixCards, getVietSound, getSounds100, getConfusablePairs, syncFromGitHub } from './core/dataLoader.js'
+import { getConfig, getRules, getManifest, getTest, getGlossary, getSynonyms, getPhonetics, getSuffixCards, getVietSound, getSounds100, getConfusablePairs, getCheatsheet, syncFromGitHub } from './core/dataLoader.js'
 import { loadPlugins } from './plugins/registry.js'
 import { loadEngine } from './engine/index.js'
 import Dashboard from './ui/Dashboard.jsx'
@@ -65,7 +65,8 @@ export default function App() {
       [sounds100, phonetics, glossary ? [...glossary.single.values(), ...glossary.phrases] : []]) : null
     if (vietSound) vietSound.sounds = sounds100
     const pairs = (await getConfusablePairs(loaded.opts).catch(() => null))?.pairs ?? []
-    setState({ config, rules, manifest, plugins, engine, pool, drillPool, glossary, synonyms, phonetics, suffixCards, sounds100, vietSound, pairs })
+    const tricks = (await getCheatsheet(loaded.opts).catch(() => null))?.tricks ?? []
+    setState({ config, rules, manifest, plugins, engine, pool, drillPool, glossary, synonyms, phonetics, suffixCards, sounds100, vietSound, pairs, tricks })
   }, [])
 
   useEffect(() => {
@@ -85,25 +86,25 @@ export default function App() {
   }
 
   if (!state) return <p className="p-6 pt-[calc(1.5rem+env(safe-area-inset-top))]">Đang tải...</p>
-  const { config, rules, engine, pool, drillPool, glossary, synonyms, phonetics, suffixCards, sounds100, vietSound, pairs } = state
+  const { config, rules, engine, pool, drillPool, glossary, synonyms, phonetics, suffixCards, sounds100, vietSound, pairs, tricks } = state
   const labels = config.labels ?? {}
-  const common = { config, engine, rules, pool, drillPool, glossary, synonyms, phonetics, vietSound, labels }
+  const common = { config, engine, rules, pool, drillPool, glossary, synonyms, phonetics, vietSound, labels, tricks }
 
-  // Chọn 1 mẹo từ Sổ Tay hoặc Thẻ Lật ➔ chuyển thẳng sang Tab 🔥 Luyện Mẹo với đúng mã mẹo đó.
-  const trainRule = (code) => {
+  // Chọn 1 chiêu từ Sổ Tay hoặc Thẻ Lật ➔ sang Tab 🔥 Luyện Mẹo, lọc theo mọi rule_codes của chiêu đó.
+  const trainTrick = (trick) => {
     setShowFlash(false)
-    setDrillFilter({ mode: 'code', code })
+    setDrillFilter({ mode: 'trick', id: trick.id, title: trick.title, part: trick.part, codes: trick.rule_codes })
     setTab('drill')
   }
 
   return (
     <main className="mx-auto min-h-dvh px-3 text-slate-900 sm:px-6 dark:text-slate-100">
       {showFlash ? (
-        <FlashCards {...common} suffixCards={suffixCards} onExit={() => setShowFlash(false)} onTrain={trainRule} />
+        <FlashCards {...common} suffixCards={suffixCards} onExit={() => setShowFlash(false)} onTrain={trainTrick} />
       ) : (
         <Dashboard {...common} tab={tab} onTab={setTab} onSync={sync} syncMsg={msg} sounds100={sounds100} pairs={pairs}
           drillTab={<EndlessDrill {...common} filter={drillFilter} onSelectFilter={setDrillFilter} />}
-          rulesTab={<RuleBook {...common} onTrain={trainRule} onOpenFlash={() => setShowFlash(true)} />}
+          rulesTab={<RuleBook {...common} onTrain={trainTrick} onOpenFlash={() => setShowFlash(true)} />}
           examTab={<ExamFlow {...common} />} />
       )}
     </main>

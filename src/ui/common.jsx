@@ -125,3 +125,11 @@ export function Card({ title, children, className = '', right }) {
 }
 
 export const fill = (tpl = '', vars = {}) => Object.entries(vars).reduce((s, [k, v]) => s.replaceAll(`{${k}}`, v), tpl)
+
+// Chữ tiếng Anh cần nhìn / nghe bọc trong dấu ` ` (data/cheatsheet.json) ➔ khối nền mờ, không bị ngắt giữa chừng.
+export function Ticks({ text = '' }) {
+  // Dấu gạch không ngắt dòng ➔ "-ity" không bị bẻ thành "-" và "ity".
+  return text.replace(/(^|[\s`])-(?=\w)/g, '$1\u2011').split(/`([^`]+)`/).map((t, i) => (i % 2
+    ? <span key={i} className="rounded-md bg-current/10 px-1 [box-decoration-break:clone]">{t}</span>
+    : <span key={i}>{t}</span>))
+}

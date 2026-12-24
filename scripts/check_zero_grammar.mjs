@@ -1,5 +1,5 @@
 // Chạy: npm run check:grammar
-// Quét rules_index.json + mọi đề trong data/tests/ ➔ báo dòng nào dùng từ cấm.
+// Quét rules_index.json + cheatsheet.json + mọi đề trong data/tests/ ➔ báo dòng nào dùng từ cấm.
 import { readFileSync, readdirSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -30,6 +30,17 @@ for (const f of readdirSync(join(root, 'data/tests')).filter((f) => f.endsWith('
     report(`${f} ${q.id}.question_vi`, q.question_vi)
   }
   for (const g of t.groups ?? []) (g.lines_vi ?? []).forEach((l, i) => report(`${f} ${g.group_id}.lines_vi[${i}]`, l.vi))
+}
+
+// Phao Thi Bỏ Túi: ngoài danh sách cấm chung, cấm luôn kiểu diễn giải trá hình ("đứng sau...", "từ chỉ...").
+const veiled = (t = '') => (zg.cheatsheet_blacklist ?? []).filter((w) => t.toLowerCase().includes(w))
+for (const c of read('data/cheatsheet.json').tricks ?? []) {
+  for (const field of ['title', 'see', 'pick', 'example', 'avoid']) {
+    // "Subject / Re:" là nhãn in sẵn trên e-mail trong đề, không phải thuật ngữ.
+    report(`cheatsheet ${c.id}.${field}`, c[field]?.replace('`Subject / Re:`', ''))
+    const v = veiled(c[field])
+    if (v.length) { bad++; console.log(`✗ cheatsheet ${c.id}.${field}: diễn giải trá hình "${v.join(', ')}"`) }
+  }
 }
 
 // Từ điển chạm dịch: nghĩa tiếng Việt cũng theo luật Zero-Grammar.

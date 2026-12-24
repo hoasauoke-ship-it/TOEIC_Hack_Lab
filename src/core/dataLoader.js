@@ -10,6 +10,7 @@ import localVietSound from '../../data/viet_sound.json'
 import localSounds100 from '../../data/survival_sounds_100.json'
 import localPairs from '../../data/confusable_pairs.json'
 import localSuffix from '../../data/suffix_cards.json'
+import localCheatsheet from '../../data/cheatsheet.json'
 
 const localTests = import.meta.glob(['../../data/tests/*.json', '!../../data/tests/tests_manifest.json'])
 // Gắn số phiên bản app vào khoá cache ➔ lên bản mới là bỏ hết dữ liệu cũ (vd đề cũ trỏ tới tranh đã xoá ➔ ảnh vỡ).
@@ -35,14 +36,15 @@ async function fetchRemote(path, config) {
   return res.json()
 }
 
-async function load(path, key, fallback, { force = false, config = localConfig } = {}) {
+async function load(path, key, fallback, { force = false, config = localConfig, accept = () => true } = {}) {
   const hours = config.data_source.cache_hours ?? 12
   if (!force) {
     const cached = readCache(key, hours)
-    if (cached) return cached
+    if (cached && accept(cached)) return cached
   }
   try {
     const data = await fetchRemote(path, config)
+    if (!accept(data)) throw new Error('Dữ liệu trên GitHub không khớp bản app: ' + path)
     writeCache(key, data)
     return data
   } catch (err) {
@@ -60,8 +62,9 @@ function fillMissing(base, over) {
   return out
 }
 
+// GitHub Raw có thể trả file của bản app khác trong vài phút sau khi đẩy ➔ khác cấu trúc thì dùng bản đóng gói.
 export const getConfig = async (opts) =>
-  fillMissing(localConfig, await load(localConfig.data_source.paths.config, 'config', localConfig, opts))
+  fillMissing(localConfig, await load(localConfig.data_source.paths.config, 'config', localConfig, { ...opts, accept: (d) => isObj(d?.data_source) }))
 
 // rules_index.json có 2 dạng: bản mới parts = [{ part, title, rules }], bản cũ parts = { "1": { name, rules } }
 // (cache cũ trên máy người dùng). Gom về 1 dạng: { ...gốc, parts: [...], list: [mọi mẹo, có sẵn part] }.
@@ -84,7 +87,9 @@ export const getRules = async (opts) =>
   normalizeRules(await load(localConfig.data_source.paths.rules_index, 'rules', localRules, opts))
 
 export const getManifest = (opts) =>
-  load(localConfig.data_source.paths.tests_manifest, 'manifest', localManifest, opts)
+  load(localConfig.data_source.paths.tests_manifest, 'manifest', localManifest, {
+    ...opts, accept: (d) => !!d?.tests?.some((t) => localManifest.tests.some((l) => l.file === t.file)),
+  })
 
 export const getTest = (file, opts) =>
   load(localConfig.data_source.paths.tests_folder + file, 'test:' + file, async () => {
@@ -121,6 +126,10 @@ export const getConfusablePairs = (opts) =>
 export const getSuffixCards = (opts) =>
   load(localConfig.data_source.paths.suffix_cards ?? 'data/suffix_cards.json', 'suffix', localSuffix, opts)
 
+// ⚡ Phao Thi Bỏ Túi: ~30 chiêu tủ cho Sổ Tay + Thẻ lật.
+export const getCheatsheet = (opts) =>
+  load(localConfig.data_source.paths.cheatsheet, 'cheatsheet', localCheatsheet, opts)
+
 // Nút "Đồng bộ đề từ GitHub": bỏ qua cache, tải lại toàn bộ.
 export async function syncFromGitHub() {
   const opts = { force: true }
@@ -134,6 +143,7 @@ export async function syncFromGitHub() {
     getVietSound(opts).catch(() => null),
     getSounds100(opts).catch(() => null),
     getConfusablePairs(opts).catch(() => null),
+    getCheatsheet(opts).catch(() => null),
   ])
   return { config, rules, manifest, syncedAt: new Date().toISOString() }
 }

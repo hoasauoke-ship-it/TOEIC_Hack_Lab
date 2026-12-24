@@ -8,11 +8,12 @@ import { loadAttempts } from '../core/progressStore.js'
 
 const PARTS = [1, 2, 3, 4, 5, 6, 7]
 
-export default function EndlessDrill({ config, engine, drillPool, rules, labels, glossary, synonyms, phonetics, vietSound,
+export default function EndlessDrill({ config, engine, drillPool, labels, glossary, synonyms, phonetics, vietSound,
   filter = { mode: 'all' }, onSelectFilter }) {
   const es = engine.endless_drill_stream
-  const filterKey = filter.code ? `code:${filter.code}` : filter.part ? `part:${filter.part}` : 'all'
-  const ruleName = useMemo(() => new Map((rules?.list ?? []).map((r) => [r.rule_code, r.name])), [rules])
+  // filter: { mode: 'all' } | { mode: 'part', part } | { mode: 'trick', id, title, part, codes }
+  const byTrick = filter.mode === 'trick'
+  const filterKey = byTrick ? `trick:${filter.id}` : filter.part ? `part:${filter.part}` : 'all'
 
   return (
     <div className="space-y-3">
@@ -24,7 +25,7 @@ export default function EndlessDrill({ config, engine, drillPool, rules, labels,
         </button>
         <div className="grid grid-cols-7 gap-1.5">
           {PARTS.map((p) => {
-            const on = filter.part === p && !filter.code
+            const on = filter.part === p && !byTrick
             return (
               <button key={p} type="button" onClick={() => onSelectFilter({ mode: 'part', part: p })} aria-pressed={on}
                 className={`min-h-12 rounded-xl text-sm font-black active:scale-95 ${on ? 'bg-[#13284b] text-white shadow' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200'}`}>
@@ -33,11 +34,11 @@ export default function EndlessDrill({ config, engine, drillPool, rules, labels,
             )
           })}
         </div>
-        {filter.code && (
-          <div className="flex items-center gap-2 rounded-xl bg-amber-100 px-3 py-2 text-sm font-bold text-slate-900 dark:bg-amber-900/40 dark:text-amber-100">
-            <span className="min-w-0 flex-1 truncate">🎯 {labels.drill_rule_tag}: {filter.code} · {ruleName.get(filter.code) ?? ''}</span>
-            <button type="button" onClick={() => onSelectFilter({ mode: 'all' })}
-              className="min-h-9 shrink-0 rounded-lg bg-white/80 px-2.5 text-xs font-black text-slate-900 dark:bg-slate-800 dark:text-white">✕</button>
+        {byTrick && (
+          <div className="flex items-center gap-2 rounded-xl bg-amber-100 py-1.5 pl-3 pr-1.5 text-base font-black text-slate-900 dark:bg-amber-900/40 dark:text-amber-100">
+            <span className="min-w-0 flex-1 leading-snug">🎯 {labels.drill_rule_tag}: P{filter.part} · {filter.title}</span>
+            <button type="button" aria-label={labels.drill_back_all} onClick={() => onSelectFilter({ mode: 'all' })}
+              className="size-12 shrink-0 rounded-lg bg-white/80 text-lg font-black text-slate-900 dark:bg-slate-800 dark:text-white">✕</button>
           </div>
         )}
       </div>
@@ -53,8 +54,8 @@ function DrillSession({ es, config, engine, drillPool, labels, glossary, synonym
   const stream = useMemo(() => {
     if (!es) return null
     const attempts = loadAttempts()
-    const parts = filter.part ? [filter.part] : undefined
-    const codes = filter.code ? [filter.code] : undefined
+    const codes = filter.codes
+    const parts = filter.part && !codes ? [filter.part] : undefined
     return es.createStream(es.settings, {
       drillPool, engine, attempts, filter: { parts, codes },
       stages: !parts?.length && !codes?.length && engine.roi600_priority
@@ -104,7 +105,7 @@ function DrillSession({ es, config, engine, drillPool, labels, glossary, synonym
         setStat((s) => (res.correct ? { ...s, ok: s.ok + 1 } : { ...s, bad: s.bad + 1 }))
         recent.current = [...recent.current.slice(-30), q.base_id ?? q.id]
         const r = tracker.current?.record(res.correct)
-        if (!r?.rescue || filter.code || filter.part) return
+        if (!r?.rescue || filter.codes || filter.part) return
         const easy = af.pickEasy(af.settings, drillPool, { avoid: new Set(recent.current.map((id) => String(id).split('~')[0].split('@')[0])), seed: Date.now() })
         if (!easy.length) return
         const add = stamp(easy.map((x) => ({ part: Number(x.part), group: null, questions: [x] })))
