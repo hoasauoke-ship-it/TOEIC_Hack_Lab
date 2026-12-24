@@ -115,6 +115,7 @@
         "D": "She's hanging up a picture."
       },
       "correct_answer": "B",
+      "signal_hint": "Tranh 1 người phụ nữ, hai tay đang đặt trên bàn phím máy tính.",
       "visual_rule": "Tranh có người ➔ nhìn tay: tay đặt trên bàn phím ➔ chọn câu có 'typing'.",
       "trap_warning": "C nhắc 'coffee' vì trên bàn có ly cà phê, nhưng cô ấy không cầm uống ➔ bẫy.",
       "xray_keywords": [
@@ -155,6 +156,7 @@
         "C": "At the main office."
       },
       "correct_answer": "B",
+      "signal_hint": "Chữ đầu câu hỏi là 'When' (hỏi khi nào), nghe đáp án né 'It hasn't been decided yet'.",
       "visual_rule": "Câu né 'It hasn't been decided' ➔ hầu như luôn đúng. Mở đầu bằng When ➔ loại A (Yes).",
       "trap_warning": "C trả lời 'ở đâu' (At the main office) cho câu hỏi 'khi nào' ➔ lệch.",
       "xray_keywords": [
@@ -191,6 +193,7 @@
         "D": "Print some brochures"
       },
       "correct_answer": "C",
+      "signal_hint": "Câu hỏi có chữ 'next' ➔ nghe câu chốt cuối của giọng nam: 'Let me write down your number'.",
       "visual_rule": "Câu hỏi có 'next' ➔ nghe câu cuối của man: 'Let me write down your number' ➔ C.",
       "trap_warning": "A và D lặp lại 'printer', 'brochures' nghe được ở giữa bài ➔ bẫy lặp từ.",
       "xray_keywords": [
@@ -221,6 +224,7 @@
         "D": "At 12 P.M."
       },
       "correct_answer": "C",
+      "signal_hint": "Nghe chữ đổi hướng 'However' ➔ ngay sau là 'moved to 5 P.M.'.",
       "visual_rule": "Nghe 'However' ➔ thông tin đúng nằm ngay sau: 'moved to 5 P.M.' ➔ C.",
       "trap_warning": "3 P.M. là giờ cũ nghe đầu tiên ➔ bẫy. 12 là số cổng (Gate 12), không phải giờ.",
       "xray_keywords": [
@@ -250,6 +254,7 @@
         "D": "documentary"
       },
       "correct_answer": "B",
+      "signal_hint": "Ngay trước chỗ trống là 'the', ngay sau là 'of'.",
       "visual_rule": "the + ___ + of ➔ chọn đuôi -tion ➔ documentation.",
       "trap_warning": "A 'document' cũng đứng được sau 'the' nhưng TOEIC hay đặt bẫy này; nghĩa 'giấy tờ chứng minh chi phí' ➔ documentation hợp hơn. Gặp 2 đáp án cùng đứng được ➔ ưu tiên đuôi dài -tion.",
       "xray_keywords": [
@@ -279,6 +284,7 @@
         "D": "In contrast"
       },
       "correct_answer": "B",
+      "signal_hint": "Câu trước báo thẻ tới trong 5 ngày, câu sau cho dùng thẻ tạm trong lúc chờ.",
       "visual_rule": "Câu trước: thẻ tới trong 5 ngày ➔ câu sau: dùng thẻ tạm ➔ 'trong lúc chờ' = In the meantime.",
       "trap_warning": "As a result ➔ kết quả, không khớp. For example ➔ ví dụ, không khớp.",
       "xray_keywords": [
@@ -308,6 +314,7 @@
         "D": "The cost of the cleaning"
       },
       "correct_answer": "D",
+      "signal_hint": "Câu hỏi có chữ 'NOT' in hoa ➔ dò 3 mục có mặt trong thông báo để gạch bỏ.",
       "visual_rule": "Có NOT ➔ dò: Monday May 4 (A có), second floor (B có), free coffee (C có) ➔ còn D.",
       "trap_warning": "Đừng chọn theo cảm giác; dò đủ 3 đáp án có trong bài rồi mới chốt.",
       "xray_keywords": [

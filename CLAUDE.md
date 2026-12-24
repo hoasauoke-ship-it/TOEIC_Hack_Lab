@@ -222,5 +222,16 @@ Nút 🔥 Cày Liên Tục · công tắc ⏱ Phản Xạ · ô 🎯 Bắn Tỉa
   📝 **Phòng Thi 200 Câu** (`ExamFlow embedded`).
   Công cụ phụ (Đồng bộ, ⏱ Phản Xạ, Thẻ Lật, Bắn Tỉa, Lộ Trình, mọi nút của `config.home.areas`, thống kê, cài app) nằm trong nút **⚙ Thêm** góc trên.
 - **🎧 30 Cặp Từ Dễ Nghe Nhầm**: `data/confusable_pairs.json` (`pairs[] { a: { w, say, vi }, b: {...}, tip }`), bấm từng chữ hoặc 🔁 nghe luân phiên (`config.home.ear.pair_rounds` lượt). `tip` / `vi` bị check:grammar quét, `say` bị check:data chặn ký hiệu phiên âm quốc tế.
-- **🐢 Nghe Tách Từng Từ Khóa** (`src/ui/cbt/KeywordDecoder.jsx`, `config.audio.decoder`, phần Nghe khi luyện / xem lại): đọc chậm (`rate` 0.65) từng từ khoá (`xray_keywords` các câu + từ bắt âm trong đáp án đúng, tối đa `max_words`), nghỉ `gap_ms` (800) giữa 2 từ; thẻ "CHỮ ➔ ĐỌC BỒI = nghĩa" chữ siêu to nhấp nháy đúng lúc từ vang lên.
+- **🐢 Nghe Tách Từng Từ Khóa** (`src/ui/cbt/KeywordDecoder.jsx`, `config.audio.decoder`, phần Nghe khi luyện / xem lại): đọc chậm (`rate` 0.65) từng từ khoá (`xray_keywords` các câu + từ bắt âm trong đáp án đúng, tối đa `max_words`), nghỉ `gap_ms` (800) giữa 2 từ; chỉ hiện danh sách chip sau khi khoanh hoặc chủ động bấm mở.
 - Đọc lần lượt dùng chung `src/core/speakSeq.js` (`speakSequence` – có chặn treo khi trình duyệt quên báo đọc xong; máy không có giọng vẫn chạy thẻ chữ theo nhịp).
+
+## 12. V8.0 – Tối Giản Cực Độ (Zero-Grammar 100% + 4 Tab Chuyển Part 1 Chạm)
+
+- **4 Tab lớn cố định dưới đáy** (`config.home.tabs`, lưu ở `thl_home_tab_v8`):
+  1. `🔥 Luyện Mẹo` (`EndlessDrill` + `CbtRoom embedded`): thanh chọn nhanh 1 chạm ngay trên cùng (`Tổng hợp (Dễ → Khó)` + `P1 → P7`), chuyển Part tức thì không cần thoát ra menu; mặc định TẮT đồng hồ giây và TẮT tự động nhảy câu; giữ `🆘 Gợi ý`, `🛟 Phao Cứu Sinh` (mở được cả khi tắt âm Part 1), tốc độ chậm `0.65x`, dịch nghĩa trọn câu và lời giải đúng 3 dòng (`👁 Mắt nhìn / Tai nghe` · `✅ Khoanh ngay` · `✂ Gạch bẫy`).
+  2. `⚡ Sổ Tay` (`RuleBook`): lọc 1 chạm `P1 → P7`, mỗi mẹo tối đa 3 dòng chữ to rõ, chạm vào mẹo nào là nhảy sang Tab 1 luyện đúng mẹo đó; kèm lối tắt `🃏 Thẻ lật` (`FlashCards`).
+  3. `👂 Luyện Tai` (`EarLab`): 100 Âm Thanh Sống Còn (lưới thẻ 2 cột + Tự động đọc lần lượt) + 30 Cặp Từ Dễ Nghe Nhầm, 0% IPA.
+  4. `📝 Thi Thử` (`ExamFlow`): đề 200 câu chuẩn CBT 120 phút; chưa thi bài nào hiển thị **0 điểm · Chưa có dữ liệu** (đã gỡ bỏ hoàn toàn dự báo Bayesian gây báo ảo ~510 điểm).
+- **Lõi 12 mô-đun gọn nhẹ (`src/engine/`)**: chỉ giữ `fullTestAssembler`, `trapProfiler`, `xrayTokenizer`, `neuralVoiceEngine`, `questionMutator`, `endlessDrillStream`, `survivalGlossary`, `synonymLens`, `roi600PriorityEngine`, `vietSoundEngine`, `rescueHint`, `antiFrustrationEngine` (đã gỡ 9 thuật toán thống kê/cũ dư thừa).
+- **Zero-Grammar mở rộng**: cấm thêm `"cột 2"`, `"cột 3"`, `"đuôi so sánh"`, `"so sánh"`, `"nguyên thể"`, `"hòa hợp"`, `"bất quy tắc"`, `"ngoại động"`, `"nội động"`, `"rút gọn"`, `"giả định"`, `"tường thuật"`, `"câu hỏi đuôi"`, `"định ngữ"`, `"phản thân"`, `"nhân xưng"`, `"tiền tố"`, `"hậu tố"`, `"cú pháp"`, `"lượng từ"`, `"từ chỉ định"`, `"khẳng định"`, `"phủ định"`, `"nghi vấn"`, `"mệnh lệnh"`, `"v-ing"`, `"v-ed"`, `"v3"`, `"v2"`, `"v0"`, đồng thời `scripts/check_zero_grammar.mjs` chặn luôn chữ kỹ thuật/tiếng Anh thừa (`MIRT`, `FSRS`, `Bayesian`, `DVP`, `Question`, `Back`, `Next`, `Transcript`, `Mark your answer`, `Listening`, `Reading`, `Sniper`) trên nhãn giao diện.
+

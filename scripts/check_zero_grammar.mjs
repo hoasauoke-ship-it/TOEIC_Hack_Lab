@@ -42,20 +42,30 @@ try {
   for (const p of read('data/confusable_pairs.json').pairs ?? []) { report(`confusable_pairs "${p.a.w}/${p.b.w}".tip`, p.tip); report(`confusable_pairs "${p.a.w}".vi`, p.a.vi); report(`confusable_pairs "${p.b.w}".vi`, p.b.vi) }
 } catch { /* chưa có file từ điển */ }
 
-// Nhãn giao diện trong config (labels, tên chế độ, tên Part).
+// Nhãn giao diện trong config (labels, tên chế độ, tên Part, home, nhãn bẫy).
 const cfg = read('config/app_config.json')
-for (const [k, v] of Object.entries(cfg.labels ?? {})) report(`config labels.${k}`, v)
-for (const [k, m] of Object.entries(cfg.modes ?? {})) { report(`config modes.${k}.label`, m.label); report(`config modes.${k}.description`, m.description) }
-for (const p of cfg.parts ?? []) report(`config parts[${p.part}].name`, p.name)
-report('config ui.sync_button_label', cfg.ui?.sync_button_label)
-// V7.0: lời động viên Chống Nản + chữ mục 100 Âm Thanh + chú thích Phao Cứu Sinh
-for (const [i, m] of (cfg.engine?.anti_frustration?.messages ?? []).entries()) report(`config engine.anti_frustration.messages[${i}]`, m)
-report('config home.survival_sounds.title', cfg.home?.survival_sounds?.title)
-report('config home.survival_sounds.hint', cfg.home?.survival_sounds?.hint)
-report('config audio.lifebuoy.note', cfg.audio?.lifebuoy?.note)
-report('config audio.decoder.note', cfg.audio?.decoder?.note)
-for (const t of cfg.home?.tabs ?? []) { report(`config home.tabs.${t.key}`, t.title); report(`config home.tabs.${t.key}.short`, t.short) }
-for (const [k, b] of Object.entries(cfg.home?.start ?? {})) { report(`config home.start.${k}.label`, b.label); report(`config home.start.${k}.description`, b.description) }
+const JARGON = /\b(MIRT|FSRS|Bayesian|DVP|Mark your answer|Transcript|Question|Back|Next|Listening|Reading|Sniper)\b/
+const checkUi = (where, text) => {
+  if (!text) return
+  report(where, text)
+  const m = String(text).match(JARGON)
+  if (m) { bad++; console.log(`✗ ${where}: còn chữ kỹ thuật/tiếng Anh "${m[0]}"`) }
+}
+for (const [k, v] of Object.entries(cfg.labels ?? {})) checkUi(`config labels.${k}`, v)
+for (const [k, m] of Object.entries(cfg.modes ?? {})) {
+  if (m.enabled === false) continue
+  checkUi(`config modes.${k}.label`, m.label)
+  checkUi(`config modes.${k}.description`, m.description)
+}
+for (const p of cfg.parts ?? []) checkUi(`config parts[${p.part}].name`, p.name)
+checkUi('config ui.sync_button_label', cfg.ui?.sync_button_label)
+for (const [i, m] of (cfg.engine?.anti_frustration?.messages ?? []).entries()) checkUi(`config engine.anti_frustration.messages[${i}]`, m)
+for (const [k, v] of Object.entries(cfg.engine?.trap_profiler?.labels ?? {})) checkUi(`config engine.trap_profiler.labels.${k}`, v)
+for (const [k, v] of Object.entries(cfg.engine?.trap_profiler?.short_labels ?? {})) checkUi(`config engine.trap_profiler.short_labels.${k}`, v)
+for (const [k, v] of Object.entries(cfg.engine?.trap_profiler?.tips ?? {})) checkUi(`config engine.trap_profiler.tips.${k}`, v)
+checkUi('config home.survival_sounds.title', cfg.home?.survival_sounds?.title)
+checkUi('config home.survival_sounds.hint', cfg.home?.survival_sounds?.hint)
+for (const t of cfg.home?.tabs ?? []) { checkUi(`config home.tabs.${t.key}`, t.title); checkUi(`config home.tabs.${t.key}.short`, t.short) }
 
 // Chữ hiển thị viết thẳng trong code giao diện: chuỗi '...' "..." `...` và chữ giữa thẻ JSX.
 const walk = (dir) => readdirSync(join(root, dir), { withFileTypes: true })
@@ -70,5 +80,5 @@ for (const file of walk('src')) {
   shown.filter((t) => !/^[A-Za-z_$][\w$-]*$/.test(t.trim())).forEach((t) => report(`${file}`, t))
 }
 
-console.log(bad ? `\n${bad} chỗ vi phạm Zero-Grammar.` : '✓ Không có vi phạm Zero-Grammar.')
+console.log(bad ? `\n${bad} chỗ vi phạm Zero-Grammar / nhãn kỹ thuật.` : '✓ Không có vi phạm Zero-Grammar.')
 process.exit(bad ? 1 : 0)

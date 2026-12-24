@@ -149,6 +149,7 @@
         "D": "He's reading a newspaper."
       },
       "correct_answer": "B",
+      "signal_hint": "Tranh 1 người đứng trước bàn, tay đang chạm vào micro.",
       "visual_rule": "Tranh 1 người ➔ nhìn tay đang chạm vào gì: tay cầm micro ➔ nghe 'adjusting a microphone' ➔ B.",
       "trap_warning": "A nhắc 'glass' vì có ly nước trên bàn nhưng tay không rót ➔ bẫy đồ vật xung quanh. C 'sitting' sai tư thế: người đang đứng.",
       "xray_keywords": [
@@ -190,6 +191,7 @@
         "D": "People are riding along a path."
       },
       "correct_answer": "C",
+      "signal_hint": "Tranh 0 có người, chỉ có hàng xe đạp đậu ngay ngắn.",
       "visual_rule": "Tranh 0 có người ➔ gạch ngay câu có 'worker', 'People' (A, D) và câu có 'being' (B) ➔ còn C.",
       "trap_warning": "B 'are being loaded' = đang có người chất lên xe ➔ tranh không có ai ➔ sai dù có chữ 'bicycles' đúng vật.",
       "xray_keywords": [
@@ -232,6 +234,7 @@
         "C": "By three o'clock."
       },
       "correct_answer": "B",
+      "signal_hint": "2 chữ đầu câu hỏi là 'Where should' (hỏi ở đâu).",
       "visual_rule": "2 chữ đầu 'Where should' ➔ gạch A (Yes) ➔ chộp cụm mở đầu 'On ...' ➔ B.",
       "trap_warning": "A lặp 'signed' + mở đầu Yes ➔ bẫy kép. C 'By three o'clock' trả lời 'khi nào' ➔ lệch.",
       "xray_keywords": [
@@ -267,6 +270,7 @@
         "C": "It's a budget hotel."
       },
       "correct_answer": "B",
+      "signal_hint": "Câu hỏi có chữ 'budget report' dễ bị lặp âm ở đáp án bẫy.",
       "visual_rule": "Gạch đáp án lặp âm/lặp chữ trước: A 'reporter' ≈ 'report', C lặp 'budget' ➔ còn B.",
       "trap_warning": "Nghe 'budget' và 'report' quen tai ➔ khoanh vội A hoặc C là dính bẫy lặp âm.",
       "xray_keywords": [
@@ -303,6 +307,7 @@
         "C": "In the meeting room."
       },
       "correct_answer": "B",
+      "signal_hint": "Giữa câu hỏi có chữ 'or' (Tuesday or Wednesday).",
       "visual_rule": "Có 'or' giữa câu ➔ gạch A (Yes) ➔ chọn đáp án lấy 1 trong 2 vế: 'Wednesday' ➔ B.",
       "trap_warning": "A lặp 'like' + Yes ➔ bẫy. C trả lời 'ở đâu' và lặp âm 'meet' / 'meeting'.",
       "xray_keywords": [
@@ -338,6 +343,7 @@
         "C": "Yes, next week."
       },
       "correct_answer": "A",
+      "signal_hint": "Chữ đầu câu hỏi là 'Who' (hỏi ai), nghe đáp án né 'Let me check'.",
       "visual_rule": "Nghe 'Let me check' ➔ câu né 'Tôi không biết' ➔ khoanh ngay A.",
       "trap_warning": "B lặp 'session', C lặp 'next week' + Yes ➔ cả hai là bẫy lặp chữ.",
       "xray_keywords": [
@@ -374,6 +380,7 @@
         "D": "At a printing shop"
       },
       "correct_answer": "A",
+      "signal_hint": "Câu hỏi 'Where ... work' ➔ nghe ngay lượt nói đầu: 'Harbor View Hotel front desk'.",
       "visual_rule": "Câu hỏi 'Where ... work' ➔ chốt lượt thoại đầu: 'Harbor View Hotel front desk' ➔ A.",
       "trap_warning": "B 'furniture store' gợi từ 'chairs' nghe ở sau ➔ bẫy liên tưởng.",
       "xray_keywords": [
@@ -403,6 +410,7 @@
         "D": "To book a flight"
       },
       "correct_answer": "B",
+      "signal_hint": "Lượt nói thứ 2 có cụm 'I'm calling about ... add ten more chairs'.",
       "visual_rule": "Nghe 'I'm calling about ...' ở lượt thoại thứ 2 ➔ ý ngay sau: 'add ten more chairs' ➔ B.",
       "trap_warning": "A lặp 'reservation' (gần 'reserved') nhưng ông ấy không huỷ ➔ bẫy lặp âm.",
       "xray_keywords": [
@@ -432,6 +440,7 @@
         "D": "Call a caterer"
       },
       "correct_answer": "B",
+      "signal_hint": "Câu hỏi có chữ 'next' ➔ nghe câu chốt cuối của giọng nam: 'I'll e-mail you...'.",
       "visual_rule": "Câu hỏi có 'next' ➔ nghe câu chốt cuối của man: 'I'll e-mail you the updated guest list' ➔ B.",
       "trap_warning": "A: cô lễ tân mời xem hội trường nhưng man nói 'I don't have time today' ➔ bẫy lời mời bị từ chối.",
       "xray_keywords": [
@@ -462,6 +471,7 @@
         "D": "To schedule a job interview"
       },
       "correct_answer": "B",
+      "signal_hint": "Câu đầu bài nói có cụm 'I'm calling about your order'.",
       "visual_rule": "Nghe 'I'm calling about your order' ➔ chốt ngay câu 1 ➔ B.",
       "trap_warning": "Tên công ty 'Brightline Office Supplies' và số điện thoại đọc lướt qua ➔ không phải mục đích.",
       "xray_keywords": [
@@ -491,6 +501,7 @@
         "D": "An address is incorrect."
       },
       "correct_answer": "B",
+      "signal_hint": "Nghe chữ báo sự cố 'Unfortunately' ➔ ngay sau là 'run out of'.",
       "visual_rule": "Nghe 'Unfortunately' ➔ vấn đề nằm ngay sau: 'run out of the blue cartridges' = 'out of stock' ➔ B.",
       "trap_warning": "C nhắc 'delivery' nghe quen tai nhưng bài không nói xe hỏng ➔ bẫy.",
       "xray_keywords": [
@@ -520,6 +531,7 @@
         "D": "Deliver the full order today"
       },
       "correct_answer": "B",
+      "signal_hint": "Nghe chữ đổi hướng 'However' ➔ ngay sau là 'send the black cartridges on Friday'.",
       "visual_rule": "Nghe 'However' ➔ đề nghị mới ngay sau: 'send the black cartridges on Friday' (chỉ 1 phần) ➔ B.",
       "trap_warning": "D: giao đủ hàng là kế hoạch cũ trước 'Unfortunately' ➔ đã bị đổi. Đừng chọn kế hoạch ban đầu.",
       "xray_keywords": [
@@ -549,6 +561,7 @@
         "D": "signify"
       },
       "correct_answer": "C",
+      "signal_hint": "Chỗ trống kẹp giữa 'has ___ reduced' (trước từ đuôi -ed).",
       "visual_rule": "Kẹp giữa 'has ___ reduced' (has + ___ + đuôi -ed) ➔ khoanh đuôi -ly ➔ significantly.",
       "trap_warning": "A 'significant' trông giống nhất nhưng thiếu -ly ➔ bẫy mặt chữ gần giống.",
       "xray_keywords": [
@@ -578,6 +591,7 @@
         "D": "agreeably"
       },
       "correct_answer": "C",
+      "signal_hint": "Ngay trước chỗ trống là chữ 'the'.",
       "visual_rule": "Ngay trước chỗ trống là 'the' ➔ khoanh đuôi -ment ➔ agreement.",
       "trap_warning": "B 'agreeable' đuôi -able cần một từ -tion/-ment đi sau; ở đây sau chỗ trống là 'carefully' ➔ loại.",
       "xray_keywords": [
@@ -606,6 +620,7 @@
         "D": "usefulness"
       },
       "correct_answer": "B",
+      "signal_hint": "Ngay trước chỗ trống là 'very ___' rồi hết câu.",
       "visual_rule": "'found + the ... system + very ___' rồi hết câu ➔ khoanh đuôi -ful ➔ useful.",
       "trap_warning": "D 'usefulness' đuôi -ness không đứng sau 'very'. C đuôi -ly không đứng trơ cuối câu kiểu này.",
       "xray_keywords": [
@@ -635,6 +650,7 @@
         "D": "but"
       },
       "correct_answer": "C",
+      "signal_hint": "Phía trước chỗ trống có chữ 'both'.",
       "visual_rule": "Thấy 'both' ➔ khoanh 'and' ➔ C. Không cần dịch.",
       "trap_warning": "'or' đi với 'either', 'nor' đi với 'neither' ➔ không khớp 'both'.",
       "xray_keywords": [
@@ -663,6 +679,7 @@
         "D": "Because"
       },
       "correct_answer": "B",
+      "signal_hint": "Sau chỗ trống tới dấu phẩy chỉ là cụm ngắn 'the renovation of the lobby'.",
       "visual_rule": "Sau chỗ trống tới dấu phẩy chỉ là cụm ngắn 'the renovation of the lobby' (không có người/vật + hành động) ➔ khoanh 'During'.",
       "trap_warning": "'While / Although / Because' cần cả 'người/vật + hành động' phía sau (ví dụ: while the lobby is closed) ➔ loại.",
       "xray_keywords": [
@@ -692,6 +709,7 @@
         "D": "has presented"
       },
       "correct_answer": "C",
+      "signal_hint": "Cuối câu có mốc thời gian đã qua 'yesterday'.",
       "visual_rule": "Cuối câu có 'yesterday' ➔ khoanh đuôi -ed ➔ presented.",
       "trap_warning": "D 'has presented' cũng có -ed nhưng 'has' không đi với 'yesterday' ➔ bẫy.",
       "xray_keywords": [
@@ -720,6 +738,7 @@
         "D": "herself"
       },
       "correct_answer": "D",
+      "signal_hint": "Chỗ trống đứng trơ cuối câu sau 'design the presentation slides', đầu câu là 'Ms. Kim'.",
       "visual_rule": "Chỗ trống đứng trơ cuối câu + ý 'tự mình làm' ➔ khoanh đuôi -self ➔ herself.",
       "trap_warning": "C 'hers' cũng đứng được cuối câu nhưng nghĩa 'cái của cô ấy' ➔ không khớp 'tự thiết kế'.",
       "xray_keywords": [
@@ -749,6 +768,7 @@
         "D": "in"
       },
       "correct_answer": "B",
+      "signal_hint": "Ngay trước chỗ trống là chữ 'responsible'.",
       "visual_rule": "Mặt chữ 'responsible ___' ➔ khoanh 'for'.",
       "trap_warning": "Dịch 'chịu trách nhiệm VỚI' ➔ chọn nhầm 'with'. Thuộc cặp mặt chữ, đừng dịch.",
       "xray_keywords": [
@@ -777,6 +797,7 @@
         "D": "efficiencies"
       },
       "correct_answer": "C",
+      "signal_hint": "4 đáp án cùng gốc, chỗ trống đứng cuối câu sau 'serve you more'.",
       "visual_rule": "4 đáp án cùng gốc ➔ chỉ đọc 1 dòng: 'serve you more ___.' đứng sau hành động 'serve' ➔ khoanh đuôi -ly.",
       "trap_warning": "Đọc cả bức thư từ đầu để điền 1 câu đuôi -ly ➔ mất thời gian vô ích.",
       "xray_keywords": [
@@ -805,6 +826,7 @@
         "D": "Please return damaged items within 30 days."
       },
       "correct_answer": "A",
+      "signal_hint": "Câu ngay sau chỗ trống nhắc 'your feedback' và giờ mở cửa sớm 8 A.M.",
       "visual_rule": "Câu ngay sau chỗ trống có 'your feedback' ➔ tìm đáp án nói về ý kiến khách: 'told us' ➔ A. Mở cửa sớm 8 A.M. ➔ khớp 'shop before work'.",
       "trap_warning": "B, D nghe hợp với thư cửa hàng nhưng không nối với 'your feedback' ở câu kế bên ➔ loại.",
       "xray_keywords": [
@@ -835,6 +857,7 @@
         "D": "However"
       },
       "correct_answer": "C",
+      "signal_hint": "Câu trước thêm thu ngân, câu sau quầy dịch vụ mở tới 9 P.M. (thêm tin tốt).",
       "visual_rule": "Câu trước: thêm thu ngân buổi sáng ➔ câu sau: quầy dịch vụ mở tới 9 P.M. ➔ thêm 1 tin tốt nữa = ý bổ sung ➔ 'In addition'.",
       "trap_warning": "'However' cần ý trái ngược; 'Therefore' cần ý kết quả ➔ 2 câu ở đây chỉ cộng thêm tin ➔ loại.",
       "xray_keywords": [
@@ -864,6 +887,7 @@
         "D": "cooperation"
       },
       "correct_answer": "D",
+      "signal_hint": "Ngay trước chỗ trống là 'your continued' rồi dấu chấm hết câu.",
       "visual_rule": "'your continued ___' rồi dấu chấm ➔ sau 'your' cần đuôi -tion ➔ cooperation.",
       "trap_warning": "B đuôi -ive cần một từ đi sau nó, nhưng sau chỗ trống là dấu chấm ➔ loại.",
       "xray_keywords": [
@@ -892,6 +916,7 @@
         "D": "To invite staff to a party"
       },
       "correct_answer": "B",
+      "signal_hint": "Câu hỏi có chữ 'purpose' ➔ nhìn dòng tiêu đề Re: và câu đầu thư.",
       "visual_rule": "Có 'purpose' ➔ đọc dòng Re: và câu đầu: 'I am writing to announce ... training sessions' ➔ B.",
       "trap_warning": "A: tên người hướng dẫn nằm ở bảng lịch, không phải mục đích thư.",
       "xray_keywords": [
@@ -921,6 +946,7 @@
         "D": "April 1"
       },
       "correct_answer": "D",
+      "signal_hint": "Câu hỏi có cụm 'must attend' ➔ quét đúng chữ 'must' trong thư.",
       "visual_rule": "Đọc câu hỏi ➔ nhặt 'must attend' ➔ quét mắt tìm chữ 'must' trong thư: 'must attend one session before April 1' ➔ D.",
       "trap_warning": "C 'March 28' là ngày của buổi cuối trong bảng, không phải hạn chót ➔ bẫy con số.",
       "xray_keywords": [
@@ -950,6 +976,7 @@
         "D": "It costs ten dollars."
       },
       "correct_answer": "A",
+      "signal_hint": "Câu hỏi nhắc chữ 'lunch' ➔ quét trong bài thấy 'complimentary'.",
       "visual_rule": "Quét chữ 'Lunch' ➔ thấy 'complimentary' = 'free' ➔ A.",
       "trap_warning": "C nhắc 'Main Office' có trong bảng lịch nhưng thư không nói bữa trưa chỉ ở đó ➔ bẫy chữ quen.",
       "xray_keywords": [
@@ -979,6 +1006,7 @@
         "D": "James Park"
       },
       "correct_answer": "D",
+      "signal_hint": "Thư (bài 1) ghi chi nhánh 'Riverside' + câu hỏi ghi 'late March'.",
       "visual_rule": "Thư (bài 1): Riverside ➔ chỉ chọn buổi ở Riverside. Bảng (bài 2): Riverside có B (March 14) và D (March 28) ➔ 'late March' = D ➔ dóng sang cột Trainer: James Park.",
       "trap_warning": "C Sara Lopez cũng ở Riverside nhưng là giữa tháng. B Mark Ellis dạy 21/3 nhưng ở Main Office ➔ chỉ nhìn 1 bài là dính bẫy.",
       "xray_keywords": [

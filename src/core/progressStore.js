@@ -22,7 +22,7 @@ export const logAttempt = (entry, maxEntries) => logAttempts([entry], maxEntries
 
 export function clearAttempts() {
   safeSave([])
-  for (const k of ['thl_fsrs', 'thl_mastery', 'thl_srs']) {
+  for (const k of ['thl_fsrs', 'thl_mastery', 'thl_srs', 'thl_last_exam']) {
     try { localStorage.removeItem(k) } catch { /* bỏ qua */ }
   }
 }

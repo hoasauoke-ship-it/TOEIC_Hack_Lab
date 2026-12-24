@@ -1,6 +1,6 @@
 // Service worker tối giản: ưu tiên mạng (luôn lấy bản mới khi có mạng), mất mạng ➔ dùng bản đã lưu.
 // Chỉ xử lý file cùng trang web; dữ liệu GitHub Raw do app tự lưu (localStorage).
-const CACHE = 'thl-v7'
+const CACHE = 'thl-v8'
 
 self.addEventListener('install', () => self.skipWaiting())
 self.addEventListener('activate', (e) => {

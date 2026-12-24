@@ -23,6 +23,7 @@
         "D": "Some people are leaving the room."
       },
       "correct_answer": "A",
+      "signal_hint": "Tranh nhiều người đang cùng ngồi quanh 1 chiếc bàn.",
       "visual_rule": "Tranh nhiều người cùng ngồi quanh bàn ➔ bắt cụm chung 'sitting around' ➔ A.",
       "trap_warning": "B 'setting' nghe gần 'sitting' ➔ bẫy gần âm. C có cửa sổ trong tranh nhưng đang đóng, không ai chạm ➔ bẫy vật có mặt. D không ai đứng dậy rời phòng.",
       "xray_keywords": [
@@ -65,6 +66,7 @@
         "D": "She's hanging up a jacket."
       },
       "correct_answer": "B",
+      "signal_hint": "Tranh 1 người phụ nữ đang có sẵn cặp kính trên mặt.",
       "visual_rule": "Đồ đã nằm sẵn trên người ➔ bắt 'wearing' ➔ kính đang đeo ➔ B.",
       "trap_warning": "A 'putting on' = đang xỏ vào, áo khoác đang treo trên giá ➔ sai động tác. C 'walking' gần âm 'working', người đang ngồi. D áo đã treo sẵn, không ai đang treo.",
       "xray_keywords": [
@@ -107,6 +109,7 @@
         "D": "The boxes will be shipped tomorrow."
       },
       "correct_answer": "B",
+      "signal_hint": "Tranh 0 có người, chỉ có các thùng hàng xếp chồng sát tường.",
       "visual_rule": "Tranh 0 người ➔ gạch mọi câu có người (worker) và 'is being / are being'. Còn lại 'have been stacked' ➔ thùng xếp chồng sẵn ➔ B.",
       "trap_warning": "A có 'worker' trong tranh không bóng người. C 'are being opened' = đang có người mở ➔ sai. D 'tomorrow' nói chuyện ngày mai, tranh không chứng minh được ➔ bẫy đổi thời gian.",
       "xray_keywords": [

@@ -47,10 +47,8 @@ export function createStream(settings, { drillPool, engine, attempts = [], filte
   }
   const ruleCodes = [...byRule.keys()]
   const acc = ruleAccuracy(attempts)
-  const priority = new Set(engine.emergency_triage?.settings?.priority_rules ?? [])
+  const priority = new Set(settings.priority_rules ?? [])
   const mut = engine.question_mutator?.settings ?? {}
-  const fs = engine.fsrs_reflex_scheduler
-  const byBase = new Map(pool.map((q) => [q.base_id ?? q.id, q]))
 
   const shownCount = new Map() // base id ➔ số lần đã ra trong băng chuyền
   const recent = [] // base id gần đây
@@ -104,11 +102,6 @@ export function createStream(settings, { drillPool, engine, attempts = [], filte
   const nextQuestion = () => {
     const i = requeue.findIndex((r) => r.due <= served)
     if (i >= 0) return { requeued: requeue.splice(i, 1)[0].q }
-    if (fs && settings.due_every && served > 0 && served % settings.due_every === 0) {
-      const inStage = stageCodes()
-      const due = fs.dueIds(fs.settings).map((id) => byBase.get(id)).filter((q) => q && !recent.includes(baseOf(q)) && (!inStage || inStage.includes(q.rule_code)))
-      if (due.length) return { q: due[0] }
-    }
     if (!ruleCodes.length) return null
     return { q: pickInRule(pickWeighted(stageCodes() ?? ruleCodes, weightOf)) }
   }
