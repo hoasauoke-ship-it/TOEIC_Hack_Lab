@@ -1,0 +1,3864 @@
+{
+ "test_id": "PHAO_MEO_7_PART",
+ "title": "Phao Mẹo 7 Part – câu luyện theo chiêu",
+ "type": "rule_drill",
+ "source": "Tự soạn, không chép sách",
+ "version": "1.0.0",
+ "groups": [
+  {
+   "group_id": "PHAO_G001",
+   "part": 3,
+   "passage": "W: Hi, Raj. Are the new product samples ready for tomorrow's client visit?\nM: Most of them are. However, the blue model was damaged during shipping, so we can't show it.\nW: That's a shame. That's the one the client was most interested in.\nM: I know. Instead, I could show them a video of the blue model on my tablet.\nW: Hmm, I guess that's the best we can do."
+  },
+  {
+   "group_id": "PHAO_G002",
+   "part": 3,
+   "passage": "M: Hello, Ms. Rivera? This is Daniel from Green Leaf Catering. I'm calling to confirm the lunch order for your company's workshop next Wednesday.\nW: Yes, thanks for calling. Actually, we'll have about forty people instead of thirty, so we need ten more meals.\nM: No problem. Would you also like us to bring some vegetarian dishes?\nW: Yes, please. Several of our staff don't eat meat.\nM: Great. I'll update the order and send you a revised bill by tomorrow."
+  },
+  {
+   "group_id": "PHAO_G003",
+   "part": 3,
+   "passage": "M: Hello, I'd like to order some printed materials for our café's grand opening.\nW: Sure. What do you need?\nM: I was going to order a large banner. But actually, we don't have space for it. Instead, we'd like some posters for the windows.\nW: No problem. When do you need them by?\nM: By Friday morning, if possible.",
+   "table": [
+    [
+     "Item",
+     "Price"
+    ],
+    [
+     "Business cards",
+     "$25"
+    ],
+    [
+     "Flyers",
+     "$40"
+    ],
+    [
+     "Posters",
+     "$60"
+    ],
+    [
+     "Banners",
+     "$90"
+    ]
+   ]
+  },
+  {
+   "group_id": "PHAO_G004",
+   "part": 3,
+   "passage": "M: Good evening, welcome to the Lakeview Hotel. Are you checking in?\nW: Yes, I have a reservation under the name Lopez. I'd like a room with a view of the lake, if possible.\nM: Let me check. We have a lake-view room available, but it's forty dollars more per night. Actually, since you're a member of our rewards program, it's only twenty dollars more.\nW: That's fine. Also, could you recommend a place for dinner nearby?\nM: Why don't you try the Italian restaurant across the street? It's very popular."
+  },
+  {
+   "group_id": "PHAO_G005",
+   "part": 3,
+   "passage": "M: Hi, Sarah. I need to order new laptops for the three interns starting next week.\nW: The supplier's price went up to nine hundred dollars each. But actually, they're offering a discount if we order five or more.\nM: Then let's order five. We'll need two more for the sales team next month anyway.\nW: Good idea. I'll place the order this afternoon."
+  },
+  {
+   "group_id": "PHAO_G006",
+   "part": 4,
+   "passage": "Hello, Ms. Garcia. This is Daniel from Brightline Office Supplies. I'm calling about your order of forty printer cartridges. We had planned to deliver all of them this Friday. Unfortunately, our warehouse has run out of the blue cartridges, so the full order won't arrive until next Tuesday. However, we can still send the black cartridges on Friday as planned. Please call me back at 555-0192 and let me know which option you prefer."
+  },
+  {
+   "group_id": "PHAO_G007",
+   "part": 4,
+   "passage": "OK, team, before we finish, a quick update on the new customer database. Last month, we planned to switch to it in June. Actually, the software company has finished early, so we'll start using it next Monday. I know that's sooner than expected. But don't worry. Ravi has prepared a short video guide. It's only ten minutes long. Please watch it before Monday."
+  },
+  {
+   "group_id": "PHAO_G008",
+   "part": 4,
+   "passage": "Attention, all passengers. Flight 208 to Singapore was scheduled to depart at 3 P.M. However, due to heavy rain, the departure has been moved to 5 P.M. Please remain near Gate 12 and listen for further updates."
+  },
+  {
+   "group_id": "PHAO_G009",
+   "part": 3,
+   "passage": "M: Hi, I'm Tom from the marketing team. I need to book a room for our presentation on Thursday afternoon.\nW: Sure. How many people are attending?\nM: We expect about thirty-five, so we'll need space for at least that many.\nW: OK. The room for forty people is free all afternoon. I'll reserve it for you.\nM: Thanks. Could you also have a projector set up there?",
+   "table": [
+    [
+     "Room",
+     "Capacity"
+    ],
+    [
+     "Room A",
+     "10 people"
+    ],
+    [
+     "Room B",
+     "20 people"
+    ],
+    [
+     "Room C",
+     "40 people"
+    ],
+    [
+     "Room D",
+     "60 people"
+    ]
+   ]
+  },
+  {
+   "group_id": "PHAO_G010",
+   "part": 4,
+   "passage": "Attention, Hampton Mall shoppers. This weekend only, all stores selling kitchen items, furniture, and other home goods are offering thirty percent off. Also, the food court will stay open until 10 P.M. tonight. Don't forget to download our mall app to get even more coupons.",
+   "table": [
+    [
+     "Floor",
+     "Stores"
+    ],
+    [
+     "Floor 1",
+     "Electronics"
+    ],
+    [
+     "Floor 2",
+     "Clothing"
+    ],
+    [
+     "Floor 3",
+     "Home Goods"
+    ],
+    [
+     "Floor 4",
+     "Food Court"
+    ]
+   ]
+  },
+  {
+   "group_id": "PHAO_G011",
+   "part": 3,
+   "passage": "W: Hi, I'd like to join the 2:00 yoga class.\nM: I'm sorry, the 2:00 class is full. But Dana Reed still has two places in her class.\nW: Dana is great. Please put me in her class.\nM: Done. Don't forget to bring a towel.",
+   "table": [
+    [
+     "Time",
+     "Teacher"
+    ],
+    [
+     "10:00",
+     "Omar Diaz"
+    ],
+    [
+     "2:00",
+     "Lily Chan"
+    ],
+    [
+     "4:00",
+     "Dana Reed"
+    ],
+    [
+     "6:00",
+     "Paul Shaw"
+    ]
+   ]
+  },
+  {
+   "group_id": "PHAO_G012",
+   "part": 3,
+   "passage": "M: Excuse me, does the bus to the museum leave from Stop 1?\nW: It used to. Stop 1 is closed for repairs, so look for the bus with the green sign.\nM: The green sign. Got it, thanks.",
+   "table": [
+    [
+     "Stop",
+     "Sign color"
+    ],
+    [
+     "Stop 1",
+     "Red"
+    ],
+    [
+     "Stop 2",
+     "Blue"
+    ],
+    [
+     "Stop 3",
+     "Green"
+    ],
+    [
+     "Stop 4",
+     "Yellow"
+    ]
+   ]
+  },
+  {
+   "group_id": "PHAO_G013",
+   "part": 4,
+   "passage": "Good morning, everyone. Our first talk was planned for Hall A, but the lights there are not working. Instead, please go to the hall next to the cafe. Coffee will be served after the talk.",
+   "table": [
+    [
+     "Hall",
+     "Location"
+    ],
+    [
+     "Hall A",
+     "Front entrance"
+    ],
+    [
+     "Hall B",
+     "Next to the cafe"
+    ],
+    [
+     "Hall C",
+     "Second floor"
+    ],
+    [
+     "Hall D",
+     "Garden"
+    ]
+   ]
+  },
+  {
+   "group_id": "PHAO_G014",
+   "part": 4,
+   "passage": "Hello, team. Mr. Hall was going to train the new staff on Friday, but he is sick today. So the person who leads the Tuesday session will train them instead. Please welcome our new staff.",
+   "table": [
+    [
+     "Day",
+     "Trainer"
+    ],
+    [
+     "Monday",
+     "Ms. Park"
+    ],
+    [
+     "Tuesday",
+     "Ms. Lopez"
+    ],
+    [
+     "Thursday",
+     "Mr. Singh"
+    ],
+    [
+     "Friday",
+     "Mr. Hall"
+    ]
+   ]
+  },
+  {
+   "group_id": "PHAO_G015",
+   "part": 3,
+   "passage": "W: Hello, this is Greenwood Dental Clinic. How can I help you?\nM: Hi, I'm calling to move my appointment. It's tomorrow at ten, but I have to attend a meeting then.\nW: OK. We have an opening on Thursday at two P.M.\nM: Thursday works. Oh, and I need a copy of my last bill for my insurance company.\nW: I can e-mail it to you right now."
+  },
+  {
+   "group_id": "PHAO_G016",
+   "part": 4,
+   "passage": "Welcome to the Riverside Art Museum. I'm Helen, and I'll be your tour guide today. We'll start on the first floor with our collection of modern paintings. Please note that photography is not allowed in the special exhibit on the third floor. At the end of the tour, be sure to stop by the gift shop, where you'll get ten percent off with your ticket."
+  },
+  {
+   "group_id": "PHAO_G017",
+   "part": 4,
+   "passage": "Good morning, this is Kevin Ross with your WRDX traffic update. Main Street is closed between First and Fifth Avenues because of road construction. If you're driving downtown, you should take Harbor Road instead. Also, heavy rain is expected this afternoon, so be sure to bring an umbrella. Up next, we'll hear the latest sports news."
+  },
+  {
+   "group_id": "PHAO_G018",
+   "part": 3,
+   "passage": "W: Hi, I'm calling from Brightway Dental. I'd like to order more printer paper and ink for our front office.\nM: Thanks for calling Office Express. We usually deliver within two days. Unfortunately, our delivery truck is being repaired this week, so orders may take up to five days.\nW: Hmm, we're almost out of paper.\nM: In that case, you could pick up the items at our store on Grant Avenue. I'll e-mail you a coupon for ten percent off right now."
+  },
+  {
+   "group_id": "PHAO_G019",
+   "part": 3,
+   "passage": "W: Kevin, have you seen the e-mail about the new parking rules? Starting Monday, employees need a permit to park in the main lot.\nM: I saw it. The application form is on the company website, right?\nW: It is, but the website has been down all morning.\nM: Well, Lisa in the security office has paper forms.\nW: Oh, good. I'll stop by her office after lunch."
+  },
+  {
+   "group_id": "PHAO_G020",
+   "part": 3,
+   "passage": "W: Hi, I'm calling from Lakeside Bakery. Our oven stopped heating this morning, and we have a big order for a wedding tomorrow.\nM: I'm sorry to hear that. Our technicians are fully booked today. Unfortunately, the earliest opening is Thursday.\nW: Thursday? That's too late for us.\nM: In that case, I can send our manager, Tom, this afternoon. He usually doesn't do repairs, but he's very experienced.\nW: That would be great. I'll be at the bakery until six."
+  },
+  {
+   "group_id": "PHAO_G021",
+   "part": 4,
+   "passage": "Hi, this is Monica Hale from Westside Furniture. I'm calling about the sofa you ordered last week. Unfortunately, the color you chose is out of stock until next month. However, we have the same sofa in dark gray, and we can deliver it this Saturday. Please call me back at 555-0148 by Thursday to let me know which you prefer."
+  },
+  {
+   "group_id": "PHAO_G022",
+   "part": 4,
+   "passage": "Are you looking for a comfortable place to work outside your home? Then come to Hub Space, the newest shared office in downtown Riverton. We offer fast Internet, private meeting rooms, and free coffee all day. This month only, new members get their first week free. Visit our Web site to book a tour today."
+  },
+  {
+   "group_id": "PHAO_G023",
+   "part": 4,
+   "passage": "Good evening, everyone, and thank you for coming to the Westfield Business Awards. I'm Laura Kim, the host for tonight. It's my pleasure to introduce our first speaker, Dr. Alan Brooks. Dr. Brooks founded GreenPath, a company that has helped over two hundred local businesses reduce their energy costs. After his talk, we'll present the award for Small Business of the Year. Please welcome Dr. Brooks."
+  },
+  {
+   "group_id": "PHAO_G024",
+   "part": 3,
+   "passage": "W: Good morning, Harbor View Hotel front desk. How can I help you?\nM: Hi, I'm calling about the conference room I reserved for Thursday. I'd like to add ten more chairs.\nW: No problem. But that room only holds thirty people. If you'll have more guests than that, I can move you to our larger hall on the second floor.\nM: The larger hall sounds better.\nW: Great. If you'd like, you can come and see the hall this afternoon.\nM: I don't have time today. But I'll e-mail you the updated guest list right after this call.",
+   "skipped": true
+  },
+  {
+   "group_id": "PHAO_G025",
+   "part": 4,
+   "passage": "Attention, passengers on Flight 307 to Denver. This flight was originally scheduled to depart at 2:15. Due to a mechanical check, the departure time has been changed to 3:40. The gate has also been moved from Gate 12 to Gate 18. We apologize for the delay. Passengers may pick up a free snack voucher at the service desk.",
+   "skipped": true
+  },
+  {
+   "group_id": "PHAO_G026",
+   "part": 3,
+   "passage": "W1: Kevin, Maria, thanks for coming. We need to choose a date for the staff picnic.\nM: How about Saturday, June 10? The park is free that day.\nW2: Actually, many people will be at the trade show that weekend. What about June 17?\nW1: Good point. June 17 it is. Kevin, could you book the park?\nM: Sure. I'll call them right after this meeting.",
+   "skipped": true
+  },
+  {
+   "group_id": "PHAO_G027",
+   "part": 6,
+   "passage": "To: All Staff\nFrom: Facilities Office\nDate: March 3\nRe: Elevator maintenance\n\nDear staff,\n\nThe main elevator will be closed for maintenance on March 10. The work is expected to take the entire day. ------- [1], staff members should use the stairs or the freight elevator at the back of the building.\n\nWe understand this may cause some ------- [2]. ------- [3]. Our technicians will also check the lights in the stairways on the same day.\n\n------- [4]\n\nSincerely,\nFacilities Office"
+  },
+  {
+   "group_id": "PHAO_G028",
+   "part": 6,
+   "passage": "To: All Tenants\nFrom: Building Management\nDate: April 2\nRe: Water service interruption\n\nDear Tenants,\n\n------- [1]. The work is scheduled for April 9 from 9 A.M. to noon. During this time, water will not be available in the building.\n\nWe kindly ask for your ------- [2] during this time. ------- [3], the work may take longer if the weather is bad.\n\n------- [4]\n\nSincerely,\nBuilding Management"
+  },
+  {
+   "group_id": "PHAO_G029",
+   "part": 6,
+   "passage": "Dear Mr. Novak,\n\n------- [1]. Your membership card is enclosed with this letter.\n\nAs a member, you ------- [2] a 10 percent discount on all purchases starting today. Please show your card at the register. ------- [3], the discount cannot be applied.\n\n------- [4]\n\nBest regards,\nCustomer Service\nGreenleaf Books"
+  },
+  {
+   "group_id": "PHAO_G030",
+   "part": 6,
+   "passage": "Dear Mr. Evans,\n\nThank you for your order of 50 office chairs. We are pleased to inform you that your order has been ------- [1] processed. ------- [2]. The tracking number is listed below.\n\nPlease check the chairs carefully when they arrive. If any are damaged, report it to us within seven days. ------- [3], we cannot offer a free replacement.\n\n------- [4]\n\nSincerely,\nKelly Moss\nCustomer Service, Comfort Office Supply"
+  },
+  {
+   "group_id": "PHAO_G031",
+   "part": 6,
+   "passage": "To: All Customers\nFrom: Lakeside Electronics\nDate: May 15\nRe: New store hours\n\nDear Valued Customer,\n\nStarting on June 1, Lakeside Electronics will open one hour earlier, at 8 A.M. This change will help us serve you more ------- (21). ------- (22). Thanks to your feedback, we are also adding two more cashiers in the morning.\n\n------- (23), our customer service desk will now stay open until 9 P.M. every weekday.\n\nWe appreciate your continued ------- (24).\n\nSincerely,\nLakeside Electronics"
+  },
+  {
+   "group_id": "PHAO_G032",
+   "part": 6,
+   "passage": "Dear Ms. Grant,\n\nThank you for attending the Northfield Business Fair last Saturday. More than 300 visitors ------- [1] our booths during the event. We received many useful comments, and we have reviewed ------- [2] carefully.\n\nWe would like to invite you to complete a short online survey about the fair. The survey takes only five minutes and is completely ------- [3]. Please submit it by May 20. ------- [4], we will not be able to include your ideas in next year's plan.\n\nBest regards,\nTom Walsh\nEvent Coordinator"
+  },
+  {
+   "group_id": "PHAO_G033",
+   "part": 6,
+   "passage": "Attention, Riverside Library members:\n\nStarting next month, the library ------- [1] its opening hours on weekends. The library will open at 9 A.M. instead of 10 A.M. ------- [2], a new study room will be available on the second floor. Members can reserve ------- [3] online up to one week in advance.\n\nWe hope these changes will make the library more ------- [4] for everyone."
+  },
+  {
+   "group_id": "PHAO_G034",
+   "part": 7,
+   "passage": "From: Daniel Moore\nTo: Priya Shah\nDate: October 4\nRe: Business trip\n\nHi Priya,\n\nI've attached the itinerary for your trip to the Singapore office. You will fly out on October 12 and return on October 16. The company will cover your hotel, meals, and taxi fares. However, please keep all your receipts, because the finance team needs them to process your expenses.\n\nOn October 14, you will lead a training session for the local sales team. Mr. Lim, the branch manager, will meet you at the airport.\n\nLet me know if you have any questions.\n\nDaniel"
+  },
+  {
+   "group_id": "PHAO_G035",
+   "part": 7,
+   "passage": "JOB OPENING – Sales Assistant, Harbor Electronics\n\nRequirements:\n- At least one year of retail experience\n- Ability to work weekends\n- Basic computer skills\n\nBenefits include an annual bonus and an employee discount. To apply, send your résumé to jobs@harborelec.com by August 15.\n\n———\n\nFrom: Lucy Park\nTo: jobs@harborelec.com\nDate: August 10\n\nDear Hiring Manager,\n\nI am applying for the Sales Assistant position. I worked at a bookstore for two years, and I am comfortable using computers. I am available every day, including Saturdays and Sundays. My résumé is attached.\n\nSincerely,\nLucy Park"
+  },
+  {
+   "group_id": "PHAO_G036",
+   "part": 7,
+   "passage": "NOTICE TO ALL STAFF\nThe third-floor kitchen will be closed on Monday, May 4, for cleaning. Staff may use the kitchen on the second floor. Free coffee will also be available in the main lobby that day."
+  },
+  {
+   "group_id": "PHAO_G037",
+   "part": 7,
+   "passage": "RIVERSIDE PUBLIC LIBRARY – NOTICE\n\nStarting July 1, the library will open at 8 A.M. instead of 10 A.M. on weekdays. Weekend hours will not change. In addition, all members can now borrow up to 10 books at a time, an increase from 6. Laptops may be used inside the library only and must be returned to the front desk 30 minutes before closing.\n\nQuestions? Call 555-0147."
+  },
+  {
+   "group_id": "PHAO_G038",
+   "part": 7,
+   "passage": "SEASIDE INN – ROOM DEALS\n\nEvery room comes with free breakfast, free parking, and a beach towel. Guests who stay three nights or more also get a boat ticket. Call 555-0133 to book."
+  },
+  {
+   "group_id": "PHAO_G039",
+   "part": 7,
+   "passage": "BRIGHT PRINT SHOP – PRICE LIST\n\nItem           | Code | Price (per 100)\nBusiness cards | BC-1 | $20\nFlyers         | FL-2 | $35\nPosters        | PS-3 | $60\nBrochures      | BR-4 | $75\n\n* Orders over $100 receive free delivery.\n* Rush service (next-day): add $15.\n\n———\n\nFrom: Henry Cole\nTo: orders@brightprint.com\nDate: June 2\n\nHello,\n\nI'd like to purchase 200 copies of item FL-2 for our restaurant's summer menu event. We need them by June 5, so I'd also like rush service. Please send the bill to my office address.\n\nThank you,\nHenry Cole, Manager, Bayside Grill"
+  },
+  {
+   "group_id": "PHAO_G040",
+   "part": 7,
+   "passage": "NOTICE TO ALL STAFF\nFrom: Daniel Ortiz, Facilities Manager\nDate: June 1\n\nThe third-floor break room will be renovated starting June 15. During the work, staff may use the break room on the second floor. Attendance at a short safety meeting on June 10 is mandatory for everyone who works on the third floor. Please also remove all personal items from the third-floor refrigerator no later than June 12."
+  },
+  {
+   "group_id": "PHAO_G041",
+   "part": 7,
+   "passage": "CITY OFFICE SUPPLY – INVOICE\nCustomer: Brightline Design\nInvoice date: March 4\n\nItem          | Qty | Unit price | Total\nPrinter paper | 10  | $5         | $50\nInk cartridge | 4   | $25        | $100\nDesk lamp     | 2   | $30        | $60\n\nSubtotal: $210\nDelivery: $0*\n\n* Delivery is free for orders over $150. Payment is due within 30 days."
+  },
+  {
+   "group_id": "PHAO_G042",
+   "part": 7,
+   "passage": "GREENFIELD CONFERENCE CENTER – APRIL WORKSHOPS\n\nDate     | Workshop                 | Room\nApril 4  | Writing Better E-mails   | Hall A\nApril 11 | Managing Your Time       | Hall B\nApril 18 | Speaking with Confidence | Hall A\nApril 25 | Leading a Small Team     | Hall C\n\n———\n\nFrom: Mia Torres\nTo: registration@greenfieldcc.com\nDate: April 1\n\nHello,\n\nI registered for the workshop in Hall B, but I will be on a business trip that day. Could I move to the last workshop of the month instead?\n\nThank you,\nMia Torres\n\n———\n\nREGISTRATION CHANGE FORM\n\nName: Mia Torres\nOld workshop: April 11\nNew workshop: April 25\nFee difference: $0\nApproved by: Sam Lee, Registration Office"
+  },
+  {
+   "group_id": "PHAO_G043",
+   "part": 7,
+   "passage": "From: Olivia Chen, Training Coordinator\nTo: All Sales Staff\nDate: March 3\nRe: Spring product training\n\nDear team,\n\nI am writing to announce our spring product training sessions. Every member of the sales team must attend one session before April 1. Lunch will be complimentary for all participants.\n\nTo sign up, please send me an e-mail with the letter of the session you choose. Staff at the Riverside branch should choose a session held at their own branch.\n\nBest regards,\nOlivia Chen\n\n———\n\nSPRING PRODUCT TRAINING SCHEDULE\n\nSession | Date     | Location              | Trainer\nA       | March 10 | Main Office, Room 201 | Mark Ellis\nB       | March 14 | Riverside Branch      | Sara Lopez\nC       | March 21 | Main Office, Room 105 | Mark Ellis\nD       | March 28 | Riverside Branch      | James Park"
+  },
+  {
+   "group_id": "PHAO_G044",
+   "part": 7,
+   "passage": "LOCAL BAKERY EXPANDS\n\nMAPLETON (May 2) — Sunrise Bakery, a family-owned shop on Elm Street, will open a second location next month. –[1]– The new shop will be adjacent to Mapleton Central Station. –[2]– Owner Rosa Diaz says the station location will help the bakery reach commuters who want a quick breakfast. –[3]– The bakery will also hire ten new employees to cover the longer hours. –[4]–"
+  },
+  {
+   "group_id": "PHAO_G045",
+   "part": 7,
+   "passage": "Lena Ortiz [10:02 A.M.]: The client from Hanwa Foods just arrived early. Is the meeting room ready?\nPaul Kim [10:03 A.M.]: Not yet. The projector still isn't working.\nLena Ortiz [10:04 A.M.]: Should I ask them to wait in the lobby?\nPaul Kim [10:05 A.M.]: No need. Room 4 is open, and it has a TV screen.\nLena Ortiz [10:06 A.M.]: Perfect. I'll bring them there now."
+  },
+  {
+   "group_id": "PHAO_G046",
+   "part": 7,
+   "passage": "FRESHWAY CLEANING SERVICES\n\nOffice cleaning made easy!\n• Basic plan: $120 per week – floors and trash\n• Standard plan: $180 per week – Basic plan + windows\n• Premium plan: $250 per week – Standard plan + kitchen and carpets\n\nNew customers receive their first week free. Call 555-0190 for an estimate.\n\n———\n\nFrom: Omar Haddad\nTo: info@freshwaycleaning.com\nDate: March 2\n\nHello,\n\nOur company is moving to a larger office next month. We need someone to clean our floors and windows every week, but our new office has no carpets. Could someone visit us to give an estimate? I am available any weekday morning.\n\nThank you,\nOmar Haddad"
+  },
+  {
+   "group_id": "PHAO_G047",
+   "part": 7,
+   "passage": "From: Mina Cho\nTo: All Volunteers\nDate: August 20\nRe: Charity run\n\nHi everyone,\n\nThe city charity run has been postponed because of the expected storm. The new date is September 7, and the starting point is still the main gate of Central Park. Volunteers should arrive by 7 A.M. Lunch will be provided at no charge to all volunteers after the event.\n\nThanks,\nMina"
+  },
+  {
+   "group_id": "PHAO_G048",
+   "part": 7,
+   "passage": "Greenfield Fitness Center – Member Notice\n\nWe are excited to announce that our swimming pool will reopen on July 1 after three months of renovation. The pool now has six lanes instead of four, and the locker rooms have been completely updated.\n\nTo celebrate, all members will receive complimentary towel service during July. Members who paid for swimming lessons in April, when the pool was closed, will be reimbursed in full.\n\nTo reserve a lane, please use the Greenfield app or call the front desk at least one day in advance."
+  },
+  {
+   "group_id": "PHAO_G049",
+   "part": 7,
+   "passage": "From: Rachel Green, Customer Service\nTo: Daniel Fox\nDate: May 3\nSubject: Your order #5521\n\nDear Mr. Fox,\n\nThank you for your recent order. Unfortunately, the blue office chair you ordered is temporarily out of stock. We expect new stock to arrive on May 20. We can ship the chair as soon as it arrives, or you may choose the same chair in black, which is available now. If you choose the black chair, we will refund the $15 shipping fee.\n\nPlease reply by May 8 to let us know your choice.\n\nSincerely,\nRachel Green"
+  }
+ ],
+ "questions": [
+  {
+   "id": "PHAO_Q001",
+   "part": 1,
+   "trick_id": "p1-being",
+   "group_id": null,
+   "question_text": "",
+   "options": {
+    "A": "Books are being placed on a shelf.",
+    "B": "Some books are under a table.",
+    "C": "Some books are stacked on a table.",
+    "D": "A lamp is on the floor."
+   },
+   "correct_answer": "C",
+   "signal": [
+    "being"
+   ],
+   "gach": [
+    "A"
+   ],
+   "image_url": "images/part1/MEGA_DRILL_100_RULES_Q011.svg",
+   "scene_desc": "Một chồng sách đặt trên bàn gỗ, cạnh đó là đèn bàn. Không có người.",
+   "speaker_gender": "man"
+  },
+  {
+   "id": "PHAO_Q002",
+   "part": 1,
+   "trick_id": "p1-being",
+   "group_id": null,
+   "question_text": "",
+   "options": {
+    "A": "A sofa is being moved.",
+    "B": "A picture is lying on the floor.",
+    "C": "Some cushions are under a table.",
+    "D": "A picture is hanging above a sofa."
+   },
+   "correct_answer": "D",
+   "signal": [
+    "being"
+   ],
+   "gach": [
+    "A"
+   ],
+   "image_url": "images/part1/MEGA_DRILL_100_RULES_Q012.svg",
+   "scene_desc": "Phòng khách vắng người: một bức tranh treo trên tường phía trên ghế sofa có 2 gối tựa.",
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q003",
+   "part": 1,
+   "trick_id": "p1-being",
+   "group_id": null,
+   "question_text": "",
+   "options": {
+    "A": "Some diners are eating.",
+    "B": "Plates are stacked in a cabinet.",
+    "C": "A table has been set for a meal.",
+    "D": "A table is being set."
+   },
+   "correct_answer": "C",
+   "signal": [
+    "being"
+   ],
+   "gach": [
+    "D"
+   ],
+   "image_url": "images/part1/MEGA_DRILL_100_RULES_Q015.svg",
+   "scene_desc": "Bàn ăn trong nhà hàng đã bày sẵn đĩa, ly và khăn ăn, không có người.",
+   "speaker_gender": "man"
+  },
+  {
+   "id": "PHAO_Q004",
+   "part": 1,
+   "trick_id": "p1-being",
+   "group_id": null,
+   "question_text": "",
+   "options": {
+    "A": "Some chairs are stacked in a corner.",
+    "B": "Chairs are being set up.",
+    "C": "An audience is watching a presentation.",
+    "D": "Chairs have been arranged in rows."
+   },
+   "correct_answer": "D",
+   "signal": [
+    "being"
+   ],
+   "gach": [
+    "B"
+   ],
+   "image_url": "images/part1/MEGA_DRILL_100_RULES_Q016.svg",
+   "scene_desc": "Hội trường trống: nhiều hàng ghế xếp ngay ngắn hướng về màn chiếu.",
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q005",
+   "part": 1,
+   "trick_id": "p1-being",
+   "group_id": null,
+   "question_text": "",
+   "options": {
+    "A": "Some bicycles are parked along a fence.",
+    "B": "Some bicycles are being ridden.",
+    "C": "A fence is being painted.",
+    "D": "People are repairing bicycles."
+   },
+   "correct_answer": "A",
+   "signal": [
+    "being"
+   ],
+   "gach": [
+    "B",
+    "D"
+   ],
+   "image_url": "images/part1/MEGA_DRILL_100_RULES_Q017.svg",
+   "scene_desc": "Bốn chiếc xe đạp dựng dọc hàng rào, không có người.",
+   "speaker_gender": "man"
+  },
+  {
+   "id": "PHAO_Q006",
+   "part": 1,
+   "trick_id": "p1-being",
+   "group_id": null,
+   "question_text": "",
+   "options": {
+    "A": "A worker is loading boxes onto a cart.",
+    "B": "Some boxes have been stacked against a wall.",
+    "C": "Some boxes are being opened.",
+    "D": "The boxes will be shipped tomorrow."
+   },
+   "correct_answer": "B",
+   "signal": [
+    "being"
+   ],
+   "gach": [
+    "A",
+    "C"
+   ],
+   "image_url": "images/part1/P1_PICTURE_SET_01_Q003.svg",
+   "scene_desc": "Nhà kho không có người: các thùng carton xếp chồng sát tường, xe đẩy trống đứng yên bên cạnh, kệ trống phía xa.",
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q007",
+   "part": 1,
+   "trick_id": "p1-nguoi",
+   "group_id": null,
+   "question_text": "",
+   "options": {
+    "A": "Some chairs are lined up against a wall.",
+    "B": "People are sitting in a waiting area.",
+    "C": "A woman is watering a plant.",
+    "D": "Chairs are being arranged."
+   },
+   "correct_answer": "A",
+   "signal": [
+    "People",
+    "A woman"
+   ],
+   "gach": [
+    "B",
+    "C",
+    "D"
+   ],
+   "image_url": "images/part1/MEGA_DRILL_100_RULES_Q005.svg",
+   "scene_desc": "Phòng chờ không có người: một hàng ghế trống xếp sát tường, góc phòng có chậu cây.",
+   "speaker_gender": "man"
+  },
+  {
+   "id": "PHAO_Q008",
+   "part": 1,
+   "trick_id": "p1-nguoi",
+   "group_id": null,
+   "question_text": "",
+   "options": {
+    "A": "Some people are boarding a boat.",
+    "B": "Some boats are tied to a dock.",
+    "C": "Passengers are waiting on a dock.",
+    "D": "A boat is being repaired."
+   },
+   "correct_answer": "B",
+   "signal": [
+    "Some people",
+    "Passengers"
+   ],
+   "gach": [
+    "A",
+    "C",
+    "D"
+   ],
+   "image_url": "images/part1/MEGA_DRILL_100_RULES_Q006.svg",
+   "scene_desc": "Ba chiếc thuyền buộc dây cạnh cầu tàu gỗ, không có người.",
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q009",
+   "part": 1,
+   "trick_id": "p1-nguoi",
+   "group_id": null,
+   "question_text": "",
+   "options": {
+    "A": "Workers are painting lines.",
+    "B": "Some vehicles are parked in a row.",
+    "C": "Cars are being washed.",
+    "D": "A car is being driven onto a road."
+   },
+   "correct_answer": "B",
+   "signal": [
+    "Workers"
+   ],
+   "gach": [
+    "A",
+    "C",
+    "D"
+   ],
+   "image_url": "images/part1/MEGA_DRILL_100_RULES_Q018.svg",
+   "scene_desc": "Bãi đậu xe ngoài trời, bốn chiếc xe đậu thẳng hàng, không có người.",
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q010",
+   "part": 1,
+   "trick_id": "p1-nguoi",
+   "group_id": null,
+   "question_text": "",
+   "options": {
+    "A": "A worker is repairing a bicycle.",
+    "B": "Some bicycles are being loaded onto a truck.",
+    "C": "Some bicycles are parked in a row.",
+    "D": "People are riding along a path."
+   },
+   "correct_answer": "C",
+   "signal": [
+    "A worker",
+    "People"
+   ],
+   "gach": [
+    "A",
+    "B",
+    "D"
+   ],
+   "image_url": "images/part1/DRILL_ALL_PARTS_01_Q002.svg",
+   "scene_desc": "Một hàng xe đạp đậu sát hàng rào bên đường, không có người nào trong tranh.",
+   "speaker_gender": "man"
+  },
+  {
+   "id": "PHAO_Q011",
+   "part": 1,
+   "trick_id": "p1-vat",
+   "group_id": null,
+   "question_text": "",
+   "options": {
+    "A": "Shoppers are paying at a register.",
+    "B": "A vendor is weighing some fruit.",
+    "C": "Some merchandise is on display.",
+    "D": "Some boxes are being unloaded."
+   },
+   "correct_answer": "C",
+   "signal": [
+    "on display"
+   ],
+   "gach": [
+    "A",
+    "B",
+    "D"
+   ],
+   "image_url": "images/part1/MEGA_DRILL_100_RULES_Q019.svg",
+   "scene_desc": "Một quầy chợ bày nhiều thùng hoa quả có bảng giá, không có người.",
+   "speaker_gender": "man"
+  },
+  {
+   "id": "PHAO_Q012",
+   "part": 1,
+   "trick_id": "p1-vat",
+   "group_id": null,
+   "question_text": "",
+   "options": {
+    "A": "A man is using a hammer.",
+    "B": "Tools are being packed into a box.",
+    "C": "A workbench is being assembled.",
+    "D": "Some equipment has been left on a workbench."
+   },
+   "correct_answer": "D",
+   "signal": [
+    "on a workbench"
+   ],
+   "gach": [
+    "A",
+    "B",
+    "C"
+   ],
+   "image_url": "images/part1/MEGA_DRILL_100_RULES_Q020.svg",
+   "scene_desc": "Bàn thợ có búa, cờ lê và hộp dụng cụ; trên tường treo thêm vài dụng cụ. Không có người.",
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q013",
+   "part": 1,
+   "trick_id": "p1-vat",
+   "group_id": null,
+   "question_text": "",
+   "options": {
+    "A": "A worker is stocking shelves.",
+    "B": "Some items are displayed on shelves.",
+    "C": "Boxes are being opened.",
+    "D": "Every shelf is full of boxes."
+   },
+   "correct_answer": "B",
+   "signal": [
+    "on shelves"
+   ],
+   "gach": [
+    "A",
+    "C"
+   ],
+   "image_url": "images/part1/MEGA_DRILL_100_RULES_Q022.svg",
+   "scene_desc": "Kho hàng vắng người: kệ trên xếp đầy hộp, kệ dưới cùng trống.",
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q014",
+   "part": 2,
+   "trick_id": "p2-wh",
+   "group_id": null,
+   "question_text": "Where should I put the signed contracts?",
+   "options": {
+    "A": "Yes, I signed them yesterday.",
+    "B": "On Ms. Lee's desk, please.",
+    "C": "By three o'clock."
+   },
+   "correct_answer": "B",
+   "signal": [
+    "Where",
+    "Yes"
+   ],
+   "gach": [
+    "A"
+   ],
+   "speaker_gender": "man"
+  },
+  {
+   "id": "PHAO_Q015",
+   "part": 2,
+   "trick_id": "p2-wh",
+   "group_id": null,
+   "question_text": "Who's leading the training session on Friday?",
+   "options": {
+    "A": "Mr. Patel from Human Resources.",
+    "B": "In the main conference room.",
+    "C": "Yes, it's on Friday."
+   },
+   "correct_answer": "A",
+   "signal": [
+    "Who's",
+    "Yes"
+   ],
+   "gach": [
+    "C"
+   ],
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q016",
+   "part": 2,
+   "trick_id": "p2-wh",
+   "group_id": null,
+   "question_text": "Where can I find the new price list?",
+   "options": {
+    "A": "Sure, I can find it.",
+    "B": "It's posted next to the printer.",
+    "C": "Yes, prices went up."
+   },
+   "correct_answer": "B",
+   "signal": [
+    "Where",
+    "Yes",
+    "Sure"
+   ],
+   "gach": [
+    "A",
+    "C"
+   ],
+   "speaker_gender": "man"
+  },
+  {
+   "id": "PHAO_Q017",
+   "part": 2,
+   "trick_id": "p2-wh",
+   "group_id": null,
+   "question_text": "Where is the staff meeting being held?",
+   "options": {
+    "A": "In the room down the hall.",
+    "B": "Yes, everyone's invited.",
+    "C": "At three o'clock."
+   },
+   "correct_answer": "A",
+   "signal": [
+    "Where",
+    "Yes"
+   ],
+   "gach": [
+    "B"
+   ],
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q018",
+   "part": 2,
+   "trick_id": "p2-wh",
+   "group_id": null,
+   "question_text": "Why was the shipment delayed?",
+   "options": {
+    "A": "Yes, a little late.",
+    "B": "Because of a problem at the warehouse.",
+    "C": "It was shipped to Chicago."
+   },
+   "correct_answer": "B",
+   "signal": [
+    "Why",
+    "Yes"
+   ],
+   "gach": [
+    "A"
+   ],
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q019",
+   "part": 2,
+   "trick_id": "p2-wh",
+   "group_id": null,
+   "question_text": "When will the new manager start?",
+   "options": {
+    "A": "Yes, he's very experienced.",
+    "B": "It hasn't been decided yet.",
+    "C": "At the main office."
+   },
+   "correct_answer": "B",
+   "signal": [
+    "When",
+    "Yes"
+   ],
+   "gach": [
+    "A"
+   ],
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q020",
+   "part": 2,
+   "trick_id": "p2-wh",
+   "group_id": null,
+   "question_text": "Who ordered the new desks?",
+   "options": {
+    "A": "Yes, they're new.",
+    "B": "I think Mr. Kwon did.",
+    "C": "At the furniture store."
+   },
+   "correct_answer": "B",
+   "signal": [
+    "Who",
+    "Yes"
+   ],
+   "gach": [
+    "A"
+   ],
+   "speaker_gender": "man"
+  },
+  {
+   "id": "PHAO_Q021",
+   "part": 2,
+   "trick_id": "p2-wh",
+   "group_id": null,
+   "question_text": "Why is the lobby closed today?",
+   "options": {
+    "A": "No, it's upstairs.",
+    "B": "About two hours ago.",
+    "C": "They're painting the walls."
+   },
+   "correct_answer": "C",
+   "signal": [
+    "Why",
+    "No"
+   ],
+   "gach": [
+    "A"
+   ],
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q022",
+   "part": 2,
+   "trick_id": "p2-nhai",
+   "group_id": null,
+   "question_text": "Did you review the contract draft?",
+   "options": {
+    "A": "He's a contract worker.",
+    "B": "There's a cold draft in this room.",
+    "C": "I'll finish it this afternoon."
+   },
+   "correct_answer": "C",
+   "signal": [
+    "contract",
+    "draft"
+   ],
+   "gach": [
+    "A",
+    "B"
+   ],
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q023",
+   "part": 2,
+   "trick_id": "p2-nhai",
+   "group_id": null,
+   "question_text": "When will the new copier be installed?",
+   "options": {
+    "A": "Sometime next Tuesday.",
+    "B": "Let's have some coffee.",
+    "C": "Make ten copies, please."
+   },
+   "correct_answer": "A",
+   "signal": [
+    "copier",
+    "copies"
+   ],
+   "gach": [
+    "C"
+   ],
+   "speaker_gender": "man"
+  },
+  {
+   "id": "PHAO_Q024",
+   "part": 2,
+   "trick_id": "p2-nhai",
+   "group_id": null,
+   "question_text": "Who should I send the invoice to?",
+   "options": {
+    "A": "I sent it by mail.",
+    "B": "The accounting manager, Ms. Diaz.",
+    "C": "Before the end of the month."
+   },
+   "correct_answer": "B",
+   "signal": [
+    "send",
+    "sent"
+   ],
+   "gach": [
+    "A"
+   ],
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q025",
+   "part": 2,
+   "trick_id": "p2-nhai",
+   "group_id": null,
+   "question_text": "Who's going to pick up the clients at the airport?",
+   "options": {
+    "A": "At terminal two.",
+    "B": "They picked a nice hotel.",
+    "C": "I will, after lunch."
+   },
+   "correct_answer": "C",
+   "signal": [
+    "pick up",
+    "picked"
+   ],
+   "gach": [
+    "B"
+   ],
+   "speaker_gender": "man"
+  },
+  {
+   "id": "PHAO_Q026",
+   "part": 2,
+   "trick_id": "p2-nhai",
+   "group_id": null,
+   "question_text": "Where did you put the extra chairs?",
+   "options": {
+    "A": "Please take a seat.",
+    "B": "They're in the storage room.",
+    "C": "About twenty chairs."
+   },
+   "correct_answer": "B",
+   "signal": [
+    "chairs"
+   ],
+   "gach": [
+    "C"
+   ],
+   "speaker_gender": "man"
+  },
+  {
+   "id": "PHAO_Q027",
+   "part": 2,
+   "trick_id": "p2-nhai",
+   "group_id": null,
+   "question_text": "When does the store open on weekends?",
+   "options": {
+    "A": "It opened last year.",
+    "B": "On Main Street.",
+    "C": "At ten in the morning."
+   },
+   "correct_answer": "C",
+   "signal": [
+    "open",
+    "opened"
+   ],
+   "gach": [
+    "A"
+   ],
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q028",
+   "part": 2,
+   "trick_id": "p2-nhai",
+   "group_id": null,
+   "question_text": "When are you moving to the new office?",
+   "options": {
+    "A": "Not until next month.",
+    "B": "It's a large office.",
+    "C": "The movers were very fast."
+   },
+   "correct_answer": "A",
+   "signal": [
+    "moving",
+    "movers",
+    "office"
+   ],
+   "gach": [
+    "B",
+    "C"
+   ],
+   "speaker_gender": "man"
+  },
+  {
+   "id": "PHAO_Q029",
+   "part": 2,
+   "trick_id": "p2-nhai",
+   "group_id": null,
+   "question_text": "How much does it cost to ship this package?",
+   "options": {
+    "A": "Every Thursday.",
+    "B": "About fifteen dollars.",
+    "C": "It's a big package."
+   },
+   "correct_answer": "B",
+   "signal": [
+    "package"
+   ],
+   "gach": [
+    "C"
+   ],
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q030",
+   "part": 2,
+   "trick_id": "p2-nhai",
+   "group_id": null,
+   "question_text": "Could you help me move these boxes?",
+   "options": {
+    "A": "Sure, where do they go?",
+    "B": "We moved in May.",
+    "C": "Those boxes are heavy."
+   },
+   "correct_answer": "A",
+   "signal": [
+    "boxes",
+    "move",
+    "moved"
+   ],
+   "gach": [
+    "B",
+    "C"
+   ],
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q031",
+   "part": 2,
+   "trick_id": "p2-nhai",
+   "group_id": null,
+   "question_text": "Can you send me the sales figures by noon?",
+   "options": {
+    "A": "The sales were great.",
+    "B": "It was sent by courier.",
+    "C": "Which report do you need?"
+   },
+   "correct_answer": "C",
+   "signal": [
+    "sales",
+    "send",
+    "sent"
+   ],
+   "gach": [
+    "A",
+    "B"
+   ],
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q032",
+   "part": 2,
+   "trick_id": "p2-nhai",
+   "group_id": null,
+   "question_text": "Where should I set up the projector?",
+   "options": {
+    "A": "Which room is the meeting in?",
+    "B": "It projects very clearly.",
+    "C": "Yes, set it up."
+   },
+   "correct_answer": "A",
+   "signal": [
+    "projector",
+    "projects",
+    "set up",
+    "set it up"
+   ],
+   "gach": [
+    "B",
+    "C"
+   ],
+   "speaker_gender": "man"
+  },
+  {
+   "id": "PHAO_Q033",
+   "part": 2,
+   "trick_id": "p2-nhai",
+   "group_id": null,
+   "question_text": "The printer on this floor is jammed again.",
+   "options": {
+    "A": "I'll call the technician.",
+    "B": "Print fifty copies, please.",
+    "C": "It's on the second floor."
+   },
+   "correct_answer": "A",
+   "signal": [
+    "printer",
+    "Print",
+    "floor"
+   ],
+   "gach": [
+    "B",
+    "C"
+   ],
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q034",
+   "part": 2,
+   "trick_id": "p2-nhai",
+   "group_id": null,
+   "question_text": "The air conditioner in the lobby isn't working.",
+   "options": {
+    "A": "It works at the front desk.",
+    "B": "Let me report it to maintenance.",
+    "C": "The lobby is very large."
+   },
+   "correct_answer": "B",
+   "signal": [
+    "working",
+    "works",
+    "lobby"
+   ],
+   "gach": [
+    "A",
+    "C"
+   ],
+   "speaker_gender": "man"
+  },
+  {
+   "id": "PHAO_Q035",
+   "part": 2,
+   "trick_id": "p2-nhai",
+   "group_id": null,
+   "question_text": "Did you send the invoice to the client?",
+   "options": {
+    "A": "The invoice is fifty dollars.",
+    "B": "Yes, a new client.",
+    "C": "I e-mailed it this morning."
+   },
+   "correct_answer": "C",
+   "signal": [
+    "invoice",
+    "client"
+   ],
+   "gach": [
+    "A",
+    "B"
+   ],
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q036",
+   "part": 2,
+   "trick_id": "p2-nhai",
+   "group_id": null,
+   "question_text": "Have you looked over the budget report yet?",
+   "options": {
+    "A": "A reporter from the local paper.",
+    "B": "I'm almost finished with it.",
+    "C": "It's a budget hotel."
+   },
+   "correct_answer": "B",
+   "signal": [
+    "report",
+    "reporter",
+    "budget"
+   ],
+   "gach": [
+    "A",
+    "C"
+   ],
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q037",
+   "part": 2,
+   "trick_id": "p2-or",
+   "group_id": null,
+   "question_text": "Would you like to meet on Tuesday or Wednesday?",
+   "options": {
+    "A": "Yes, I'd like that.",
+    "B": "Wednesday works better for me.",
+    "C": "In the meeting room."
+   },
+   "correct_answer": "B",
+   "signal": [
+    "or",
+    "Wednesday"
+   ],
+   "gach": [
+    "A",
+    "C"
+   ],
+   "speaker_gender": "man"
+  },
+  {
+   "id": "PHAO_Q038",
+   "part": 2,
+   "trick_id": "p2-or",
+   "group_id": null,
+   "question_text": "Would you like to meet on Monday or Tuesday?",
+   "options": {
+    "A": "Tuesday works better for me.",
+    "B": "Yes, I'd like that.",
+    "C": "We met last week."
+   },
+   "correct_answer": "A",
+   "signal": [
+    "or",
+    "Tuesday"
+   ],
+   "gach": [
+    "B",
+    "C"
+   ],
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q039",
+   "part": 2,
+   "trick_id": "p2-or",
+   "group_id": null,
+   "question_text": "Do you want to sit inside or outside?",
+   "options": {
+    "A": "Yes, let's sit down.",
+    "B": "Outside would be nice.",
+    "C": "It was a long ride."
+   },
+   "correct_answer": "B",
+   "signal": [
+    "or",
+    "outside"
+   ],
+   "gach": [
+    "A",
+    "C"
+   ],
+   "speaker_gender": "man"
+  },
+  {
+   "id": "PHAO_Q040",
+   "part": 2,
+   "trick_id": "p2-or",
+   "group_id": null,
+   "question_text": "Should I call the client or send an e-mail?",
+   "options": {
+    "A": "I'd send an e-mail.",
+    "B": "Yes, you should.",
+    "C": "A new client file."
+   },
+   "correct_answer": "A",
+   "signal": [
+    "or",
+    "send an e-mail"
+   ],
+   "gach": [
+    "B",
+    "C"
+   ],
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q041",
+   "part": 2,
+   "trick_id": "p2-or",
+   "group_id": null,
+   "question_text": "Is the training in the morning or in the afternoon?",
+   "options": {
+    "A": "No, it isn't.",
+    "B": "On the third floor.",
+    "C": "It's in the afternoon."
+   },
+   "correct_answer": "C",
+   "signal": [
+    "or",
+    "in the afternoon"
+   ],
+   "gach": [
+    "A",
+    "B"
+   ],
+   "speaker_gender": "man"
+  },
+  {
+   "id": "PHAO_Q042",
+   "part": 2,
+   "trick_id": "p2-or",
+   "group_id": null,
+   "question_text": "Would you prefer the blue shirt or the white one?",
+   "options": {
+    "A": "The white one, please.",
+    "B": "Yes, I'd prefer that.",
+    "C": "It fits you well."
+   },
+   "correct_answer": "A",
+   "signal": [
+    "or",
+    "the white one"
+   ],
+   "gach": [
+    "B",
+    "C"
+   ],
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q043",
+   "part": 2,
+   "trick_id": "p2-chua-ro",
+   "group_id": null,
+   "question_text": "Who's going to lead the training session next week?",
+   "options": {
+    "A": "Let me check the schedule.",
+    "B": "A two-hour session.",
+    "C": "Yes, next week."
+   },
+   "correct_answer": "A",
+   "signal": [
+    "Let me check"
+   ],
+   "gach": [
+    "C"
+   ],
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q044",
+   "part": 2,
+   "trick_id": "p2-chua-ro",
+   "group_id": null,
+   "question_text": "What time does the client's flight arrive?",
+   "options": {
+    "A": "It was a long flight.",
+    "B": "Yes, the client is here.",
+    "C": "I haven't checked the schedule yet."
+   },
+   "correct_answer": "C",
+   "signal": [
+    "I haven't checked"
+   ],
+   "gach": [
+    "A",
+    "B"
+   ],
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q045",
+   "part": 2,
+   "trick_id": "p2-chua-ro",
+   "group_id": null,
+   "question_text": "Who will replace Mr. Kim as the team leader?",
+   "options": {
+    "A": "It hasn't been decided.",
+    "B": "On the team's website.",
+    "C": "He placed an order."
+   },
+   "correct_answer": "A",
+   "signal": [
+    "hasn't been decided"
+   ],
+   "gach": [
+    "C"
+   ],
+   "speaker_gender": "man"
+  },
+  {
+   "id": "PHAO_Q046",
+   "part": 2,
+   "trick_id": "p2-chua-ro",
+   "group_id": null,
+   "question_text": "Where will the company picnic be held?",
+   "options": {
+    "A": "Yes, it was fun.",
+    "B": "Sandwiches and salad.",
+    "C": "They haven't decided yet."
+   },
+   "correct_answer": "C",
+   "signal": [
+    "haven't decided"
+   ],
+   "gach": [
+    "A"
+   ],
+   "speaker_gender": "man"
+  },
+  {
+   "id": "PHAO_Q047",
+   "part": 2,
+   "trick_id": "p2-chua-ro",
+   "group_id": null,
+   "question_text": "How many people signed up for the tour?",
+   "options": {
+    "A": "You should ask Ms. Boyd.",
+    "B": "A sign near the door.",
+    "C": "Two hours long."
+   },
+   "correct_answer": "A",
+   "signal": [
+    "ask Ms. Boyd"
+   ],
+   "gach": [
+    "B"
+   ],
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q048",
+   "part": 2,
+   "trick_id": "p2-chua-ro",
+   "group_id": null,
+   "question_text": "Is the elevator working again?",
+   "options": {
+    "A": "On the fifth floor.",
+    "B": "I'm not sure. Ask the front desk.",
+    "C": "He works downtown."
+   },
+   "correct_answer": "B",
+   "signal": [
+    "I'm not sure",
+    "Ask"
+   ],
+   "gach": [
+    "C"
+   ],
+   "speaker_gender": "man"
+  },
+  {
+   "id": "PHAO_Q049",
+   "part": 2,
+   "trick_id": "p2-ai-uy",
+   "group_id": null,
+   "question_text": "Did the new catalogs arrive?",
+   "options": {
+    "A": "On the top shelf.",
+    "B": "I put them on your desk.",
+    "C": "The airport shuttle."
+   },
+   "correct_answer": "B",
+   "signal": [
+    "I put"
+   ],
+   "gach": [],
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q050",
+   "part": 2,
+   "trick_id": "p2-ai-uy",
+   "group_id": null,
+   "question_text": "How was the trade show?",
+   "options": {
+    "A": "We met a lot of buyers.",
+    "B": "The store on Pine Street.",
+    "C": "A television program."
+   },
+   "correct_answer": "A",
+   "signal": [
+    "We met"
+   ],
+   "gach": [],
+   "speaker_gender": "man"
+  },
+  {
+   "id": "PHAO_Q051",
+   "part": 2,
+   "trick_id": "p2-ai-uy",
+   "group_id": null,
+   "question_text": "Aren't you coming to dinner with us?",
+   "options": {
+    "A": "The food is spicy.",
+    "B": "A table for six.",
+    "C": "I have to finish this report."
+   },
+   "correct_answer": "C",
+   "signal": [
+    "I have to"
+   ],
+   "gach": [],
+   "speaker_gender": "woman"
+  },
+  {
+   "id": "PHAO_Q052",
+   "part": 2,
+   "trick_id": "p2-ai-uy",
+   "group_id": null,
+   "question_text": "The meeting room is too small for our group.",
+   "options": {
+    "A": "We could use the main hall.",
+    "B": "A few minutes ago.",
+    "C": "The agenda is online."
+   },
+   "correct_answer": "A",
+   "signal": [
+    "We could"
+   ],
+   "gach": [],
+   "speaker_gender": "man"
+  },
+  {
+   "id": "PHAO_Q053",
+   "part": 3,
+   "trick_id": "p34-nhung",
+   "group_id": "PHAO_G001",
+   "question_text": "What problem does the man mention?",
+   "options": {
+    "A": "A sample was broken.",
+    "B": "A client canceled.",
+    "C": "A shipment is late.",
+    "D": "A tablet is missing."
+   },
+   "correct_answer": "A",
+   "signal": [
+    "However",
+    "the blue model was damaged"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q054",
+   "part": 3,
+   "trick_id": "p34-nhung",
+   "group_id": "PHAO_G002",
+   "question_text": "What does the woman say about the workshop?",
+   "options": {
+    "A": "More people will attend.",
+    "B": "It will start later.",
+    "C": "It has been canceled.",
+    "D": "It will be held outdoors."
+   },
+   "correct_answer": "A",
+   "signal": [
+    "Actually",
+    "we'll have about forty people instead of thirty"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q055",
+   "part": 3,
+   "trick_id": "p34-nhung",
+   "group_id": "PHAO_G003",
+   "question_text": "Why does the man change his order?",
+   "options": {
+    "A": "The opening was postponed.",
+    "B": "The price is too high.",
+    "C": "There is not enough space.",
+    "D": "A design has changed."
+   },
+   "correct_answer": "C",
+   "signal": [
+    "But actually",
+    "we don't have space for it"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q056",
+   "part": 3,
+   "trick_id": "p34-nhung",
+   "group_id": "PHAO_G004",
+   "question_text": "How much more will the woman pay per night?",
+   "options": {
+    "A": "$60",
+    "B": "$20",
+    "C": "$40",
+    "D": "$10"
+   },
+   "correct_answer": "B",
+   "signal": [
+    "Actually",
+    "it's only twenty dollars more"
+   ],
+   "gach": [
+    "C"
+   ]
+  },
+  {
+   "id": "PHAO_Q057",
+   "part": 3,
+   "trick_id": "p34-nhung",
+   "group_id": "PHAO_G005",
+   "question_text": "How many laptops will the speakers order?",
+   "options": {
+    "A": "Three",
+    "B": "Two",
+    "C": "Nine",
+    "D": "Five"
+   },
+   "correct_answer": "D",
+   "signal": [
+    "But actually",
+    "let's order five"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q058",
+   "part": 4,
+   "trick_id": "p34-nhung",
+   "group_id": "PHAO_G006",
+   "question_text": "What does the speaker offer to do?",
+   "options": {
+    "A": "Give a discount",
+    "B": "Send part of the order on Friday",
+    "C": "Cancel the order",
+    "D": "Deliver the full order today"
+   },
+   "correct_answer": "B",
+   "signal": [
+    "However",
+    "send the black cartridges on Friday"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q059",
+   "part": 4,
+   "trick_id": "p34-nhung",
+   "group_id": "PHAO_G007",
+   "question_text": "When will the team start using the database?",
+   "options": {
+    "A": "In ten minutes",
+    "B": "Next Monday",
+    "C": "Last month",
+    "D": "In June"
+   },
+   "correct_answer": "B",
+   "signal": [
+    "Actually",
+    "next Monday"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q060",
+   "part": 4,
+   "trick_id": "p34-nhung",
+   "group_id": "PHAO_G008",
+   "question_text": "What time will the flight depart?",
+   "options": {
+    "A": "At 2 P.M.",
+    "B": "At 3 P.M.",
+    "C": "At 5 P.M.",
+    "D": "At 12 P.M."
+   },
+   "correct_answer": "C",
+   "signal": [
+    "However",
+    "5 P.M."
+   ],
+   "gach": [
+    "B"
+   ]
+  },
+  {
+   "id": "PHAO_Q061",
+   "part": 3,
+   "trick_id": "p34-bang",
+   "group_id": "PHAO_G009",
+   "question_text": "Look at the graphic. Which room will the man use?",
+   "options": {
+    "A": "Room A",
+    "B": "Room B",
+    "C": "Room C",
+    "D": "Room D"
+   },
+   "correct_answer": "C",
+   "signal": [
+    "space for at least that many",
+    "forty people"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q062",
+   "part": 3,
+   "trick_id": "p34-bang",
+   "group_id": "PHAO_G003",
+   "question_text": "Look at the graphic. How much will the man most likely pay?",
+   "options": {
+    "A": "$25",
+    "B": "$40",
+    "C": "$60",
+    "D": "$90"
+   },
+   "correct_answer": "C",
+   "signal": [
+    "posters"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q063",
+   "part": 4,
+   "trick_id": "p34-bang",
+   "group_id": "PHAO_G010",
+   "question_text": "Look at the graphic. Which floor is offering the discount?",
+   "options": {
+    "A": "Floor 1",
+    "B": "Floor 2",
+    "C": "Floor 3",
+    "D": "Floor 4"
+   },
+   "correct_answer": "C",
+   "signal": [
+    "furniture",
+    "home goods"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q064",
+   "part": 3,
+   "trick_id": "p34-bang",
+   "group_id": "PHAO_G011",
+   "question_text": "Look at the graphic. When will the woman take a class?",
+   "options": {
+    "A": "At 10:00",
+    "B": "At 2:00",
+    "C": "At 4:00",
+    "D": "At 6:00"
+   },
+   "correct_answer": "C",
+   "signal": [
+    "Dana Reed"
+   ],
+   "gach": [
+    "B"
+   ]
+  },
+  {
+   "id": "PHAO_Q065",
+   "part": 3,
+   "trick_id": "p34-bang",
+   "group_id": "PHAO_G012",
+   "question_text": "Look at the graphic. Where should the man go?",
+   "options": {
+    "A": "Stop 1",
+    "B": "Stop 2",
+    "C": "Stop 3",
+    "D": "Stop 4"
+   },
+   "correct_answer": "C",
+   "signal": [
+    "green sign"
+   ],
+   "gach": [
+    "A"
+   ]
+  },
+  {
+   "id": "PHAO_Q066",
+   "part": 4,
+   "trick_id": "p34-bang",
+   "group_id": "PHAO_G013",
+   "question_text": "Look at the graphic. Where will the first talk be held?",
+   "options": {
+    "A": "Hall A",
+    "B": "Hall B",
+    "C": "Hall C",
+    "D": "Hall D"
+   },
+   "correct_answer": "B",
+   "signal": [
+    "next to the cafe"
+   ],
+   "gach": [
+    "A"
+   ]
+  },
+  {
+   "id": "PHAO_Q067",
+   "part": 4,
+   "trick_id": "p34-bang",
+   "group_id": "PHAO_G014",
+   "question_text": "Look at the graphic. Who will train the new staff?",
+   "options": {
+    "A": "Ms. Park",
+    "B": "Ms. Lopez",
+    "C": "Mr. Singh",
+    "D": "Mr. Hall"
+   },
+   "correct_answer": "B",
+   "signal": [
+    "Tuesday session"
+   ],
+   "gach": [
+    "D"
+   ]
+  },
+  {
+   "id": "PHAO_Q068",
+   "part": 3,
+   "trick_id": "p34-nghe-du",
+   "group_id": "PHAO_G009",
+   "question_text": "Which department does the man work in?",
+   "options": {
+    "A": "Sales",
+    "B": "Marketing",
+    "C": "Accounting",
+    "D": "Human Resources"
+   },
+   "correct_answer": "B",
+   "signal": [
+    "marketing"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q069",
+   "part": 3,
+   "trick_id": "p34-nghe-du",
+   "group_id": "PHAO_G009",
+   "question_text": "What does the man ask the woman to do?",
+   "options": {
+    "A": "Send an agenda",
+    "B": "Print handouts",
+    "C": "Set up a projector",
+    "D": "Order lunch"
+   },
+   "correct_answer": "C",
+   "signal": [
+    "a projector set up"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q070",
+   "part": 3,
+   "trick_id": "p34-nghe-du",
+   "group_id": "PHAO_G015",
+   "question_text": "Where does the woman work?",
+   "options": {
+    "A": "At a dental clinic",
+    "B": "At a bank",
+    "C": "At an insurance company",
+    "D": "At a pharmacy"
+   },
+   "correct_answer": "A",
+   "signal": [
+    "Dental Clinic"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q071",
+   "part": 3,
+   "trick_id": "p34-nghe-du",
+   "group_id": "PHAO_G005",
+   "question_text": "What will the woman do this afternoon?",
+   "options": {
+    "A": "Place an order",
+    "B": "Meet the interns",
+    "C": "Set up the laptops",
+    "D": "Call the sales team"
+   },
+   "correct_answer": "A",
+   "signal": [
+    "place the order"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q072",
+   "part": 4,
+   "trick_id": "p34-nghe-du",
+   "group_id": "PHAO_G016",
+   "question_text": "Where most likely are the listeners?",
+   "options": {
+    "A": "At a school",
+    "B": "At a photo studio",
+    "C": "At a gift shop",
+    "D": "At a museum"
+   },
+   "correct_answer": "D",
+   "signal": [
+    "Museum"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q073",
+   "part": 4,
+   "trick_id": "p34-nghe-du",
+   "group_id": "PHAO_G016",
+   "question_text": "What does the speaker encourage the listeners to do?",
+   "options": {
+    "A": "Take photos",
+    "B": "Visit a gift shop",
+    "C": "Buy a ticket",
+    "D": "Join a membership program"
+   },
+   "correct_answer": "B",
+   "signal": [
+    "gift shop"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q074",
+   "part": 4,
+   "trick_id": "p34-nghe-du",
+   "group_id": "PHAO_G017",
+   "question_text": "What does the speaker recommend for drivers?",
+   "options": {
+    "A": "Leaving home early",
+    "B": "Parking on Main Street",
+    "C": "Using the subway",
+    "D": "Taking Harbor Road"
+   },
+   "correct_answer": "D",
+   "signal": [
+    "take Harbor Road"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q075",
+   "part": 4,
+   "trick_id": "p34-nghe-du",
+   "group_id": "PHAO_G017",
+   "question_text": "What does the speaker suggest listeners bring?",
+   "options": {
+    "A": "An umbrella",
+    "B": "A map",
+    "C": "Some water",
+    "D": "A jacket"
+   },
+   "correct_answer": "A",
+   "signal": [
+    "bring an umbrella"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q076",
+   "part": 4,
+   "trick_id": "p34-nghe-du",
+   "group_id": "PHAO_G017",
+   "question_text": "What will listeners hear next?",
+   "options": {
+    "A": "A traffic update",
+    "B": "Sports news",
+    "C": "A weather report",
+    "D": "Some music"
+   },
+   "correct_answer": "B",
+   "signal": [
+    "sports news"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q077",
+   "part": 3,
+   "trick_id": "p34-toa-do",
+   "group_id": "PHAO_G018",
+   "question_text": "Where does the man most likely work?",
+   "options": {
+    "A": "At an office supply store",
+    "B": "At a dental clinic",
+    "C": "At a bank",
+    "D": "At a car repair shop"
+   },
+   "correct_answer": "A",
+   "signal": [
+    "Office Express"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q078",
+   "part": 3,
+   "trick_id": "p34-toa-do",
+   "group_id": "PHAO_G018",
+   "question_text": "What problem does the man mention?",
+   "options": {
+    "A": "A product is sold out.",
+    "B": "A delivery vehicle is unavailable.",
+    "C": "A price has increased.",
+    "D": "An order was lost."
+   },
+   "correct_answer": "B",
+   "signal": [
+    "delivery truck is being repaired"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q079",
+   "part": 3,
+   "trick_id": "p34-toa-do",
+   "group_id": "PHAO_G018",
+   "question_text": "What will the man send the woman?",
+   "options": {
+    "A": "A receipt",
+    "B": "A catalog",
+    "C": "A coupon",
+    "D": "A map"
+   },
+   "correct_answer": "C",
+   "signal": [
+    "coupon"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q080",
+   "part": 3,
+   "trick_id": "p34-toa-do",
+   "group_id": "PHAO_G019",
+   "question_text": "What are the speakers mainly discussing?",
+   "options": {
+    "A": "A security training",
+    "B": "A company website",
+    "C": "A new parking policy",
+    "D": "A lunch menu"
+   },
+   "correct_answer": "C",
+   "signal": [
+    "new parking rules"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q081",
+   "part": 3,
+   "trick_id": "p34-toa-do",
+   "group_id": "PHAO_G019",
+   "question_text": "What does the man imply when he says, \"Lisa in the security office has paper forms\"?",
+   "options": {
+    "A": "The website has been fixed.",
+    "B": "Paper forms are no longer used.",
+    "C": "Lisa is very busy.",
+    "D": "The woman can get a form another way."
+   },
+   "correct_answer": "D",
+   "signal": [
+    "Lisa in the security office has paper forms"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q082",
+   "part": 3,
+   "trick_id": "p34-toa-do",
+   "group_id": "PHAO_G019",
+   "question_text": "What will the woman do after lunch?",
+   "options": {
+    "A": "Visit the security office",
+    "B": "Update the website",
+    "C": "Move her car",
+    "D": "Call Kevin"
+   },
+   "correct_answer": "A",
+   "signal": [
+    "stop by her office after lunch"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q083",
+   "part": 3,
+   "trick_id": "p34-toa-do",
+   "group_id": "PHAO_G020",
+   "question_text": "Why is the woman calling?",
+   "options": {
+    "A": "To report a broken appliance",
+    "B": "To ask about a job",
+    "C": "To order a wedding cake",
+    "D": "To cancel a delivery"
+   },
+   "correct_answer": "A",
+   "signal": [
+    "oven stopped heating"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q084",
+   "part": 3,
+   "trick_id": "p34-toa-do",
+   "group_id": "PHAO_G020",
+   "question_text": "What problem does the man mention?",
+   "options": {
+    "A": "A part is out of stock.",
+    "B": "No technicians are available today.",
+    "C": "The bakery is closed.",
+    "D": "The price has gone up."
+   },
+   "correct_answer": "B",
+   "signal": [
+    "technicians are fully booked today"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q085",
+   "part": 3,
+   "trick_id": "p34-toa-do",
+   "group_id": "PHAO_G020",
+   "question_text": "What does the man offer to do?",
+   "options": {
+    "A": "Lower the repair fee",
+    "B": "Lend the woman an oven",
+    "C": "Send a manager this afternoon",
+    "D": "Call another company"
+   },
+   "correct_answer": "C",
+   "signal": [
+    "send our manager"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q086",
+   "part": 4,
+   "trick_id": "p34-toa-do",
+   "group_id": "PHAO_G021",
+   "question_text": "Why is the speaker calling?",
+   "options": {
+    "A": "To discuss an order",
+    "B": "To advertise a sale",
+    "C": "To schedule a repair",
+    "D": "To request a payment"
+   },
+   "correct_answer": "A",
+   "signal": [
+    "sofa you ordered"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q087",
+   "part": 4,
+   "trick_id": "p34-toa-do",
+   "group_id": "PHAO_G021",
+   "question_text": "What problem does the speaker mention?",
+   "options": {
+    "A": "A delivery truck broke down.",
+    "B": "An item is not available in a color.",
+    "C": "A price was wrong.",
+    "D": "A store will close."
+   },
+   "correct_answer": "B",
+   "signal": [
+    "out of stock"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q088",
+   "part": 4,
+   "trick_id": "p34-toa-do",
+   "group_id": "PHAO_G021",
+   "question_text": "What is the listener asked to do?",
+   "options": {
+    "A": "Choose a delivery date",
+    "B": "Pay a deposit",
+    "C": "Return a phone call",
+    "D": "Visit the store"
+   },
+   "correct_answer": "C",
+   "signal": [
+    "call me back"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q089",
+   "part": 4,
+   "trick_id": "p34-toa-do",
+   "group_id": "PHAO_G022",
+   "question_text": "What is being advertised?",
+   "options": {
+    "A": "A shared office space",
+    "B": "A furniture store",
+    "C": "An Internet provider",
+    "D": "A coffee shop"
+   },
+   "correct_answer": "A",
+   "signal": [
+    "newest shared office"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q090",
+   "part": 4,
+   "trick_id": "p34-toa-do",
+   "group_id": "PHAO_G022",
+   "question_text": "What does the speaker say about Hub Space?",
+   "options": {
+    "A": "It closes early.",
+    "B": "It opened recently.",
+    "C": "It is outside the city.",
+    "D": "It sells laptops."
+   },
+   "correct_answer": "B",
+   "signal": [
+    "newest"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q091",
+   "part": 4,
+   "trick_id": "p34-toa-do",
+   "group_id": "PHAO_G022",
+   "question_text": "What are listeners encouraged to do?",
+   "options": {
+    "A": "Sign a contract",
+    "B": "Bring their own coffee",
+    "C": "Book a tour online",
+    "D": "Call a manager"
+   },
+   "correct_answer": "C",
+   "signal": [
+    "book a tour"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q092",
+   "part": 4,
+   "trick_id": "p34-toa-do",
+   "group_id": "PHAO_G023",
+   "question_text": "Who is Dr. Brooks?",
+   "options": {
+    "A": "The event host",
+    "B": "A city official",
+    "C": "A company founder",
+    "D": "An award winner"
+   },
+   "correct_answer": "C",
+   "signal": [
+    "founded GreenPath"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q093",
+   "part": 4,
+   "trick_id": "p34-toa-do",
+   "group_id": "PHAO_G023",
+   "question_text": "According to the speaker, what has GreenPath helped businesses do?",
+   "options": {
+    "A": "Open new stores",
+    "B": "Win business awards",
+    "C": "Hire more workers",
+    "D": "Lower their energy expenses"
+   },
+   "correct_answer": "D",
+   "signal": [
+    "reduce their energy costs"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q094",
+   "part": 4,
+   "trick_id": "p34-toa-do",
+   "group_id": "PHAO_G023",
+   "question_text": "What will happen after Dr. Brooks's talk?",
+   "options": {
+    "A": "An award will be presented.",
+    "B": "The host will leave.",
+    "C": "Dinner will be served.",
+    "D": "A video will be shown."
+   },
+   "correct_answer": "A",
+   "signal": [
+    "present the award"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q095",
+   "part": 3,
+   "trick_id": "p34-lo-bang",
+   "group_id": "PHAO_G024",
+   "question_text": "Where does the woman most likely work?",
+   "options": {
+    "A": "At a hotel",
+    "B": "At a furniture store",
+    "C": "At a travel agency",
+    "D": "At a printing shop"
+   },
+   "correct_answer": "A",
+   "signal": [
+    "Hotel front desk"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q096",
+   "part": 3,
+   "trick_id": "p34-lo-bang",
+   "group_id": "PHAO_G024",
+   "question_text": "Why is the man calling?",
+   "options": {
+    "A": "To cancel a reservation",
+    "B": "To request more chairs",
+    "C": "To ask for directions",
+    "D": "To book a flight"
+   },
+   "correct_answer": "B",
+   "signal": [
+    "add ten more chairs"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q097",
+   "part": 3,
+   "trick_id": "p34-lo-bang",
+   "group_id": "PHAO_G024",
+   "question_text": "What will the man most likely do next?",
+   "options": {
+    "A": "Visit the larger hall",
+    "B": "Send a guest list",
+    "C": "Pay a deposit",
+    "D": "Call a caterer"
+   },
+   "correct_answer": "B",
+   "signal": [
+    "I'll e-mail you the updated guest list"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q098",
+   "part": 4,
+   "trick_id": "p34-lo-bang",
+   "group_id": "PHAO_G025",
+   "question_text": "Where is the announcement being made?",
+   "options": {
+    "A": "On a ship",
+    "B": "At a train station",
+    "C": "At an airport",
+    "D": "At a bus terminal"
+   },
+   "correct_answer": "C",
+   "signal": [
+    "Flight 307"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q099",
+   "part": 4,
+   "trick_id": "p34-lo-bang",
+   "group_id": "PHAO_G025",
+   "question_text": "What time will the flight depart?",
+   "options": {
+    "A": "At 3:15",
+    "B": "At 2:15",
+    "C": "At 2:40",
+    "D": "At 3:40"
+   },
+   "correct_answer": "D",
+   "signal": [
+    "3:40"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q100",
+   "part": 4,
+   "trick_id": "p34-lo-bang",
+   "group_id": "PHAO_G025",
+   "question_text": "Which gate will the flight leave from?",
+   "options": {
+    "A": "Gate 18",
+    "B": "Gate 12",
+    "C": "Gate 30",
+    "D": "Gate 2"
+   },
+   "correct_answer": "A",
+   "signal": [
+    "Gate 18"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q101",
+   "part": 3,
+   "trick_id": "p34-lo-bang",
+   "group_id": "PHAO_G026",
+   "question_text": "What are the speakers discussing?",
+   "options": {
+    "A": "A trade show booth",
+    "B": "A company event",
+    "C": "A sales report",
+    "D": "A new park"
+   },
+   "correct_answer": "B",
+   "signal": [
+    "staff picnic"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q102",
+   "part": 3,
+   "trick_id": "p34-lo-bang",
+   "group_id": "PHAO_G026",
+   "question_text": "When will the event most likely take place?",
+   "options": {
+    "A": "June 24",
+    "B": "June 10",
+    "C": "June 17",
+    "D": "June 3"
+   },
+   "correct_answer": "C",
+   "signal": [
+    "June 17 it is"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q103",
+   "part": 3,
+   "trick_id": "p34-lo-bang",
+   "group_id": "PHAO_G026",
+   "question_text": "What will the man do after the meeting?",
+   "options": {
+    "A": "Buy food",
+    "B": "Visit the trade show",
+    "C": "Send invitations",
+    "D": "Call the park"
+   },
+   "correct_answer": "D",
+   "signal": [
+    "I'll call them right after this meeting"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q104",
+   "part": 5,
+   "trick_id": "p5-both",
+   "group_id": null,
+   "question_text": "Applicants must submit both a résumé ------- two letters of reference.",
+   "options": {
+    "A": "or",
+    "B": "nor",
+    "C": "and",
+    "D": "but"
+   },
+   "correct_answer": "C",
+   "signal": [
+    "both",
+    "and"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q105",
+   "part": 5,
+   "trick_id": "p5-both",
+   "group_id": null,
+   "question_text": "Applicants must have both a degree in finance ------- three years of experience.",
+   "options": {
+    "A": "nor",
+    "B": "but",
+    "C": "and",
+    "D": "or"
+   },
+   "correct_answer": "C",
+   "signal": [
+    "both",
+    "and"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q106",
+   "part": 5,
+   "trick_id": "p5-both",
+   "group_id": null,
+   "question_text": "Customers can pay either by credit card ------- by bank transfer.",
+   "options": {
+    "A": "nor",
+    "B": "so",
+    "C": "and",
+    "D": "or"
+   },
+   "correct_answer": "D",
+   "signal": [
+    "either",
+    "or"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q107",
+   "part": 5,
+   "trick_id": "p5-both",
+   "group_id": null,
+   "question_text": "Neither the manager ------- the assistant was at the office on Monday.",
+   "options": {
+    "A": "or",
+    "B": "and",
+    "C": "nor",
+    "D": "but"
+   },
+   "correct_answer": "C",
+   "signal": [
+    "Neither",
+    "nor"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q108",
+   "part": 5,
+   "trick_id": "p5-both",
+   "group_id": null,
+   "question_text": "The tour includes ------- lunch and a boat ride.",
+   "options": {
+    "A": "either",
+    "B": "both",
+    "C": "neither",
+    "D": "so"
+   },
+   "correct_answer": "B",
+   "signal": [
+    "and",
+    "both"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q109",
+   "part": 5,
+   "trick_id": "p5-both",
+   "group_id": null,
+   "question_text": "You may send the form ------- by fax or by e-mail.",
+   "options": {
+    "A": "both",
+    "B": "either",
+    "C": "neither",
+    "D": "and"
+   },
+   "correct_answer": "B",
+   "signal": [
+    "or",
+    "either"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q110",
+   "part": 5,
+   "trick_id": "p5-both",
+   "group_id": null,
+   "question_text": "The room has ------- a window nor a clock.",
+   "options": {
+    "A": "neither",
+    "B": "both",
+    "C": "either",
+    "D": "also"
+   },
+   "correct_answer": "A",
+   "signal": [
+    "nor",
+    "neither"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q111",
+   "part": 5,
+   "trick_id": "p5-between",
+   "group_id": null,
+   "question_text": "The workshop will be held between May 3 ------- May 5.",
+   "options": {
+    "A": "from",
+    "B": "and",
+    "C": "or",
+    "D": "to"
+   },
+   "correct_answer": "B",
+   "signal": [
+    "between",
+    "and"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q112",
+   "part": 5,
+   "trick_id": "p5-between",
+   "group_id": null,
+   "question_text": "The store is open from 9 A.M. ------- 8 P.M. every day.",
+   "options": {
+    "A": "to",
+    "B": "by",
+    "C": "or",
+    "D": "and"
+   },
+   "correct_answer": "A",
+   "signal": [
+    "from",
+    "to"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q113",
+   "part": 5,
+   "trick_id": "p5-between",
+   "group_id": null,
+   "question_text": "The new road runs between the airport ------- the city center.",
+   "options": {
+    "A": "to",
+    "B": "by",
+    "C": "with",
+    "D": "and"
+   },
+   "correct_answer": "D",
+   "signal": [
+    "between",
+    "and"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q114",
+   "part": 5,
+   "trick_id": "p5-between",
+   "group_id": null,
+   "question_text": "The gallery is open from Tuesday ------- Saturday.",
+   "options": {
+    "A": "to",
+    "B": "and",
+    "C": "or",
+    "D": "but"
+   },
+   "correct_answer": "A",
+   "signal": [
+    "from",
+    "to"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q115",
+   "part": 5,
+   "trick_id": "p5-between",
+   "group_id": null,
+   "question_text": "Prices range from ten dollars ------- fifty dollars.",
+   "options": {
+    "A": "and",
+    "B": "to",
+    "C": "by",
+    "D": "than"
+   },
+   "correct_answer": "B",
+   "signal": [
+    "from",
+    "to"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q116",
+   "part": 5,
+   "trick_id": "p5-between",
+   "group_id": null,
+   "question_text": "Please choose a date ------- June 2 and June 9.",
+   "options": {
+    "A": "from",
+    "B": "until",
+    "C": "between",
+    "D": "during"
+   },
+   "correct_answer": "C",
+   "signal": [
+    "and",
+    "between"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q117",
+   "part": 5,
+   "trick_id": "p5-notonly",
+   "group_id": null,
+   "question_text": "The hotel is not only clean ------- also cheap.",
+   "options": {
+    "A": "and",
+    "B": "or",
+    "C": "but",
+    "D": "so"
+   },
+   "correct_answer": "C",
+   "signal": [
+    "not only",
+    "also",
+    "but"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q118",
+   "part": 5,
+   "trick_id": "p5-notonly",
+   "group_id": null,
+   "question_text": "Ms. Reyes not only wrote the report ------- presented it to the board.",
+   "options": {
+    "A": "but also",
+    "B": "as well",
+    "C": "neither",
+    "D": "either"
+   },
+   "correct_answer": "A",
+   "signal": [
+    "not only",
+    "but also"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q119",
+   "part": 5,
+   "trick_id": "p5-notonly",
+   "group_id": null,
+   "question_text": "The app ------- only saves time but also cuts costs.",
+   "options": {
+    "A": "no",
+    "B": "none",
+    "C": "nor",
+    "D": "not"
+   },
+   "correct_answer": "D",
+   "signal": [
+    "only",
+    "but also",
+    "not"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q120",
+   "part": 5,
+   "trick_id": "p5-notonly",
+   "group_id": null,
+   "question_text": "The new oven is not only fast ------- very quiet.",
+   "options": {
+    "A": "than",
+    "B": "but also",
+    "C": "both",
+    "D": "or"
+   },
+   "correct_answer": "B",
+   "signal": [
+    "not only",
+    "but also"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q121",
+   "part": 5,
+   "trick_id": "p5-than",
+   "group_id": null,
+   "question_text": "The new model is much ------- than the old one.",
+   "options": {
+    "A": "lightest",
+    "B": "lightly",
+    "C": "lighter",
+    "D": "light"
+   },
+   "correct_answer": "C",
+   "signal": [
+    "than",
+    "lighter"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q122",
+   "part": 5,
+   "trick_id": "p5-than",
+   "group_id": null,
+   "question_text": "This route is ------- efficient than the highway during rush hour.",
+   "options": {
+    "A": "most",
+    "B": "very",
+    "C": "much",
+    "D": "more"
+   },
+   "correct_answer": "D",
+   "signal": [
+    "than",
+    "more"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q123",
+   "part": 5,
+   "trick_id": "p5-than",
+   "group_id": null,
+   "question_text": "This year the team sold ------- cars than last year.",
+   "options": {
+    "A": "much",
+    "B": "most",
+    "C": "more",
+    "D": "very"
+   },
+   "correct_answer": "C",
+   "signal": [
+    "than",
+    "more"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q124",
+   "part": 5,
+   "trick_id": "p5-than",
+   "group_id": null,
+   "question_text": "The train is ------- than the bus.",
+   "options": {
+    "A": "cheap",
+    "B": "cheaper",
+    "C": "cheapest",
+    "D": "cheaply"
+   },
+   "correct_answer": "B",
+   "signal": [
+    "than",
+    "cheaper"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q125",
+   "part": 5,
+   "trick_id": "p5-than",
+   "group_id": null,
+   "question_text": "The second test was ------- than the first one.",
+   "options": {
+    "A": "hard",
+    "B": "hardest",
+    "C": "hardly",
+    "D": "harder"
+   },
+   "correct_answer": "D",
+   "signal": [
+    "than",
+    "harder"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q126",
+   "part": 5,
+   "trick_id": "bi-chot-chu",
+   "group_id": null,
+   "question_text": "The new software has been ------- installed on all office computers.",
+   "options": {
+    "A": "succeed",
+    "B": "successfully",
+    "C": "success",
+    "D": "successful"
+   },
+   "correct_answer": "B",
+   "signal": [],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q127",
+   "part": 5,
+   "trick_id": "bi-chot-chu",
+   "group_id": null,
+   "question_text": "Please submit your ------- for the marketing position by Friday.",
+   "options": {
+    "A": "applied",
+    "B": "apply",
+    "C": "application",
+    "D": "applicable"
+   },
+   "correct_answer": "C",
+   "signal": [],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q128",
+   "part": 5,
+   "trick_id": "bi-chot-chu",
+   "group_id": null,
+   "question_text": "All visitors must comply ------- the safety rules in the factory.",
+   "options": {
+    "A": "for",
+    "B": "in",
+    "C": "to",
+    "D": "with"
+   },
+   "correct_answer": "D",
+   "signal": [],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q129",
+   "part": 5,
+   "trick_id": "bi-chot-chu",
+   "group_id": null,
+   "question_text": "The team worked late to ------- the project deadline.",
+   "options": {
+    "A": "take",
+    "B": "do",
+    "C": "meet",
+    "D": "make"
+   },
+   "correct_answer": "C",
+   "signal": [],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q130",
+   "part": 5,
+   "trick_id": "bi-chot-chu",
+   "group_id": null,
+   "question_text": "Mr. Cho is responsible ------- training all new staff members.",
+   "options": {
+    "A": "with",
+    "B": "at",
+    "C": "for",
+    "D": "on"
+   },
+   "correct_answer": "C",
+   "signal": [],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q131",
+   "part": 5,
+   "trick_id": "bi-chot-chu",
+   "group_id": null,
+   "question_text": "The new customer service policy has been very -------.",
+   "options": {
+    "A": "effective",
+    "B": "effect",
+    "C": "effectiveness",
+    "D": "effectively"
+   },
+   "correct_answer": "A",
+   "signal": [],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q132",
+   "part": 5,
+   "trick_id": "bi-chot-chu",
+   "group_id": null,
+   "question_text": "The board will ------- a decision about the new office on Monday.",
+   "options": {
+    "A": "put",
+    "B": "get",
+    "C": "do",
+    "D": "make"
+   },
+   "correct_answer": "D",
+   "signal": [],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q133",
+   "part": 5,
+   "trick_id": "bi-chot-chu",
+   "group_id": null,
+   "question_text": "All the staff members remained ------- during the long inspection.",
+   "options": {
+    "A": "patiently",
+    "B": "patient",
+    "C": "patients",
+    "D": "patience"
+   },
+   "correct_answer": "B",
+   "signal": [],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q134",
+   "part": 5,
+   "trick_id": "bi-chot-chu",
+   "group_id": null,
+   "question_text": "The ------- of the new bridge will take about two years.",
+   "options": {
+    "A": "constructive",
+    "B": "constructively",
+    "C": "construct",
+    "D": "construction"
+   },
+   "correct_answer": "D",
+   "signal": [],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q135",
+   "part": 5,
+   "trick_id": "bi-chot-chu",
+   "group_id": null,
+   "question_text": "Ms. Park gave an ------- presentation about the new product line.",
+   "options": {
+    "A": "informatively",
+    "B": "information",
+    "C": "informative",
+    "D": "inform"
+   },
+   "correct_answer": "C",
+   "signal": [],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q136",
+   "part": 5,
+   "trick_id": "bi-chot-chu",
+   "group_id": null,
+   "question_text": "------- the renovation of the lobby, guests should use the side entrance.",
+   "options": {
+    "A": "While",
+    "B": "During",
+    "C": "Although",
+    "D": "Because"
+   },
+   "correct_answer": "B",
+   "signal": [],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q137",
+   "part": 5,
+   "trick_id": "bi-chot-chu",
+   "group_id": null,
+   "question_text": "Customers have found the new online booking system very -------.",
+   "options": {
+    "A": "use",
+    "B": "useful",
+    "C": "usefully",
+    "D": "usefulness"
+   },
+   "correct_answer": "B",
+   "signal": [],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q138",
+   "part": 6,
+   "trick_id": "p6-cuoi",
+   "group_id": "PHAO_G027",
+   "question_text": "------- [4]",
+   "options": {
+    "A": "I am writing to introduce our new manager.",
+    "B": "Elevators were invented long ago.",
+    "C": "The meeting was held last week.",
+    "D": "Please contact extension 220 if you have any questions."
+   },
+   "correct_answer": "D",
+   "signal": [
+    "Please contact",
+    "if you have any questions"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q139",
+   "part": 6,
+   "trick_id": "p6-cuoi",
+   "group_id": "PHAO_G028",
+   "question_text": "------- [4]",
+   "options": {
+    "A": "We are pleased to welcome new tenants.",
+    "B": "The water was turned off yesterday.",
+    "C": "Rent is due on the first day of each month.",
+    "D": "If you have any questions about this work, please contact the management office at 555-0192."
+   },
+   "correct_answer": "D",
+   "signal": [
+    "please contact",
+    "If you have any questions"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q140",
+   "part": 6,
+   "trick_id": "p6-cuoi",
+   "group_id": "PHAO_G029",
+   "question_text": "------- [4]",
+   "options": {
+    "A": "Your card was enclosed last week.",
+    "B": "Books make great gifts.",
+    "C": "Thank you for joining our program.",
+    "D": "Should you have any problems with your card, please call our support team at 555-0110."
+   },
+   "correct_answer": "D",
+   "signal": [
+    "please call",
+    "Should you have any problems"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q141",
+   "part": 6,
+   "trick_id": "p6-cuoi",
+   "group_id": "PHAO_G030",
+   "question_text": "------- [4]",
+   "options": {
+    "A": "I am writing to place an order.",
+    "B": "The chairs were made in 2010.",
+    "C": "Please find the meeting agenda.",
+    "D": "We look forward to serving you again."
+   },
+   "correct_answer": "D",
+   "signal": [
+    "We look forward to serving you again"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q142",
+   "part": 6,
+   "trick_id": "p6-dai",
+   "group_id": "PHAO_G027",
+   "question_text": "------- [3].",
+   "options": {
+    "A": "Our cafeteria will offer a new menu.",
+    "B": "Parking permits are available online.",
+    "C": "We apologize for these delays and thank you for your patience.",
+    "D": "The elevator was built by a local company."
+   },
+   "correct_answer": "C",
+   "signal": [
+    "We apologize for these delays and thank you for your patience."
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q143",
+   "part": 6,
+   "trick_id": "p6-dai",
+   "group_id": "PHAO_G030",
+   "question_text": "------- [2].",
+   "options": {
+    "A": "We hired five new employees.",
+    "B": "The chairs were shipped this morning and should arrive on Friday.",
+    "C": "Our store is closed on Sundays.",
+    "D": "Chairs come in many colors."
+   },
+   "correct_answer": "B",
+   "signal": [
+    "The chairs were shipped this morning and should arrive on Friday."
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q144",
+   "part": 6,
+   "trick_id": "p6-dai",
+   "group_id": "PHAO_G028",
+   "question_text": "------- [1].",
+   "options": {
+    "A": "We are writing to inform you that the water pipes will be repaired next week.",
+    "B": "The swimming pool will open in June.",
+    "C": "Thank you for attending the summer party.",
+    "D": "Please contact us if you have any questions."
+   },
+   "correct_answer": "A",
+   "signal": [
+    "We are writing to inform you that the water pipes will be repaired next week."
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q145",
+   "part": 6,
+   "trick_id": "p6-dai",
+   "group_id": "PHAO_G029",
+   "question_text": "------- [1].",
+   "options": {
+    "A": "Thank you for joining the Greenleaf Books membership program.",
+    "B": "Our store will close next month.",
+    "C": "We are sorry your order was late.",
+    "D": "Please return the book by Friday."
+   },
+   "correct_answer": "A",
+   "signal": [
+    "Thank you for joining the Greenleaf Books membership program."
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q146",
+   "part": 6,
+   "trick_id": "p6-dai",
+   "group_id": "PHAO_G031",
+   "question_text": "Chọn câu phù hợp nhất điền vào chỗ trống (22).",
+   "options": {
+    "A": "Many of you told us that you wanted to shop before work.",
+    "B": "Our parking lot will be repaved next month.",
+    "C": "The store first opened twenty years ago.",
+    "D": "Please return damaged items within 30 days."
+   },
+   "correct_answer": "A",
+   "signal": [
+    "Many of you told us that you wanted to shop before work."
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q147",
+   "part": 6,
+   "trick_id": "p6-doi-chu",
+   "group_id": "PHAO_G032",
+   "question_text": "------- [4], we will not be able to include your ideas in next year's plan.",
+   "options": {
+    "A": "Therefore",
+    "B": "For example",
+    "C": "In addition",
+    "D": "Otherwise"
+   },
+   "correct_answer": "D",
+   "signal": [],
+   "gach": [
+    "A",
+    "B",
+    "C"
+   ],
+   "locked": {
+    "1": "A",
+    "2": "B",
+    "3": "C"
+   }
+  },
+  {
+   "id": "PHAO_Q148",
+   "part": 6,
+   "trick_id": "p6-doi-chu",
+   "group_id": "PHAO_G033",
+   "question_text": "We hope these changes will make the library more ------- [4] for everyone.",
+   "options": {
+    "A": "crowded",
+    "B": "expensive",
+    "C": "distant",
+    "D": "useful"
+   },
+   "correct_answer": "D",
+   "signal": [],
+   "gach": [
+    "A",
+    "B"
+   ],
+   "locked": {
+    "1": "A",
+    "2": "B"
+   }
+  },
+  {
+   "id": "PHAO_Q149",
+   "part": 6,
+   "trick_id": "p6-doi-chu",
+   "group_id": "PHAO_G029",
+   "question_text": "------- [3], the discount cannot be applied.",
+   "options": {
+    "A": "Therefore",
+    "B": "In addition",
+    "C": "Otherwise",
+    "D": "For example"
+   },
+   "correct_answer": "C",
+   "signal": [],
+   "gach": [
+    "A",
+    "B"
+   ],
+   "locked": {
+    "1": "A",
+    "2": "B"
+   }
+  },
+  {
+   "id": "PHAO_Q150",
+   "part": 6,
+   "trick_id": "p6-doi-chu",
+   "group_id": "PHAO_G028",
+   "question_text": "------- [3], the work may take longer if the weather is bad.",
+   "options": {
+    "A": "Therefore",
+    "B": "Similarly",
+    "C": "However",
+    "D": "For example"
+   },
+   "correct_answer": "C",
+   "signal": [],
+   "gach": [
+    "A",
+    "B"
+   ],
+   "locked": {
+    "1": "A",
+    "2": "B"
+   }
+  },
+  {
+   "id": "PHAO_Q151",
+   "part": 7,
+   "trick_id": "p7-not",
+   "group_id": "PHAO_G034",
+   "question_text": "What is NOT mentioned as being paid for by the company?",
+   "options": {
+    "A": "Entertainment",
+    "B": "Hotel",
+    "C": "Taxi fares",
+    "D": "Meals"
+   },
+   "correct_answer": "A",
+   "signal": [
+    "NOT",
+    "hotel",
+    "meals",
+    "taxi fares"
+   ],
+   "gach": [
+    "B",
+    "C",
+    "D"
+   ]
+  },
+  {
+   "id": "PHAO_Q152",
+   "part": 7,
+   "trick_id": "p7-not",
+   "group_id": "PHAO_G035",
+   "question_text": "What is NOT listed as a requirement for the job?",
+   "options": {
+    "A": "Retail experience",
+    "B": "Computer skills",
+    "C": "Weekend availability",
+    "D": "A driver's license"
+   },
+   "correct_answer": "D",
+   "signal": [
+    "NOT",
+    "retail experience",
+    "work weekends",
+    "computer skills"
+   ],
+   "gach": [
+    "A",
+    "B",
+    "C"
+   ]
+  },
+  {
+   "id": "PHAO_Q153",
+   "part": 7,
+   "trick_id": "p7-not",
+   "group_id": "PHAO_G036",
+   "question_text": "What is NOT mentioned in the notice?",
+   "options": {
+    "A": "The date of the closure",
+    "B": "Another place to use",
+    "C": "Free coffee in the lobby",
+    "D": "The cost of the cleaning"
+   },
+   "correct_answer": "D",
+   "signal": [
+    "NOT",
+    "Monday, May 4",
+    "kitchen on the second floor",
+    "Free coffee"
+   ],
+   "gach": [
+    "A",
+    "B",
+    "C"
+   ]
+  },
+  {
+   "id": "PHAO_Q154",
+   "part": 7,
+   "trick_id": "p7-not",
+   "group_id": "PHAO_G037",
+   "question_text": "What is NOT mentioned in the notice?",
+   "options": {
+    "A": "A fee for late books",
+    "B": "A rule about laptops",
+    "C": "A higher borrowing limit",
+    "D": "A new opening time"
+   },
+   "correct_answer": "A",
+   "signal": [
+    "NOT",
+    "Laptops",
+    "borrow up to 10 books",
+    "open at 8 A.M."
+   ],
+   "gach": [
+    "B",
+    "C",
+    "D"
+   ]
+  },
+  {
+   "id": "PHAO_Q155",
+   "part": 7,
+   "trick_id": "p7-not",
+   "group_id": "PHAO_G038",
+   "question_text": "What is NOT offered by the inn?",
+   "options": {
+    "A": "Breakfast",
+    "B": "Parking",
+    "C": "A boat ticket",
+    "D": "A city map"
+   },
+   "correct_answer": "D",
+   "signal": [
+    "NOT",
+    "breakfast",
+    "parking",
+    "boat ticket"
+   ],
+   "gach": [
+    "A",
+    "B",
+    "C"
+   ]
+  },
+  {
+   "id": "PHAO_Q156",
+   "part": 7,
+   "trick_id": "p7-so",
+   "group_id": "PHAO_G034",
+   "question_text": "When will Ms. Shah lead a training session?",
+   "options": {
+    "A": "October 12",
+    "B": "October 4",
+    "C": "October 16",
+    "D": "October 14"
+   },
+   "correct_answer": "D",
+   "signal": [
+    "training session",
+    "October 14"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q157",
+   "part": 7,
+   "trick_id": "p7-so",
+   "group_id": "PHAO_G039",
+   "question_text": "When does Mr. Cole need his order?",
+   "options": {
+    "A": "June 20",
+    "B": "June 2",
+    "C": "June 15",
+    "D": "June 5"
+   },
+   "correct_answer": "D",
+   "signal": [
+    "need",
+    "June 5"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q158",
+   "part": 7,
+   "trick_id": "p7-so",
+   "group_id": "PHAO_G040",
+   "question_text": "By when must staff remove their items from the refrigerator?",
+   "options": {
+    "A": "June 10",
+    "B": "June 1",
+    "C": "June 15",
+    "D": "June 12"
+   },
+   "correct_answer": "D",
+   "signal": [
+    "refrigerator",
+    "June 12"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q159",
+   "part": 7,
+   "trick_id": "p7-so",
+   "group_id": "PHAO_G041",
+   "question_text": "How much does one ink cartridge cost?",
+   "options": {
+    "A": "$100",
+    "B": "$25",
+    "C": "$30",
+    "D": "$5"
+   },
+   "correct_answer": "B",
+   "signal": [
+    "Ink cartridge",
+    "$25"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q160",
+   "part": 7,
+   "trick_id": "p7-so",
+   "group_id": "PHAO_G042",
+   "question_text": "When did Ms. Torres originally plan to attend a workshop?",
+   "options": {
+    "A": "April 4",
+    "B": "April 25",
+    "C": "April 1",
+    "D": "April 11"
+   },
+   "correct_answer": "D",
+   "signal": [
+    "Old workshop",
+    "April 11"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q161",
+   "part": 7,
+   "trick_id": "p7-so",
+   "group_id": "PHAO_G043",
+   "question_text": "By what date must sales staff attend a session?",
+   "options": {
+    "A": "March 3",
+    "B": "March 10",
+    "C": "March 28",
+    "D": "April 1"
+   },
+   "correct_answer": "D",
+   "signal": [
+    "before April 1",
+    "April 1"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q162",
+   "part": 7,
+   "trick_id": "p7-so",
+   "group_id": "PHAO_G039",
+   "question_text": "What item is Mr. Cole ordering?",
+   "options": {
+    "A": "Brochures",
+    "B": "Flyers",
+    "C": "Business cards",
+    "D": "Posters"
+   },
+   "correct_answer": "B",
+   "signal": [
+    "FL-2",
+    "Flyers"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q163",
+   "part": 7,
+   "trick_id": "p7-muc-dich",
+   "group_id": "PHAO_G043",
+   "question_text": "What is the purpose of the e-mail?",
+   "options": {
+    "A": "To introduce a new trainer",
+    "B": "To announce training sessions",
+    "C": "To change a sales target",
+    "D": "To invite staff to a party"
+   },
+   "correct_answer": "B",
+   "signal": [
+    "purpose",
+    "announce our spring product training sessions"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q164",
+   "part": 7,
+   "trick_id": "p7-muc-dich",
+   "group_id": "PHAO_G044",
+   "question_text": "What is the article mainly about?",
+   "options": {
+    "A": "A business opening a new store",
+    "B": "A new train station",
+    "C": "A cooking contest",
+    "D": "A job training program"
+   },
+   "correct_answer": "A",
+   "signal": [
+    "mainly about",
+    "will open a second location"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q165",
+   "part": 7,
+   "trick_id": "p7-muc-dich",
+   "group_id": "PHAO_G045",
+   "question_text": "What is the main topic of the discussion?",
+   "options": {
+    "A": "Hiring new staff",
+    "B": "Buying a new TV",
+    "C": "Preparing for a client meeting",
+    "D": "Planning a lunch"
+   },
+   "correct_answer": "C",
+   "signal": [
+    "main topic",
+    "Is the meeting room ready?"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q166",
+   "part": 7,
+   "trick_id": "p7-muc-dich",
+   "group_id": "PHAO_G046",
+   "question_text": "What is the purpose of the advertisement?",
+   "options": {
+    "A": "To sell carpets",
+    "B": "To promote a cleaning business",
+    "C": "To announce an office move",
+    "D": "To hire office cleaners"
+   },
+   "correct_answer": "B",
+   "signal": [
+    "purpose",
+    "Office cleaning made easy!"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q167",
+   "part": 7,
+   "trick_id": "p7-thu-tu",
+   "group_id": "PHAO_G047",
+   "question_text": "What is mentioned about the charity run?",
+   "options": {
+    "A": "It has been rescheduled.",
+    "B": "It has been canceled.",
+    "C": "It will be shorter.",
+    "D": "It will start at a new place."
+   },
+   "correct_answer": "A",
+   "signal": [
+    "postponed"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q168",
+   "part": 7,
+   "trick_id": "p7-thu-tu",
+   "group_id": "PHAO_G047",
+   "question_text": "When should volunteers arrive?",
+   "options": {
+    "A": "By 7 A.M. on August 20",
+    "B": "By 7 A.M. on September 7",
+    "C": "By noon on September 7",
+    "D": "On August 20"
+   },
+   "correct_answer": "B",
+   "signal": [
+    "September 7",
+    "by 7 A.M."
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q169",
+   "part": 7,
+   "trick_id": "p7-thu-tu",
+   "group_id": "PHAO_G047",
+   "question_text": "What is stated about lunch?",
+   "options": {
+    "A": "Volunteers must bring their own.",
+    "B": "It costs a small fee.",
+    "C": "It will be free for volunteers.",
+    "D": "It will be served before the run."
+   },
+   "correct_answer": "C",
+   "signal": [
+    "at no charge"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q170",
+   "part": 7,
+   "trick_id": "p7-thu-tu",
+   "group_id": "PHAO_G048",
+   "question_text": "What is the purpose of the notice?",
+   "options": {
+    "A": "To announce the reopening of a facility",
+    "B": "To advertise new swimming lessons",
+    "C": "To hire lifeguards",
+    "D": "To raise membership fees"
+   },
+   "correct_answer": "A",
+   "signal": [
+    "will reopen on July 1"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q171",
+   "part": 7,
+   "trick_id": "p7-thu-tu",
+   "group_id": "PHAO_G048",
+   "question_text": "What will members receive in July?",
+   "options": {
+    "A": "A discount on lessons",
+    "B": "Free towel service",
+    "C": "A new locker",
+    "D": "A swimming cap"
+   },
+   "correct_answer": "B",
+   "signal": [
+    "complimentary towel service"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q172",
+   "part": 7,
+   "trick_id": "p7-thu-tu",
+   "group_id": "PHAO_G048",
+   "question_text": "What are members asked to do to use a lane?",
+   "options": {
+    "A": "Pay an extra fee",
+    "B": "Arrive early in the morning",
+    "C": "Make a reservation in advance",
+    "D": "Bring their own towels"
+   },
+   "correct_answer": "C",
+   "signal": [
+    "at least one day in advance"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q173",
+   "part": 7,
+   "trick_id": "p7-thu-tu",
+   "group_id": "PHAO_G049",
+   "question_text": "What is the purpose of the e-mail?",
+   "options": {
+    "A": "To report a problem with an order",
+    "B": "To advertise a new chair",
+    "C": "To request a payment",
+    "D": "To confirm a delivery date"
+   },
+   "correct_answer": "A",
+   "signal": [
+    "out of stock"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q174",
+   "part": 7,
+   "trick_id": "p7-thu-tu",
+   "group_id": "PHAO_G049",
+   "question_text": "What is indicated about the black chair?",
+   "options": {
+    "A": "It is more expensive.",
+    "B": "It can be sent right away.",
+    "C": "It is sold out.",
+    "D": "It arrives on May 20."
+   },
+   "correct_answer": "B",
+   "signal": [
+    "available now"
+   ],
+   "gach": []
+  },
+  {
+   "id": "PHAO_Q175",
+   "part": 7,
+   "trick_id": "p7-thu-tu",
+   "group_id": "PHAO_G049",
+   "question_text": "What is Mr. Fox asked to do?",
+   "options": {
+    "A": "Return a chair",
+    "B": "Pay a $15 fee",
+    "C": "Reply by May 8",
+    "D": "Visit the store"
+   },
+   "correct_answer": "C",
+   "signal": [
+    "Please reply by May 8"
+   ],
+   "gach": []
+  }
+ ]
+}

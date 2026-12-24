@@ -1,35 +1,27 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/hoasauoke-ship-it/TOEIC_Hack_Lab/main/data/schema.json",
-  "title": "TOEIC Hack Lab – Test File",
-  "description": "Khuôn mẫu cho mọi file đề trong data/tests/. Một file = 1 bộ đề (full 200 câu) hoặc 1 bộ luyện mẹo. Đoạn văn/hội thoại dùng chung (Part 3, 4, 6, 7) khai báo 1 lần trong 'groups', câu hỏi trỏ tới bằng group_id.",
+  "title": "File câu luyện Phao Mẹo",
   "type": "object",
+  "additionalProperties": false,
   "required": [
     "test_id",
     "title",
     "type",
     "questions"
   ],
-  "additionalProperties": false,
   "properties": {
     "test_id": {
       "type": "string",
-      "pattern": "^[A-Z0-9_]+$",
-      "description": "Mã bộ đề, viết HOA, ví dụ ETS2024_T01, PRACTICE_SAMPLE"
+      "pattern": "^[A-Z0-9_]+$"
     },
     "title": {
       "type": "string"
     },
     "type": {
-      "type": "string",
-      "enum": [
-        "full_test",
-        "rule_drill"
-      ]
+      "const": "rule_drill"
     },
     "source": {
-      "type": "string",
-      "description": "Nguồn: ETS, Hacker, tự soạn..."
+      "type": "string"
     },
     "version": {
       "type": "string"
@@ -37,412 +29,145 @@
     "groups": {
       "type": "array",
       "items": {
-        "$ref": "#/$defs/group"
-      },
-      "default": []
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "group_id",
+          "part",
+          "passage"
+        ],
+        "properties": {
+          "group_id": {
+            "type": "string"
+          },
+          "part": {
+            "enum": [
+              3,
+              4,
+              6,
+              7
+            ]
+          },
+          "passage": {
+            "type": "string",
+            "minLength": 1
+          },
+          "skipped": {
+            "type": "boolean",
+            "description": "true = hiện dải 'Cụm trước: BỎ' (chiêu trôi băng)"
+          },
+          "table": {
+            "type": "array",
+            "items": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
     },
     "questions": {
       "type": "array",
       "minItems": 1,
       "items": {
-        "$ref": "#/$defs/question"
-      }
-    }
-  },
-  "$defs": {
-    "nullable_url": {
-      "type": [
-        "string",
-        "null"
-      ],
-      "description": "Đường dẫn tuyệt đối (https://...) hoặc tương đối từ gốc repo (data/media/...). Để null nếu chưa có.",
-      "default": null
-    },
-    "options": {
-      "type": "object",
-      "description": "Part 2 chỉ có A, B, C. Các Part khác có đủ A, B, C, D. Part 1 & 2 có thể để chuỗi rỗng nếu đề gốc không in đáp án.",
-      "required": [
-        "A",
-        "B",
-        "C"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "A": {
-          "type": "string"
-        },
-        "B": {
-          "type": "string"
-        },
-        "C": {
-          "type": "string"
-        },
-        "D": {
-          "type": "string"
-        }
-      }
-    },
-    "group": {
-      "type": "object",
-      "description": "Đoạn văn / hội thoại / bài nói dùng chung cho nhiều câu (Part 3, 4, 6, 7).",
-      "required": [
-        "group_id",
-        "part",
-        "question_ids"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "group_id": {
-          "type": "string",
-          "description": "Ví dụ: ETS2024_T01_G032 (câu đầu tiên của nhóm)"
-        },
-        "part": {
-          "type": "integer",
-          "enum": [
-            3,
-            4,
-            6,
-            7
-          ]
-        },
-        "title": {
-          "type": "string",
-          "description": "Ví dụ: 'Questions 32-34 refer to the following conversation.'"
-        },
-        "passage": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "Toàn văn đoạn đọc / lời thoại. Lời thoại ghi dạng 'M: ... \\nW: ...'"
-        },
-        "passages": {
-          "type": "array",
-          "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "part",
+          "trick_id",
+          "question_text",
+          "options",
+          "correct_answer",
+          "signal",
+          "gach"
+        ],
+        "properties": {
+          "id": {
             "type": "string"
           },
-          "description": "Part 7 đa văn bản (2–3 bài). Dùng thay cho passage."
-        },
-        "scene_desc": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "Mô tả bối cảnh / hình ảnh bằng tiếng Việt"
-        },
-        "speakers": {
-          "type": "array",
-          "items": {
+          "part": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 7
+          },
+          "trick_id": {
             "type": "string",
+            "description": "mã chiêu trong data/cheat_sheet.json"
+          },
+          "group_id": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "question_text": {
+            "type": "string"
+          },
+          "options": {
+            "type": "object",
+            "minProperties": 3,
+            "maxProperties": 4,
+            "propertyNames": {
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ]
+            },
+            "additionalProperties": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "correct_answer": {
+            "enum": [
+              "A",
+              "B",
+              "C",
+              "D"
+            ]
+          },
+          "signal": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "chữ tô vàng sau khi khoanh"
+          },
+          "gach": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ]
+            },
+            "description": "đáp án bị chiêu này gạch (tô đỏ)"
+          },
+          "image_url": {
+            "type": "string"
+          },
+          "scene_desc": {
+            "type": "string"
+          },
+          "speaker_gender": {
             "enum": [
               "man",
-              "woman",
-              "narrator"
+              "woman"
             ]
-          }
-        },
-        "audio_url": {
-          "$ref": "#/$defs/nullable_url"
-        },
-        "image_url": {
-          "$ref": "#/$defs/nullable_url"
-        },
-        "lines_vi": {
-          "type": "array",
-          "description": "V7.0 Phao Cứu Sinh (Part 3/4): từng lượt thoại / câu nói kèm dịch nghĩa. en phải ghép lại đúng bằng passage.",
-          "items": {
+          },
+          "locked": {
             "type": "object",
-            "required": ["en", "vi"],
-            "additionalProperties": false,
-            "properties": { "en": { "type": "string" }, "vi": { "type": "string" } }
-          }
-        },
-        "question_ids": {
-          "type": "array",
-          "minItems": 1,
-          "items": {
-            "type": "string"
+            "description": "Part 6: chữ đã chắc ở các ô trước cùng bài"
           }
         }
       }
-    },
-    "question": {
-      "type": "object",
-      "required": [
-        "id",
-        "test_id",
-        "part",
-        "rule_code",
-        "question_text",
-        "options",
-        "correct_answer",
-        "visual_rule",
-        "trap_warning",
-        "scene_desc",
-        "audio_url",
-        "image_url"
-      ],
-      "additionalProperties": false,
-      "properties": {
-        "id": {
-          "type": "string",
-          "description": "Mã câu duy nhất toàn hệ thống: <test_id>_Q<số 3 chữ số>, ví dụ ETS2024_T01_Q101"
-        },
-        "test_id": {
-          "type": "string",
-          "description": "Trùng test_id của file chứa câu"
-        },
-        "question_number": {
-          "type": [
-            "integer",
-            "null"
-          ],
-          "minimum": 1,
-          "maximum": 200,
-          "description": "Số câu 1 ➔ 200 trong đề full. null với câu luyện mẹo lẻ."
-        },
-        "part": {
-          "type": "integer",
-          "minimum": 1,
-          "maximum": 7
-        },
-        "rule_code": {
-          "type": "string",
-          "pattern": "^P[1-7]-[0-9]{2}$",
-          "description": "Phải có trong data/rules_index.json, ví dụ P5-01"
-        },
-        "group_id": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "Bắt buộc với Part 3, 4, 6, 7 – trỏ tới groups[].group_id",
-          "default": null
-        },
-        "level": {
-          "type": "string",
-          "enum": [
-            "easy",
-            "medium",
-            "hard"
-          ],
-          "default": "medium"
-        },
-        "source": {
-          "type": "string"
-        },
-        "question_text": {
-          "type": "string",
-          "description": "Nội dung câu hỏi. Part 1: để chuỗi rỗng. Part 2: câu hỏi người nói. Part 5/6: câu có chỗ trống ghi '-------'."
-        },
-        "options": {
-          "$ref": "#/$defs/options"
-        },
-        "correct_answer": {
-          "type": "string",
-          "enum": [
-            "A",
-            "B",
-            "C",
-            "D"
-          ]
-        },
-        "signal_hint": {
-          "type": "string",
-          "description": "V4.0 – Dòng 1 khung giải thích 3 dòng: [Dấu hiệu mặt chữ / âm thanh] chỉ rõ từ khoá hoặc đuôi từ nhận diện. Thiếu ➔ app tự ghép từ xray_keywords. Cùng luật Zero-Grammar."
-        },
-        "visual_rule": {
-          "type": "string",
-          "minLength": 1,
-          "description": "Dòng 2 [Mẹo khoanh 3 giây]: công thức chốt 'Thấy A ➔ Khoanh B' – chỉ dùng mặt chữ, đuôi từ, mũi tên ➔. Cấm thuật ngữ ngữ pháp (xem config.zero_grammar.blacklist)."
-        },
-        "trap_warning": {
-          "type": "string",
-          "description": "Dòng 3 [Bẫy cần tránh]: bẫy của đáp án nhiễu để gạch bỏ. Cùng luật Zero-Grammar. Để chuỗi rỗng nếu không có."
-        },
-        "xray_keywords": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "default": [],
-          "description": "Các mặt chữ cần làm sáng (X-ray) trong câu/đoạn văn"
-        },
-        "explanation": {
-          "type": "string",
-          "description": "Giải thích thêm (tuỳ chọn), cùng luật Zero-Grammar"
-        },
-        "scene_desc": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "Mô tả tranh (Part 1) hoặc bối cảnh. null nếu không cần."
-        },
-        "transcript": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "Lời đọc Part 1–2 (câu hỏi + đáp án) để đọc giọng máy khi chưa có audio",
-          "default": null
-        },
-        "speaker_gender": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "enum": [
-            "man",
-            "woman",
-            "narrator",
-            null
-          ],
-          "default": null
-        },
-        "accent": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "enum": [
-            "US",
-            "UK",
-            "AU",
-            "CA",
-            null
-          ],
-          "default": null,
-          "description": "Vùng giọng đọc (V3.0 neuralVoiceEngine). null = tự trộn 4 vùng."
-        },
-        "trap_types": {
-          "type": "object",
-          "description": "V3.0 trapProfiler: nhãn loại bẫy cho từng đáp án sai. Thiếu ➔ app tự đoán bằng mặt chữ.",
-          "additionalProperties": false,
-          "patternProperties": {
-            "^[A-D]$": {
-              "type": "string",
-              "enum": [
-                "repeat_sound",
-                "homophone",
-                "wrong_ending",
-                "time_shift",
-                "outside_inference"
-              ]
-            }
-          }
-        },
-        "irt_a": {
-          "type": "number",
-          "description": "V3.0 MIRT: độ phân biệt riêng của câu (mặc định trong config)"
-        },
-        "irt_b": {
-          "type": "number",
-          "description": "V3.0 MIRT: độ khó riêng của câu, thang −3..3 (mặc định theo level)"
-        },
-        "audio_url": {
-          "$ref": "#/$defs/nullable_url"
-        },
-        "image_url": {
-          "$ref": "#/$defs/nullable_url"
-        },
-        "translation_vi": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "Dịch nghĩa tiếng Việt câu hỏi + đáp án đúng (hiện sau khi khoanh)."
-        },
-        "options_vi": {
-          "type": "object",
-          "description": "V7.0 Phao Cứu Sinh (Part 1/2): dịch nghĩa từng đáp án A/B/C/D. Tên người / thứ / thành phố giữ chữ tiếng Anh.",
-          "additionalProperties": false,
-          "properties": { "A": { "type": "string" }, "B": { "type": "string" }, "C": { "type": "string" }, "D": { "type": "string" } }
-        },
-        "question_vi": {
-          "type": "string",
-          "description": "V7.0 Phao Cứu Sinh (Part 2): dịch nghĩa câu hỏi người nói đầu."
-        },
-        "photo_url": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "Ảnh chụp thật Part 1 (giấy phép tự do, đóng gói ở public/images/photos/, nguồn ghi trong public/images/photos/CREDITS.md). Lỗi ➔ dùng image_url (SVG)."
-        },
-        "photo_credit": {
-          "type": [
-            "string",
-            "null"
-          ],
-          "description": "Tác giả + giấy phép + link nguồn của photo_url."
-        }
-      },
-      "allOf": [
-        {
-          "if": {
-            "properties": {
-              "part": {
-                "enum": [
-                  3,
-                  4,
-                  6,
-                  7
-                ]
-              }
-            }
-          },
-          "then": {
-            "required": [
-              "group_id"
-            ],
-            "properties": {
-              "group_id": {
-                "type": "string"
-              }
-            }
-          }
-        },
-        {
-          "if": {
-            "properties": {
-              "part": {
-                "const": 2
-              }
-            }
-          },
-          "then": {
-            "properties": {
-              "correct_answer": {
-                "enum": [
-                  "A",
-                  "B",
-                  "C"
-                ]
-              },
-              "options": {
-                "not": {
-                  "required": [
-                    "D"
-                  ]
-                }
-              }
-            }
-          },
-          "else": {
-            "properties": {
-              "options": {
-                "required": [
-                  "A",
-                  "B",
-                  "C",
-                  "D"
-                ]
-              }
-            }
-          }
-        }
-      ]
     }
   }
 }

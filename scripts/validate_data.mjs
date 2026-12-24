@@ -1,11 +1,9 @@
 // Chạy: npm run check:data
-// 1) Mọi file .json trong config/ + data/ đúng cú pháp
-// 2) Mọi file đề trong data/tests/ khớp khuôn data/schema.json
-// 3) rule_code có trong data/rules_index.json, group_id trỏ đúng nhóm, đáp án đúng nằm trong options, id không trùng
-//    Part 1: image_url bắt buộc, file tranh phải có trong public/
-// 4) V7.0 Viet-Sound: 100 Âm Thanh đủ 100 chữ, mọi cách đọc bồi KHÔNG chứa ký hiệu phiên âm quốc tế;
-//    options_vi khớp chữ cái đáp án; lines_vi ghép lại đúng passage (Part 3/4)
-// 5) Mọi file đề đã được đăng ký ở manifest + config (gọi register --check)
+// 1) Mọi file .json đúng cú pháp
+// 2) File câu luyện trong data/tests/ khớp khuôn data/schema.json, id không trùng, đáp án / nhóm / tranh có thật
+// 3) data/cheat_sheet.json: tối đa 25 chiêu, đủ 7 Part, có căn cứ cho tỷ lệ, mỗi chiêu ≥ 3 câu để thử
+// 4) Đọc bồi không chứa ký hiệu phiên âm quốc tế, phủ mọi chữ phần Nghe
+// 5) Mọi file đề đã đăng ký ở manifest + config
 import Ajv2020 from 'ajv/dist/2020.js'
 import { execFileSync } from 'node:child_process'
 import { existsSync } from 'node:fs'
@@ -15,84 +13,75 @@ import { root, readText, readJson, listAllJson, listTestFiles, TESTS_DIR } from 
 let bad = 0
 const fail = (msg) => { bad++; console.log('✗ ' + msg) }
 
-// 1) Cú pháp JSON
 for (const p of listAllJson()) {
   try { JSON.parse(readText(p)) } catch (e) { fail(`${p}: JSON hỏng ➔ ${e.message}`) }
 }
+if (bad) process.exit(1)
 
-// 2) + 3) Nội dung đề
-const ajv = new Ajv2020({ allErrors: true, strict: false })
-const validate = ajv.compile(readJson('data/schema.json'))
-const rulesIndex = readJson('data/rules_index.json')
-const parts = Array.isArray(rulesIndex.parts) ? rulesIndex.parts : Object.values(rulesIndex.parts ?? {})
-const ruleCodes = new Set(parts.flatMap((p) => (p.rules ?? []).map((r) => r.rule_code)))
-const seenIds = new Map()
+// Sổ tay chiêu
+const { tricks, groups: trickGroups } = readJson('data/cheat_sheet.json')
+const byId = new Map(tricks.map((t) => [t.id, t]))
+if (byId.size !== tricks.length) fail('cheat_sheet: id chiêu bị trùng')
+if (tricks.length > 25) fail(`cheat_sheet: ${tricks.length} chiêu, tối đa 25`)
+for (const t of tricks) {
+  const at = `cheat_sheet ${t.id}`
+  const { kind, hit, total } = t.basis ?? {}
+  if (!trickGroups.some((g) => g.id === t.group)) fail(`${at}: group "${t.group}" không có`)
+  if (!['nghe', 'thay'].includes(t.sense)) fail(`${at}: sense phải là nghe / thay`)
+  if (!t.acts?.length || t.acts.some((a) => !['khoanh', 'gach'].includes(a.do) || !a.text)) fail(`${at}: acts sai`)
+  if (!['do', 'mau_nho', 'uoc_luong', 'cuu_gio'].includes(kind)) fail(`${at}: thiếu căn cứ tỷ lệ (basis.kind)`)
+  if (kind === 'do' && !total) fail(`${at}: tỷ lệ "đo" phải có total`)
+  if (hit && total && kind === 'do' && Math.abs(100 * hit / total - t.rate) > 1) fail(`${at}: ghi ${t.rate}% nhưng ${hit}/${total} = ${Math.round(100 * hit / total)}%`)
+  if (t.group === 'keo_chac' && kind !== 'mau_nho' && t.rate < 80) fail(`${at}: ${t.rate}% không được nằm ở Kèo Chắc`)
+}
+for (let p = 1; p <= 7; p++) if (tricks.filter((t) => t.parts.includes(p)).length < 3) fail(`cheat_sheet: Part ${p} chưa đủ 3 chiêu`)
 
+// Câu luyện
+const validate = new Ajv2020({ allErrors: true, strict: false }).compile(readJson('data/schema.json'))
+const sounds = readJson('data/viet_sound.json').words
+const seen = new Set()
+const perTrick = new Map()
+const noSound = new Set()
+const hear = (text) => {
+  for (const w of text.toLowerCase().match(/[a-z][a-z']*/g) ?? []) {
+    if (!sounds[w] && !sounds[w.replace(/'s$|es$|s$/, '')] && !sounds[w.replace(/s$/, '')]) noSound.add(w)
+  }
+}
 for (const file of listTestFiles()) {
-  let t
-  try { t = readJson(`${TESTS_DIR}/${file}`) } catch { continue } // đã báo ở bước 1
+  const t = readJson(`${TESTS_DIR}/${file}`)
   if (!validate(t)) {
-    for (const e of validate.errors.slice(0, 15)) fail(`${file}${e.instancePath || ''}: ${e.message}${e.params?.additionalProperty ? ` (${e.params.additionalProperty})` : ''}`)
-    if (validate.errors.length > 15) fail(`${file}: còn ${validate.errors.length - 15} lỗi khuôn nữa`)
+    for (const e of validate.errors.slice(0, 15)) fail(`${file}${e.instancePath}: ${e.message}`)
+    continue
   }
-  const groups = new Set((t.groups ?? []).map((g) => g.group_id))
-  for (const q of t.questions ?? []) {
-    const where = `${file} ${q.id}`
-    if (seenIds.has(q.id)) fail(`${where}: id trùng với ${seenIds.get(q.id)}`)
-    else seenIds.set(q.id, file)
-    if (q.rule_code && !ruleCodes.has(q.rule_code)) fail(`${where}: rule_code "${q.rule_code}" không có trong rules_index.json`)
-    if (q.group_id && !groups.has(q.group_id)) fail(`${where}: group_id "${q.group_id}" không có trong groups`)
-    if (q.options && q.correct_answer && !(q.correct_answer in q.options)) fail(`${where}: correct_answer "${q.correct_answer}" không nằm trong options`)
-    // Part 1 bắt buộc có tranh. Đường dẫn tương đối ➔ tính từ public/ (vd images/part1/<id>.svg) và file phải tồn tại.
-    if (Number(q.part) === 1) {
-      if (!q.image_url) fail(`${where}: Part 1 phải có image_url (vd "images/part1/${q.id}.svg")`)
-      else if (!/^(https?:|data:)/.test(q.image_url) && !existsSync(join(root, 'public', q.image_url.replace(/^\.?\//, ''))))
-        fail(`${where}: không thấy file tranh public/${q.image_url}`)
-    }
+  const groups = new Map((t.groups ?? []).map((g) => [g.group_id, g]))
+  for (const g of groups.values()) if (g.part <= 4) hear(g.passage.replace(/^[MW]\d?:/gm, ''))
+  for (const q of t.questions) {
+    const at = `${file} ${q.id}`
+    const trick = byId.get(q.trick_id)
+    const group = groups.get(q.group_id)
+    if (seen.has(q.id)) fail(`${at}: id trùng`)
+    seen.add(q.id)
+    perTrick.set(q.trick_id, (perTrick.get(q.trick_id) ?? 0) + 1)
+    if (!trick) fail(`${at}: trick_id "${q.trick_id}" không có trong cheat_sheet`)
+    else if (!trick.parts.includes(q.part)) fail(`${at}: chiêu ${trick.id} không thuộc Part ${q.part}`)
+    if (q.group_id && !group) fail(`${at}: group_id "${q.group_id}" không có`)
+    if ([3, 4, 6, 7].includes(q.part) && !group) fail(`${at}: Part ${q.part} phải có group_id`)
+    if (!(q.correct_answer in q.options)) fail(`${at}: đáp án đúng không nằm trong options`)
+    if (Object.keys(q.options).length !== (q.part === 2 ? 3 : 4)) fail(`${at}: sai số đáp án`)
+    if (q.gach.includes(q.correct_answer)) fail(`${at}: chiêu gạch trúng đáp án đúng`)
+    const shown = [q.question_text, ...Object.values(q.options), group?.passage, ...(group?.table ?? []).flat()].join('\n').toLowerCase()
+    for (const s of q.signal) if (!shown.includes(s.toLowerCase())) fail(`${at}: tín hiệu "${s}" không xuất hiện trong câu`)
+    if (q.part === 1 && (!q.image_url || !existsSync(join(root, 'public', q.image_url)))) fail(`${at}: Part 1 thiếu tranh`)
+    if (q.part <= 2) [q.question_text, ...Object.values(q.options)].forEach(hear)
   }
 }
+for (const t of tricks) if ((perTrick.get(t.id) ?? 0) < 3) fail(`cheat_sheet ${t.id}: chỉ có ${perTrick.get(t.id) ?? 0} câu để thử, cần ≥ 3`)
 
-// 4) Viet-Sound + dịch nghĩa Phao Cứu Sinh
 const IPA = /[əɪʊɔɑæʌɛʃʒθðŋˈˌːɜɒɐɹɾʔ]/
-try {
-  const s100 = readJson('data/survival_sounds_100.json').words ?? []
-  if (s100.length !== 100) fail(`data/survival_sounds_100.json: cần đúng 100 chữ, đang có ${s100.length}`)
-  const dup = s100.map((e) => e.w.toLowerCase()).filter((w, i, a) => a.indexOf(w) !== i)
-  if (dup.length) fail(`data/survival_sounds_100.json: chữ bị trùng ➔ ${dup.join(', ')}`)
-  for (const e of s100) {
-    if (!e.w || !e.say || !e.vi) fail(`data/survival_sounds_100.json "${e.w}": thiếu w / say / vi`)
-    if (IPA.test(e.say ?? '')) fail(`data/survival_sounds_100.json "${e.w}": say có ký hiệu phiên âm quốc tế ➔ chỉ viết bằng chữ Việt`)
-  }
-  for (const [w, say] of Object.entries(readJson('data/viet_sound.json').words ?? {}))
-    if (IPA.test(say)) fail(`data/viet_sound.json "${w}": có ký hiệu phiên âm quốc tế`)
-  const pairs = readJson('data/confusable_pairs.json').pairs ?? []
-  for (const [i, p] of pairs.entries()) {
-    for (const e of [p.a, p.b]) {
-      if (!e?.w || !e?.say || !e?.vi) fail(`data/confusable_pairs.json [${i}]: mỗi chữ cần w / say / vi`)
-      else if (IPA.test(e.say)) fail(`data/confusable_pairs.json "${e.w}": say có ký hiệu phiên âm quốc tế`)
-    }
-  }
-  for (const src of ['data/listen_phonetics.json', 'data/survival_glossary.json'])
-    for (const e of readJson(src).words ?? []) if (e.say && IPA.test(e.say)) fail(`${src} "${e.w}": say có ký hiệu phiên âm quốc tế`)
-} catch (e) { fail(`Viet-Sound: ${e.message}`) }
-const norm = (t = '') => t.split(/\s+/).join(' ').trim()
-for (const file of listTestFiles()) {
-  let t
-  try { t = readJson(`${TESTS_DIR}/${file}`) } catch { continue }
-  for (const q of t.questions ?? []) {
-    for (const k of Object.keys(q.options_vi ?? {})) if (!(k in (q.options ?? {}))) fail(`${file} ${q.id}: options_vi có "${k}" nhưng options không có`)
-  }
-  for (const g of t.groups ?? []) {
-    if (!g.lines_vi?.length) continue
-    const whole = norm(g.passages?.join(' ') ?? g.passage ?? '')
-    if (norm(g.lines_vi.map((l) => l.en).join(' ')) !== whole) fail(`${file} ${g.group_id}: lines_vi[].en ghép lại không khớp passage (sửa lời thoại thì sửa cả lines_vi)`)
-  }
-}
+for (const [w, say] of Object.entries(sounds)) if (IPA.test(say)) fail(`viet_sound "${w}": có ký hiệu phiên âm quốc tế`)
+if (noSound.size) console.log(`⚠ Chưa có đọc bồi: ${[...noSound].join(', ')} ➔ chạy scripts/tools/build_viet_sound.py`)
 
-// 5) Đăng ký đề
-try {
-  execFileSync(process.execPath, [join(root, 'scripts/register_tests.mjs'), '--check'], { stdio: 'inherit' })
-} catch { bad++ }
+try { execFileSync(process.execPath, [join(root, 'scripts/register_tests.mjs'), '--check'], { stdio: 'pipe' }) } catch (e) { fail(String(e.stdout ?? e.message).trim()) }
 
-console.log(bad ? `\n${bad} lỗi dữ liệu.` : '✓ Dữ liệu sạch: JSON đúng cú pháp, đúng khuôn, đã đăng ký đủ.')
+console.log(bad ? `\n${bad} lỗi dữ liệu.` : `✓ Dữ liệu sạch: ${tricks.length} chiêu, ${seen.size} câu luyện.`)
 process.exit(bad ? 1 : 0)
