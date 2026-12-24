@@ -1,41 +1,38 @@
 @import "tailwindcss";
 
-@theme {
-  --color-ink: #07090c;
-  --color-panel: #171c22;
-  --color-line: #39424d;
-  --color-dim: #a3afbd;
-  --color-sig: #ffe11a;
-  --color-go: #35f08a;
-  --color-kill: #ff5a5f;
-  --color-boi: #7fd6ff;
+html, body, #root { min-height: 100%; }
+body { font-family: Inter, system-ui, sans-serif; -webkit-tap-highlight-color: transparent; background: #f1f5f9; }
+@media (prefers-color-scheme: dark) { body { background: #0f172a; } }
+
+/* X-Ray Tokenizer V2 – 3 màu: XANH từ khoá chốt · VÀNG dấu hiệu mặt chữ / đuôi từ · ĐỎ gạch chéo chữ bẫy */
+mark { color: inherit; background: none; }
+.xr-key { background: #bbf7d0; color: #14532d; border-radius: 0.25rem; padding: 0 0.15rem; font-weight: 700; box-shadow: inset 0 -2px 0 #16a34a; }
+.xr-signal { background: #fef08a; color: #713f12; border-radius: 0.25rem; padding: 0 0.12rem; font-weight: 600; }
+.xr-trap { background: #fee2e2; color: #991b1b; border-radius: 0.25rem; padding: 0 0.12rem; text-decoration: line-through; text-decoration-color: #dc2626; text-decoration-thickness: 2px; }
+.xr-blank { background: #1d3b6e; color: #fff; border-radius: 0.25rem; padding: 0 0.25rem; font-weight: 700; font-family: ui-monospace, monospace; }
+@media (prefers-color-scheme: dark) {
+  .xr-key { background: #14532d; color: #bbf7d0; }
+  .xr-signal { background: #713f12; color: #fef08a; }
+  .xr-trap { background: #7f1d1d; color: #fecaca; }
+  .xr-blank { background: #3b82f6; }
 }
 
-html { background: var(--color-ink); color-scheme: dark; }
-body { min-height: 100dvh; background: var(--color-ink); color: #fff; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-button { cursor: pointer; touch-action: manipulation; }
-button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
-button:active:not(:disabled) { transform: scale(0.98); }
+/* Sóng âm khi đang đọc */
+@keyframes eq { 0%, 100% { height: 25%; } 50% { height: 100%; } }
+.eq-bar { height: 40%; animation: eq 0.8s ease-in-out infinite; }
 
-@layer components {
-  .shell { @apply mx-auto max-w-6xl px-3 sm:px-6; padding-top: env(safe-area-inset-top); padding-bottom: calc(6rem + env(safe-area-inset-bottom)); }
-  .sticky-bar { @apply sticky top-0 z-10 -mx-3 bg-ink px-3 py-2 sm:-mx-6 sm:px-6; padding-top: calc(0.5rem + env(safe-area-inset-top)); }
-  .tab-bar { @apply fixed inset-x-0 bottom-0 z-20 flex border-t-2 border-sig bg-ink; padding-bottom: env(safe-area-inset-bottom); }
-  .action-bar { @apply fixed inset-x-0 z-10 mx-auto flex max-w-6xl items-center gap-3 border-t border-line bg-ink px-3 py-2 sm:px-6; bottom: calc(4rem + 2px + env(safe-area-inset-bottom)); }
+/* Từ điển chạm dịch (survivalGlossary): chữ có nghĩa gạch chấm, chạm để xem nghĩa */
+.gl-word { cursor: pointer; text-decoration: underline dotted #64748b; text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.gl-word:active { background: #dbeafe; border-radius: 0.2rem; }
 
-  .card { @apply rounded-md border border-line bg-panel; }
-  .card-hot { border-color: var(--color-sig); }
-  .tag { @apply rounded-sm bg-white px-2 py-0.5 text-base font-black text-black; }
-  .btn { @apply min-h-12 rounded-md border border-line bg-ink px-2 text-lg font-black text-white; }
-  .btn-main { @apply min-h-12 rounded-md bg-sig px-2 text-lg font-black text-black; }
-
-  .opt { @apply flex min-h-14 flex-1 items-center gap-3 rounded-md border-2 border-line bg-panel px-3 py-2 text-left text-lg font-bold text-white; min-width: 0; }
-  .opt-right { border-color: var(--color-go); color: var(--color-go); }
-  .opt-trap { border-color: var(--color-kill); color: var(--color-kill); }
-  .opt-trap .en { text-decoration: line-through; text-decoration-thickness: 2px; }
-  .opt-wrong { border-color: var(--color-kill); }
-  .opt-dim { opacity: 0.5; }
-
-  .sig { @apply rounded-sm bg-sig px-0.5 text-black; }
-  .hole { @apply rounded-sm border-2 border-sig bg-transparent px-1 font-black text-sig; }
-}
+/* V7.0 🆘 Cứu tôi: khoanh sáng từ mỏ neo (viền vàng đậm, nền vàng) */
+.anchor-ring { background: #fde047; color: #1e293b; font-weight: 800; border-radius: 9999px; padding: 0 0.35rem; box-shadow: 0 0 0 3px #f59e0b; animation: anchor-pulse 1.4s ease-in-out 2; }
+@keyframes anchor-pulse { 50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0.45); } }
+@media (prefers-color-scheme: dark) { .anchor-ring { background: #facc15; color: #0f172a; } }
+/* V7.0 🛟 Phao Cứu Sinh: chữ dễ nghe nhất tô vàng đậm */
+.buoy-hot { background: #fde047; color: #0f172a; font-weight: 900; border-radius: 0.25rem; padding: 0 0.15rem; }
+/* V7.1 🐢 Nghe Tách Từng Từ Khóa: thẻ nhấp nháy sáng khi từ vang lên */
+@keyframes decoder-flash { 0% { background: #fde047; transform: scale(1.04); } 60% { background: #fef9c3; } 100% { transform: scale(1); } }
+.decoder-flash { animation: decoder-flash 0.9s ease-out; }
+@keyframes ear-now { 0%, 100% { box-shadow: 0 0 0 3px #f59e0b; } 50% { box-shadow: 0 0 0 7px rgba(245, 158, 11, 0.35); } }
+.ear-now { animation: ear-now 1s ease-in-out infinite; }
