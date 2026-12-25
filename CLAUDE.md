@@ -244,3 +244,4 @@ Nút 🔥 Cày Liên Tục · công tắc ⏱ Phản Xạ · ô 🎯 Bắn Tỉa
 - Luồng: `getCheatsheet()` ➔ `RuleBook` / `FlashCards` (bộ ⚡ Mẹo) ➔ `trainTrick(trick)` trong `App.jsx` ➔ `EndlessDrill` với `filter = { mode: 'trick', id, title, part, codes }`.
 - `dataLoader.load(..., { accept })`: bỏ qua dữ liệu GitHub Raw / cache khác cấu trúc bản app (GitHub Raw có thể trả file cũ ~5 phút sau khi đẩy).
 - Bản 2 tab trong commit `0878595` đã được hoàn tác theo yêu cầu làm tiếp từ V8.0; cần xem lại thì lấy từ lịch sử git.
+- **V9.0.1 – mở app không chờ mạng**: `dataLoader.load` trả cache / bản đóng gói ngay, GitHub Raw chỉ tải ngầm và luôn cắt sau `data_source.timeout_seconds` (trước đó Raw bị treo ➔ kẹt "Đang tải..."). Không dùng lookbehind `(?<!` / `(?<=` trong regex (Safari trước iOS 16.4 báo lỗi). `CrashScreen` hiện lý do lỗi + nút mở lại thay vì trắng trang.

@@ -58,7 +58,8 @@ export function tokenize(text = '', { keys = [], traps = [] } = {}, opts = {}) {
   for (const m of text.matchAll(new RegExp(esc(o.blankMarker) + '(?:\\s*\\(\\d+\\))?', 'g'))) paint(m.index, m.index + m[0].length, 'blank')
   const phrases = [...new Set(keys.map((k) => k.trim()).filter(Boolean))].sort((a, b) => b.length - a.length)
   for (const k of phrases) {
-    for (const m of text.matchAll(new RegExp(`(?<![\\p{L}])${esc(k)}(?![\\p{L}])`, 'giu'))) paint(m.index, m.index + m[0].length, 'key')
+    // Không dùng lookbehind: Safari trước iOS 16.4 không hiểu ➔ trắng màn hình.
+    for (const m of text.matchAll(new RegExp(`(^|[^\\p{L}])${esc(k)}(?![\\p{L}])`, 'giu'))) paint(m.index + m[1].length, m.index + m[0].length, 'key')
   }
 
   const tokens = [...text.matchAll(WORD)].map((m) => ({ w: m[0], from: m.index, to: m.index + m[0].length }))

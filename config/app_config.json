@@ -2,7 +2,7 @@
   "app": {
     "name": "TOEIC Hack Lab",
     "slogan": "TOEIC MƯU MẸO CẤP TỐC",
-    "version": "9.0.0",
+    "version": "9.0.1",
     "edition": "Phao Thi Bỏ Túi",
     "language": "vi",
     "theme": {
@@ -33,6 +33,7 @@
     },
     "auto_sync_on_start": true,
     "cache_hours": 12,
+    "timeout_seconds": 8,
     "fallback_to_local": true
   },
 

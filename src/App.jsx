@@ -36,6 +36,7 @@ export default function App() {
   const [drillFilter, setDrillFilter] = useState({ mode: 'all' })
   const [showFlash, setShowFlash] = useState(false)
   const [msg, setMsg] = useState('')
+  const [fatal, setFatal] = useState(null)
 
   const setTab = (k) => {
     setShowFlash(false)
@@ -72,6 +73,7 @@ export default function App() {
   useEffect(() => {
     Promise.all([getConfig(), getRules(), getManifest()])
       .then(([config, rules, manifest]) => boot({ config, rules, manifest }))
+      .catch(setFatal)
   }, [boot])
 
   const sync = async () => {
@@ -85,6 +87,7 @@ export default function App() {
     }
   }
 
+  if (fatal) throw fatal // CrashScreen (main.jsx) hiện màn báo lỗi
   if (!state) return <p className="p-6 pt-[calc(1.5rem+env(safe-area-inset-top))]">Đang tải...</p>
   const { config, rules, engine, pool, drillPool, glossary, synonyms, phonetics, suffixCards, sounds100, vietSound, pairs, tricks } = state
   const labels = config.labels ?? {}

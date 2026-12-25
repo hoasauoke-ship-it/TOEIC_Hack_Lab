@@ -1,11 +1,15 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App.jsx'
+import CrashScreen from './ui/CrashScreen.jsx'
 import './index.css'
 
+window.__thl_started = true
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
+    <CrashScreen>
+      <App />
+    </CrashScreen>
   </StrictMode>
 )
 

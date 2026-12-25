@@ -15,7 +15,16 @@
     <title>TOEIC Hack Lab – Mưu Mẹo Cấp Tốc</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><p style="padding:24px;font:600 18px system-ui">Đang mở app...</p></div>
+    <noscript>Trình duyệt đang tắt JavaScript. Hãy bật lên rồi mở lại trang.</noscript>
+    <script>
+      // File chính không chạy được (tải hỏng / trình duyệt quá cũ) ➔ báo rõ thay vì trắng trang.
+      setTimeout(function () {
+        if (window.__thl_started) return
+        var p = document.querySelector('#root p')
+        if (p) p.textContent = 'App chưa mở được. Hãy kiểm tra mạng, tải lại trang, hoặc mở bằng Safari / Chrome bản mới.'
+      }, 15000)
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

@@ -1,5 +1,6 @@
 // Lớp đọc dữ liệu: UI chỉ gọi các hàm ở đây, không đọc file JSON trực tiếp.
-// Thứ tự: GitHub Raw (bản mới nhất) ➔ cache localStorage ➔ bản đóng gói sẵn trong repo.
+// Mở app: cache localStorage ➔ bản đóng gói (mở ngay, KHÔNG chờ mạng), rồi tải ngầm GitHub Raw cho lần mở sau.
+// Nút Đồng bộ (force): chờ GitHub Raw, quá giờ hoặc lỗi thì dùng bản đang có.
 import localConfig from '../../config/app_config.json'
 import localRules from '../../data/rules_index.json'
 import localManifest from '../../data/tests/tests_manifest.json'
@@ -29,24 +30,36 @@ function writeCache(key, data) {
   try { localStorage.setItem(CACHE_PREFIX + key, JSON.stringify({ at: Date.now(), data })) } catch { /* đầy bộ nhớ ➔ bỏ qua */ }
 }
 
+// Có nhà mạng chặn / treo raw.githubusercontent.com ➔ luôn cắt sau timeout_seconds.
 async function fetchRemote(path, config) {
   const url = `${config.data_source.github_raw_base}/${path}`
-  const res = await fetch(url, { cache: 'no-store' })
-  if (!res.ok) throw new Error(`${res.status} ${url}`)
-  return res.json()
+  const ctrl = new AbortController()
+  const timer = setTimeout(() => ctrl.abort(), (config.data_source.timeout_seconds ?? 8) * 1000)
+  try {
+    const res = await fetch(url, { cache: 'no-store', signal: ctrl.signal })
+    if (!res.ok) throw new Error(`${res.status} ${url}`)
+    return await res.json()
+  } finally { clearTimeout(timer) }
 }
 
 async function load(path, key, fallback, { force = false, config = localConfig, accept = () => true } = {}) {
   const hours = config.data_source.cache_hours ?? 12
-  if (!force) {
-    const cached = readCache(key, hours)
-    if (cached && accept(cached)) return cached
-  }
-  try {
+  const refresh = async () => {
     const data = await fetchRemote(path, config)
     if (!accept(data)) throw new Error('Dữ liệu trên GitHub không khớp bản app: ' + path)
     writeCache(key, data)
     return data
+  }
+  if (!force) {
+    const cached = readCache(key, hours)
+    if (cached && accept(cached)) return cached
+    if (config.data_source.fallback_to_local) {
+      if (config.data_source.auto_sync_on_start) refresh().catch(() => {})
+      return typeof fallback === 'function' ? fallback() : fallback
+    }
+  }
+  try {
+    return await refresh()
   } catch (err) {
     if (!config.data_source.fallback_to_local) throw err
     return typeof fallback === 'function' ? fallback() : fallback
